@@ -1,0 +1,33 @@
+# 依赖与包管理缓存
+node_modules/
+.pnpm-store/
+
+# 构建与测试产物
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# 真实环境配置与凭据；保留无密钥模板
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# 日志、数据库备份及约定的私有运行目录
+*.log
+logs/
+*.dump
+*.backup
+*.sql.gz
+/backups/
+/private-data/
+/uploads/
+/data/
+/storage/
+
+# 本机系统文件
+.DS_Store
