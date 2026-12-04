@@ -20,9 +20,9 @@ export function App() {
   const text = connectionText[status];
 
   return (
-    <div className="mx-auto flex min-h-svh max-w-280 flex-col px-12 mobile:px-6">
-      <header className="flex min-h-28 items-center justify-between gap-5 border-b mobile:min-h-22">
-        <a className="inline-flex items-center gap-3.5 text-lg leading-[normal] font-semibold tracking-[.08em] text-primary mobile:gap-2.5 mobile:text-base mobile:tracking-[.02em]" href="/" aria-label="AI 养育助手首页">
+    <div className="mx-auto flex min-h-svh max-w-280 flex-col px-6 sm:px-12">
+      <header className="flex min-h-22 items-center justify-between gap-5 border-b sm:min-h-28">
+        <a className="inline-flex items-center gap-2.5 text-base leading-[normal] font-semibold tracking-[.02em] text-primary sm:gap-3.5 sm:text-lg sm:tracking-[.08em]" href="/" aria-label="AI 养育助手首页">
           <svg width="28" height="34" viewBox="0 0 28 34" fill="none" aria-hidden="true">
             <path d="M14 31V13" stroke="currentColor" strokeWidth="1.6" />
             <path d="M14 21C4 22 2 16 3 10c7-1 12 3 11 11Z" fill="currentColor" />
@@ -33,10 +33,10 @@ export function App() {
         <Badge>开发预览</Badge>
       </header>
 
-      <main className="max-w-190 flex-1 pt-[clamp(60px,11vh,116px)] pb-18 mobile:pt-15.5 mobile:pb-15">
+      <main className="max-w-190 flex-1 pt-15.5 pb-15 sm:pt-[clamp(60px,11vh,116px)] sm:pb-18">
         <p className="mb-6.5 text-xs leading-[normal] tracking-[.24em] text-primary">陪伴 · 理解 · 一起成长</p>
-        <h1 className="mb-6 font-serif text-[clamp(36px,5.4vw,62px)] leading-[1.42] font-medium tracking-[.04em] mobile:text-[clamp(30px,7.5vw,40px)]">每一天的陪伴，<br />从一件小事开始。</h1>
-        <p className="mb-12 max-w-135 text-[15px] leading-[1.9] text-muted-foreground mobile:mb-8.5 mobile:text-sm">为 0–6 岁孩子的家长，整理有依据、可行动、能回顾的养育支持。</p>
+        <h1 className="mb-6 font-serif text-[clamp(30px,7.5vw,40px)] leading-[1.42] font-medium tracking-[.04em] sm:text-[clamp(36px,5.4vw,62px)]">每一天的陪伴，<br />从一件小事开始。</h1>
+        <p className="mb-8.5 max-w-135 text-sm leading-[1.9] text-muted-foreground sm:mb-12 sm:text-[15px]">为 0–6 岁孩子的家长，整理有依据、可行动、能回顾的养育支持。</p>
 
         <section aria-label="工程连接检测" aria-busy={status === 'checking'}>
           <Card>
@@ -54,7 +54,7 @@ export function App() {
         <p className="mt-4 mb-3 text-xs leading-[1.8] text-muted-foreground">当前仅验证基础工程连接，问答与个人资料功能尚未开放。</p>
       </main>
 
-      <footer className="flex justify-between gap-4.5 border-t pt-6 pb-7.5 text-[11px] leading-[normal] tracking-[.04em] text-muted-foreground mobile:flex-col mobile:gap-2 mobile:leading-[1.7]"><span>留一点从容，陪孩子慢慢长大。</span><span className="font-mono">工程基础 / T01</span></footer>
+      <footer className="flex flex-col justify-between gap-2 border-t pt-6 pb-7.5 text-[11px] leading-[1.7] tracking-[.04em] text-muted-foreground sm:flex-row sm:gap-4.5 sm:leading-[normal]"><span>留一点从容，陪孩子慢慢长大。</span><span className="font-mono">工程基础 / T01</span></footer>
     </div>
   );
 }

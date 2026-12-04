@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant mobile (@media (max-width: 600px));
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

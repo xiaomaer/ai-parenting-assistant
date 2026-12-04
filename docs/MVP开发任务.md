@@ -2,7 +2,7 @@
 
 > 日期：2026-12-04。
 > 依据：[需求梳理](./需求梳理.md)、[MVP 用户流程](./MVP用户流程.md)。
-> T00 / T01 已完成；当前迁移分支 `mmy/tailwind-shadcn`。pnpm 工作区、前后端、共享公开契约、开发代理和本地构建预览已验证；本轮补充 Tailwind CSS v4 + shadcn/ui。数据库、认证、AI 业务与部署待实施。证据见 [开发基线](./开发基线.md)、[README](../README.md#t01-验证记录)及 [Tailwind 迁移记录](../README.md#tailwind-与组件迁移验证记录)。
+> T00 / T01 已完成；当前响应式分支 `mmy/tailwind-responsive`。pnpm 工作区、前后端、共享公开契约、开发代理和本地构建预览已验证；前端使用 Tailwind CSS v4 + shadcn/ui，页面采用移动优先与内置断点。数据库、认证、AI 业务与部署待实施。证据见 [开发基线](./开发基线.md)、[README](../README.md#t01-验证记录)及 [响应式验证记录](../README.md#内置响应式断点验证记录)。
 > 已确认 React + Vite / Fastify 的独立前后端，采用 TypeScript、AI SDK 与 PostgreSQL / pgvector；同时支持本地启动和 Linux 部署。PC / 移动、Gemini 免费、模型可替换、免费天气目标及 D08 / D09 保持；另增部署 T19–T21 与 P01–P06，均未实施或执行。
 > 执行入口：[实施计划](./实施计划.md) 按 S0–S7 安排工作批次、阶段演示与验收；本文继续作为 T00–T21 依赖及用例定义的依据。
 > 规格工具已选择 OpenSpec：变更内任务关联本文的父级 T 编号及用例，不能用一份提案或一次工具初始化代表整项任务完成；协作规则见 [AGENTS.md 的 OpenSpec 约定](../AGENTS.md#openspec)。
@@ -47,6 +47,8 @@ M0 当前进度：T00 / T01 已交付，包含独立仓库、忽略规则、pnpm
 2026-12-04 工程补充：通过 `migrate-frontend-to-tailwind` 迁移工程预览页，接入 Tailwind CSS v4 与 shadcn/ui 的 Button、Badge、Card，建立主题 token、导入别名和按需添加组件的约定。冻结安装、类型检查、12 项测试、构建、桌面 / 移动与连接状态回归通过；沿用全局编号，T09 业务界面仍待实现。
 
 组件使用约定补充：先直接使用 shadcn/ui 默认样式，仅通过主题色 token 调整配色；不为保持旧外观覆盖组件尺寸、圆角、字号、边框、阴影及交互状态。后续 T09 同样遵循此约定。
+
+响应式约定补充：使用移动优先与 Tailwind 内置断点，不再定义 `mobile:` 变体。当前页面从默认 `sm`（40rem，默认根字号下 640px）切换宽屏样式；375、600、601、639、640、1280px 浏览器布局和连接重试已验证，详见 README。后续 T09 继续按手机 / PC 分别验收。
 
 ### M1：打通有依据的多轮问答
 
