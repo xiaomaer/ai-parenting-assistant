@@ -8,3 +8,38 @@ export function readServerConfig(env: NodeJS.ProcessEnv = process.env) {
   if (!host.trim()) throw new Error('BACKEND_HOST 不能为空');
   return { host, port };
 }
+
+export function readDatabaseUrl(env: NodeJS.ProcessEnv = process.env) {
+  try {
+    const url = new URL(env.DATABASE_URL ?? '');
+    if (!['postgres:', 'postgresql:'].includes(url.protocol) || !url.hostname || !url.pathname.slice(1)) throw new Error();
+    return url.href;
+  } catch {
+    throw new Error('DATABASE_URL 必须为有效 PostgreSQL 连接配置');
+  }
+}
+
+function readOrigin(value: string) {
+  try {
+    const url = new URL(value);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.hostname.includes('*') || url.href !== `${url.origin}/`) throw new Error();
+    return url.origin;
+  } catch {
+    throw new Error('认证来源必须为不含路径、凭据或通配符的 HTTP(S) origin');
+  }
+}
+
+export function readAuthConfig(env: NodeJS.ProcessEnv = process.env) {
+  const baseURL = readOrigin(env.AUTH_BASE_URL ?? 'http://127.0.0.1:5173');
+  const trustedOrigins = [...new Set([baseURL, ...(env.AUTH_TRUSTED_ORIGINS ?? 'http://127.0.0.1:4173').split(',').map(value => readOrigin(value.trim()))])];
+  if (env.NODE_ENV === 'production' && trustedOrigins.some(value => !value.startsWith('https://'))) {
+    throw new Error('生产认证来源必须使用 HTTPS');
+  }
+  const secret = env.BETTER_AUTH_SECRET;
+  if (!secret || secret.length < 32) throw new Error('BETTER_AUTH_SECRET 至少需要 32 个字符');
+  const registration = env.AUTH_ALLOW_REGISTRATION;
+  if (registration !== undefined && !['true', 'false'].includes(registration)) throw new Error('AUTH_ALLOW_REGISTRATION 必须为 true 或 false');
+  return { baseURL, trustedOrigins, secret, allowRegistration: registration === undefined ? env.NODE_ENV !== 'production' : registration === 'true' };
+}
+
+export type AuthConfig = ReturnType<typeof readAuthConfig>;

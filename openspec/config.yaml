@@ -15,7 +15,7 @@ context: |
   开始前阅读 AGENTS.md、docs/实施计划.md 及任务相关文档。docs/ 中的中文文档是产品 / 架构与交付基线，不表示功能已经实现。
   openspec/specs 保存已实现并验收的能力契约；openspec/changes 保存待实施变更及增量规格，不能把未来需求批量写成现有能力。
   沿用 F / UF / D / T / N / B / A / P 编号；全局 T00–T21 与变更内子任务分开，保留映射。
-  用户已采纳 pnpm 工作区、Drizzle、Better Auth 数据库会话和 Docker Compose 本地数据库；Open-Meteo 与 Caddy 仍为建议，具体版本及登录方式按相应任务落实。
+  用户已采纳 pnpm 工作区、Drizzle、Better Auth 数据库会话和 Docker Compose 本地数据库；T02 已确认邮箱密码注册后显式登录，本地允许注册、生产默认关闭。Open-Meteo 与 Caddy 仍为建议；实际版本与验收记录见 docs/T02认证与数据库.md。
 
 rules:
   proposal:

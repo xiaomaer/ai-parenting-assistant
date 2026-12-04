@@ -8,7 +8,21 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test test/*.test.ts",
-    "start": "node --env-file-if-exists=../../.env dist/server.js"
+    "start": "node --env-file-if-exists=../../.env dist/server.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx --env-file-if-exists=../../.env src/db/migrate.ts",
+    "test:integration": "node --env-file-if-exists=../../.env --import tsx --test test/*.integration.ts"
   },
-  "dependencies": { "@parenting/contracts": "workspace:*", "fastify": "5.12.8" }
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "1.7.29",
+    "@parenting/contracts": "workspace:*",
+    "better-auth": "1.7.29",
+    "drizzle-orm": "0.45.4",
+    "fastify": "5.12.8",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11"
+  }
 }

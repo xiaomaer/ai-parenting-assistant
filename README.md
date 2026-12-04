@@ -2,24 +2,32 @@
 
 面向 0–6 岁孩子家长的 AI 应用实践项目，采用 React + Vite、Tailwind CSS + shadcn/ui、Fastify 和共享契约包。
 
-当前已完成开发基线与工程工作区，页面用于检查前后端连接；问答、登录、数据库、天气和 Linux 部署尚未实现。开发进度见[实施计划](./docs/实施计划.md)。
+当前已完成工程工作区和 T02 本地邮箱密码注册登录，支持 PostgreSQL 显式迁移、数据库会话及最小档案归属校验；问答、完整档案、天气和 Linux 部署仍待实施。开发进度见[实施计划](./docs/实施计划.md)，本批操作与证据见 [T02 认证与数据库](./docs/T02认证与数据库.md)。
 
 ## 本地启动
 
-使用 Node.js **24.15.0** 和 pnpm **10.20.0**，在项目根目录执行：
+使用 Node.js **24.15.0**、pnpm **10.20.0** 和 Docker Compose。在项目根目录执行首次配置：
 
 ```sh
 pnpm install --frozen-lockfile
+cp .env.example .env
+```
+
+按 [T02 配置说明](./docs/T02认证与数据库.md#本地首次启动) 将 `.env` 中的数据库密码及认证密钥替换为随机值；已有 `.env` 时直接补齐配置。然后执行：
+
+```sh
+pnpm db:up
+pnpm db:migrate
 pnpm dev
 ```
 
-打开 <http://127.0.0.1:5173>。默认后端为 `127.0.0.1:3000`，前端通过 `/api` 代理连接。首次启动不需要 `.env`、Docker、数据库或模型密钥；出现 `.env not found. Continuing without it.` 提示不影响启动。按 `Ctrl+C` 停止服务。
+打开 <http://127.0.0.1:5173>，点击“创建账号”，注册后使用邮箱密码登录。默认后端为 `127.0.0.1:3000`，前端通过 `/api` 代理连接。本批需要数据库与认证配置，不需要模型密钥。按 `Ctrl+C` 停止应用，`pnpm db:down` 停止数据库并保留数据卷。
 
 `pnpm dev` 同时监听共享契约、前端和后端。需要分别调试时，在两个终端运行 `pnpm dev:backend` 和 `pnpm dev:frontend`；修改共享契约后需重启命令，或另开终端运行 `pnpm --filter @parenting/contracts dev`。
 
 ## 可选配置
 
-需要调整监听地址或端口时，参考 [.env.example](./.env.example) 创建或编辑项目根目录的 `.env`，然后重启服务。
+需要调整监听地址或端口时，参考 [.env.example](./.env.example) 编辑项目根目录的 `.env`，同步认证来源后重启服务。
 
 | 变量 | 默认值 | 用途 |
 | --- | --- | --- |
@@ -27,6 +35,12 @@ pnpm dev
 | `BACKEND_PORT` | `3000` | 后端端口 |
 | `FRONTEND_HOST` | `127.0.0.1` | 前端开发与本地预览监听地址 |
 | `FRONTEND_PORT` | `5173` | 前端开发端口，构建预览使用 4173 |
+| `DATABASE_PORT` | `54329` | PostgreSQL 本地回环端口 |
+| `DATABASE_URL` / `POSTGRES_PASSWORD` | 必填 | 应用连接与本地数据库密码 |
+| `BETTER_AUTH_SECRET` | 必填 | 至少 32 字符随机密钥 |
+| `AUTH_BASE_URL` | `http://127.0.0.1:5173` | 认证明确 origin |
+| `AUTH_TRUSTED_ORIGINS` | `http://127.0.0.1:4173` | 其他精确可信 origin |
+| `AUTH_ALLOW_REGISTRATION` | 本地 true / 生产 false | 注册入口开关 |
 
 默认仅本机访问，端口占用时启动失败，不自动换端口。`VITE_*` 变量可能进入浏览器产物，不放密钥。
 
@@ -38,6 +52,8 @@ pnpm dev
 | `pnpm typecheck` | 类型检查 |
 | `pnpm test` | 运行测试 |
 | `pnpm build` | 按包依赖顺序构建 |
+| `pnpm db:migrate` | 显式迁移应用数据库；启动不自动迁移 |
+| `pnpm test:integration` | 独立 `_test` 数据库的真实认证 / 归属测试，准备方法见 T02 说明 |
 
 构建后端和前端分别输出到 `apps/backend/dist`、`apps/frontend/dist`。执行 `pnpm build` 后，在两个终端分别运行以下命令，即可打开 <http://127.0.0.1:4173> 检查构建产物：
 
@@ -63,10 +79,11 @@ tests/fixtures/       虚构业务验收样例
 knowledge/sources/    待核查的公开资料候选
 ```
 
-当前提供 `GET /api/health/live`，返回 `{"status":"ok"}`，仅表示进程可响应。未知 API 返回 JSON 404；就绪检查、认证和 SSE 尚未实现。
+当前提供 `GET /api/health/live`，返回 `{"status":"ok"}`，仅表示进程可响应，不执行数据库查询。未知 API 返回 JSON 404；认证和最小档案接口见 [T02 说明](./docs/T02认证与数据库.md#认证与私有接口)，就绪检查和 SSE 尚未实现。
 
 ## 前端开发
 
+- 当前登录 / 注册页使用已确认的“晴空蓝 × 杏黄”主题：桌面亲子共读插画双栏，手机优先表单；标题与正文采用本机无衬线字体。设计与验证见 [登录页视觉记录](./docs/T02认证与数据库.md#登录页视觉更新2026-12-04)。
 - 通用组件位于 `apps/frontend/src/components/ui`，优先使用 shadcn/ui 默认样式，通过 `apps/frontend/src/globals.css` 的主题 token 调整配色。
 - 页面布局使用 Tailwind，采用移动优先与内置断点，分别检查手机和 PC；业务状态放在 feature hook / 请求层。
 - `@/` 指向 `apps/frontend/src`；组件生成配置见 `apps/frontend/components.json`。
@@ -96,5 +113,6 @@ pnpm --filter @parenting/backend test
 - [开发约定](./AGENTS.md)：协作、OpenSpec 和提交规则。
 - [需求梳理](./docs/需求梳理.md)、[用户流程](./docs/MVP用户流程.md)：产品需求与交互。
 - [实施计划](./docs/实施计划.md)、[开发任务](./docs/MVP开发任务.md)：当前进度与验收要求。
+- [T02 认证与数据库](./docs/T02认证与数据库.md)：注册登录、配置、迁移、接口和实际验证记录。
 - [技术设计](./docs/技术设计.md)、[技术选型](./docs/技术选型与决策.md)：目标架构与选型决策。
 - [OpenSpec 归档](./openspec/changes/archive/)：历史变更与验证记录。

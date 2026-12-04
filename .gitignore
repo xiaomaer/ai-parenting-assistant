@@ -31,3 +31,5 @@ logs/
 
 # 本机系统文件
 .DS_Store
+
+_docs/

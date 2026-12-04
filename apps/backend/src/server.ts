@@ -1,14 +1,20 @@
 import { buildApp } from './app.js';
-import { readServerConfig } from './config.js';
+import { readAuthConfig, readDatabaseUrl, readServerConfig } from './config.js';
+import { createDatabase } from './db/client.js';
+import { createAuth } from './auth/auth.js';
 
 async function start() {
   const config = readServerConfig();
-  const app = buildApp({ logger: true });
+  const authConfig = readAuthConfig();
+  const { db, pool } = createDatabase(readDatabaseUrl());
+  const app = buildApp({ logger: { redact: ['req.headers.cookie', 'req.headers.authorization', 'res.headers.set-cookie'] } }, { db, auth: createAuth(db, authConfig), config: authConfig });
+  app.addHook('onClose', async () => { await pool.end(); });
   try {
+    await pool.query('SELECT 1');
     await app.listen(config);
-  } catch (error) {
+  } catch {
     await app.close();
-    throw error;
+    throw new Error('后端启动失败，请检查端口、数据库配置与连接');
   }
 
   let closing = false;

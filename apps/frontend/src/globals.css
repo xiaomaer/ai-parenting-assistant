@@ -9,18 +9,21 @@
   --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--card);
-  --color-secondary: var(--background);
+  --color-secondary: var(--auth-surface);
   --color-secondary-foreground: var(--primary);
-  --color-muted: var(--background);
+  --color-muted: var(--auth-surface);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--background);
+  --color-accent: var(--auth-surface);
   --color-accent-foreground: var(--primary);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--card);
   --color-border: var(--border);
   --color-input: var(--border);
   --color-ring: var(--primary);
-  --font-sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+  --color-auth-surface: var(--auth-surface);
+  --color-auth-accent: var(--auth-accent);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-serif: "Songti SC", "Noto Serif SC", STSong, serif;
   --font-mono: ui-monospace, monospace;
   --radius-sm: calc(var(--radius) * 0.6);
@@ -30,13 +33,16 @@
 }
 
 :root {
-  --background: #f2f6f5;
-  --foreground: #203530;
+  --background: #fff;
+  --foreground: #26324b;
   --card: #fff;
-  --primary: #184c47;
-  --muted-foreground: #5d726c;
-  --border: #d6e1dd;
-  --destructive: #9c422d;
+  --primary: #4164dd;
+  --muted-foreground: #606e87;
+  --border: #dce3ef;
+  --destructive: #b43b4d;
+  --auth-surface: #eef3ff;
+  --auth-accent: #f4c984;
+  --auth-skin: #f1cfb5;
   --radius: 0.625rem;
 }
 

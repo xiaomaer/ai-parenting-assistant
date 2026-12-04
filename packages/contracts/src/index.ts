@@ -23,7 +23,7 @@ export const apiErrorSchema = {
   additionalProperties: false,
   required: ['code', 'message'],
   properties: {
-    code: { type: 'string', enum: ['NOT_FOUND', 'BAD_REQUEST', 'INTERNAL_ERROR'] },
+    code: { type: 'string', enum: ['NOT_FOUND', 'BAD_REQUEST', 'INTERNAL_ERROR', 'UNAUTHORIZED', 'FORBIDDEN', 'AUTH_FAILED', 'REGISTRATION_CLOSED', 'RATE_LIMITED'] },
     message: { type: 'string' },
   },
 } as const;
@@ -32,3 +32,6 @@ export type ApiError = {
   code: typeof apiErrorSchema.properties.code.enum[number];
   message: string;
 };
+
+export * from './account.js';
+export * from './auth-validation.js';
