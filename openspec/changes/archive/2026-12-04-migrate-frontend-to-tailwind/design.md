@@ -2,7 +2,7 @@
 
 ## Context
 
-动机见 [proposal.md](./proposal.md)。现有 React 19 / Vite 8 页面只有一个健康检查入口；`useConnection` 与 HTTP 请求层已分离，样式集中在 `styles.css`。项目没有既有组件库或导入别名。用户已确认 Tailwind CSS v4 + shadcn/ui，并要求保留当前视觉与交互。
+动机见 [proposal.md](./proposal.md)。现有 React 19 / Vite 8 页面只有一个健康检查入口；`useConnection` 与 HTTP 请求层已分离，样式集中在 `globals.css`。项目没有既有组件库或导入别名。用户已确认 Tailwind CSS v4 + shadcn/ui，并要求保留当前视觉与交互。
 
 ## Goals / Non-Goals
 

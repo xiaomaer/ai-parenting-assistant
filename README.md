@@ -67,7 +67,7 @@ knowledge/sources/    待核查的公开资料候选
 
 ## 前端开发
 
-- 通用组件位于 `apps/frontend/src/components/ui`，优先使用 shadcn/ui 默认样式，通过 `apps/frontend/src/styles.css` 的主题 token 调整配色。
+- 通用组件位于 `apps/frontend/src/components/ui`，优先使用 shadcn/ui 默认样式，通过 `apps/frontend/src/globals.css` 的主题 token 调整配色。
 - 页面布局使用 Tailwind，采用移动优先与内置断点，分别检查手机和 PC；业务状态放在 feature hook / 请求层。
 - `@/` 指向 `apps/frontend/src`；组件生成配置见 `apps/frontend/components.json`。
 
