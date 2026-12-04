@@ -6,6 +6,7 @@ import type { AuthConfig } from '../config.js';
 import type { Database } from '../db/client.js';
 import { checkBusinessCsrf, checkWriteOrigin } from './security.js';
 import { profileRepository } from '../profiles/repository.js';
+import { registerContextRoutes } from '../children/routes.js';
 
 export type IdentityServices = { auth: Auth; config: AuthConfig; db: Database };
 
@@ -77,6 +78,7 @@ export function registerIdentity(app: FastifyInstance, { auth, config, db }: Ide
       });
 
       const repository = profileRepository(db);
+      registerContextRoutes(privateApi, db);
       const idSchema = { type: 'object', required: ['id'], properties: { id: { type: 'string', format: 'uuid' } } };
       privateApi.get('/api/profiles', { schema: { response: { 200: { type: 'array', items: profileSchema } } } }, request => repository.list(request.accountId));
       privateApi.post<{ Body: ProfileInput }>('/api/profiles',
@@ -89,6 +91,7 @@ export function registerIdentity(app: FastifyInstance, { auth, config, db }: Ide
         return profile ?? reply.code(404).send({ code: 'NOT_FOUND', message: '接口不存在' } satisfies ApiError);
       });
       privateApi.patch<{ Params: { id: string }; Body: ProfileInput }>('/api/profiles/:id', { schema: { params: idSchema, body: profileInputSchema, response: { 200: profileSchema } } }, async (request, reply) => {
+        if (await repository.hasAge(request.accountId, request.params.id)) return reply.code(409).send({ code: 'CONFLICT', message: '请通过孩子档案页面重新加载后编辑' } satisfies ApiError);
         const profile = await repository.update(request.accountId, request.params.id, request.body.displayName.trim());
         return profile ?? reply.code(404).send({ code: 'NOT_FOUND', message: '接口不存在' } satisfies ApiError);
       });

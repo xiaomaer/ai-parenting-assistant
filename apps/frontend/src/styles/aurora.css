@@ -1,0 +1,89 @@
+.aurora-app {
+  background:
+    radial-gradient(ellipse 32% 34% at 35% 29%, color-mix(in srgb, var(--aurora-blue) 15%, transparent), transparent),
+    radial-gradient(ellipse 33% 33% at 63% 25%, color-mix(in srgb, var(--aurora-lilac) 14%, transparent), transparent),
+    radial-gradient(ellipse 28% 24% at 64% 63%, color-mix(in srgb, var(--aurora-blush) 5%, transparent), transparent),
+    var(--app-background);
+}
+
+.aurora-orb-halo {
+  background:
+    radial-gradient(ellipse at 40% 45%, color-mix(in srgb, var(--aurora-blue) 33%, transparent), transparent 63%),
+    radial-gradient(ellipse at 66% 50%, color-mix(in srgb, var(--aurora-lilac) 30%, transparent), transparent 58%);
+  filter: blur(18px);
+}
+
+.aurora-orb-shadow {
+  background: color-mix(in srgb, var(--aurora-shadow) 19%, transparent);
+  filter: blur(10px);
+}
+
+.aurora-orb-float {
+  rotate: -17deg;
+  animation: aurora-hover 7s ease-in-out infinite;
+}
+
+.aurora-orb {
+  border-radius: 48% 52% 46% 54% / 44% 45% 55% 56%;
+  background:
+    radial-gradient(ellipse at 22% 21%, var(--aurora-highlight), transparent 30%),
+    radial-gradient(ellipse at 64% 75%, var(--aurora-peach), transparent 35%),
+    radial-gradient(ellipse at 28% 66%, var(--aurora-cyan), transparent 46%),
+    radial-gradient(ellipse at 70% 27%, var(--aurora-violet), transparent 48%),
+    radial-gradient(ellipse at 81% 61%, var(--aurora-sky), transparent 32%),
+    linear-gradient(135deg, var(--background), var(--aurora-blue) 43%, var(--aurora-lilac) 82%);
+  box-shadow:
+    inset 5px 7px 14px color-mix(in srgb, var(--aurora-highlight) 72%, transparent),
+    inset -6px -7px 15px color-mix(in srgb, var(--aurora-shadow) 26%, transparent),
+    inset 2px -1px 3px color-mix(in srgb, var(--aurora-highlight) 60%, transparent),
+    0 20px 32px -23px var(--aurora-shadow);
+}
+
+.aurora-orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 11% 42%, color-mix(in srgb, var(--aurora-highlight) 91%, transparent), transparent 23%),
+    radial-gradient(ellipse at 78% 87%, color-mix(in srgb, var(--aurora-peach) 67%, transparent), transparent 31%);
+  opacity: 0.8;
+}
+
+.aurora-orb::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 45px;
+  width: 45px;
+  height: 132px;
+  rotate: 25deg;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--aurora-sky) 44%, transparent), color-mix(in srgb, var(--aurora-blue) 39%, transparent), transparent);
+  filter: blur(11px);
+}
+
+.aurora-orb-sheen {
+  border-left: 5px solid color-mix(in srgb, var(--aurora-highlight) 68%, transparent);
+  filter: blur(5px);
+  rotate: 22deg;
+}
+
+.aurora-orb-blush {
+  background: var(--aurora-blush);
+  filter: blur(13px);
+}
+
+.aurora-orb-satellite {
+  background: radial-gradient(circle at 25% 21%, var(--aurora-highlight), var(--aurora-blush) 48%, var(--aurora-lilac));
+  box-shadow: inset 1px 1px 2px color-mix(in srgb, var(--aurora-highlight) 90%, transparent);
+  rotate: 17deg;
+}
+
+@keyframes aurora-hover {
+  0%, 100% { translate: 0 0; rotate: -17deg; }
+  50% { translate: 0 -8px; rotate: -13deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb-float { animation: none; }
+}

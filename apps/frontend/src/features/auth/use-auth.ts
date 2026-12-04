@@ -9,7 +9,14 @@ export function useAuth() {
   const [attempt, setAttempt] = useState(0);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
+  const [invalidated, setInvalidated] = useState(false);
   const submitting = useRef(false);
+
+  useEffect(() => {
+    const invalidate = () => { setInvalidated(true); void session.refetch(); };
+    window.addEventListener('parenting:unauthorized', invalidate);
+    return () => window.removeEventListener('parenting:unauthorized', invalidate);
+  }, [session.refetch]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -40,6 +47,7 @@ export function useAuth() {
         return false;
       }
       await session.refetch();
+      setInvalidated(false);
       return true;
     } catch {
       setError('暂时无法连接服务，请检查连接后重试');
@@ -51,7 +59,7 @@ export function useAuth() {
   }
 
   return {
-    user: session.data?.user ?? null,
+    user: invalidated ? null : session.data?.user ?? null,
     loading: session.isPending || (!config && !configError),
     unavailable: !!session.error || configError,
     allowRegistration: config?.allowRegistration ?? false,

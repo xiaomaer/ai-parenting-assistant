@@ -17,7 +17,7 @@ test('T02 真实 PostgreSQL：迁移、邮箱认证、会话与对象归属', as
   const config = readAuthConfig({ BETTER_AUTH_SECRET: 'fictional-integration-secret-at-least-32-characters' });
   const auth = createAuth(db, config);
   const app = buildApp({}, { db, auth, config });
-  const emailA = `fixture-a-${randomUUID()}@example.invalid`;·
+  const emailA = `fixture-a-${randomUUID()}@example.invalid`;
   const emailB = `fixture-b-${randomUUID()}@example.invalid`;
   const weakEmail = `fixture-weak-${randomUUID()}@example.invalid`;
   const password = 'Fictional-password-2026';

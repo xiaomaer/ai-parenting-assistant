@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/aurora.css";
 
 @theme inline {
   --color-background: var(--background);
@@ -16,12 +17,18 @@
   --color-accent: var(--auth-surface);
   --color-accent-foreground: var(--primary);
   --color-destructive: var(--destructive);
+  --color-destructive-background: var(--destructive-background);
   --color-destructive-foreground: var(--card);
+  --color-success: var(--success);
+  --color-success-background: var(--success-background);
   --color-border: var(--border);
   --color-input: var(--border);
   --color-ring: var(--primary);
   --color-auth-surface: var(--auth-surface);
   --color-auth-accent: var(--auth-accent);
+  --color-app-background: var(--app-background);
+  --color-composer-border: var(--composer-border);
+  --color-brand-start: var(--brand-start);
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-display: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-serif: "Songti SC", "Noto Serif SC", STSong, serif;
@@ -34,16 +41,32 @@
 
 :root {
   --background: #fff;
-  --foreground: #26324b;
+  --foreground: #2c2d47;
   --card: #fff;
-  --primary: #4164dd;
-  --muted-foreground: #606e87;
-  --border: #dce3ef;
+  --primary: #7a67d7;
+  --muted-foreground: #706e86;
+  --border: #e7e5f0;
   --destructive: #b43b4d;
-  --auth-surface: #eef3ff;
+  --destructive-background: #fff1f2;
+  --success: #23734b;
+  --success-background: #effaf3;
+  --auth-surface: #efecfa;
   --auth-accent: #f4c984;
   --auth-skin: #f1cfb5;
   --radius: 0.625rem;
+  --app-background: #f9f9fe;
+  --composer-border: #ded9ef;
+  --composer-shadow: 0 3px 7px #5e4b8f03, 0 17px 45px -25px #9080c153;
+  --brand-start: #8bb9ee;
+  --aurora-blue: #b1d9ef;
+  --aurora-lilac: #c4b2f3;
+  --aurora-blush: #f3c3d0;
+  --aurora-peach: #f7d8c8;
+  --aurora-highlight: #fff;
+  --aurora-cyan: #9bd5ee;
+  --aurora-violet: #b3a0ea;
+  --aurora-sky: #a9c1ef;
+  --aurora-shadow: #7965bc;
 }
 
 @layer base {

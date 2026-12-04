@@ -7,6 +7,7 @@ context: |
   已选架构为 React + Vite + TypeScript 前端、Node.js + Fastify 模块化后端、AI SDK Core + Google provider、PostgreSQL / pgvector。
   前端样式采用 Tailwind CSS v4 + shadcn/ui；布局与响应式使用工具类，通用组件从官方注册表按需引入并优先复用 apps/frontend/src/components/ui。组件先直接使用默认样式，仅通过主题色 token 调整配色，不覆盖尺寸、圆角、字号、边框、阴影及交互状态样式。
   后续页面统一遵循“组件默认外观 + 主题色定制 + 页面响应式布局”；通过 Tailwind 调整页面宽度、间距、排列和列数，分别验证手机与 PC，不假定组件会自动完成整页适配。
+  用户最新确认极光光球与会话式侧栏：PC 左侧直接显示真实会话，手机可展开侧栏，孩子档案列表为独立页面，创建 / 编辑使用弹窗；提问区对象菜单底部提供“添加孩子”，正常档案只紧凑展示年龄，年龄缺失或仍需核实时才显示快捷编辑，弹窗往返保留背景草稿、对象及深链接。新问题组合提问区允许按效果稿局部调整 Textarea、对象选择及组合容器外观，其余通用组件继续默认样式，不扩大局部例外。
   响应式使用移动优先与 Tailwind 内置 sm/md/lg 等断点，无前缀类描述窄屏，不另建 mobile 变体；当前预览页采用默认 sm（40rem，默认根字号下 640px）。
   使用 apps/frontend、apps/backend、packages/contracts；浏览器通过 /api 访问业务，不直接调用模型或数据库。
   Gemini 先用免费层，天气目标为免费调用；真实私有资料不自动进入免费模型或 embedding。模型、额度与数据规则见 docs/技术选型与决策.md。

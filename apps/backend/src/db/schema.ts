@@ -1,4 +1,5 @@
-import { index, pgTable, text, timestamp, boolean } from 'drizzle-orm/pg-core';
+import { index, pgTable, text, timestamp, boolean, integer, jsonb, uniqueIndex } from 'drizzle-orm/pg-core';
+import type { Age } from '@parenting/contracts';
 
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
@@ -50,5 +51,22 @@ export const profiles = pgTable('profiles', {
   id: text('id').primaryKey(),
   ownerId: text('owner_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
   displayName: text('display_name').notNull(),
+  age: jsonb('age').$type<Age>(),
+  version: integer('version').notNull().default(1),
+  operationId: text('operation_id'),
+  requestHash: text('request_hash'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-}, table => [index('profiles_owner_idx').on(table.ownerId)]);
+}, table => [index('profiles_owner_idx').on(table.ownerId), uniqueIndex('profiles_owner_operation_idx').on(table.ownerId, table.operationId)]);
+
+export const conversations = pgTable('conversations', {
+  id: text('id').primaryKey(),
+  ownerId: text('owner_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  childId: text('child_id').references(() => profiles.id, { onDelete: 'no action' }),
+  subjectName: text('subject_name').notNull(),
+  age: jsonb('age').$type<Age>(),
+  question: text('question').notNull(),
+  version: integer('version').notNull().default(1),
+  operationId: text('operation_id').notNull(),
+  requestHash: text('request_hash').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, table => [index('conversations_owner_created_idx').on(table.ownerId, table.createdAt), uniqueIndex('conversations_owner_operation_idx').on(table.ownerId, table.operationId)]);
