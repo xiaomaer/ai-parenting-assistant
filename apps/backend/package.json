@@ -1,0 +1,14 @@
+{
+  "name": "@parenting/backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --include '../../packages/contracts/dist/**/*.js' --env-file-if-exists=../../.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "start": "node --env-file-if-exists=../../.env dist/server.js"
+  },
+  "dependencies": { "@parenting/contracts": "workspace:*", "fastify": "5.12.8" }
+}

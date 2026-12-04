@@ -1,0 +1,34 @@
+export const healthResponseSchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['status'],
+  properties: { status: { type: 'string', const: 'ok' } },
+} as const;
+
+export type HealthResponse = {
+  status: typeof healthResponseSchema.properties.status.const;
+};
+
+export function isHealthResponse(value: unknown): value is HealthResponse {
+  return typeof value === 'object'
+    && value !== null
+    && !Array.isArray(value)
+    && Object.keys(value).length === 1
+    && 'status' in value
+    && value.status === healthResponseSchema.properties.status.const;
+}
+
+export const apiErrorSchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['code', 'message'],
+  properties: {
+    code: { type: 'string', enum: ['NOT_FOUND', 'BAD_REQUEST', 'INTERNAL_ERROR'] },
+    message: { type: 'string' },
+  },
+} as const;
+
+export type ApiError = {
+  code: typeof apiErrorSchema.properties.code.enum[number];
+  message: string;
+};

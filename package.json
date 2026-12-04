@@ -1,0 +1,19 @@
+{
+  "name": "ai-parenting-assistant",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.20.0",
+  "engines": { "node": ">=24.15.0 <25", "pnpm": ">=10.20.0 <11" },
+  "scripts": {
+    "dev": "pnpm --filter @parenting/contracts build && pnpm --parallel -r dev",
+    "dev:frontend": "pnpm --filter @parenting/contracts build && pnpm --filter @parenting/frontend dev",
+    "dev:backend": "pnpm --filter @parenting/contracts build && pnpm --filter @parenting/backend dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm --filter @parenting/contracts build && pnpm -r typecheck",
+    "test": "pnpm --filter @parenting/contracts build && pnpm -r --if-present test",
+    "check": "pnpm typecheck && pnpm test && pnpm build",
+    "start:backend": "pnpm --filter @parenting/backend start",
+    "preview:frontend": "pnpm --filter @parenting/frontend preview"
+  },
+  "devDependencies": { "@types/node": "24.19.4", "tsx": "4.23.15", "typescript": "7.0.2" }
+}
