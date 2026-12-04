@@ -2,10 +2,10 @@
 
 > 日期：2026-12-03。
 > 依据：[需求梳理](./需求梳理.md)、[MVP 用户流程](./MVP用户流程.md)。
-> T00 / T01 已完成；工作分支 `mmy/project-workspace`。pnpm 工作区、前后端、共享公开契约、开发代理和本地构建预览已验证；数据库、认证、AI 业务与部署待实施。证据见 [开发基线](./开发基线.md) 与 [README](./README.md#t01-验证记录)。
+> T00 / T01 已完成；工作分支 `mmy/project-workspace`。pnpm 工作区、前后端、共享公开契约、开发代理和本地构建预览已验证；数据库、认证、AI 业务与部署待实施。证据见 [开发基线](./开发基线.md) 与 [README](../README.md#t01-验证记录)。
 > 已确认 React + Vite / Fastify 的独立前后端，采用 TypeScript、AI SDK 与 PostgreSQL / pgvector；同时支持本地启动和 Linux 部署。PC / 移动、Gemini 免费、模型可替换、免费天气目标及 D08 / D09 保持；另增部署 T19–T21 与 P01–P06，均未实施或执行。
 > 执行入口：[实施计划](./实施计划.md) 按 S0–S7 安排工作批次、阶段演示与验收；本文继续作为 T00–T21 依赖及用例定义的依据。
-> 规格工具已选择 OpenSpec：变更内任务关联本文的父级 T 编号及用例，不能用一份提案或一次工具初始化代表整项任务完成；协作规则见 [AGENTS.md 的 OpenSpec 约定](./AGENTS.md#openspec)。
+> 规格工具已选择 OpenSpec：变更内任务关联本文的父级 T 编号及用例，不能用一份提案或一次工具初始化代表整项任务完成；协作规则见 [AGENTS.md 的 OpenSpec 约定](../AGENTS.md#openspec)。
 
 ## 1. 交付目标与范围
 

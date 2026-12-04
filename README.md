@@ -63,6 +63,7 @@ pnpm preview:frontend
 ## 目录与当前接口
 
 ```text
+docs/                 需求、用户流程、开发任务、实施计划与技术文档
 apps/frontend/        React 页面、连接 hook、请求层与 Vite 代理
 apps/backend/         Fastify 应用、进程入口、配置与注入测试
 packages/contracts/   公开 JSON Schema、类型和健康响应运行时校验
@@ -120,8 +121,8 @@ OpenSpec 变更 [establish-application-workspace](./openspec/changes/archive/202
 ## 开发入口
 
 - [开发约定](./AGENTS.md)：OpenSpec、改动范围和提交规则。
-- [实施计划](./实施计划.md)、[开发任务](./MVP开发任务.md)：当前进度与后续验收。
-- [技术设计](./技术设计.md)、[技术选型](./技术选型与决策.md)：完整目标架构；未来模块不等于已实现。
-- [开发基线](./开发基线.md)：T00 的历史快照。
+- [实施计划](./docs/实施计划.md)、[开发任务](./docs/MVP开发任务.md)：当前进度与后续验收。
+- [技术设计](./docs/技术设计.md)、[技术选型](./docs/技术选型与决策.md)：完整目标架构；未来模块不等于已实现。
+- [开发基线](./docs/开发基线.md)：T00 的历史快照。
 
 下一批为 T02 认证及其数据库基础，先落实登录方式与相应 OpenSpec 变更，再进入实现。
