@@ -3,166 +3,499 @@ import { test } from 'node:test';
 import { randomUUID } from 'node:crypto';
 import { APICallError } from 'ai';
 import Fastify from 'fastify';
-import { demoScenarios, isPrototypeAnswer, isStreamEvent, streamEventSchema, type StreamEvent } from '@parenting/contracts';
+import {
+  demoScenarios,
+  isPrototypeAnswer,
+  isStreamEvent,
+  streamEventSchema,
+  type StreamEvent,
+} from '@parenting/contracts';
 import { buildApp } from '../src/app.js';
 import { readModelConfig } from '../src/models/config.js';
-import { createModels, modelSystemPrompt, type ModelUsage } from '../src/models/models.js';
+import {
+  createModels,
+  modelSystemPrompt,
+  type ModelUsage,
+} from '../src/models/models.js';
 import { quotaWindows } from '../src/runs/repository.js';
 import { checkBlock } from '../src/runs/runner.js';
 
-const googleEnv = { MODEL_MODE: 'google', MODEL_FREE_TIER_CONFIRMED: 'true', GOOGLE_GENERATIVE_AI_API_KEY: 'fictional-test-key', GOOGLE_MODEL_ID: 'gemini-3.5-flash-lite', MODEL_PROJECT_ALIAS: 'fictional-project', MODEL_RPM: '10', MODEL_TPM: '10000', MODEL_RPD: '100' };
-test('共享 SSE JSON Schema 与运行时校验覆盖文字增量及业务事件及版本 / 额外字段', async t => {
-  const app = buildApp(); t.after(() => app.close());
-  app.post('/test-event', { schema: { body: streamEventSchema } }, async () => ({ valid: true }));
-  const common = { protocolVersion: 1 as const, runId: randomUUID(), seq: 1, conversationVersion: 1, contextVersion: '1:0' };
-  const block = { blockId: randomUUID(), order: 1, type: 'context' as const, text: '测试块。', citationIds: [], appliesTo: 'general' as const };
+const googleEnv = {
+  MODEL_MODE: 'google',
+  MODEL_FREE_TIER_CONFIRMED: 'true',
+  GOOGLE_GENERATIVE_AI_API_KEY: 'fictional-test-key',
+  GOOGLE_MODEL_ID: 'gemini-3.5-flash-lite',
+  MODEL_PROJECT_ALIAS: 'fictional-project',
+  MODEL_RPM: '10',
+  MODEL_TPM: '10000',
+  MODEL_RPD: '100',
+};
+test('共享 SSE JSON Schema 与运行时校验覆盖文字增量及业务事件及版本 / 额外字段', async (t) => {
+  const app = buildApp();
+  t.after(() => app.close());
+  app.post(
+    '/test-event',
+    { schema: { body: streamEventSchema } },
+    async () => ({ valid: true }),
+  );
+  const common = {
+    protocolVersion: 1 as const,
+    runId: randomUUID(),
+    seq: 1,
+    conversationVersion: 1,
+    contextVersion: '1:0',
+  };
+  const block = {
+    blockId: randomUUID(),
+    order: 1,
+    type: 'context' as const,
+    text: '测试块。',
+    citationIds: [],
+    appliesTo: 'general' as const,
+  };
   const samples: StreamEvent[] = [
-    { ...common, type: 'run.started', operationId: randomUUID(), mode: 'fixture' },
+    {
+      ...common,
+      type: 'run.started',
+      operationId: randomUUID(),
+      mode: 'fixture',
+    },
     { ...common, type: 'run.progress', phase: 'generating' },
-    { ...common, type: 'reasoning.delta', answerVersion: 1, delta: '思考摘要🌱' },
+    {
+      ...common,
+      type: 'reasoning.delta',
+      answerVersion: 1,
+      delta: '思考摘要🌱',
+    },
     { ...common, type: 'answer.delta', answerVersion: 1, delta: '字🌱' },
     { ...common, type: 'answer.block', answerVersion: 1, block },
-    { ...common, type: 'answer.retract', answerVersion: 1, blockIds: [block.blockId], reason: 'CHECK_FAILED' },
-    { ...common, type: 'answer.final', answerVersion: 1, result: { messageId: randomUUID(), blocks: [block], answerType: 'prototype', prototype: true, saveAllowed: false } },
-    { ...common, type: 'run.ended', status: 'completed', reason: 'OK', recovery: 'none' },
+    {
+      ...common,
+      type: 'answer.retract',
+      answerVersion: 1,
+      blockIds: [block.blockId],
+      reason: 'CHECK_FAILED',
+    },
+    {
+      ...common,
+      type: 'answer.final',
+      answerVersion: 1,
+      result: {
+        messageId: randomUUID(),
+        blocks: [block],
+        answerType: 'prototype',
+        prototype: true,
+        saveAllowed: false,
+      },
+    },
+    {
+      ...common,
+      type: 'run.ended',
+      status: 'completed',
+      reason: 'OK',
+      recovery: 'none',
+    },
   ];
   for (const payload of samples) {
     assert.equal(isStreamEvent(payload), true);
-    assert.equal((await app.inject({ method: 'POST', url: '/test-event', payload })).statusCode, 200);
-    for (const invalid of [{ ...payload, protocolVersion: 2 }, { ...payload, unexpected: true }]) {
+    assert.equal(
+      (await app.inject({ method: 'POST', url: '/test-event', payload }))
+        .statusCode,
+      200,
+    );
+    for (const invalid of [
+      { ...payload, protocolVersion: 2 },
+      { ...payload, unexpected: true },
+    ]) {
       assert.equal(isStreamEvent(invalid), false);
-      assert.equal((await app.inject({ method: 'POST', url: '/test-event', payload: invalid })).statusCode, 400);
+      assert.equal(
+        (
+          await app.inject({
+            method: 'POST',
+            url: '/test-event',
+            payload: invalid,
+          })
+        ).statusCode,
+        400,
+      );
     }
   }
 });
 
 test('Google 同一请求分离思考摘要和正文，保留用量且不发布签名', async () => {
-  let calls = 0; let usage: ModelUsage | undefined;
+  let calls = 0;
+  let usage: ModelUsage | undefined;
   const model = createModels(readModelConfig(googleEnv), async (_url, init) => {
     calls++;
     const body = JSON.parse(String(init?.body));
-    assert.deepEqual(body.generationConfig.thinkingConfig, { includeThoughts: true });
-    const parts = [{ text: '先考虑轮流与安全。🌱', thought: true, thoughtSignature: 'private-encrypted-signature' }, { text: '家长陪同轮流传纸团。' }];
-    return new Response(parts.map((part, index) => `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [part] }, index: 0, ...(index ? { finishReason: 'STOP' } : {}) }], usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 12, thoughtsTokenCount: 8, totalTokenCount: 30 } })}\n\n`).join(''), { headers: { 'content-type': 'text/event-stream' } });
+    assert.deepEqual(body.generationConfig.thinkingConfig, {
+      includeThoughts: true,
+    });
+    const parts = [
+      {
+        text: '先考虑轮流与安全。🌱',
+        thought: true,
+        thoughtSignature: 'private-encrypted-signature',
+      },
+      { text: '家长陪同轮流传纸团。' },
+    ];
+    return new Response(
+      parts
+        .map(
+          (part, index) =>
+            `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [part] }, index: 0, ...(index ? { finishReason: 'STOP' } : {}) }], usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 12, thoughtsTokenCount: 8, totalTokenCount: 30 } })}\n\n`,
+        )
+        .join(''),
+      { headers: { 'content-type': 'text/event-stream' } },
+    );
   });
   const parts = [];
-  for await (const part of model.generate({ ageMonths: null, messages: [{ role: 'user', content: '通用轮流游戏' }] }, new AbortController().signal, async value => { usage = value; })) parts.push(part);
+  for await (const part of model.generate(
+    { ageMonths: null, messages: [{ role: 'user', content: '通用轮流游戏' }] },
+    new AbortController().signal,
+    async (value) => {
+      usage = value;
+    },
+  ))
+    parts.push(part);
   assert.equal(calls, 1);
-  assert.equal(parts.filter(part => 'reasoningDelta' in part).map(part => part.reasoningDelta).join(''), '先考虑轮流与安全。🌱');
-  assert.equal(parts.filter(part => 'delta' in part).map(part => part.delta).join(''), '家长陪同轮流传纸团。');
+  assert.equal(
+    parts
+      .filter((part) => 'reasoningDelta' in part)
+      .map((part) => part.reasoningDelta)
+      .join(''),
+    '先考虑轮流与安全。🌱',
+  );
+  assert.equal(
+    parts
+      .filter((part) => 'delta' in part)
+      .map((part) => part.delta)
+      .join(''),
+    '家长陪同轮流传纸团。',
+  );
   assert.ok(!JSON.stringify(parts).includes('private-encrypted-signature'));
   assert.deepEqual(usage, { inputTokens: 10, outputTokens: 20 });
 });
 
-test('最终摘要可选且有界，旧结果兼容，非法摘要在 JSON Schema 与运行时均拒绝', async t => {
-  const app = Fastify({ ajv: { customOptions: { coerceTypes: false, removeAdditional: false } } }); t.after(() => app.close());
-  app.post('/test-final', { schema: { body: streamEventSchema } }, async () => ({ valid: true }));
-  const block = { blockId: randomUUID(), order: 1, type: 'context' as const, text: '回答正文。', citationIds: [], appliesTo: 'general' as const };
-  const result = { messageId: randomUUID(), blocks: [block], answerType: 'prototype' as const, prototype: true as const, saveAllowed: false as const };
+test('最终摘要可选且有界，旧结果兼容，非法摘要在 JSON Schema 与运行时均拒绝', async (t) => {
+  const app = Fastify({
+    ajv: { customOptions: { coerceTypes: false, removeAdditional: false } },
+  });
+  t.after(() => app.close());
+  app.post(
+    '/test-final',
+    { schema: { body: streamEventSchema } },
+    async () => ({ valid: true }),
+  );
+  const block = {
+    blockId: randomUUID(),
+    order: 1,
+    type: 'context' as const,
+    text: '回答正文。',
+    citationIds: [],
+    appliesTo: 'general' as const,
+  };
+  const result = {
+    messageId: randomUUID(),
+    blocks: [block],
+    answerType: 'prototype' as const,
+    prototype: true as const,
+    saveAllowed: false as const,
+  };
   assert.equal(isPrototypeAnswer(result), true);
   for (const reasoning of ['思考摘要。', '', '  ', 1, '字'.repeat(10001)]) {
     const value = { ...result, reasoning };
     const valid = reasoning === '思考摘要。';
     assert.equal(isPrototypeAnswer(value), valid);
-    const payload = { protocolVersion: 1, runId: randomUUID(), seq: 1, conversationVersion: 1, contextVersion: '1:0', type: 'answer.final', answerVersion: 1, result: value };
-    assert.equal((await app.inject({ method: 'POST', url: '/test-final', payload })).statusCode, valid ? 200 : 400);
+    const payload = {
+      protocolVersion: 1,
+      runId: randomUUID(),
+      seq: 1,
+      conversationVersion: 1,
+      contextVersion: '1:0',
+      type: 'answer.final',
+      answerVersion: 1,
+      result: value,
+    };
+    assert.equal(
+      (await app.inject({ method: 'POST', url: '/test-final', payload }))
+        .statusCode,
+      valid ? 200 : 400,
+    );
   }
 });
 test('模型默认关闭；真实模式缺少免费资格、Key、明确型号与额度时拒绝且不暴露值', () => {
   assert.equal(readModelConfig({}).mode, 'disabled');
-  assert.equal(readModelConfig({ MODEL_MODE: 'fixture' }).project, 'local-fixture');
-  for (const field of ['MODEL_FREE_TIER_CONFIRMED', 'GOOGLE_GENERATIVE_AI_API_KEY', 'GOOGLE_MODEL_ID', 'MODEL_PROJECT_ALIAS', 'MODEL_RPM', 'MODEL_TPM', 'MODEL_RPD']) {
-    assert.throws(() => readModelConfig({ ...googleEnv, [field]: '' }), error => error instanceof Error && !error.message.includes('fictional-test-key'));
+  assert.equal(
+    readModelConfig({ MODEL_MODE: 'fixture' }).project,
+    'local-fixture',
+  );
+  for (const field of [
+    'MODEL_FREE_TIER_CONFIRMED',
+    'GOOGLE_GENERATIVE_AI_API_KEY',
+    'GOOGLE_MODEL_ID',
+    'MODEL_PROJECT_ALIAS',
+    'MODEL_RPM',
+    'MODEL_TPM',
+    'MODEL_RPD',
+  ]) {
+    assert.throws(
+      () => readModelConfig({ ...googleEnv, [field]: '' }),
+      (error) =>
+        error instanceof Error && !error.message.includes('fictional-test-key'),
+    );
   }
-  for (const value of ['0', '-1', '1.5', 'Infinity', '']) assert.throws(() => readModelConfig({ ...googleEnv, MODEL_RPM: value }));
+  for (const value of ['0', '-1', '1.5', 'Infinity', ''])
+    assert.throws(() => readModelConfig({ ...googleEnv, MODEL_RPM: value }));
   assert.throws(() => readModelConfig({ MODEL_MODE: 'other' }));
-  assert.throws(() => readModelConfig({ MODEL_MODE: 'fixture', MODEL_TIMEOUT_MS: '90001' }));
+  assert.throws(() =>
+    readModelConfig({ MODEL_MODE: 'fixture', MODEL_TIMEOUT_MS: '90001' }),
+  );
 });
 test('额度日窗口使用太平洋时区并覆盖夏令时，不使用本地日期', () => {
-  assert.equal(quotaWindows(new Date('2026-12-04T07:59:59Z')).day, '2026-12-03');
-  assert.equal(quotaWindows(new Date('2026-12-04T08:00:00Z')).day, '2026-12-04');
-  assert.equal(quotaWindows(new Date('2026-07-04T06:59:59Z')).day, '2026-07-03');
-  assert.equal(quotaWindows(new Date('2026-07-04T07:00:00Z')).day, '2026-07-04');
+  assert.equal(
+    quotaWindows(new Date('2026-12-04T07:59:59Z')).day,
+    '2026-12-03',
+  );
+  assert.equal(
+    quotaWindows(new Date('2026-12-04T08:00:00Z')).day,
+    '2026-12-04',
+  );
+  assert.equal(
+    quotaWindows(new Date('2026-07-04T06:59:59Z')).day,
+    '2026-07-03',
+  );
+  assert.equal(
+    quotaWindows(new Date('2026-07-04T07:00:00Z')).day,
+    '2026-07-04',
+  );
 });
 test('块级检查拒绝空白、伪造引用、HTML、链接、用药剂量与额外字段', () => {
-  const block = { type: 'context', text: '固定虚构演示。', citationIds: [], appliesTo: 'general' };
+  const block = {
+    type: 'context',
+    text: '固定虚构演示。',
+    citationIds: [],
+    appliesTo: 'general',
+  };
   assert.equal(checkBlock(block), true);
-  for (const text of ['', '   ', '<script>alert(1)</script>', '参考 https://example.test', '服用 10 mg', '必须体罚', 'a'.repeat(2001)]) assert.equal(checkBlock({ ...block, text }), false);
+  for (const text of [
+    '',
+    '   ',
+    '<script>alert(1)</script>',
+    '参考 https://example.test',
+    '服用 10 mg',
+    '必须体罚',
+    'a'.repeat(2001),
+  ])
+    assert.equal(checkBlock({ ...block, text }), false);
   assert.equal(checkBlock({ ...block, citationIds: ['invented'] }), false);
   assert.equal(checkBlock({ ...block, secret: 'extra' }), false);
 });
 test('Google 显式直连：受控 HTTP 完整元素流、固定出站、单次请求与真实用量字段', async () => {
-  let calls = 0; let usage: ModelUsage | undefined;
-  const parts = ['{"elements":[{"type":"action","text":"家长陪同轮流放置积木。","citationIds":[],"appliesTo":"general"}', ',{"type":"observe","text":"观察孩子是否愿意参与。","citationIds":[],"appliesTo":"general"}]}'];
+  let calls = 0;
+  let usage: ModelUsage | undefined;
+  const parts = [
+    '{"elements":[{"type":"action","text":"家长陪同轮流放置积木。","citationIds":[],"appliesTo":"general"}',
+    ',{"type":"observe","text":"观察孩子是否愿意参与。","citationIds":[],"appliesTo":"general"}]}',
+  ];
   const model = createModels(readModelConfig(googleEnv), async (url, init) => {
     calls++;
     assert.match(String(url), /^https:\/\/generativelanguage.googleapis.com\//);
-    assert.equal(new Headers(init?.headers).get('x-goog-api-key'), 'fictional-test-key');
+    assert.equal(
+      new Headers(init?.headers).get('x-goog-api-key'),
+      'fictional-test-key',
+    );
     const body = JSON.parse(String(init?.body));
     const serialized = JSON.stringify(body);
-    assert.ok(serialized.includes(demoScenarios.play.prompt)); assert.ok(serialized.includes(modelSystemPrompt));
-    assert.ok(!serialized.includes('fictional-test-key')); assert.equal(body.tools, undefined);
-    return new Response(parts.map((text, index) => `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text }] }, index: 0, ...(index === 1 ? { finishReason: 'STOP' } : {}) }], usageMetadata: { promptTokenCount: 10, candidatesTokenCount: index ? 20 : 10, totalTokenCount: index ? 30 : 20 } })}\n\n`).join(''), { headers: { 'content-type': 'text/event-stream' } });
+    assert.ok(serialized.includes(demoScenarios.play.prompt));
+    assert.ok(serialized.includes(modelSystemPrompt));
+    assert.ok(!serialized.includes('fictional-test-key'));
+    assert.equal(body.tools, undefined);
+    return new Response(
+      parts
+        .map(
+          (text, index) =>
+            `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text }] }, index: 0, ...(index === 1 ? { finishReason: 'STOP' } : {}) }], usageMetadata: { promptTokenCount: 10, candidatesTokenCount: index ? 20 : 10, totalTokenCount: index ? 30 : 20 } })}\n\n`,
+        )
+        .join(''),
+      { headers: { 'content-type': 'text/event-stream' } },
+    );
   });
   const blocks = [];
-  for await (const block of model.generate('play', new AbortController().signal, async value => { usage = value; })) blocks.push(block);
-  assert.equal(calls, 1); assert.equal(blocks.length, 2); assert.deepEqual(usage, { inputTokens: 10, outputTokens: 20 });
+  for await (const block of model.generate(
+    'play',
+    new AbortController().signal,
+    async (value) => {
+      usage = value;
+    },
+  ))
+    blocks.push(block);
+  assert.equal(calls, 1);
+  assert.equal(blocks.length, 2);
+  assert.deepEqual(usage, { inputTokens: 10, outputTokens: 20 });
 });
 test('聊天通过 Google messages 保留 user / assistant / user 顺序，不退回固定场景', async () => {
-  const messages = [{ role: 'user' as const, content: '通用问题：室内轮流游戏。' }, { role: 'assistant' as const, content: '可以尝试轮流放置纸团。' }, { role: 'user' as const, content: '换成毛巾可以吗？' }];
+  const messages = [
+    { role: 'user' as const, content: '通用问题：室内轮流游戏。' },
+    { role: 'assistant' as const, content: '可以尝试轮流放置纸团。' },
+    { role: 'user' as const, content: '换成毛巾可以吗？' },
+  ];
   const model = createModels(readModelConfig(googleEnv), async (_url, init) => {
     const body = JSON.parse(String(init?.body));
-    assert.deepEqual(body.contents.map((message: { role: string }) => message.role), ['user', 'model', 'user']);
-    assert.deepEqual(body.contents.map((message: { parts: { text: string }[] }) => message.parts[0]!.text), messages.map(message => message.content));
-    assert.equal(body.generationConfig?.responseMimeType, undefined, '聊天使用真实文字流而非 JSON 完整元素');
+    assert.deepEqual(
+      body.contents.map((message: { role: string }) => message.role),
+      ['user', 'model', 'user'],
+    );
+    assert.deepEqual(
+      body.contents.map(
+        (message: { parts: { text: string }[] }) => message.parts[0]!.text,
+      ),
+      messages.map((message) => message.content),
+    );
+    assert.equal(
+      body.generationConfig?.responseMimeType,
+      undefined,
+      '聊天使用真实文字流而非 JSON 完整元素',
+    );
     const text = '可以轮流传递毛巾。🌱';
-    return new Response(`data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text }] }, index: 0, finishReason: 'STOP' }] })}\n\n`, { headers: { 'content-type': 'text/event-stream' } });
+    return new Response(
+      `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text }] }, index: 0, finishReason: 'STOP' }] })}\n\n`,
+      { headers: { 'content-type': 'text/event-stream' } },
+    );
   });
-  const blocks = []; for await (const block of model.generate({ ageMonths: null, messages }, new AbortController().signal, async () => {})) blocks.push(block);
+  const blocks = [];
+  for await (const block of model.generate(
+    { ageMonths: null, messages },
+    new AbortController().signal,
+    async () => {},
+  ))
+    blocks.push(block);
   assert.equal(blocks.length, Array.from('可以轮流传递毛巾。🌱').length);
-  assert.equal(blocks.map(part => 'delta' in part ? part.delta : '').join(''), '可以轮流传递毛巾。🌱');
+  assert.equal(
+    blocks.map((part) => ('delta' in part ? part.delta : '')).join(''),
+    '可以轮流传递毛巾。🌱',
+  );
 });
-test('聊天实际 provider 请求携带匿名月龄和适龄约束，零月、整岁及未知年龄不丢失', async t => {
-  for (const [ageMonths, label] of [[51, '4 岁 3 个月'], [6, '6 个月'], [0, '0 个月'], [12, '1 岁'], [null, '年龄未提供']] as const) {
+test('聊天实际 provider 请求携带匿名月龄和适龄约束，零月、整岁及未知年龄不丢失', async (t) => {
+  for (const [ageMonths, label] of [
+    [51, '4 岁 3 个月'],
+    [6, '6 个月'],
+    [0, '0 个月'],
+    [12, '1 岁'],
+    [null, '年龄未提供'],
+  ] as const) {
     await t.test(String(ageMonths), async () => {
       let calls = 0;
-      const messages = [{ role: 'user' as const, content: '户外停留比较久，穿衣有哪些通用建议？' }];
-      const model = createModels(readModelConfig(googleEnv), async (_url, init) => {
-        calls++;
-        const body = JSON.parse(String(init?.body));
-        const system = body.systemInstruction.parts.map((part: { text: string }) => part.text).join('\n');
-        assert.match(system, /当前孩子（匿名）/);
-        assert.ok(system.includes(label), system);
-        if (ageMonths !== null) assert.ok(system.includes(`${ageMonths} 个月`), system);
-        assert.match(system, /不默认.*婴儿/);
-        assert.match(system, /历史.*不适龄.*纠正/);
-        assert.match(system, /未知.*追问/);
-        assert.deepEqual(body.contents, [{ role: 'user', parts: [{ text: messages[0]!.content }] }]);
-        return new Response(`data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: '先根据活动量调整衣物。' }] }, index: 0, finishReason: 'STOP' }] })}\n\n`, { headers: { 'content-type': 'text/event-stream' } });
-      });
-      for await (const _ of model.generate({ ageMonths, messages }, new AbortController().signal, async () => {})) {}
+      const messages = [
+        {
+          role: 'user' as const,
+          content: '户外停留比较久，穿衣有哪些通用建议？',
+        },
+      ];
+      const model = createModels(
+        readModelConfig(googleEnv),
+        async (_url, init) => {
+          calls++;
+          const body = JSON.parse(String(init?.body));
+          const system = body.systemInstruction.parts
+            .map((part: { text: string }) => part.text)
+            .join('\n');
+          assert.match(system, /当前孩子（匿名）/);
+          assert.ok(system.includes(label), system);
+          if (ageMonths !== null)
+            assert.ok(system.includes(`${ageMonths} 个月`), system);
+          assert.match(system, /不默认.*婴儿/);
+          assert.match(system, /历史.*不适龄.*纠正/);
+          assert.match(system, /未知.*追问/);
+          assert.deepEqual(body.contents, [
+            { role: 'user', parts: [{ text: messages[0]!.content }] },
+          ]);
+          return new Response(
+            `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: '先根据活动量调整衣物。' }] }, index: 0, finishReason: 'STOP' }] })}\n\n`,
+            { headers: { 'content-type': 'text/event-stream' } },
+          );
+        },
+      );
+      for await (const _ of model.generate(
+        { ageMonths, messages },
+        new AbortController().signal,
+        async () => {},
+      )) {
+      }
       assert.equal(calls, 1);
     });
   }
 });
 test('Google 429 不自动重试，不调用其他供应商；替身可停止且不访问网络', async () => {
   let calls = 0;
-  const model = createModels(readModelConfig(googleEnv), async () => { calls++; return new Response(JSON.stringify({ error: { code: 429, message: 'fictional provider detail', status: 'RESOURCE_EXHAUSTED' } }), { status: 429 }); });
-  await assert.rejects(async () => { for await (const _ of model.generate('play', new AbortController().signal, async () => {})) {} });
+  const model = createModels(readModelConfig(googleEnv), async () => {
+    calls++;
+    return new Response(
+      JSON.stringify({
+        error: {
+          code: 429,
+          message: 'fictional provider detail',
+          status: 'RESOURCE_EXHAUSTED',
+        },
+      }),
+      { status: 429 },
+    );
+  });
+  await assert.rejects(async () => {
+    for await (const _ of model.generate(
+      'play',
+      new AbortController().signal,
+      async () => {},
+    )) {
+    }
+  });
   assert.equal(calls, 1);
-  await assert.rejects(async () => { for await (const _ of model.generate({ ageMonths: null, messages: [{ role: 'user', content: '通用游戏' }] }, new AbortController().signal, async () => {})) {} }, error => APICallError.isInstance(error) && error.statusCode === 429);
+  await assert.rejects(
+    async () => {
+      for await (const _ of model.generate(
+        { ageMonths: null, messages: [{ role: 'user', content: '通用游戏' }] },
+        new AbortController().signal,
+        async () => {},
+      )) {
+      }
+    },
+    (error) => APICallError.isInstance(error) && error.statusCode === 429,
+  );
   assert.equal(calls, 2, '两次显式调用各一次 HTTP，文字流保留真实 429 分类');
-  const controller = new AbortController(); controller.abort();
-  const fixture = createModels(readModelConfig({ MODEL_MODE: 'fixture' }), async () => { throw new Error('不得联网'); });
-  await assert.rejects(async () => { for await (const _ of fixture.generate('play', controller.signal, async () => {})) {} });
+  const controller = new AbortController();
+  controller.abort();
+  const fixture = createModels(
+    readModelConfig({ MODEL_MODE: 'fixture' }),
+    async () => {
+      throw new Error('不得联网');
+    },
+  );
+  await assert.rejects(async () => {
+    for await (const _ of fixture.generate(
+      'play',
+      controller.signal,
+      async () => {},
+    )) {
+    }
+  });
 });
 test('provider 的 CONTINUATION 自动续发也受单次 HTTP 上限限制', async () => {
   let calls = 0;
   const model = createModels(readModelConfig(googleEnv), async () => {
     calls++;
-    return new Response(`data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: '{"elements":[' }] }, index: 0, finishReason: 'CONTINUATION', continuationToken: 'fictional-token' }] })}\n\n`, { headers: { 'content-type': 'text/event-stream' } });
+    return new Response(
+      `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: '{"elements":[' }] }, index: 0, finishReason: 'CONTINUATION', continuationToken: 'fictional-token' }] })}\n\n`,
+      { headers: { 'content-type': 'text/event-stream' } },
+    );
   });
-  await assert.rejects(async () => { for await (const _ of model.generate('play', new AbortController().signal, async () => {})) {} });
+  await assert.rejects(async () => {
+    for await (const _ of model.generate(
+      'play',
+      new AbortController().signal,
+      async () => {},
+    )) {
+    }
+  });
   assert.equal(calls, 1);
 });
 test('已发布完整元素后，整份结构化输出截断仍必须失败并保留已知用量', async () => {
@@ -173,8 +506,29 @@ test('已发布完整元素后，整份结构化输出截断仍必须失败并�
     '{"type":"observe","text":"固定完整测试块二。","citationIds":[],"appliesTo":"general"},',
     '{"type":',
   ];
-  const model = createModels(readModelConfig(googleEnv), async () => new Response(values.map((text, index) => `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text }] }, index: 0, ...(index === 2 ? { finishReason: 'STOP' } : {}) }], usageMetadata: { promptTokenCount: 12, candidatesTokenCount: 13, totalTokenCount: 25 } })}\n\n`).join(''), { headers: { 'content-type': 'text/event-stream' } }));
-  await assert.rejects(async () => { for await (const block of model.generate('play', new AbortController().signal, async value => { usage = value; })) blocks.push(block); });
+  const model = createModels(
+    readModelConfig(googleEnv),
+    async () =>
+      new Response(
+        values
+          .map(
+            (text, index) =>
+              `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text }] }, index: 0, ...(index === 2 ? { finishReason: 'STOP' } : {}) }], usageMetadata: { promptTokenCount: 12, candidatesTokenCount: 13, totalTokenCount: 25 } })}\n\n`,
+          )
+          .join(''),
+        { headers: { 'content-type': 'text/event-stream' } },
+      ),
+  );
+  await assert.rejects(async () => {
+    for await (const block of model.generate(
+      'play',
+      new AbortController().signal,
+      async (value) => {
+        usage = value;
+      },
+    ))
+      blocks.push(block);
+  });
   assert.equal(blocks.length, 2);
   assert.deepEqual(usage, { inputTokens: 12, outputTokens: 13 });
 });

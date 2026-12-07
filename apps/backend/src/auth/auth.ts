@@ -35,13 +35,31 @@ export function createAuth(db: Database, config: AuthConfig) {
     rateLimit: { enabled: true, storage: 'memory' },
     logger: { disabled: true },
     hooks: {
-      before: createAuthMiddleware(async context => {
-        if (context.path !== '/sign-up/email' || !config.allowRegistration || typeof context.body?.email !== 'string') return;
-        if (typeof context.body.password === 'string' && getPasswordError(context.body.password)) {
-          throw new APIError('BAD_REQUEST', { code: 'INVALID_PASSWORD_FORMAT', message: '密码不符合注册要求' });
+      before: createAuthMiddleware(async (context) => {
+        if (
+          context.path !== '/sign-up/email' ||
+          !config.allowRegistration ||
+          typeof context.body?.email !== 'string'
+        )
+          return;
+        if (
+          typeof context.body.password === 'string' &&
+          getPasswordError(context.body.password)
+        ) {
+          throw new APIError('BAD_REQUEST', {
+            code: 'INVALID_PASSWORD_FORMAT',
+            message: '密码不符合注册要求',
+          });
         }
-        const [existing] = await db.select({ id: schema.user.id }).from(schema.user).where(eq(schema.user.email, context.body.email.toLowerCase()));
-        if (existing) throw new APIError('UNPROCESSABLE_ENTITY', { code: 'USER_ALREADY_EXISTS', message: '该邮箱已注册，请直接登录' });
+        const [existing] = await db
+          .select({ id: schema.user.id })
+          .from(schema.user)
+          .where(eq(schema.user.email, context.body.email.toLowerCase()));
+        if (existing)
+          throw new APIError('UNPROCESSABLE_ENTITY', {
+            code: 'USER_ALREADY_EXISTS',
+            message: '该邮箱已注册，请直接登录',
+          });
       }),
     },
   });

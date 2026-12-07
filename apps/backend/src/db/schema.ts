@@ -1,5 +1,19 @@
-import { index, pgTable, text, timestamp, boolean, integer, jsonb, uniqueIndex } from 'drizzle-orm/pg-core';
-import type { Age, PrototypeAnswer, RunReason, RunStatus } from '@parenting/contracts';
+import {
+  index,
+  pgTable,
+  text,
+  timestamp,
+  boolean,
+  integer,
+  jsonb,
+  uniqueIndex,
+} from 'drizzle-orm/pg-core';
+import type {
+  Age,
+  PrototypeAnswer,
+  RunReason,
+  RunStatus,
+} from '@parenting/contracts';
 
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
@@ -7,101 +21,200 @@ export const user = pgTable('user', {
   email: text('email').notNull().unique(),
   emailVerified: boolean('email_verified').notNull().default(false),
   image: text('image'),
-  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  createdAt: timestamp('created_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });
 
-export const session = pgTable('session', {
-  id: text('id').primaryKey(),
-  token: text('token').notNull().unique(),
-  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
-  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
-  ipAddress: text('ip_address'),
-  userAgent: text('user_agent'),
-  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
-}, table => [index('session_user_idx').on(table.userId)]);
+export const session = pgTable(
+  'session',
+  {
+    id: text('id').primaryKey(),
+    token: text('token').notNull().unique(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    ipAddress: text('ip_address'),
+    userAgent: text('user_agent'),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index('session_user_idx').on(table.userId)],
+);
 
-export const account = pgTable('account', {
-  id: text('id').primaryKey(),
-  accountId: text('account_id').notNull(),
-  providerId: text('provider_id').notNull(),
-  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
-  accessToken: text('access_token'),
-  refreshToken: text('refresh_token'),
-  idToken: text('id_token'),
-  accessTokenExpiresAt: timestamp('access_token_expires_at', { withTimezone: true }),
-  refreshTokenExpiresAt: timestamp('refresh_token_expires_at', { withTimezone: true }),
-  scope: text('scope'),
-  password: text('password'),
-  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
-}, table => [index('account_user_idx').on(table.userId)]);
+export const account = pgTable(
+  'account',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id').notNull(),
+    providerId: text('provider_id').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    accessToken: text('access_token'),
+    refreshToken: text('refresh_token'),
+    idToken: text('id_token'),
+    accessTokenExpiresAt: timestamp('access_token_expires_at', {
+      withTimezone: true,
+    }),
+    refreshTokenExpiresAt: timestamp('refresh_token_expires_at', {
+      withTimezone: true,
+    }),
+    scope: text('scope'),
+    password: text('password'),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index('account_user_idx').on(table.userId)],
+);
 
-export const verification = pgTable('verification', {
-  id: text('id').primaryKey(),
-  identifier: text('identifier').notNull(),
-  value: text('value').notNull(),
-  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
-  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
-}, table => [index('verification_identifier_idx').on(table.identifier)]);
+export const verification = pgTable(
+  'verification',
+  {
+    id: text('id').primaryKey(),
+    identifier: text('identifier').notNull(),
+    value: text('value').notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index('verification_identifier_idx').on(table.identifier)],
+);
 
-export const profiles = pgTable('profiles', {
-  id: text('id').primaryKey(),
-  ownerId: text('owner_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
-  displayName: text('display_name').notNull(),
-  age: jsonb('age').$type<Age>(),
-  version: integer('version').notNull().default(1),
-  operationId: text('operation_id'),
-  requestHash: text('request_hash'),
-  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-}, table => [index('profiles_owner_idx').on(table.ownerId), uniqueIndex('profiles_owner_operation_idx').on(table.ownerId, table.operationId)]);
+export const profiles = pgTable(
+  'profiles',
+  {
+    id: text('id').primaryKey(),
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    displayName: text('display_name').notNull(),
+    age: jsonb('age').$type<Age>(),
+    version: integer('version').notNull().default(1),
+    operationId: text('operation_id'),
+    requestHash: text('request_hash'),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index('profiles_owner_idx').on(table.ownerId),
+    uniqueIndex('profiles_owner_operation_idx').on(
+      table.ownerId,
+      table.operationId,
+    ),
+  ],
+);
 
-export const conversations = pgTable('conversations', {
-  id: text('id').primaryKey(),
-  ownerId: text('owner_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
-  childId: text('child_id').references(() => profiles.id, { onDelete: 'no action' }),
-  subjectName: text('subject_name').notNull(),
-  age: jsonb('age').$type<Age>(),
-  question: text('question').notNull(),
-  historyStartAt: timestamp('history_start_at', { withTimezone: true }).notNull().defaultNow(),
-  version: integer('version').notNull().default(1),
-  operationId: text('operation_id').notNull(),
-  requestHash: text('request_hash').notNull(),
-  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-}, table => [index('conversations_owner_created_idx').on(table.ownerId, table.createdAt), uniqueIndex('conversations_owner_operation_idx').on(table.ownerId, table.operationId)]);
+export const conversations = pgTable(
+  'conversations',
+  {
+    id: text('id').primaryKey(),
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    childId: text('child_id').references(() => profiles.id, {
+      onDelete: 'no action',
+    }),
+    subjectName: text('subject_name').notNull(),
+    age: jsonb('age').$type<Age>(),
+    question: text('question').notNull(),
+    historyStartAt: timestamp('history_start_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    version: integer('version').notNull().default(1),
+    operationId: text('operation_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index('conversations_owner_created_idx').on(table.ownerId, table.createdAt),
+    uniqueIndex('conversations_owner_operation_idx').on(
+      table.ownerId,
+      table.operationId,
+    ),
+  ],
+);
 
-export const runs = pgTable('runs', {
-  id: text('id').primaryKey(),
-  ownerId: text('owner_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
-  conversationId: text('conversation_id').notNull().references(() => conversations.id, { onDelete: 'cascade' }),
-  originSessionId: text('origin_session_id').notNull(),
-  operationId: text('operation_id').notNull(),
-  requestHash: text('request_hash').notNull(),
-  conversationVersion: integer('conversation_version').notNull(),
-  profileVersion: integer('profile_version'),
-  contextVersion: text('context_version').notNull(),
-  scenario: text('scenario').notNull(),
-  inputText: text('input_text'),
-  supersededAt: timestamp('superseded_at', { withTimezone: true }),
-  mode: text('mode').$type<'fixture' | 'google'>().notNull(),
-  project: text('project').notNull(),
-  model: text('model').notNull(),
-  status: text('status').$type<RunStatus>().notNull(),
-  reason: text('reason').$type<RunReason>(),
-  deadline: timestamp('deadline', { withTimezone: true }).notNull(),
-  result: jsonb('result').$type<PrototypeAnswer>(),
-  inputTokens: integer('input_tokens'),
-  outputTokens: integer('output_tokens'),
-  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-}, table => [uniqueIndex('runs_owner_operation_idx').on(table.ownerId, table.operationId), index('runs_conversation_created_idx').on(table.conversationId, table.createdAt), index('runs_project_status_idx').on(table.project, table.status)]);
+export const runs = pgTable(
+  'runs',
+  {
+    id: text('id').primaryKey(),
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    conversationId: text('conversation_id')
+      .notNull()
+      .references(() => conversations.id, { onDelete: 'cascade' }),
+    originSessionId: text('origin_session_id').notNull(),
+    operationId: text('operation_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    conversationVersion: integer('conversation_version').notNull(),
+    profileVersion: integer('profile_version'),
+    contextVersion: text('context_version').notNull(),
+    scenario: text('scenario').notNull(),
+    inputText: text('input_text'),
+    supersededAt: timestamp('superseded_at', { withTimezone: true }),
+    mode: text('mode').$type<'fixture' | 'google'>().notNull(),
+    project: text('project').notNull(),
+    model: text('model').notNull(),
+    status: text('status').$type<RunStatus>().notNull(),
+    reason: text('reason').$type<RunReason>(),
+    deadline: timestamp('deadline', { withTimezone: true }).notNull(),
+    result: jsonb('result').$type<PrototypeAnswer>(),
+    inputTokens: integer('input_tokens'),
+    outputTokens: integer('output_tokens'),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('runs_owner_operation_idx').on(
+      table.ownerId,
+      table.operationId,
+    ),
+    index('runs_conversation_created_idx').on(
+      table.conversationId,
+      table.createdAt,
+    ),
+    index('runs_project_status_idx').on(table.project, table.status),
+  ],
+);
 
-export const modelQuotaBuckets = pgTable('model_quota_buckets', {
-  id: text('id').primaryKey(),
-  project: text('project').notNull(),
-  model: text('model').notNull(),
-  dimension: text('dimension').notNull(),
-  window: text('window').notNull(),
-  reserved: integer('reserved').notNull(),
-}, table => [uniqueIndex('model_quota_window_idx').on(table.project, table.model, table.dimension, table.window)]);
+export const modelQuotaBuckets = pgTable(
+  'model_quota_buckets',
+  {
+    id: text('id').primaryKey(),
+    project: text('project').notNull(),
+    model: text('model').notNull(),
+    dimension: text('dimension').notNull(),
+    window: text('window').notNull(),
+    reserved: integer('reserved').notNull(),
+  },
+  (table) => [
+    uniqueIndex('model_quota_window_idx').on(
+      table.project,
+      table.model,
+      table.dimension,
+      table.window,
+    ),
+  ],
+);

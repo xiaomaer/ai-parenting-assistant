@@ -1,11 +1,33 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
 import { ArrowDown, ArrowUp, Square } from 'lucide-react';
-import { getChatInputError, normalizeChatInput, type ConversationDetail } from '@parenting/contracts';
+import {
+  getChatInputError,
+  normalizeChatInput,
+  type ConversationDetail,
+} from '@parenting/contracts';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '@/components/ui/input-group';
-import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from '@/components/ui/message-scroller';
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from '@/components/ui/input-group';
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from '@/components/ui/message-scroller';
 import { Spinner } from '@/components/ui/spinner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { ChatMessageRow } from './chat-message';
@@ -14,65 +36,288 @@ import { useChat } from './use-chat';
 import 'streamdown/styles.css';
 
 function MessageList({ children }: { children: ReactNode }) {
-  return <MessageScrollerProvider autoScroll><MessageScroller className="flex-1"><MessageScrollerViewport aria-label="聊天消息" role="log" tabIndex={0}>
-    <MessageScrollerContent className="mx-auto max-w-3xl gap-6 px-1 py-6 sm:px-3">{children}</MessageScrollerContent>
-  </MessageScrollerViewport><MessageScrollerButton aria-label="返回最新消息"><ArrowDown /><span className="sr-only">返回最新消息</span></MessageScrollerButton></MessageScroller></MessageScrollerProvider>;
+  return (
+    <MessageScrollerProvider autoScroll>
+      <MessageScroller className="flex-1">
+        <MessageScrollerViewport aria-label="聊天消息" role="log" tabIndex={0}>
+          <MessageScrollerContent className="mx-auto max-w-3xl gap-6 px-1 py-6 sm:px-3">
+            {children}
+          </MessageScrollerContent>
+        </MessageScrollerViewport>
+        <MessageScrollerButton aria-label="返回最新消息">
+          <ArrowDown />
+          <span className="sr-only">返回最新消息</span>
+        </MessageScrollerButton>
+      </MessageScroller>
+    </MessageScrollerProvider>
+  );
 }
 
-export function ChatPanel({ detail, autoSend, onInitialHandled }: { detail: ConversationDetail; autoSend: boolean; onInitialHandled: () => void }) {
+export function ChatPanel({
+  detail,
+  autoSend,
+  onInitialHandled,
+}: {
+  detail: ConversationDetail;
+  autoSend: boolean;
+  onInitialHandled: () => void;
+}) {
   const chat = useChat(detail.id, detail.version);
   const [draft, setDraft] = useState('');
   const [validation, setValidation] = useState('');
-  const [editing, setEditing] = useState<{ id: string; text: string } | null>(null);
+  const [editing, setEditing] = useState<{ id: string; text: string } | null>(
+    null,
+  );
   const initialHandled = useRef(false);
   useEffect(() => {
-    if (!autoSend || initialHandled.current || chat.history.loading || !chat.info) return;
+    if (
+      !autoSend ||
+      initialHandled.current ||
+      chat.history.loading ||
+      !chat.info
+    )
+      return;
     const timer = setTimeout(() => {
-      initialHandled.current = true; onInitialHandled();
-      if (!chat.history.items.some(turn => turn.operationId === detail.id)) void chat.send(detail.question, detail.id);
+      initialHandled.current = true;
+      onInitialHandled();
+      if (!chat.history.items.some((turn) => turn.operationId === detail.id))
+        void chat.send(detail.question, detail.id);
     }, 0);
     return () => clearTimeout(timer);
   }, [autoSend, chat.history.loading, chat.info]);
+
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const text = normalizeChatInput(draft); const error = getChatInputError(text); setValidation(error);
+    const text = normalizeChatInput(draft);
+    const error = getChatInputError(text);
+    setValidation(error);
     if (error || chat.generating) return;
     setDraft('');
-    if (!await chat.send(text)) setDraft(previous => previous || text);
+    if (!(await chat.send(text))) setDraft((previous) => previous || text);
   }
+
   async function submitEdit(event: FormEvent) {
     event.preventDefault();
     if (!editing || chat.generating) return;
-    const error = getChatInputError(normalizeChatInput(editing.text)); setValidation(error);
+    const error = getChatInputError(normalizeChatInput(editing.text));
+    setValidation(error);
     if (error) return;
-    const previous = editing; setEditing(null);
-    if (!await chat.send(previous.text, undefined, previous.id)) setEditing(previous);
+    const previous = editing;
+    setEditing(null);
+    if (!(await chat.send(previous.text, undefined, previous.id)))
+      setEditing(previous);
   }
-  const localOnly = !autoSend && !chat.history.loading && !chat.history.hasMore && !chat.messages.length;
-  return <TooltipProvider><div className="flex min-h-0 flex-1 flex-col">
-    <MessageList>
-      {chat.history.hasMore ? <Button variant="ghost" disabled={chat.history.pending || chat.generating} onClick={() => { void chat.history.loadMore(); }}>加载更早的消息</Button> : null}
-      {chat.history.loading && !chat.messages.length ? <Spinner aria-label="正在读取消息" /> : null}
-      {localOnly ? <ChatMessageRow message={{ id: 'local-question', role: 'user', parts: [{ type: 'text', text: detail.question }] }} busy={chat.generating} send={() => { void chat.send(detail.question); }} /> : null}
-      {chat.messages.map(message => <MessageScrollerItem key={message.id} messageId={message.id} scrollAnchor={message.role === 'user'}>
-        <ChatMessageRow message={message} current={chat.current} busy={chat.generating || chat.history.loading} mode={chat.info?.mode} edit={(id, text) => { setEditing({ id, text }); setValidation(''); }} editor={editing && message.role === 'user' && message.metadata?.run?.id === editing.id ? <form onSubmit={event => { void submitEdit(event); }} className="w-full" aria-label="编辑消息表单">
-          <Label htmlFor="edit-message" className="sr-only">编辑消息内容</Label><InputGroup><InputGroupTextarea id="edit-message" autoFocus value={editing.text} maxLength={1000} onChange={event => setEditing({ ...editing, text: event.target.value })} /><InputGroupAddon align="block-end"><InputGroupButton type="button" size="sm" onClick={() => { setEditing(null); setValidation(''); }}>取消</InputGroupButton><InputGroupButton type="submit" size="sm" variant="default" className="ml-auto" disabled={!editing.text.trim() || chat.generating}>保存并重新生成</InputGroupButton></InputGroupAddon></InputGroup><p className="mt-2 text-xs text-muted-foreground">这条消息及后续内容会保留为旧版本。</p>
-        </form> : undefined} />
-      </MessageScrollerItem>)}
-      {chat.generating && chat.messages.at(-1)?.role !== 'assistant' ? <ChatActivity label="正在思考" /> : null}
-    </MessageList>
-    <div className="mx-auto w-full max-w-3xl shrink-0 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-      {validation || chat.error || chat.history.error ? <Alert variant="destructive" className="mb-3"><AlertDescription>{validation || chat.error || chat.history.error}</AlertDescription></Alert> : null}
-      <form onSubmit={event => { void submit(event); }}>
-        <Label htmlFor="chat-message" className="sr-only">发送消息</Label>
-        <InputGroup><InputGroupTextarea id="chat-message" value={draft} maxLength={1000} rows={2} placeholder="继续聊聊，或补充你想了解的事…" aria-invalid={!!validation} onChange={event => { setDraft(event.target.value); setValidation(''); }} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} />
-          <InputGroupAddon align="block-end">{chat.info?.mode === 'fixture' ? <span className="text-xs text-muted-foreground">本地测试</span> : null}
-            {chat.generating ? <InputGroupButton type="button" variant="outline" size="icon-sm" aria-label={chat.stopping ? '正在停止回答' : '停止回答'} disabled={chat.stopping} className="ml-auto" onClick={() => { void chat.stop(); }}>{chat.stopping ? <Spinner aria-hidden="true" /> : <Square />}</InputGroupButton> : <InputGroupButton type="submit" variant="default" size="icon-sm" aria-label="发送消息" className="ml-auto" disabled={!draft.trim() || chat.history.loading || !chat.info || !!editing}><ArrowUp /></InputGroupButton>}
-          </InputGroupAddon>
-        </InputGroup>
-      </form>
-      <p className="mt-2 text-center text-[11px] leading-5 text-muted-foreground">AI 回答仅供参考，尚未接入知识来源</p>
-      {chat.error ? <div className="mt-2 text-center"><Button variant="ghost" size="sm" disabled={chat.generating} onClick={chat.reload}>刷新消息状态</Button></div> : null}
-    </div>
-  </div></TooltipProvider>;
+
+  const localOnly =
+    !autoSend &&
+    !chat.history.loading &&
+    !chat.history.hasMore &&
+    !chat.messages.length;
+  return (
+    <TooltipProvider>
+      <div className="flex min-h-0 flex-1 flex-col">
+        <MessageList>
+          {chat.history.hasMore ? (
+            <Button
+              variant="ghost"
+              disabled={chat.history.pending || chat.generating}
+              onClick={() => {
+                void chat.history.loadMore();
+              }}
+            >
+              加载更早的消息
+            </Button>
+          ) : null}
+          {chat.history.loading && !chat.messages.length ? (
+            <Spinner aria-label="正在读取消息" />
+          ) : null}
+          {localOnly ? (
+            <ChatMessageRow
+              message={{
+                id: 'local-question',
+                role: 'user',
+                parts: [{ type: 'text', text: detail.question }],
+              }}
+              busy={chat.generating}
+              send={() => {
+                void chat.send(detail.question);
+              }}
+            />
+          ) : null}
+          {chat.messages.map((message) => (
+            <MessageScrollerItem
+              key={message.id}
+              messageId={message.id}
+              scrollAnchor={message.role === 'user'}
+            >
+              <ChatMessageRow
+                message={message}
+                current={chat.current}
+                busy={chat.generating || chat.history.loading}
+                mode={chat.info?.mode}
+                edit={(id, text) => {
+                  setEditing({ id, text });
+                  setValidation('');
+                }}
+                editor={
+                  editing &&
+                  message.role === 'user' &&
+                  message.metadata?.run?.id === editing.id ? (
+                    <form
+                      onSubmit={(event) => {
+                        void submitEdit(event);
+                      }}
+                      className="w-full"
+                      aria-label="编辑消息表单"
+                    >
+                      <Label htmlFor="edit-message" className="sr-only">
+                        编辑消息内容
+                      </Label>
+                      <InputGroup>
+                        <InputGroupTextarea
+                          id="edit-message"
+                          autoFocus
+                          value={editing.text}
+                          maxLength={1000}
+                          onChange={(event) =>
+                            setEditing({ ...editing, text: event.target.value })
+                          }
+                        />
+                        <InputGroupAddon align="block-end">
+                          <InputGroupButton
+                            type="button"
+                            size="sm"
+                            onClick={() => {
+                              setEditing(null);
+                              setValidation('');
+                            }}
+                          >
+                            取消
+                          </InputGroupButton>
+                          <InputGroupButton
+                            type="submit"
+                            size="sm"
+                            variant="default"
+                            className="ml-auto"
+                            disabled={!editing.text.trim() || chat.generating}
+                          >
+                            保存并重新生成
+                          </InputGroupButton>
+                        </InputGroupAddon>
+                      </InputGroup>
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        这条消息及后续内容会保留为旧版本。
+                      </p>
+                    </form>
+                  ) : undefined
+                }
+              />
+            </MessageScrollerItem>
+          ))}
+          {chat.generating && chat.messages.at(-1)?.role !== 'assistant' ? (
+            <ChatActivity label="正在思考" />
+          ) : null}
+        </MessageList>
+        <div className="mx-auto w-full max-w-3xl shrink-0 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          {validation || chat.error || chat.history.error ? (
+            <Alert variant="destructive" className="mb-3">
+              <AlertDescription>
+                {validation || chat.error || chat.history.error}
+              </AlertDescription>
+            </Alert>
+          ) : null}
+          <form
+            onSubmit={(event) => {
+              void submit(event);
+            }}
+          >
+            <Label htmlFor="chat-message" className="sr-only">
+              发送消息
+            </Label>
+            <InputGroup>
+              <InputGroupTextarea
+                id="chat-message"
+                value={draft}
+                maxLength={1000}
+                rows={2}
+                placeholder="继续聊聊，或补充你想了解的事…"
+                aria-invalid={!!validation}
+                onChange={(event) => {
+                  setDraft(event.target.value);
+                  setValidation('');
+                }}
+                onKeyDown={(event) => {
+                  if (
+                    event.key === 'Enter' &&
+                    !event.shiftKey &&
+                    !event.nativeEvent.isComposing
+                  ) {
+                    event.preventDefault();
+                    event.currentTarget.form?.requestSubmit();
+                  }
+                }}
+              />
+              <InputGroupAddon align="block-end">
+                {chat.info?.mode === 'fixture' ? (
+                  <span className="text-xs text-muted-foreground">
+                    本地测试
+                  </span>
+                ) : null}
+                {chat.generating ? (
+                  <InputGroupButton
+                    type="button"
+                    variant="outline"
+                    size="icon-sm"
+                    aria-label={chat.stopping ? '正在停止回答' : '停止回答'}
+                    disabled={chat.stopping}
+                    className="ml-auto"
+                    onClick={() => {
+                      void chat.stop();
+                    }}
+                  >
+                    {chat.stopping ? (
+                      <Spinner aria-hidden="true" />
+                    ) : (
+                      <Square />
+                    )}
+                  </InputGroupButton>
+                ) : (
+                  <InputGroupButton
+                    type="submit"
+                    variant="default"
+                    size="icon-sm"
+                    aria-label="发送消息"
+                    className="ml-auto"
+                    disabled={
+                      !draft.trim() ||
+                      chat.history.loading ||
+                      !chat.info ||
+                      !!editing
+                    }
+                  >
+                    <ArrowUp />
+                  </InputGroupButton>
+                )}
+              </InputGroupAddon>
+            </InputGroup>
+          </form>
+          <p className="mt-2 text-center text-[11px] leading-5 text-muted-foreground">
+            AI 回答仅供参考，尚未接入知识来源
+          </p>
+          {chat.error ? (
+            <div className="mt-2 text-center">
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={chat.generating}
+                onClick={chat.reload}
+              >
+                刷新消息状态
+              </Button>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </TooltipProvider>
+  );
 }

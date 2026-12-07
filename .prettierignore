@@ -1,0 +1,13 @@
+# 文档、历史记录与工具管理的文件不参与代码格式化。
+**/*.md
+.agents/
+.codex/
+docs/
+openspec/
+knowledge/
+pnpm-lock.yaml
+skills-lock.json
+tests/fixtures/
+
+# 数据库迁移及其快照由迁移工具维护。
+apps/backend/src/db/migrations/

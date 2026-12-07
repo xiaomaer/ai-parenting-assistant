@@ -1,41 +1,148 @@
-import { answerText, isStreamEvent, type AnswerBlock, type PrototypeAnswer, type RunCreate, type RunView, type StreamEvent } from '@parenting/contracts';
+import {
+  answerText,
+  isStreamEvent,
+  type AnswerBlock,
+  type PrototypeAnswer,
+  type RunCreate,
+  type RunView,
+  type StreamEvent,
+} from '@parenting/contracts';
 import { ContextRequestError } from './context-api.js';
 
-export type AnswerState = { runId: string; operationId: string; version: number; contextVersion: string; mode: 'fixture' | 'google'; seq: number; text: string; reasoning: string; blocks: AnswerBlock[]; final: PrototypeAnswer | null; status: RunView['status']; reason: RunView['reason'] };
+export type AnswerState = {
+  runId: string;
+  operationId: string;
+  version: number;
+  contextVersion: string;
+  mode: 'fixture' | 'google';
+  seq: number;
+  text: string;
+  reasoning: string;
+  blocks: AnswerBlock[];
+  final: PrototypeAnswer | null;
+  status: RunView['status'];
+  reason: RunView['reason'];
+};
+
 export function restoredAnswer(run: RunView): AnswerState {
-  return { runId: run.id, operationId: run.operationId, version: run.conversationVersion, contextVersion: run.contextVersion, mode: run.mode, seq: 0, text: answerText(run.result), reasoning: run.result?.reasoning ?? '', blocks: run.result?.blocks ?? [], final: run.result, status: run.status, reason: run.reason };
+  return {
+    runId: run.id,
+    operationId: run.operationId,
+    version: run.conversationVersion,
+    contextVersion: run.contextVersion,
+    mode: run.mode,
+    seq: 0,
+    text: answerText(run.result),
+    reasoning: run.result?.reasoning ?? '',
+    blocks: run.result?.blocks ?? [],
+    final: run.result,
+    status: run.status,
+    reason: run.reason,
+  };
 }
-export function applyAnswerEvent(state: AnswerState | null, event: StreamEvent, operationId: string, version: number): AnswerState | null {
+
+export function applyAnswerEvent(
+  state: AnswerState | null,
+  event: StreamEvent,
+  operationId: string,
+  version: number,
+): AnswerState | null {
   if (event.conversationVersion !== version) return state;
   if (event.type === 'run.started') {
-    if (state || event.operationId !== operationId || event.seq !== 1) return state;
-    return { runId: event.runId, operationId, version, contextVersion: event.contextVersion, mode: event.mode, seq: 1, text: '', reasoning: '', blocks: [], final: null, status: 'running', reason: null };
+    if (state || event.operationId !== operationId || event.seq !== 1)
+      return state;
+    return {
+      runId: event.runId,
+      operationId,
+      version,
+      contextVersion: event.contextVersion,
+      mode: event.mode,
+      seq: 1,
+      text: '',
+      reasoning: '',
+      blocks: [],
+      final: null,
+      status: 'running',
+      reason: null,
+    };
   }
-  if (!state || !['running', 'streaming', 'validating'].includes(state.status) || state.runId !== event.runId || state.contextVersion !== event.contextVersion || event.seq <= state.seq) return state;
-  if (event.seq !== state.seq + 1) throw new Error('回答事件缺失，请查询运行状态');
+  if (
+    !state ||
+    !['running', 'streaming', 'validating'].includes(state.status) ||
+    state.runId !== event.runId ||
+    state.contextVersion !== event.contextVersion ||
+    event.seq <= state.seq
+  )
+    return state;
+  if (event.seq !== state.seq + 1)
+    throw new Error('回答事件缺失，请查询运行状态');
   const next = { ...state, seq: event.seq };
   switch (event.type) {
-    case 'run.progress': return { ...next, status: event.phase === 'validating' ? 'validating' : state.status };
+    case 'run.progress':
+      return {
+        ...next,
+        status: event.phase === 'validating' ? 'validating' : state.status,
+      };
     case 'reasoning.delta':
-      if (state.final || state.reasoning.length + event.delta.length > 10000) throw new Error('思考摘要超出边界');
+      if (state.final || state.reasoning.length + event.delta.length > 10000)
+        throw new Error('思考摘要超出边界');
       return { ...next, reasoning: state.reasoning + event.delta };
     case 'answer.delta':
-      if (state.final || state.text.length + event.delta.length > 10000) throw new Error('回答文字超出边界');
+      if (state.final || state.text.length + event.delta.length > 10000)
+        throw new Error('回答文字超出边界');
       return { ...next, text: state.text + event.delta, status: 'streaming' };
     case 'answer.block': {
-      if (state.blocks.some(block => block.blockId === event.block.blockId)) return next;
-      if (event.block.order !== state.blocks.length + 1 || state.blocks.length >= 8 || state.final) throw new Error('回答顺序不正确');
-      return { ...next, blocks: [...state.blocks, event.block], status: 'streaming' };
+      if (state.blocks.some((block) => block.blockId === event.block.blockId))
+        return next;
+      if (
+        event.block.order !== state.blocks.length + 1 ||
+        state.blocks.length >= 8 ||
+        state.final
+      )
+        throw new Error('回答顺序不正确');
+      return {
+        ...next,
+        blocks: [...state.blocks, event.block],
+        status: 'streaming',
+      };
     }
-    case 'answer.retract': return { ...next, text: '', reasoning: '', blocks: state.blocks.filter(block => !event.blockIds.includes(block.blockId)), final: null };
-    case 'answer.final': return { ...next, text: answerText(event.result), reasoning: event.result.reasoning ?? '', blocks: event.result.blocks, final: event.result, status: 'validating' };
+    case 'answer.retract':
+      return {
+        ...next,
+        text: '',
+        reasoning: '',
+        blocks: state.blocks.filter(
+          (block) => !event.blockIds.includes(block.blockId),
+        ),
+        final: null,
+      };
+    case 'answer.final':
+      return {
+        ...next,
+        text: answerText(event.result),
+        reasoning: event.result.reasoning ?? '',
+        blocks: event.result.blocks,
+        final: event.result,
+        status: 'validating',
+      };
     case 'run.ended':
-      if (event.status === 'completed' && !state.final) throw new Error('回答缺少最终确认，请查询运行状态');
-      return { ...next, status: event.status, reason: event.reason, ...(event.status === 'completed' ? {} : { text: '', reasoning: '', blocks: [], final: null }) };
+      if (event.status === 'completed' && !state.final)
+        throw new Error('回答缺少最终确认，请查询运行状态');
+      return {
+        ...next,
+        status: event.status,
+        reason: event.reason,
+        ...(event.status === 'completed'
+          ? {}
+          : { text: '', reasoning: '', blocks: [], final: null }),
+      };
   }
 }
 
-export async function consumeAnswerStream(body: ReadableStream<Uint8Array>, receive: (event: StreamEvent) => void) {
+export async function consumeAnswerStream(
+  body: ReadableStream<Uint8Array>,
+  receive: (event: StreamEvent) => void,
+) {
   const reader = body.getReader();
   const decoder = new TextDecoder('utf-8', { fatal: true });
   let buffer = '';
@@ -43,18 +150,36 @@ export async function consumeAnswerStream(body: ReadableStream<Uint8Array>, rece
   try {
     for (;;) {
       const { value, done } = await reader.read();
-      buffer = (buffer + decoder.decode(value, { stream: !done })).replace(/\r\n/g, '\n');
+      buffer = (buffer + decoder.decode(value, { stream: !done })).replace(
+        /\r\n/g,
+        '\n',
+      );
       let boundary: number;
       while ((boundary = buffer.indexOf('\n\n')) !== -1) {
-        const frame = buffer.slice(0, boundary); buffer = buffer.slice(boundary + 2);
+        const frame = buffer.slice(0, boundary);
+        buffer = buffer.slice(boundary + 2);
         if (frame.length > 65536) throw new Error('回答事件过大');
         const lines = frame.split('\n');
-        const data = lines.filter(line => line.startsWith('data:')).map(line => line.slice(5).replace(/^ /, '')).join('\n');
+        const data = lines
+          .filter((line) => line.startsWith('data:'))
+          .map((line) => line.slice(5).replace(/^ /, ''))
+          .join('\n');
         if (!data) continue;
         const event: unknown = JSON.parse(data);
-        const name = lines.find(line => line.startsWith('event:'))?.slice(6).trim();
-        const id = lines.find(line => line.startsWith('id:'))?.slice(3).trim();
-        if (!isStreamEvent(event) || name !== event.type || (id && id !== `${event.runId}:${event.seq}`)) throw new Error('回答协议不兼容');
+        const name = lines
+          .find((line) => line.startsWith('event:'))
+          ?.slice(6)
+          .trim();
+        const id = lines
+          .find((line) => line.startsWith('id:'))
+          ?.slice(3)
+          .trim();
+        if (
+          !isStreamEvent(event) ||
+          name !== event.type ||
+          (id && id !== `${event.runId}:${event.seq}`)
+        )
+          throw new Error('回答协议不兼容');
         if (ended) {
           if (event.runId === ended.runId && event.seq <= ended.seq) continue;
           throw new Error('运行结束后收到额外事件');
@@ -65,22 +190,50 @@ export async function consumeAnswerStream(body: ReadableStream<Uint8Array>, rece
       if (buffer.length > 65536) throw new Error('回答事件过大');
       if (done) break;
     }
-    if (buffer.trim() || !ended) throw new Error('连接中断，回答尚未完成，请查询运行状态');
-  } finally { await reader.cancel().catch(() => {}); reader.releaseLock(); }
+    if (buffer.trim() || !ended)
+      throw new Error('连接中断，回答尚未完成，请查询运行状态');
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
 }
 
-export async function startAnswer(id: string, input: RunCreate, signal: AbortSignal, receive: (event: StreamEvent) => void): Promise<RunView | null> {
+export async function startAnswer(
+  id: string,
+  input: RunCreate,
+  signal: AbortSignal,
+  receive: (event: StreamEvent) => void,
+): Promise<RunView | null> {
   const response = await fetch(`/api/conversations/${id}/runs`, {
-    method: 'POST', credentials: 'same-origin', cache: 'no-store', signal,
-    headers: { 'Content-Type': 'application/json', 'X-CSRF-Protection': '1', Accept: 'text/event-stream' }, body: JSON.stringify(input),
+    method: 'POST',
+    credentials: 'same-origin',
+    cache: 'no-store',
+    signal,
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Protection': '1',
+      Accept: 'text/event-stream',
+    },
+    body: JSON.stringify(input),
   });
-  if (response.status === 401) window.dispatchEvent(new Event('parenting:unauthorized'));
+  if (response.status === 401)
+    window.dispatchEvent(new Event('parenting:unauthorized'));
   if (!response.ok) {
-    const error = await response.json().catch(() => ({})) as { message?: string };
-    throw new ContextRequestError(response.status, error.message ?? '生成未成功，请稍后重试');
+    const error = (await response.json().catch(() => ({}))) as {
+      message?: string;
+    };
+    throw new ContextRequestError(
+      response.status,
+      error.message ?? '生成未成功，请稍后重试',
+    );
   }
-  if (response.headers.get('content-type')?.includes('application/json')) return response.json() as Promise<RunView>;
-  if (!response.headers.get('content-type')?.includes('text/event-stream') || !response.body) throw new Error('回答协议不兼容');
+  if (response.headers.get('content-type')?.includes('application/json'))
+    return response.json() as Promise<RunView>;
+  if (
+    !response.headers.get('content-type')?.includes('text/event-stream') ||
+    !response.body
+  )
+    throw new Error('回答协议不兼容');
   await consumeAnswerStream(response.body, receive);
   return null;
 }

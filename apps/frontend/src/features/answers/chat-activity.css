@@ -10,7 +10,7 @@
 
 .chat-thinking-dot::before,
 .chat-thinking-dot::after {
-  content: "";
+  content: '';
   position: absolute;
   border-radius: 50%;
   background: currentColor;
@@ -29,16 +29,34 @@
 }
 
 @keyframes chat-thinking-breathe {
-  0%, 100% { transform: scale(.68); opacity: .58; }
-  50% { transform: scale(1.12); opacity: 1; }
+  0%,
+  100% {
+    transform: scale(0.68);
+    opacity: 0.58;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
 }
 
 @keyframes chat-thinking-halo {
-  0% { transform: scale(.55); opacity: .3; }
-  85%, 100% { transform: scale(1.85); opacity: 0; }
+  0% {
+    transform: scale(0.55);
+    opacity: 0.3;
+  }
+  85%,
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chat-thinking-dot::before { display: none; }
-  .chat-thinking-dot::after { animation: none; }
+  .chat-thinking-dot::before {
+    display: none;
+  }
+  .chat-thinking-dot::after {
+    animation: none;
+  }
 }

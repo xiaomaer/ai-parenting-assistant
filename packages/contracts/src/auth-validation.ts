@@ -1,12 +1,15 @@
-export const PASSWORD_REQUIREMENTS = '密码需为 8–128 位，并同时包含数字、大写字母、小写字母和特殊符号';
+export const PASSWORD_REQUIREMENTS =
+  '密码需为 8–128 位，并同时包含数字、大写字母、小写字母和特殊符号';
 
 // 与当前认证库使用的邮箱格式一致，不接受连续点号或缺失域名后缀。
-const emailPattern = /^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
+const emailPattern =
+  /^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
 
 export function getEmailError(value: string) {
   const email = value.trim();
   if (!email) return '请输入邮箱地址';
-  if (email.length > 254 || !emailPattern.test(email)) return '请输入有效的邮箱地址，例如 name@example.com';
+  if (email.length > 254 || !emailPattern.test(email))
+    return '请输入有效的邮箱地址，例如 name@example.com';
   return '';
 }
 

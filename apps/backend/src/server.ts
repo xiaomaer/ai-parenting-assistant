@@ -7,8 +7,21 @@ async function start() {
   const config = readServerConfig();
   const authConfig = readAuthConfig();
   const { db, pool } = createDatabase(readDatabaseUrl());
-  const app = buildApp({ logger: { redact: ['req.headers.cookie', 'req.headers.authorization', 'res.headers.set-cookie'] } }, { db, auth: createAuth(db, authConfig), config: authConfig });
-  app.addHook('onClose', async () => { await pool.end(); });
+  const app = buildApp(
+    {
+      logger: {
+        redact: [
+          'req.headers.cookie',
+          'req.headers.authorization',
+          'res.headers.set-cookie',
+        ],
+      },
+    },
+    { db, auth: createAuth(db, authConfig), config: authConfig },
+  );
+  app.addHook('onClose', async () => {
+    await pool.end();
+  });
   try {
     await pool.query('SELECT 1');
     await app.listen(config);
@@ -18,11 +31,15 @@ async function start() {
   }
 
   let closing = false;
+
   const close = () => {
     if (closing) return;
     closing = true;
-    void app.close().catch(() => { process.exitCode = 1; });
+    void app.close().catch(() => {
+      process.exitCode = 1;
+    });
   };
+
   process.once('SIGINT', close);
   process.once('SIGTERM', close);
 }
