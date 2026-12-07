@@ -1,0 +1,147 @@
+{
+  "日期": "2026-12-07",
+  "父任务": "S3 / T05 / T08；B02 / B04 / B12前置，非完整D09 / T21",
+  "变更": "prepare-knowledge-retrieval-foundation",
+  "授权": "用户选择选项1：生成前、发布前来源复查及在途失效撤回，仅虚构资料与本地受控替身",
+  "分支": "mmy/knowledge-retrieval-foundation",
+  "HEAD": "e528fcb6786b08e438933fcb73593f9475316d63",
+  "实现": {
+    "入口": "仅ModelServices.fixtureKnowledge可信内部注入；非fixture模式拒绝；无HTTP/ENV开关，普通路径默认不启用",
+    "上下文": "所属会话固定ageMonths，ownerId/runId绑定固定选中片段；knowledge为独立数据数组，不替换系统权限，不接真实Google",
+    "复查": "生成前、正文delta/reasoning/兼容块发布前、既有250ms轮询及最终提交，重新检查固定ID的当前版本/hash/依赖/本地用途/精确年龄；无匹配或预生成失效零调用",
+    "失败": "来源无效CHECK_FAILED/rejected；数据库检查异常INTERRUPTED/failed；answer.retract，迟到输出隔离，结果为空，不覆盖已确定取消等终态",
+    "最终提交": "知识维护锁内READ COMMITTED重新读取，再以同一事务checkInTransaction完成run；回调出错共同回滚，无模型/网络等待；撤下先提交则不能完成",
+    "原型保持": {
+      "citationIds": [],
+      "saveAllowed": false,
+      "共享流协议变更": false
+    },
+    "快照": "仅进程内；完成/停止/失败后清理，不恢复生成；没有已完成历史来源绑定或后续失效传播"
+  },
+  "验证": {
+    "初次定向": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "说明": "9个子场景+父测试；之后补最终提交回调回滚场景，由全量验证"
+    },
+    "新套件最终": {
+      "tests": 11,
+      "子场景": 10,
+      "pass": 11,
+      "fail": 0
+    },
+    "数据库_HTTP全量": {
+      "tests": 96,
+      "pass": 96,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "前端单元": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0
+    },
+    "后端单元": {
+      "tests": 47,
+      "pass": 47,
+      "fail": 0
+    },
+    "pnpm format": "通过",
+    "pnpm check": "通过：格式/ESLint/类型/单元/构建",
+    "OpenSpec严格校验": "通过",
+    "HTTP": "Fastify实际listen，真实fetch读取SSE，所有帧通过isStreamEvent，A/B归属隔离、重复操作不重复模型",
+    "网络": "本套件fetch只允许http回环，redirect:error；结束断言非回环尝试数0，无真实provider调用",
+    "测试库": "TEST_DATABASE_URL仅本机专用_test管理库；随机parenting_t05_<32hex>_test建库/迁移；结束DROP并查询pg_database断言0",
+    "场景": [
+      "正常流：固定月龄和依据进入替身；空引用/保存禁用及幂等保持",
+      "无命中/未知年龄零调用；客户端伪造配置400；普通路径未注入；Google模式配置拒绝",
+      "检索后生成前撤下，直接复用真实runner验证模型调用0",
+      "正文首片后撤下，忽略abort的迟到正文不得继续发布/落库",
+      "摘要首片后上游持续等待，既有轮询撤回，不依赖上游返回",
+      "用途收紧/片段年龄换版/依赖支撑撤下分别阻止在途输出",
+      "来源查询表临时改名制造真实SQL故障；流脱敏失败，finally恢复",
+      "B读取/取消A为404；A已取消后来源变化不覆盖终态",
+      "空依据禁止最终回调；同事务完成回调抛错，run完成写入回滚为running/result空",
+      "可观察pg_stat_activity锁等待，撤下排在最终提交之前，无completed/answer.final"
+    ],
+    "历史提示": "此前T06偶发超时失败记录保持；本批回归通过不等于已修复其根因；已有前端大包构建提示保留"
+  },
+  "边界": {
+    "发布": "检查结束与网络交付之间仍存在时间窗，250ms为检查间隔非撤回时限；最终数据库事务与浏览器交付不原子",
+    "历史": "run已完成后的来源失效、历史来源展示、后续上下文排除及跨重启绑定未交付",
+    "未执行": [
+      "日常库连接/迁移/写入",
+      "真实模型/embedding调用",
+      "实际资料用途扩大",
+      "浏览器/Linux验收",
+      "语义召回/事实支持质量/完整风险复核",
+      "完整引用UI/可保存结果",
+      "整库旧备份恢复/完整D09/T21",
+      "git add/commit/push/部署/OpenSpec同步归档"
+    ],
+    "任务": "本变更子任务与全局任务分别判断；T04仍15/17，T05/T08/T09/S3及D09/T21未完成"
+  },
+  "文档检查": {
+    "Markdown文件数": 13,
+    "相对链接含锚点数": 274,
+    "缺失文件或锚点": 0,
+    "尾部空格": 0,
+    "git diff --check": "通过",
+    "git diff --cached --check": "通过"
+  },
+  "变更子任务": {
+    "total": 21,
+    "complete": 21,
+    "remaining": 0
+  },
+  "原暂存区": {
+    "文件数": 36,
+    "与批次起点工作区SHA256相同": true,
+    "不一致文件": [],
+    "说明": "逐文件git show :path只读比对批次起点记录；未执行暂存命令"
+  },
+  "本批源码SHA256": {
+    "apps/backend/src/knowledge/fixture-vector-repository.ts": "c235adadd739de30512cef2b9b001d2b495621c4910144e29b4519aec476305f",
+    "apps/backend/src/models/models.ts": "91d9eb76323a4124579831228cec984366ff7767bd54c155781512a7cdad4416",
+    "apps/backend/src/runs/repository.ts": "9d0541a77e4808d59e4ac63c02d5ad2c7ca9c5a67685730fa0216cdaa6a19097",
+    "apps/backend/src/runs/routes.ts": "e9a832e618ef4c78213c8c28fbfe0a9538933d339169959f8425ac9a57882689",
+    "apps/backend/src/runs/fixture-knowledge.ts": "d76f3ffbe630c7e5a624ad4a196b3f3d3f18b9328b2f7d41a65ab07fed9d3900",
+    "apps/backend/test/knowledge-stream.integration.ts": "f8576fc64f87b8f8eec64d70693ec126dfba3ce408c012837d3aab18010a2c10"
+  },
+  "原文件保持SHA256": {
+    "apps/backend/src/db/migrations/0000_identity.sql": "536c542b6d9502043b4618073d77fb7b459d5e69b1819ae9f443221efdd1767e",
+    "apps/backend/src/db/migrations/0001_productive_puppet_master.sql": "f4455c7769c7b163e3ac4cf3aefcaac61513b8136aeaa3ba11fdd87de547a92a",
+    "apps/backend/src/db/migrations/0002_jazzy_blob.sql": "854e933e5fdb601912f30ecb6c65e19ea966f91f8718078d913a29d02f250c2a",
+    "apps/backend/src/db/migrations/0003_free_shaman.sql": "581bf84327f99a6a0fbe7dcc42525a1c14d3b075cedecf2c8642b836d558df2f",
+    "apps/backend/src/db/migrations/0004_open_shadowcat.sql": "4bf27f40585024881aca795fb491f43cb5dda08f9ec7c6dc5c42fa260421ea23",
+    "apps/backend/src/db/migrations/0005_marvelous_runaways.sql": "6876f60ae4102addc39496447d4f0246e679039995996a5c044f6be44c04fa0f",
+    "apps/backend/src/db/migrations/0006_knowledge_vector_foundation.sql": "b307c227fef32009243f4c8da181b0026cf86f577e5d6b0afba425ba6a93fc1c",
+    "apps/backend/src/db/migrations/meta/0000_snapshot.json": "0079a35bacaf5725c12567bfacc409f80c7a8d6fe5cc63847a281124984a70f2",
+    "apps/backend/src/db/migrations/meta/0001_snapshot.json": "687b3d5a8e3dc86e7fbede154f0e2fe820f6732cd9dce1bf949bf04296df1d3e",
+    "apps/backend/src/db/migrations/meta/0002_snapshot.json": "6697bbe4a52b5a4cc4eaa82b66823d390dd5e90ebc79316a09e77e950df31d93",
+    "apps/backend/src/db/migrations/meta/0003_snapshot.json": "bd5025a3e9480601fb287beedc712848e5397c2447ea6f6bffa905ea5ad9dffd",
+    "apps/backend/src/db/migrations/meta/0004_snapshot.json": "b4d8d826de2b14ed5b76c43913d41c163fde9af5e86ac12766ccb3ed7e7f975b",
+    "apps/backend/src/db/migrations/meta/0005_snapshot.json": "3e035b7da2f0b7cd7ea27d4d40307efd1031ac8f711abc8c38739773cc88e0a1",
+    "apps/backend/src/db/migrations/meta/0006_snapshot.json": "cb28de6b8c0ca641997d0ff04525b7d2a672cb295e79f71f946388646c048f1b",
+    "apps/backend/src/db/migrations/meta/_journal.json": "32a5e8460c30585fa58525c2cb5c963d439f6d569aa45d9ee3e9a6fef3ef87ee",
+    "apps/backend/src/db/schema.ts": "aa50c670db8fa5bad09586b5a629ece0826fc039ce61557b767cf9ffa114c3af",
+    "docs/acceptance/T05向量撤下清理与恢复边界验收.json": "cc5f3a84b6728258f42a5e81a306cf21b771d985a2599d0e225455e5d1c52e9b",
+    "docs/acceptance/T05检索本地基础验收.json": "129948ce8da2f769aa05dcca10a97fad2217005de6aa2928979cab7aea743e03",
+    "docs/acceptance/T05用途门控与片段年龄验收.json": "77c5c477b80e53fc0e0da0ed6bdc48ee18fc5dd70e86832a49f875c8abd621b6",
+    "docs/acceptance/T05隔离库向量检索验收.json": "6815acf1381a82d15e5c4222bd74f30c018d713222b422b77a0f3526e00e2d95",
+    "package.json": "597cc8ed938593b0a0dd1143dd87c16d2c80f68128793cdf5e5f011b5a0a2b9c",
+    "packages/contracts/src/streaming.ts": "1e7dfa1304543a54557462876e7a11c6f0ca18b7dd767cf3cd7d6c69109672f2",
+    "pnpm-lock.yaml": "ee5201805ae5c74cc3e352e19b008182e333a65fe3e5e9f95cdb4cee83b584e4",
+    "tests/fixtures/knowledge-fictional.json": "f9b211ceec39b2b62032cbabc1bd650a0fee492e53b83f9f86f01a1a5be94064"
+  },
+  "原虚构清单规范化哈希": "aafaa8b712cac4874c41875cd742e660e5defdf7befb12b50046728d1ec16a8a",
+  "本机日志SHA256": {
+    "parenting-stream-targeted.log": "e15a4057ada64b753a34af0c3f49e7147fe52c80617c8b52cbdde4373269184d",
+    "parenting-stream-integration.log": "37eb0a8e6201f4188e630862ac40946411a9e49accf3f6f9e43143c620a46d5b",
+    "parenting-stream-format.log": "01be5b885203dff6024ed804705a304634eb4177bb945ec444e25d52d178d9d9",
+    "parenting-stream-check.log": "12ca7bc29a4b241e90b653382b835ffa3eefeb5c0a732200a73f4f3b34e8f51b",
+    "parenting-stream-openspec.log": "022b60ca1b710186e98457bc4f12c351e55348c3da2581198595e8fa9eedaa5b"
+  }
+}

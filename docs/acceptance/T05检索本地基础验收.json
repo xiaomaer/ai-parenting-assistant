@@ -1,0 +1,88 @@
+{
+  "日期": "2026-12-07",
+  "父任务": "S3 / T05 本地基础，非全项完成",
+  "变更": "prepare-knowledge-retrieval-foundation",
+  "分支": "mmy/knowledge-retrieval-foundation",
+  "基线提交": "e528fcb6786b08e438933fcb73593f9475316d63",
+  "授权范围": "用户选择选项2：先推进规格、契约及虚构资料本地验证",
+  "实现": [
+    "严格embedding profile及规范化身份、完整兼容性检查",
+    "float32有限非零向量及维度校验",
+    "paragraph-v1段落切分、Unicode码点上限与来源版本绑定",
+    "仅本次提供且在有效快照内的适龄片段可映射引用"
+  ],
+  "验证": {
+    "新增定向测试": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "pnpm format": "通过",
+    "pnpm check": "通过，含格式、ESLint、类型、单元测试及构建",
+    "前端单元": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0
+    },
+    "后端单元": {
+      "tests": 41,
+      "pass": 41,
+      "fail": 0
+    },
+    "OpenSpec严格校验": "通过",
+    "先失败后通过": "profile / 向量测试先因模块缺失失败，实现后通过；后续新增切分与引用测试均通过",
+    "现有构建提示": "前端大于500kB的chunk提示保留，构建成功"
+  },
+  "本地链路": {
+    "输入": "现有knowledge-fictional.json派生的自编虚构文本，未修改原fixture文件",
+    "数值向量": "手工构造，仅检验表示，不是模型输出或语义召回证据",
+    "fetch哨兵调用数": 0,
+    "输入与许可保持": "断言输入未变且embedding仍为denied",
+    "生产接线": "无HTTP、启动接线、配置或前端共享字段变化",
+    "源码直接导入": {
+      "apps/backend/src/knowledge/embedding-profile.ts": [
+        "node:crypto",
+        "zod",
+        "./errors.js"
+      ],
+      "apps/backend/src/knowledge/chunks.ts": [
+        "node:crypto",
+        "./embedding-profile.js",
+        "./manifest.js"
+      ],
+      "apps/backend/src/knowledge/citations.ts": [
+        "zod",
+        "./chunks.js",
+        "./errors.js",
+        "./manifest.js"
+      ]
+    }
+  },
+  "未执行": {
+    "真实embedding及聊天API": "未执行",
+    "数据库集成": "未执行：无schema / repository / SQL变化；快照撤下和换版仅本地模拟",
+    "数据库迁移及日常库写入": "未执行",
+    "真实pgvector检索与语义召回": "未实现或执行",
+    "浏览器及Linux": "未执行"
+  },
+  "剩余边界": [
+    "T04保持15/17，内容覆盖、用途与必要专业复核不因本批完成",
+    "T05全项未完成，真实型号 / 维度 / 免费资格 / 额度及出站范围待落实",
+    "引用输入快照须来自未来可信T04 active适配器，本批不证明实际依赖联动或状态新鲜度",
+    "机器用途门控、逐片段年龄、pgvector索引 / 检索、在途复核与历史引用待实现",
+    "引用映射不等于事实支撑结论，保留T08及人工复核",
+    "变更待复核，未同步主规格、归档、提交、推送或部署"
+  ],
+  "文件SHA256": {
+    "apps/backend/src/knowledge/embedding-profile.ts": "c91f71f755641b5433edac3767c7014dfede2bb2bbfb54a5d0c730f7377fded8",
+    "apps/backend/src/knowledge/chunks.ts": "79623070e7b9e7c122adb8faa386a5793d04b0c4ec0ab7c131143f59611582e7",
+    "apps/backend/src/knowledge/citations.ts": "70d9de47872f93f0ae0fab9e0baa17314713beb42709fc2e07ceb895c962c972",
+    "apps/backend/test/knowledge-retrieval.test.ts": "e09d388466dd731520970b0521d6f2e16dcded6e6c0062495650f2cdb5469591",
+    "tests/fixtures/knowledge-fictional.json": "f9b211ceec39b2b62032cbabc1bd650a0fee492e53b83f9f86f01a1a5be94064"
+  },
+  "文档验证": {
+    "Markdown文档数": 9,
+    "相对链接与锚点数": 208,
+    "结果": "通过；包含未跟踪文件及行尾空白检查"
+  }
+}

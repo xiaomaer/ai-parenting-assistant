@@ -6,6 +6,7 @@ import {
 } from '../db/schema.js';
 import { KnowledgeError } from './errors.js';
 import { manifestHash, parseManifest, splitManifest } from './manifest.js';
+import { lockKnowledgeMutation, purgeSourceVectors } from './vector-cleanup.js';
 
 export function checkRevision(value: number) {
   if (!Number.isSafeInteger(value) || value < 0 || value >= 2147483647) {
@@ -26,73 +27,77 @@ export function createKnowledgeRepository(db: Database) {
       checkRevision(expectedRevision);
       const hash = manifestHash(manifest);
       const { metadata, originalText, chineseText } = splitManifest(manifest);
-      return db.transaction(async (tx) => {
-        await tx
-          .insert(documents)
-          .values({
-            sourceId: manifest.sourceId,
-            status: 'withdrawn',
-            revision: 0,
-            withdrawnAt: new Date(),
-            withdrawalReason: '等待首次导入',
-          })
-          .onConflictDoNothing();
-        const [document] = await tx
-          .select()
-          .from(documents)
-          .where(eq(documents.sourceId, manifest.sourceId))
-          .for('update');
-        const [existing] = await tx
-          .select({ hash: versions.hash })
-          .from(versions)
-          .where(
-            and(
-              eq(versions.sourceId, manifest.sourceId),
-              eq(versions.version, manifest.version),
-            ),
-          );
-        if (existing) {
-          if (existing.hash !== hash)
-            throw new KnowledgeError(
-              'VERSION_CONFLICT',
-              '同一内容版本已存在不同内容或批准记录',
+      return db.transaction(
+        async (tx) => {
+          await lockKnowledgeMutation(tx);
+          await tx
+            .insert(documents)
+            .values({
+              sourceId: manifest.sourceId,
+              status: 'withdrawn',
+              revision: 0,
+              withdrawnAt: new Date(),
+              withdrawalReason: '等待首次导入',
+            })
+            .onConflictDoNothing();
+          const [document] = await tx
+            .select()
+            .from(documents)
+            .where(eq(documents.sourceId, manifest.sourceId))
+            .for('update');
+          const [existing] = await tx
+            .select({ hash: versions.hash })
+            .from(versions)
+            .where(
+              and(
+                eq(versions.sourceId, manifest.sourceId),
+                eq(versions.version, manifest.version),
+              ),
             );
+          if (existing) {
+            if (existing.hash !== hash)
+              throw new KnowledgeError(
+                'VERSION_CONFLICT',
+                '同一内容版本已存在不同内容或批准记录',
+              );
+            return {
+              ...document!,
+              importedVersion: manifest.version,
+              duplicate: true,
+            };
+          }
+          if (document!.revision !== expectedRevision)
+            throw new KnowledgeError(
+              'REVISION_CONFLICT',
+              '资料状态已变化，请先查询最新状态',
+            );
+          await tx.insert(versions).values({
+            sourceId: manifest.sourceId,
+            version: manifest.version,
+            hash,
+            metadata,
+            originalText,
+            chineseText,
+          });
+          const [updated] = await tx
+            .update(documents)
+            .set({
+              currentVersion: manifest.version,
+              status: 'active',
+              revision: expectedRevision + 1,
+              withdrawnAt: null,
+              withdrawalReason: null,
+            })
+            .where(eq(documents.sourceId, manifest.sourceId))
+            .returning();
           return {
-            ...document!,
+            ...updated!,
             importedVersion: manifest.version,
-            duplicate: true,
+            duplicate: false,
           };
-        }
-        if (document!.revision !== expectedRevision)
-          throw new KnowledgeError(
-            'REVISION_CONFLICT',
-            '资料状态已变化，请先查询最新状态',
-          );
-        await tx.insert(versions).values({
-          sourceId: manifest.sourceId,
-          version: manifest.version,
-          hash,
-          metadata,
-          originalText,
-          chineseText,
-        });
-        const [updated] = await tx
-          .update(documents)
-          .set({
-            currentVersion: manifest.version,
-            status: 'active',
-            revision: expectedRevision + 1,
-            withdrawnAt: null,
-            withdrawalReason: null,
-          })
-          .where(eq(documents.sourceId, manifest.sourceId))
-          .returning();
-        return {
-          ...updated!,
-          importedVersion: manifest.version,
-          duplicate: false,
-        };
-      });
+        },
+        { isolationLevel: 'read committed' },
+      );
     },
     async status(sourceId: string) {
       checkSource(sourceId);
@@ -123,6 +128,7 @@ export function createKnowledgeRepository(db: Database) {
           contentReview: metadata.contentReview,
           professionalReview: metadata.professionalReview,
           dependencies: metadata.dependencies,
+          retrievalPolicy: metadata.retrievalPolicy,
           approver: metadata.approval.approver,
           approvedAt: metadata.approval.approvedAt,
         })),
@@ -136,106 +142,126 @@ export function createKnowledgeRepository(db: Database) {
           'INVALID_REASON',
           '撤下原因不能为空且不得超过 500 字',
         );
-      return db.transaction(async (tx) => {
-        const [document] = await tx
-          .select()
-          .from(documents)
-          .where(eq(documents.sourceId, sourceId))
-          .for('update');
-        if (!document) throw new KnowledgeError('NOT_FOUND', '来源不存在');
-        if (
-          document.status === 'withdrawn' &&
-          document.withdrawalReason === reason.trim() &&
-          document.revision === expectedRevision + 1
-        ) {
-          return { ...document, duplicate: true };
-        }
-        if (document.revision !== expectedRevision)
-          throw new KnowledgeError(
-            'REVISION_CONFLICT',
-            '资料状态已变化，请先查询最新状态',
-          );
-        if (document.status === 'withdrawn')
-          return { ...document, duplicate: true };
-        const now = new Date();
-        await tx
-          .update(versions)
-          .set({ originalText: null, chineseText: null, purgedAt: now })
-          .where(
-            and(
-              eq(versions.sourceId, sourceId),
-              isNull(versions.purgedAt),
-              sql`${versions.metadata}->'permissions'->>'retention' = 'purge-on-withdrawal'`,
-            ),
-          );
-        const [updated] = await tx
-          .update(documents)
-          .set({
-            currentVersion: null,
-            status: 'withdrawn',
-            revision: expectedRevision + 1,
-            withdrawalReason: reason.trim(),
-            withdrawnAt: now,
-          })
-          .where(eq(documents.sourceId, sourceId))
-          .returning();
-        return { ...updated!, duplicate: false };
-      });
+      return db.transaction(
+        async (tx) => {
+          await lockKnowledgeMutation(tx);
+          const [document] = await tx
+            .select()
+            .from(documents)
+            .where(eq(documents.sourceId, sourceId))
+            .for('update');
+          if (!document) throw new KnowledgeError('NOT_FOUND', '来源不存在');
+          if (
+            document.status === 'withdrawn' &&
+            document.withdrawalReason === reason.trim() &&
+            document.revision === expectedRevision + 1
+          ) {
+            return {
+              ...document,
+              duplicate: true,
+              deletedVectors: await purgeSourceVectors(tx, sourceId),
+            };
+          }
+          if (document.revision !== expectedRevision)
+            throw new KnowledgeError(
+              'REVISION_CONFLICT',
+              '资料状态已变化，请先查询最新状态',
+            );
+          if (document.status === 'withdrawn')
+            return {
+              ...document,
+              duplicate: true,
+              deletedVectors: await purgeSourceVectors(tx, sourceId),
+            };
+          const now = new Date();
+          await tx
+            .update(versions)
+            .set({ originalText: null, chineseText: null, purgedAt: now })
+            .where(
+              and(
+                eq(versions.sourceId, sourceId),
+                isNull(versions.purgedAt),
+                sql`${versions.metadata}->'permissions'->>'retention' = 'purge-on-withdrawal'`,
+              ),
+            );
+          const [updated] = await tx
+            .update(documents)
+            .set({
+              currentVersion: null,
+              status: 'withdrawn',
+              revision: expectedRevision + 1,
+              withdrawalReason: reason.trim(),
+              withdrawnAt: now,
+            })
+            .where(eq(documents.sourceId, sourceId))
+            .returning();
+          return {
+            ...updated!,
+            duplicate: false,
+            deletedVectors: await purgeSourceVectors(tx, sourceId),
+          };
+        },
+        { isolationLevel: 'read committed' },
+      );
     },
     async active() {
-      const candidates = await db
-        .select({
-          sourceId: versions.sourceId,
-          version: versions.version,
-          hash: versions.hash,
-          metadata: versions.metadata,
-          originalText: versions.originalText,
-          chineseText: versions.chineseText,
-        })
-        .from(documents)
-        .innerJoin(
-          versions,
-          and(
-            eq(documents.sourceId, versions.sourceId),
-            eq(documents.currentVersion, versions.version),
-          ),
-        )
-        .where(
-          and(
-            eq(documents.status, 'active'),
-            isNull(versions.purgedAt),
-            isNotNull(versions.originalText),
-          ),
-        );
-      const bySource = new Map(
-        candidates.map((candidate) => [candidate.sourceId, candidate]),
-      );
-      const available = new Set<string>();
-      // 从独立来源逐层放行，缺失或循环依赖不会进入可用集合。
-      let changed = true;
-      while (changed) {
-        changed = false;
-        for (const candidate of candidates) {
-          if (available.has(candidate.sourceId)) continue;
-          const supported = (candidate.metadata.dependencies ?? []).every(
-            (dependency) => {
-              const source = bySource.get(dependency.sourceId);
-              return (
-                available.has(dependency.sourceId) &&
-                source?.version === dependency.version &&
-                source.hash === dependency.hash
-              );
-            },
-          );
-          if (supported) {
-            available.add(candidate.sourceId);
-            changed = true;
-          }
-        }
-      }
-      return candidates
-        .filter((candidate) => available.has(candidate.sourceId))
-        .map(({ hash: _hash, ...candidate }) => candidate);
+      return readActiveKnowledge(db);
     },
   };
+}
+
+export async function readActiveKnowledge(db: Pick<Database, 'select'>) {
+  const candidates = await db
+    .select({
+      sourceId: versions.sourceId,
+      version: versions.version,
+      hash: versions.hash,
+      metadata: versions.metadata,
+      originalText: versions.originalText,
+      chineseText: versions.chineseText,
+    })
+    .from(documents)
+    .innerJoin(
+      versions,
+      and(
+        eq(documents.sourceId, versions.sourceId),
+        eq(documents.currentVersion, versions.version),
+      ),
+    )
+    .where(
+      and(
+        eq(documents.status, 'active'),
+        isNull(versions.purgedAt),
+        isNotNull(versions.originalText),
+      ),
+    );
+  const bySource = new Map(
+    candidates.map((candidate) => [candidate.sourceId, candidate]),
+  );
+  const available = new Set<string>();
+  // 从独立来源逐层放行，缺失或循环依赖不会进入可用集合。
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const candidate of candidates) {
+      if (available.has(candidate.sourceId)) continue;
+      const supported = (candidate.metadata.dependencies ?? []).every(
+        (dependency) => {
+          const source = bySource.get(dependency.sourceId);
+          return (
+            available.has(dependency.sourceId) &&
+            source?.version === dependency.version &&
+            source.hash === dependency.hash
+          );
+        },
+      );
+      if (supported) {
+        available.add(candidate.sourceId);
+        changed = true;
+      }
+    }
+  }
+  return candidates
+    .filter((candidate) => available.has(candidate.sourceId))
+    .map(({ hash: _hash, ...candidate }) => candidate);
 }

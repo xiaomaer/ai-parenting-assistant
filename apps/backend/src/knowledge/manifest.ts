@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { KnowledgeError } from './errors.js';
+import { splitKnowledgeText } from './text-segments.js';
 
 const label = z.string().trim().min(1).max(200);
 const date = z.string().refine((value) => {
@@ -33,6 +34,37 @@ const evidence = z
   })
   .strict();
 const review = z.object({ reviewer: label, reviewedAt: date }).strict();
+const retrievalPolicy = z
+  .object({
+    chunkingVersion: z.literal('paragraph-v1'),
+    purposes: z
+      .object({
+        localRetrieval: evidence,
+        remoteEmbedding: evidence,
+        remoteGeneration: evidence,
+      })
+      .strict(),
+    chunks: z
+      .array(
+        z
+          .object({
+            ordinal: z.number().int().min(0).max(39999),
+            textHash: z.string().regex(/^[a-f0-9]{64}$/),
+            age: z
+              .object({
+                minMonths: z.number().int().min(0).max(72),
+                maxMonths: z.number().int().min(0).max(72),
+              })
+              .strict()
+              .refine((age) => age.minMonths <= age.maxMonths),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(40000),
+    review,
+  })
+  .strict();
 
 export const knowledgeManifestSchema = z
   .object({
@@ -59,6 +91,7 @@ export const knowledgeManifestSchema = z
       )
       .max(20)
       .optional(),
+    retrievalPolicy: retrievalPolicy.optional(),
     age: z
       .object({
         minMonths: z.number().int().min(0).max(72),
@@ -96,6 +129,32 @@ export const knowledgeManifestSchema = z
   .strict()
   .superRefine((value, ctx) => {
     const body = `${value.originalText}\n${value.chineseText ?? ''}`;
+    const policy = value.retrievalPolicy;
+    if (policy) {
+      const texts = splitKnowledgeText(value.chineseText ?? value.originalText);
+      if (
+        policy.review.reviewedAt > value.approval.approvedAt ||
+        Object.values(policy.purposes).some(
+          (permission) => permission.checkedAt > policy.review.reviewedAt,
+        ) ||
+        policy.chunks.length !== texts.length ||
+        policy.chunks.some(
+          (chunk, index) =>
+            chunk.ordinal !== index ||
+            chunk.age.minMonths < value.age.minMonths ||
+            chunk.age.maxMonths > value.age.maxMonths ||
+            chunk.textHash !==
+              createHash('sha256')
+                .update(texts[index] ?? '')
+                .digest('hex'),
+        )
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['retrievalPolicy'],
+          message: '用途或片段复核绑定无效',
+        });
+    }
     for (const [invalid, path] of [
       [
         /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|(?<!\d)1[3-9]\d{9}(?!\d)|(?<!\d)\d{17}[\dX](?!\d)/i.test(

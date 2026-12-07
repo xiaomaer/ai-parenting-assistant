@@ -13,8 +13,16 @@ import { readModelConfig, type ModelConfig } from '../models/config.js';
 import { createModels, type ModelAdapter } from '../models/models.js';
 import { RunError, runRepository, runView } from './repository.js';
 import { createRunner } from './runner.js';
+import {
+  withFixtureKnowledge,
+  type FixtureKnowledgeConfig,
+} from './fixture-knowledge.js';
 
-export type ModelServices = { config: ModelConfig; adapter?: ModelAdapter };
+export type ModelServices = {
+  config: ModelConfig;
+  adapter?: ModelAdapter;
+  fixtureKnowledge?: FixtureKnowledgeConfig;
+};
 
 export function registerRunRoutes(
   app: FastifyInstance,
@@ -22,7 +30,12 @@ export function registerRunRoutes(
   services: ModelServices = { config: readModelConfig() },
 ) {
   const { config } = services;
-  const repository = runRepository(db, config);
+  if (services.fixtureKnowledge && config.mode !== 'fixture')
+    throw new Error('知识联调配置仅允许 fixture 模式');
+  const base = runRepository(db, config);
+  const repository = services.fixtureKnowledge
+    ? withFixtureKnowledge(db, base, services.fixtureKnowledge)
+    : base;
   const runner = createRunner(
     repository,
     services.adapter ?? createModels(config),

@@ -96,7 +96,7 @@ test('T04 真实 PostgreSQL：迁移、维护命令与版本隔离', async (t) =
         await readFile(join(migrationsFolder, 'meta/_journal.json'), 'utf8'),
       );
       journal.entries = journal.entries.filter(
-        (entry: { tag: string }) => !entry.tag.startsWith('0005_'),
+        (entry: { idx: number }) => entry.idx < 5,
       );
       await writeFile(
         join(oldFolder, 'meta/_journal.json'),

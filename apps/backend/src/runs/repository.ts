@@ -50,6 +50,7 @@ export class RunError extends Error {
   }
 }
 type RunRow = typeof runs.$inferSelect;
+type RunTransaction = Parameters<Parameters<Database['transaction']>[0]>[0];
 
 const active = (row: RunRow) =>
   (activeRunStatuses as readonly string[]).includes(row.status);
@@ -80,9 +81,13 @@ export function quotaWindows(now: Date) {
 }
 
 export function runRepository(db: Database, config: ModelConfig) {
-  const find = async (ownerId: string, id: string) =>
+  const find = async (
+    ownerId: string,
+    id: string,
+    store: Pick<Database, 'select'> = db,
+  ) =>
     (
-      await db
+      await store
         .select()
         .from(runs)
         .where(and(eq(runs.ownerId, ownerId), eq(runs.id, id)))
@@ -99,102 +104,108 @@ export function runRepository(db: Database, config: ModelConfig) {
       sql`select pg_advisory_xact_lock(hashtext(${`parenting-model:${project}`}))`,
     );
 
+  async function checkInTransaction(
+    tx: RunTransaction,
+    ownerId: string,
+    id: string,
+    change?:
+      { status: 'streaming' | 'validating' } | { result: PrototypeAnswer },
+  ) {
+    const initial = await find(ownerId, id, tx);
+    if (!initial) throw notFound();
+    await lockProject(tx, initial.project);
+    const [row] = await tx
+      .select()
+      .from(runs)
+      .where(and(eq(runs.ownerId, ownerId), eq(runs.id, id)))
+      .for('update');
+    if (!row) throw notFound();
+    if (!active(row)) return row;
+    const [conversation] = await tx
+      .select()
+      .from(conversations)
+      .where(
+        and(
+          eq(conversations.id, row.conversationId),
+          eq(conversations.ownerId, ownerId),
+        ),
+      )
+      .for('update');
+    const child = conversation?.childId
+      ? (
+          await tx
+            .select()
+            .from(profiles)
+            .where(
+              and(
+                eq(profiles.id, conversation.childId),
+                eq(profiles.ownerId, ownerId),
+              ),
+            )
+            .for('update')
+        )[0]
+      : null;
+    let reason: RunReason | null =
+      !conversation ||
+      conversation.version !== row.conversationVersion ||
+      (row.inputText === null &&
+        (child?.version ?? null) !== row.profileVersion)
+        ? 'CONTEXT_CHANGED'
+        : null;
+    if (active(row)) {
+      const [origin] = await tx
+        .select()
+        .from(session)
+        .where(
+          and(eq(session.id, row.originSessionId), eq(session.userId, ownerId)),
+        )
+        .for('update');
+      if (!origin || origin.expiresAt <= new Date()) reason = 'SESSION_ENDED';
+      else if (row.deadline <= new Date()) reason = 'TIMEOUT';
+    }
+    if (reason)
+      return (
+        await tx
+          .update(runs)
+          .set({
+            status:
+              reason === 'CONTEXT_CHANGED'
+                ? 'rejected'
+                : reason === 'SESSION_ENDED'
+                  ? 'cancelled'
+                  : 'failed',
+            reason,
+            result: null,
+          })
+          .where(eq(runs.id, id))
+          .returning()
+      )[0]!;
+    if (!active(row) || !change) return row;
+    return (
+      await tx
+        .update(runs)
+        .set(
+          'result' in change
+            ? { status: 'completed', reason: 'OK', result: change.result }
+            : change,
+        )
+        .where(eq(runs.id, id))
+        .returning()
+    )[0]!;
+  }
+
   async function check(
     ownerId: string,
     id: string,
     change?:
       { status: 'streaming' | 'validating' } | { result: PrototypeAnswer },
   ) {
-    const initial = await find(ownerId, id);
-    if (!initial) throw notFound();
-    return db.transaction(async (tx) => {
-      await lockProject(tx, initial.project);
-      const [row] = await tx
-        .select()
-        .from(runs)
-        .where(and(eq(runs.ownerId, ownerId), eq(runs.id, id)))
-        .for('update');
-      if (!row) throw notFound();
-      if (!active(row)) return row;
-      const [conversation] = await tx
-        .select()
-        .from(conversations)
-        .where(
-          and(
-            eq(conversations.id, row.conversationId),
-            eq(conversations.ownerId, ownerId),
-          ),
-        )
-        .for('update');
-      const child = conversation?.childId
-        ? (
-            await tx
-              .select()
-              .from(profiles)
-              .where(
-                and(
-                  eq(profiles.id, conversation.childId),
-                  eq(profiles.ownerId, ownerId),
-                ),
-              )
-              .for('update')
-          )[0]
-        : null;
-      let reason: RunReason | null =
-        !conversation ||
-        conversation.version !== row.conversationVersion ||
-        (row.inputText === null &&
-          (child?.version ?? null) !== row.profileVersion)
-          ? 'CONTEXT_CHANGED'
-          : null;
-      if (active(row)) {
-        const [origin] = await tx
-          .select()
-          .from(session)
-          .where(
-            and(
-              eq(session.id, row.originSessionId),
-              eq(session.userId, ownerId),
-            ),
-          )
-          .for('update');
-        if (!origin || origin.expiresAt <= new Date()) reason = 'SESSION_ENDED';
-        else if (row.deadline <= new Date()) reason = 'TIMEOUT';
-      }
-      if (reason)
-        return (
-          await tx
-            .update(runs)
-            .set({
-              status:
-                reason === 'CONTEXT_CHANGED'
-                  ? 'rejected'
-                  : reason === 'SESSION_ENDED'
-                    ? 'cancelled'
-                    : 'failed',
-              reason,
-              result: null,
-            })
-            .where(eq(runs.id, id))
-            .returning()
-        )[0]!;
-      if (!active(row) || !change) return row;
-      return (
-        await tx
-          .update(runs)
-          .set(
-            'result' in change
-              ? { status: 'completed', reason: 'OK', result: change.result }
-              : change,
-          )
-          .where(eq(runs.id, id))
-          .returning()
-      )[0]!;
-    });
+    return db.transaction((tx) => checkInTransaction(tx, ownerId, id, change));
   }
 
   return {
     check,
+    checkInTransaction,
     async create(
       ownerId: string,
       originSessionId: string,

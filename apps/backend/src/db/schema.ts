@@ -10,11 +10,14 @@ import {
   foreignKey,
   primaryKey,
   check,
+  customType,
+  unique,
   type AnyPgColumn,
   type PgTableExtraConfigValue,
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import type { KnowledgeMetadata } from '../knowledge/manifest.js';
+import type { EmbeddingProfile } from '../knowledge/embedding-profile.js';
 import type {
   Age,
   PrototypeAnswer,
@@ -269,4 +272,67 @@ export const knowledgeDocumentVersions = pgTable(
       .defaultNow(),
   },
   (table) => [primaryKey({ columns: [table.sourceId, table.version] })],
+);
+
+const variableVector = customType<{ data: number[]; driverData: string }>({
+  dataType: () => 'vector',
+  toDriver: (value) => JSON.stringify(value),
+  fromDriver: (value) => JSON.parse(value) as number[],
+});
+
+export const knowledgeVectorProfiles = pgTable(
+  'knowledge_vector_profiles',
+  {
+    key: text('key').primaryKey(),
+    dimensions: integer('dimensions').notNull(),
+    profile: jsonb('profile').$type<EmbeddingProfile>().notNull(),
+  },
+  (table) => [
+    unique('knowledge_vector_profiles_key_dimensions').on(
+      table.key,
+      table.dimensions,
+    ),
+    check(
+      'knowledge_vector_profiles_dimensions',
+      sql`${table.dimensions} BETWEEN 1 AND 4096`,
+    ),
+  ],
+);
+
+export const knowledgeChunkVectors = pgTable(
+  'knowledge_chunk_vectors',
+  {
+    profileKey: text('profile_key').notNull(),
+    chunkId: text('chunk_id').notNull(),
+    sourceId: text('source_id').notNull(),
+    sourceVersion: text('source_version').notNull(),
+    sourceHash: text('source_hash').notNull(),
+    dimensions: integer('dimensions').notNull(),
+    embedding: variableVector('embedding').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileKey, table.chunkId] }),
+    foreignKey({
+      columns: [table.profileKey, table.dimensions],
+      foreignColumns: [
+        knowledgeVectorProfiles.key,
+        knowledgeVectorProfiles.dimensions,
+      ],
+    }),
+    foreignKey({
+      columns: [table.sourceId, table.sourceVersion],
+      foreignColumns: [
+        knowledgeDocumentVersions.sourceId,
+        knowledgeDocumentVersions.version,
+      ],
+    }).onDelete('cascade'),
+    check(
+      'knowledge_chunk_vector_dimensions',
+      sql`vector_dims(${table.embedding}) = ${table.dimensions}`,
+    ),
+    check(
+      'knowledge_chunk_vector_nonzero',
+      sql`vector_norm(${table.embedding}) > 0`,
+    ),
+  ],
 );

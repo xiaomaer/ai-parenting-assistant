@@ -43,6 +43,13 @@
       "when": 1796627568445,
       "tag": "0005_marvelous_runaways",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796639337469,
+      "tag": "0006_knowledge_vector_foundation",
+      "breakpoints": true
     }
   ]
 }

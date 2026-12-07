@@ -7,6 +7,7 @@ import {
 import type { ModelConfig } from './config.js';
 import { generateFixture } from './fixture-model.js';
 import { createGoogleModel } from './google-model.js';
+import type { KnowledgeChunk } from '../knowledge/chunks.js';
 
 export type ModelUsage = {
   inputTokens: number | null;
@@ -17,6 +18,7 @@ export type ModelPart =
 export type ChatModelInput = {
   ageMonths: number | null;
   messages: ChatModelMessage[];
+  knowledge?: readonly KnowledgeChunk[];
 };
 export type ModelAdapter = {
   generate: (
