@@ -15,6 +15,7 @@ import { readModelConfig } from '../src/models/config.js';
 import {
   createModels,
   modelSystemPrompt,
+  type ModelPart,
   type ModelUsage,
 } from '../src/models/models.js';
 import { quotaWindows } from '../src/runs/repository.js';
@@ -532,3 +533,96 @@ test('已发布完整元素后，整份结构化输出截断仍必须失败并�
   assert.equal(blocks.length, 2);
   assert.deepEqual(usage, { inputTokens: 12, outputTokens: 13 });
 });
+
+test('聊天思考摘要按 2000 字上限拆分，保持内容和正文顺序', async () => {
+  // 单个超长字素会完整通过 SDK 平滑层，仍需满足业务事件的片长上限。
+  const reasoning = '想' + '\u0301'.repeat(2000);
+  const model = createModels(readModelConfig(googleEnv), async () =>
+    googleStreamResponse([
+      { text: reasoning, thought: true },
+      { text: '好。' },
+    ]),
+  );
+  const parts = [];
+  for await (const part of model.generate(
+    { ageMonths: null, messages: [{ role: 'user', content: '通用游戏' }] },
+    new AbortController().signal,
+    async () => {},
+  ))
+    parts.push(part);
+  assert.deepEqual(parts, [
+    { reasoningDelta: reasoning.slice(0, 2000) },
+    { reasoningDelta: reasoning.slice(2000) },
+    { delta: '好' },
+    { delta: '。' },
+  ]);
+});
+
+test('聊天已输出正文但达到 token 上限时仍失败，且仅回报一次已知用量', async () => {
+  const usages: ModelUsage[] = [];
+  const parts: ModelPart[] = [];
+  const model = createModels(readModelConfig(googleEnv), async () =>
+    googleStreamResponse([{ text: '未完' }], 'MAX_TOKENS'),
+  );
+  await assert.rejects(async () => {
+    for await (const part of model.generate(
+      { ageMonths: null, messages: [{ role: 'user', content: '通用游戏' }] },
+      new AbortController().signal,
+      async (usage) => {
+        usages.push(usage);
+      },
+    ))
+      parts.push(part);
+  }, /模型回答未完整结束/);
+  assert.equal(
+    parts.map((part) => ('delta' in part ? part.delta : '')).join(''),
+    '未完',
+  );
+  assert.deepEqual(usages, [{ inputTokens: 10, outputTokens: 20 }]);
+});
+
+test('提前结束聊天迭代仍回报用量，同一适配器的下一轮可独立发起请求', async () => {
+  let calls = 0;
+  const usages: ModelUsage[] = [];
+  const model = createModels(readModelConfig(googleEnv), async () => {
+    calls++;
+    return googleStreamResponse([{ text: '好。' }]);
+  });
+  for (let round = 0; round < 2; round++) {
+    let received = 0;
+    for await (const _ of model.generate(
+      { ageMonths: null, messages: [{ role: 'user', content: '通用游戏' }] },
+      new AbortController().signal,
+      async (usage) => {
+        usages.push(usage);
+      },
+    )) {
+      received++;
+      break;
+    }
+    assert.equal(received, 1);
+    assert.equal(calls, round + 1);
+    assert.equal(usages.length, round + 1);
+  }
+  assert.deepEqual(usages, [
+    { inputTokens: 10, outputTokens: 20 },
+    { inputTokens: 10, outputTokens: 20 },
+  ]);
+});
+
+function googleStreamResponse(
+  parts: { text: string; thought?: boolean }[],
+  finishReason = 'STOP',
+) {
+  const data = {
+    candidates: [{ content: { role: 'model', parts }, index: 0, finishReason }],
+    usageMetadata: {
+      promptTokenCount: 10,
+      candidatesTokenCount: 20,
+      totalTokenCount: 30,
+    },
+  };
+  return new Response(`data: ${JSON.stringify(data)}\n\n`, {
+    headers: { 'content-type': 'text/event-stream' },
+  });
+}
