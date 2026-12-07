@@ -1,0 +1,172 @@
+{
+  "日期": "2026-12-07",
+  "时区": "Asia/Shanghai",
+  "变更": "prepare-knowledge-admission",
+  "批次": "第二批普通内容确认与清单准备",
+  "人工确认": {
+    "署名": "小马",
+    "日期": "2026-12-07",
+    "依据": "上一轮选项1明确为确认八条普通文案并继续准备本机限定清单；本次用户回复1。原样确认包括来源定位、适龄与材料边界，不含H16/H18。"
+  },
+  "清单": [
+    {
+      "sourceId": "SRC09",
+      "version": "local-study-2026-12-07-v1",
+      "fileSha256": "3f5938bc58186836079983faec593a607f750b017464e65904e08aa80b821fef",
+      "contentHash": "06b837549f55fc08e84b36c14cc065686e04f4271e1a235d76b63a045fca466d",
+      "entryIds": [
+        "D09-01",
+        "D09-02"
+      ],
+      "newEntries": 2,
+      "expectedRevision": 0,
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      },
+      "文件名": "SRC09-local-study-2026-12-07-v1.json",
+      "校验命令": "pnpm knowledge -- validate --file private-data/knowledge/approved-personal/SRC09-local-study-2026-12-07-v1.json",
+      "校验结果": {
+        "valid": true,
+        "sourceId": "SRC09",
+        "version": "local-study-2026-12-07-v1",
+        "message": "结构及准入字段通过；不代替人工批准，未写入数据库"
+      },
+      "文件权限": "600",
+      "Git已忽略": true
+    },
+    {
+      "sourceId": "SRC10",
+      "version": "local-study-2026-12-07-v2",
+      "fileSha256": "9725d6a0b3e68c738c86b601b4b77aaddcb1f82c5879d43a38ec4196a6e07eea",
+      "contentHash": "b2286f19fc289221672203b41c764da3e137812bbcfb492e1d6d326a42023a94",
+      "entryIds": [
+        "D10-01",
+        "D10-02",
+        "D10-03",
+        "D10-04",
+        "D10-05"
+      ],
+      "newEntries": 2,
+      "expectedRevision": 1,
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 36
+      },
+      "文件名": "SRC10-local-study-2026-12-07-v2.json",
+      "校验命令": "pnpm knowledge -- validate --file private-data/knowledge/approved-personal/SRC10-local-study-2026-12-07-v2.json",
+      "校验结果": {
+        "valid": true,
+        "sourceId": "SRC10",
+        "version": "local-study-2026-12-07-v2",
+        "message": "结构及准入字段通过；不代替人工批准，未写入数据库"
+      },
+      "文件权限": "600",
+      "Git已忽略": true
+    },
+    {
+      "sourceId": "SRC15",
+      "version": "local-study-2026-12-07-v1",
+      "fileSha256": "d7643832de1f7229ac849cfd91254dba72f8f289da671cf73542bd3fcd94e813",
+      "contentHash": "539f4f16bccdebc4c0ab05245b2bb463045027baa3ca3a40fed61fcc08abde86",
+      "entryIds": [
+        "D15-01",
+        "D15-02",
+        "D15-03"
+      ],
+      "newEntries": 3,
+      "expectedRevision": 0,
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 72
+      },
+      "文件名": "SRC15-local-study-2026-12-07-v1.json",
+      "校验命令": "pnpm knowledge -- validate --file private-data/knowledge/approved-personal/SRC15-local-study-2026-12-07-v1.json",
+      "校验结果": {
+        "valid": true,
+        "sourceId": "SRC15",
+        "version": "local-study-2026-12-07-v1",
+        "message": "结构及准入字段通过；不代替人工批准，未写入数据库"
+      },
+      "文件权限": "600",
+      "Git已忽略": true
+    },
+    {
+      "sourceId": "SRC17",
+      "version": "local-study-2026-12-07-v1",
+      "fileSha256": "5ca4a440d79d8ff9ec667c48e5e26fee4ae78fcce1f032e1844369ab41a0373e",
+      "contentHash": "383c2717ba3e02f74fd22feb166a592b6f0c7c60c975581bb7ff27cc2c96a0e6",
+      "entryIds": [
+        "D17-01"
+      ],
+      "newEntries": 1,
+      "expectedRevision": 0,
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 72
+      },
+      "文件名": "SRC17-local-study-2026-12-07-v1.json",
+      "校验命令": "pnpm knowledge -- validate --file private-data/knowledge/approved-personal/SRC17-local-study-2026-12-07-v1.json",
+      "校验结果": {
+        "valid": true,
+        "sourceId": "SRC17",
+        "version": "local-study-2026-12-07-v1",
+        "message": "结构及准入字段通过；不代替人工批准，未写入数据库"
+      },
+      "文件权限": "600",
+      "Git已忽略": true
+    }
+  ],
+  "数量": {
+    "清单文件": 4,
+    "新增条目": 8,
+    "沿用条目": 3,
+    "清单内条目合计": 11,
+    "拟新增来源": 3,
+    "拟更新来源": 1
+  },
+  "一致性": {
+    "八条与已确认文案逐字一致": true,
+    "SRC10原三条原文短引及中文摘要原样保留": true,
+    "上一批两个v1文件SHA256未变": true,
+    "未知日期未捏造": true,
+    "权限依据仅本机研究": true
+  },
+  "本轮操作": {
+    "数据库连接": false,
+    "数据库迁移": false,
+    "数据库写入": false,
+    "真实模型调用": 0,
+    "embedding调用": 0,
+    "专业复核队列导入": false,
+    "修改业务源码": false,
+    "软件全量测试": "未重跑；本轮仅准备资料清单并执行只读校验",
+    "提交推送部署": false
+  },
+  "使用边界": {
+    "本地存储": "仅小马本机个人学习研究的必要短引与已确认摘要",
+    "中文整理": "保留AI整理标识、作者或机构、作品名、URL与定位",
+    "公开跨账号商业": "未批准",
+    "模型出站": "unknown，未批准",
+    "机器用途权限门控": "尚未实现，不能只凭allowed进入通用RAG"
+  },
+  "后续导入": {
+    "本轮已执行": false,
+    "注意": "导入前核对本机目标、备份、来源当前版本与revision，再核对本证据文件哈希。SRC10使用保留旧三条的v2更新，不重放v1替代更新；三份新来源首次revision0是预期值，须以实际状态为准。",
+    "按上一批状态计算的预期有效来源": 5,
+    "按上一批状态计算的预期有效条目": 14
+  },
+  "整体验收": {
+    "T04": "进行中",
+    "变更进度": "11/13",
+    "任务1_3和5_2": "未全部满足，不勾选"
+  },
+  "生成时间": "2026-12-07T08:37:46.018Z",
+  "文档检查": {
+    "相对链接及锚点": 147,
+    "失效": 0,
+    "OpenSpec严格校验": "通过",
+    "Git差异空白检查": "通过",
+    "变更进度": "11/13"
+  }
+}

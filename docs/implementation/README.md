@@ -12,6 +12,14 @@
 
 ## 2. 阶段、任务、change 与实施记录
 
+### S3：知识资料准入与维护（活动变更）
+
+| 父任务 | OpenSpec change | 增量能力 | 实施与验证入口 |
+| --- | --- | --- | --- |
+| T04 / F08；T05 前置 | [prepare-knowledge-admission](../../openspec/changes/prepare-knowledge-admission/tasks.md) | knowledge-maintenance；尚未同步主规格 | [T04 知识准入与维护](./T04知识准入与维护.md)、[资料核查表](../../knowledge/sources/准入核查表.md)、[最新实际验收](../acceptance/T04依赖撤下验收.json)；九个本机研究限定来源、20 条；[依赖过滤已实现](./T04依赖撤下与验证.md)，完整产品准入仍待完成，不归档 |
+
+本节新增活动变更不计入文首历史整理批次的 20 个已归档 change；原 JSON 与截图保持，T04 另有首批导入、第二批清单准备 / 导入、四项清单准备 / 导入及依赖撤下六份 JSON。当前正式实施文档新增 T04 维护及依赖撤下两份，文首数量是此前整理范围。
+
 ### S0：实施基线
 
 | 父任务 | OpenSpec change | 增量能力 | 实施与验证入口 |

@@ -1,0 +1,325 @@
+{
+  "日期": "2026-12-07",
+  "时区": "Asia/Shanghai",
+  "变更": "prepare-knowledge-admission",
+  "批次": "来源版本依赖撤下过滤及本机技术版本适配",
+  "用户确认": "用户选择补齐多来源卡的撤下联动与验证，随后明确选择按来源版本过滤，并确认修订四份规划及必要的本机版本适配。仅为原样内容追加依赖约束；不代表新的专业或扩大用途批准。",
+  "已选粒度": "整个来源版本；不是逐卡正文拆分",
+  "行为": {
+    "声明": "可选dependencies，每项sourceId/version/hash；最多20项、禁止自身和重复来源",
+    "有效读取": "单次SQL候选快照后，只放行依赖完整且版本/哈希匹配的来源；缺失、撤下、换版、不匹配、链式缺口和循环均不返回承载正文",
+    "持久状态": "读取过滤不级联写status、revision或清除承载正文",
+    "恢复": "支撑新版本不自动跟随，承载来源须显式新版本重新绑定",
+    "旧清单": "不自动补dependencies字段，旧哈希与幂等保持"
+  },
+  "软件验证": {
+    "pnpm format": "通过",
+    "pnpm check": "通过，格式/ESLint/类型/测试/构建",
+    "前端单元测试": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0
+    },
+    "后端单元测试": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0
+    },
+    "PostgreSQL集成": {
+      "tests": 63,
+      "pass": 63,
+      "fail": 0,
+      "说明": "含父测试，模型相关回归为受控替身，独立测试库清理"
+    },
+    "先失败后通过": "新增清单测试最初因不识别dependencies失败；补schema后数据库回归证明缺失支撑仍被旧读取返回；实现过滤后全量通过",
+    "覆盖": [
+      "旧清单哈希兼容",
+      "非法/自身/重复依赖拒绝",
+      "缺失及多个支撑来源",
+      "支撑撤下及重复撤下",
+      "旧支撑和旧承载版本重放",
+      "支撑换版及显式重新绑定",
+      "错误内容哈希",
+      "链式及哈希可匹配的虚构循环图",
+      "独立来源和承载状态/正文不变"
+    ],
+    "既有提示": "前端构建体积大于500kB提示仍在，构建通过，本次未改前端"
+  },
+  "本机预检查": {
+    "目标": "本机回环地址日常开发库",
+    "原有效来源": 9,
+    "原有效条目": 20,
+    "原版本行": 12,
+    "迁移记录": 6,
+    "新增SQL迁移": false,
+    "旧清单哈希": "全部与先前记录一致"
+  },
+  "导入前备份": {
+    "文件名": "before-t04-dependency-withdrawal-2026-12-07T09-52-33.585Z.dump",
+    "bytes": 58789,
+    "mode": "600",
+    "sha256": "200baedf77f511bfda9d6bca18ef9d3705d84531eed30515122ffc38390c8ce0",
+    "目录可读": true,
+    "恢复演练": false
+  },
+  "技术版本": [
+    {
+      "sourceId": "SRC02",
+      "previousVersion": "local-study-2026-12-07-v1",
+      "version": "local-study-2026-12-07-v2",
+      "fileSha256": "4c85be0db82e513c53ae07f06e69d2fdb0903158ebe43a321425fcaf8afd07d7",
+      "contentHash": "bb46e31fcd4ce54219775be49338006a684c72bcaaa6db9e708f30bdde62f614",
+      "dependencies": [
+        {
+          "sourceId": "SRC15",
+          "version": "local-study-2026-12-07-v2",
+          "hash": "a7f1450a41650a1a599fa5a38d9c696bbdfbd317b05a4099bced62a51024103b"
+        }
+      ],
+      "expectedRevision": 1,
+      "originalAndChineseUnchanged": true,
+      "文件名": "SRC02-local-study-2026-12-07-v2.json"
+    },
+    {
+      "sourceId": "SRC20",
+      "previousVersion": "local-study-2026-12-07-v1",
+      "version": "local-study-2026-12-07-v2",
+      "fileSha256": "ea46a365931cbd3b0d024f7bf0390d9a9022bc4722f5c606d598cb3c7f9472b1",
+      "contentHash": "5fff546a87a181cc34d108335475614293eaace59136f519c5f0b183e5622a69",
+      "dependencies": [
+        {
+          "sourceId": "SRC03",
+          "version": "local-study-2026-12-07-v1",
+          "hash": "e72dc066ff59c513b76365c7aefa4d0b6f3990b1e25977219dfbfda88ff574bf"
+        },
+        {
+          "sourceId": "SRC15",
+          "version": "local-study-2026-12-07-v2",
+          "hash": "a7f1450a41650a1a599fa5a38d9c696bbdfbd317b05a4099bced62a51024103b"
+        }
+      ],
+      "expectedRevision": 1,
+      "originalAndChineseUnchanged": true,
+      "文件名": "SRC20-local-study-2026-12-07-v2.json"
+    }
+  ],
+  "独立库真实清单验证": {
+    "startedAt": "2026-12-07T09:51:51.281Z",
+    "environment": "运行时独立测试库；不撤下日常资料",
+    "checks": [
+      {
+        "support": "SRC03",
+        "withdrawn": true,
+        "hiddenCarriers": [
+          "SRC20"
+        ],
+        "repeatedWithdrawalStable": true,
+        "oldReplayCannotRestore": true,
+        "carrierStoredStatusRevisionAndBodyUnchanged": true,
+        "independentSourcesUnchanged": true,
+        "remainingSources": 7,
+        "remainingEntries": 18
+      },
+      {
+        "support": "SRC15",
+        "withdrawn": true,
+        "hiddenCarriers": [
+          "SRC02",
+          "SRC20"
+        ],
+        "repeatedWithdrawalStable": true,
+        "oldReplayCannotRestore": true,
+        "carrierStoredStatusRevisionAndBodyUnchanged": true,
+        "independentSourcesUnchanged": true,
+        "remainingSources": 5,
+        "remainingEntries": 13
+      }
+    ],
+    "allChecksPassed": true,
+    "isolatedDatabaseRemoved": true,
+    "externalModelCalls": 0,
+    "newSupportVersionsDoNotRestoreOldBindings": true,
+    "explicitTechnicalRebindingRestoresBothCarriers": true,
+    "oldCarrierReplayCannotRollback": true,
+    "independentSourcesUnchanged": [
+      "SRC09",
+      "SRC10",
+      "SRC11",
+      "SRC17",
+      "SRC19"
+    ],
+    "allApprovedFilesUnchanged": true,
+    "completedAt": "2026-12-07T09:52:06.967Z"
+  },
+  "本机更新验证": {
+    "两个版本已导入": true,
+    "正文与旧承载版本完全一致": true,
+    "幂等": "两份重复更新保持revision2",
+    "旧版重放": [
+      {
+        "sourceId": "SRC02",
+        "duplicate": true,
+        "currentVersion": "local-study-2026-12-07-v2",
+        "revision": 2,
+        "noRollback": true
+      },
+      {
+        "sourceId": "SRC10",
+        "duplicate": true,
+        "currentVersion": "local-study-2026-12-07-v2",
+        "revision": 2,
+        "noRollback": true
+      },
+      {
+        "sourceId": "SRC11",
+        "duplicate": true,
+        "currentVersion": "local-study-2026-12-07-v2",
+        "revision": 2,
+        "noRollback": true
+      },
+      {
+        "sourceId": "SRC15",
+        "duplicate": true,
+        "currentVersion": "local-study-2026-12-07-v2",
+        "revision": 2,
+        "noRollback": true
+      },
+      {
+        "sourceId": "SRC20",
+        "duplicate": true,
+        "currentVersion": "local-study-2026-12-07-v2",
+        "revision": 2,
+        "noRollback": true
+      }
+    ],
+    "原版本行未改": true,
+    "非目标七来源未改": [
+      "SRC03",
+      "SRC09",
+      "SRC10",
+      "SRC11",
+      "SRC15",
+      "SRC17",
+      "SRC19"
+    ],
+    "十四个来源文件哈希未改": true,
+    "业务表数量": 8,
+    "业务表未改": true
+  },
+  "本机最终回读": {
+    "checkedAt": "2026-12-07T09:53:24.753Z",
+    "allChecksPassed": true,
+    "target": "本机日常开发库",
+    "documents": [
+      {
+        "source_id": "SRC02",
+        "current_version": "local-study-2026-12-07-v2",
+        "status": "active",
+        "revision": 2
+      },
+      {
+        "source_id": "SRC03",
+        "current_version": "local-study-2026-12-07-v1",
+        "status": "active",
+        "revision": 1
+      },
+      {
+        "source_id": "SRC09",
+        "current_version": "local-study-2026-12-07-v1",
+        "status": "active",
+        "revision": 1
+      },
+      {
+        "source_id": "SRC10",
+        "current_version": "local-study-2026-12-07-v2",
+        "status": "active",
+        "revision": 2
+      },
+      {
+        "source_id": "SRC11",
+        "current_version": "local-study-2026-12-07-v2",
+        "status": "active",
+        "revision": 2
+      },
+      {
+        "source_id": "SRC15",
+        "current_version": "local-study-2026-12-07-v2",
+        "status": "active",
+        "revision": 2
+      },
+      {
+        "source_id": "SRC17",
+        "current_version": "local-study-2026-12-07-v1",
+        "status": "active",
+        "revision": 1
+      },
+      {
+        "source_id": "SRC19",
+        "current_version": "local-study-2026-12-07-v1",
+        "status": "active",
+        "revision": 1
+      },
+      {
+        "source_id": "SRC20",
+        "current_version": "local-study-2026-12-07-v2",
+        "status": "active",
+        "revision": 2
+      }
+    ],
+    "totalActiveSources": 9,
+    "totalActiveEntries": 20,
+    "allContentsAndMetadataMatchApprovedFiles": true,
+    "allFourCardBodiesUnchanged": true,
+    "allCardSupportingSourcesCurrentlyActive": true,
+    "businessTablesChecked": 8,
+    "businessTablesUnchanged": true,
+    "previousVersionRowsUnchanged": true,
+    "allApprovedFileHashesUnchanged": true,
+    "migrationsUnchanged": true,
+    "isolatedDatabaseRemoved": true,
+    "externalModelCalls": 0
+  },
+  "通过范围": {
+    "来源版本依赖有效读取": true,
+    "本机N08/N11技术适配": true,
+    "实际向量检索或聊天引用": false,
+    "派生索引缓存及在途生成撤下": false,
+    "逐卡过滤": false,
+    "通用用途机器门控": false,
+    "新增专业复核或扩大用途": false,
+    "浏览器Linux或T21恢复": false
+  },
+  "本轮操作": {
+    "真实聊天模型": 0,
+    "embedding": 0,
+    "私有正文外发": false,
+    "提交推送部署": false
+  },
+  "未完成任务": {
+    "1.3及5.2": "原完整产品内容和用途条件仍待完成，不勾选",
+    "总进度": "原11/13加本次四项后为15/17；历史验收进度保留当时值",
+    "归档": false
+  },
+  "文档与范围检查": {
+    "修改Markdown": 14,
+    "相对链接及锚点": 288,
+    "失效": 0,
+    "十四个原样来源文件哈希": "未变",
+    "四卡展示正文": "逐字一致",
+    "本轮业务代码范围": [
+      "apps/backend/src/knowledge/manifest.ts",
+      "apps/backend/src/knowledge/repository.ts",
+      "apps/backend/test/knowledge.integration.ts",
+      "apps/backend/test/knowledge.test.ts"
+    ],
+    "无关工作区改动": "未产生",
+    "OpenSpec严格校验": "通过",
+    "Git差异空白检查": "通过"
+  },
+  "实现文件SHA256": {
+    "apps/backend/src/knowledge/manifest.ts": "89918b58c37d02bce072550d667c01a11c008a789f22ebc33c5cd9c8bad9ee94",
+    "apps/backend/src/knowledge/repository.ts": "fff670fe56367ba279efabc141f28722f35d1dd2e313af36f9d28834e6900141",
+    "apps/backend/test/knowledge.integration.ts": "2dee84b8ac3b8e7b3d1896bd9ce33e62433b075e184d9894e23cb23f9193ae36",
+    "apps/backend/test/knowledge.test.ts": "620e1d0f54a04242d5b55212a2030dd70cc53bb3828bf29e6ee9492d6510011b"
+  }
+}

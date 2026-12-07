@@ -1,0 +1,177 @@
+{
+  "日期": "2026-12-07",
+  "时区": "Asia/Shanghai",
+  "变更": "prepare-knowledge-admission",
+  "范围": "小马本机个人学习研究；两份必要短引与已确认摘要，非指南全文",
+  "人工确认": {
+    "署名": "小马",
+    "日期": "2026-12-07",
+    "依据": "本次对话先确认六条原样文案及清单准备，随后选择方案 1 执行本机迁移、导入与实际维护验收；未代签新内容或扩大用途"
+  },
+  "迁移前备份": {
+    "本机备份成功": true,
+    "格式": "PostgreSQL custom dump",
+    "文件字节数": 40262,
+    "文件权限": "600",
+    "目录可读取": true,
+    "恢复演练": false,
+    "说明": "同机备份，不代表独立备份或 T21 完整验收；具体路径仅留本机忽略目录"
+  },
+  "日常库": {
+    "executedAt": "2026-12-07T08:04:12.476Z",
+    "target": "本机日常开发库",
+    "sources": [
+      {
+        "sourceId": "SRC10",
+        "version": "local-study-2026-12-07-v1",
+        "fileSha256": "8964cc6d23048ec6c97a6fd0b6779d35d21a878af2ae2a738c72e95e65bc4630",
+        "contentHash": "1b4752e7217b454566ff6c7715b6b027490fddc2c251e824bfbc8f61132bc727",
+        "age": {
+          "minMonths": 1,
+          "maxMonths": 36
+        },
+        "valid": true,
+        "title": "《婴幼儿早期发展服务指南（试行）》交流片段个人研究清单",
+        "status": "active",
+        "revision": 1,
+        "entryCount": 3,
+        "duplicateImportStable": true,
+        "activeContentMatchesApprovedManifest": true,
+        "approvalMetadataMatches": true
+      },
+      {
+        "sourceId": "SRC11",
+        "version": "local-study-2026-12-07-v1",
+        "fileSha256": "7168bdd288a4132d1a11939321eadc1c207c5a34570c999bee32e2e368148358",
+        "contentHash": "0231f6c5a98145b448148704af526ca8ce8a66b9535fc4e035f25e3cd9ff6403",
+        "age": {
+          "minMonths": 36,
+          "maxMonths": 72
+        },
+        "valid": true,
+        "title": "《3—6岁儿童学习与发展指南》语言及社会片段个人研究清单",
+        "status": "active",
+        "revision": 1,
+        "entryCount": 3,
+        "duplicateImportStable": true,
+        "activeContentMatchesApprovedManifest": true,
+        "approvalMetadataMatches": true
+      }
+    ],
+    "externalModelCalls": 0,
+    "migrationCount": 6,
+    "existingBusinessTablesChecked": 8,
+    "existingBusinessTablesUnchanged": true,
+    "changedBusinessTables": [],
+    "totalDocuments": 2,
+    "totalVersions": 2,
+    "totalEntries": 6,
+    "completedAt": "2026-12-07T08:04:16.515Z",
+    "finalActiveStateVerified": true
+  },
+  "隔离撤下验收": {
+    "executedAt": "2026-12-07T08:05:22.258Z",
+    "environment": "运行时独立 PostgreSQL 测试库",
+    "actualApprovedManifests": true,
+    "manifestModified": false,
+    "sources": [
+      {
+        "sourceId": "SRC10",
+        "version": "local-study-2026-12-07-v1",
+        "fileSha256": "8964cc6d23048ec6c97a6fd0b6779d35d21a878af2ae2a738c72e95e65bc4630",
+        "activeBeforeWithdrawal": true,
+        "withdrawnRevision": 2,
+        "excludedFromActive": true,
+        "originalTextCleared": true,
+        "chineseTextCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionReplayDoesNotReactivate": true
+      },
+      {
+        "sourceId": "SRC11",
+        "version": "local-study-2026-12-07-v1",
+        "fileSha256": "7168bdd288a4132d1a11939321eadc1c207c5a34570c999bee32e2e368148358",
+        "activeBeforeWithdrawal": true,
+        "withdrawnRevision": 2,
+        "excludedFromActive": true,
+        "originalTextCleared": true,
+        "chineseTextCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionReplayDoesNotReactivate": true
+      }
+    ],
+    "externalModelCalls": 0,
+    "allChecksPassed": true,
+    "isolatedDatabaseRemoved": true,
+    "completedAt": "2026-12-07T08:05:29.315Z"
+  },
+  "支持范围": [
+    {
+      "年龄层": "0–1 岁",
+      "版本": "SRC10 / local-study-2026-12-07-v1",
+      "条目": [
+        "D10-01：1～6 月龄声音回应",
+        "D10-02：6～12 月龄语言与手势"
+      ],
+      "支持": "N03 / N04 一般互动方向；端点保留源文重叠表述",
+      "缺口": "不覆盖 0 月龄照护、健康判断或完整低材料活动；N01 / N02 / N05 / N06 未完成"
+    },
+    {
+      "年龄层": "1–3 岁",
+      "版本": "SRC10 / local-study-2026-12-07-v1",
+      "条目": [
+        "D10-03：12～36 月龄图画书交流"
+      ],
+      "支持": "N08 / N09 部分陪伴交流方向，需要图书",
+      "缺口": "不能满足 N08 无材料条件；N07 / N10 / N11 / N12 / N13 及完整场景支持仍缺"
+    },
+    {
+      "年龄层": "3–6 岁",
+      "版本": "SRC11 / local-study-2026-12-07-v1",
+      "条目": [
+        "D11-01：倾听回应",
+        "D11-02：共读讨论",
+        "D11-03：同伴协商"
+      ],
+      "支持": "N15 / N16 / N17 / N18 部分沟通阅读方向",
+      "缺口": "N14 纸笔十分钟活动、具体冲突处理与家长压力支持未完成；不外推为统一达标线"
+    }
+  ],
+  "边界": {
+    "模型调用": 0,
+    "embedding调用": 0,
+    "知识接入聊天": false,
+    "机器用途权限门控": false,
+    "embedding状态": "unknown",
+    "公开展示或商业用途批准": false,
+    "其余来源仍待准入": 12,
+    "浏览器验收": false,
+    "Linux验收": false,
+    "提交推送部署": false
+  },
+  "整体验收": {
+    "T04": "进行中",
+    "变更任务完成": 11,
+    "变更任务总数": 13,
+    "未完成": [
+      "1.3：完整产品内容准入与场景支持",
+      "5.2：须满足原 T04 全部条件；本次只完成本机研究限定资料维护验收"
+    ],
+    "未同步主规格或归档": true
+  },
+  "本轮检查": {
+    "实际数据库导入验收": true,
+    "实际隔离撤下验收": true,
+    "全量单元与集成测试": "本轮无源码改动，沿用 T04 实施记录的既有结果，未重跑",
+    "首次隔离验收启动": "根工作区无法解析 drizzle-orm，数据库创建前退出；改从后端包解析后重跑通过",
+    "文档相对链接及锚点": {
+      "检查数量": 226,
+      "失效数量": 0
+    },
+    "OpenSpec严格校验": "openspec validate prepare-knowledge-admission --strict 通过",
+    "Git差异空白检查": "git diff --check 通过"
+  },
+  "证据生成时间": "2026-12-07T08:06:04.717Z"
+}

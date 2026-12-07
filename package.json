@@ -25,6 +25,7 @@
     "db:down": "docker compose stop db",
     "db:generate": "pnpm --filter @parenting/backend db:generate",
     "db:migrate": "pnpm --filter @parenting/backend db:migrate",
+    "knowledge": "node --env-file-if-exists=.env --import tsx apps/backend/src/knowledge/cli.ts",
     "test:integration": "pnpm --filter @parenting/contracts build && pnpm --filter @parenting/backend test:integration"
   },
   "devDependencies": {

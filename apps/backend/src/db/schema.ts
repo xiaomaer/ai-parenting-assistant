@@ -7,7 +7,14 @@ import {
   integer,
   jsonb,
   uniqueIndex,
+  foreignKey,
+  primaryKey,
+  check,
+  type AnyPgColumn,
+  type PgTableExtraConfigValue,
 } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import type { KnowledgeMetadata } from '../knowledge/manifest.js';
 import type {
   Age,
   PrototypeAnswer,
@@ -217,4 +224,49 @@ export const modelQuotaBuckets = pgTable(
       table.window,
     ),
   ],
+);
+
+export const knowledgeDocuments = pgTable(
+  'knowledge_documents',
+  {
+    sourceId: text('source_id').primaryKey(),
+    currentVersion: text('current_version'),
+    status: text('status').$type<'active' | 'withdrawn'>().notNull(),
+    revision: integer('revision').notNull(),
+    withdrawalReason: text('withdrawal_reason'),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }),
+  },
+  (table): PgTableExtraConfigValue[] => [
+    foreignKey({
+      columns: [table.sourceId, table.currentVersion],
+      foreignColumns: [
+        knowledgeDocumentVersions.sourceId,
+        knowledgeDocumentVersions.version,
+      ],
+    }),
+    check(
+      'knowledge_document_state',
+      sql`(${table.status} = 'active' AND ${table.currentVersion} IS NOT NULL AND ${table.withdrawnAt} IS NULL AND ${table.withdrawalReason} IS NULL) OR (${table.status} = 'withdrawn' AND ${table.currentVersion} IS NULL AND ${table.withdrawnAt} IS NOT NULL AND ${table.withdrawalReason} IS NOT NULL)`,
+    ),
+    check('knowledge_document_revision', sql`${table.revision} >= 0`),
+  ],
+);
+
+export const knowledgeDocumentVersions = pgTable(
+  'knowledge_document_versions',
+  {
+    sourceId: text('source_id')
+      .notNull()
+      .references((): AnyPgColumn => knowledgeDocuments.sourceId),
+    version: text('version').notNull(),
+    hash: text('hash').notNull(),
+    metadata: jsonb('metadata').$type<KnowledgeMetadata>().notNull(),
+    originalText: text('original_text'),
+    chineseText: text('chinese_text'),
+    purgedAt: timestamp('purged_at', { withTimezone: true }),
+    importedAt: timestamp('imported_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.sourceId, table.version] })],
 );
