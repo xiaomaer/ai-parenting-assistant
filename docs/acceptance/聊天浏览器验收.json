@@ -1,0 +1,45 @@
+{
+  "entry": "http://127.0.0.1:5181",
+  "model": "gemini-3.1-flash-lite",
+  "realTurns": 2,
+  "historyRestored": true,
+  "privacyRejectedLocally": true,
+  "layoutEvidence": [
+    {
+      "horizontalOverflow": false,
+      "inputVisible": true,
+      "messageCount": 12,
+      "pageOverflow": false,
+      "width": 375
+    },
+    {
+      "horizontalOverflow": false,
+      "inputVisible": true,
+      "messageCount": 12,
+      "pageOverflow": false,
+      "width": 639
+    },
+    {
+      "horizontalOverflow": false,
+      "inputVisible": true,
+      "messageCount": 12,
+      "pageOverflow": false,
+      "width": 640
+    },
+    {
+      "horizontalOverflow": false,
+      "inputVisible": true,
+      "messageCount": 12,
+      "pageOverflow": false,
+      "width": 768
+    },
+    {
+      "horizontalOverflow": false,
+      "inputVisible": true,
+      "messageCount": 12,
+      "pageOverflow": false,
+      "width": 1440
+    }
+  ],
+  "errors": []
+}

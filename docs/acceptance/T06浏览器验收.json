@@ -1,0 +1,65 @@
+{
+  "entries": [
+    {
+      "origin": "http://127.0.0.1:5181",
+      "overflow": false,
+      "statusWhileBlockVisible": "正在生成，尚未最终确认…",
+      "stopVisible": true,
+      "width": 375,
+      "restoredStatus": "已停止，本次结果未完成。"
+    },
+    {
+      "origin": "http://127.0.0.1:5181",
+      "overflow": false,
+      "statusWhileBlockVisible": "正在生成，尚未最终确认…",
+      "stopVisible": true,
+      "width": 1440,
+      "restoredStatus": "已停止，本次结果未完成。"
+    },
+    {
+      "origin": "http://127.0.0.1:4181",
+      "overflow": false,
+      "statusWhileBlockVisible": "正在生成，尚未最终确认…",
+      "stopVisible": true,
+      "width": 375,
+      "restoredStatus": "已停止，本次结果未完成。"
+    },
+    {
+      "origin": "http://127.0.0.1:4181",
+      "overflow": false,
+      "statusWhileBlockVisible": "正在生成，尚未最终确认…",
+      "stopVisible": true,
+      "width": 1440,
+      "restoredStatus": "已停止，本次结果未完成。"
+    }
+  ],
+  "responsive": [
+    {
+      "answerTextPresent": true,
+      "overflow": false,
+      "width": 375
+    },
+    {
+      "answerTextPresent": true,
+      "overflow": false,
+      "width": 639
+    },
+    {
+      "answerTextPresent": true,
+      "overflow": false,
+      "width": 640
+    },
+    {
+      "answerTextPresent": true,
+      "overflow": false,
+      "width": 768
+    },
+    {
+      "answerTextPresent": true,
+      "overflow": false,
+      "width": 1440
+    }
+  ],
+  "errors": [],
+  "note": "固定替身；真实浏览器、真实本地 API；未模拟实体手机软键盘。"
+}

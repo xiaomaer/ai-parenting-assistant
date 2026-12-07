@@ -2,9 +2,9 @@
 
 面向 0–6 岁孩子家长的 AI 应用实践项目，采用 React + Vite、Tailwind CSS + shadcn/ui、Fastify 和共享契约包。
 
-当前已完成工程工作区、T02 本地邮箱密码认证和 T03 档案 / 临时对象 / 固定会话基础。登录后可用生日或手动年龄建档、编辑、切换对象、记录首个问题及回看历史；尚无 AI 回答、多轮消息、天气或 Linux 部署。开发进度见[实施计划](./docs/实施计划.md)，本批接口、迁移及证据见 [T03 档案与会话](./docs/T03档案与会话.md)。
+当前已完成工程、认证、档案与会话基础，以及真实文字流和聊天交互：发送后直接进入双方消息列表，底部可继续输入；历史会话恢复消息并支持追问。Gemini 3.1 Flash Lite 的文字流、编辑重生成与历史续聊已验证，包含如实记录的上游失败，模型配置模板默认关闭，本机已显式启用。知识检索、来源引用、长对话摘要、正式建议保存与 Linux 尚未交付。进度见[实施计划](./docs/实施计划.md)，最新界面与验收见[模型与聊天实现及验收](./docs/implementation/模型与聊天实现及验收.md)，配置要求见[模型配置](./docs/implementation/模型与聊天实现及验收.md#模型配置)。
 
-页面已使用 React Router 拆分，PC 左侧常驻显示新问题、真实最近会话、孩子档案及账号，手机通过抽屉展开侧栏；主区域保留极光光球。档案列表为独立页面，创建 / 编辑通过弹窗完成，提问区可快捷打开并保留草稿与对象；各任务仍有独立 URL，支持刷新与前进 / 后退。路由及实际验证见[页面与路由优化](./docs/页面与路由优化.md)。
+页面已使用 React Router 拆分，PC 左侧常驻显示新问题、真实最近会话、孩子档案及账号，手机通过抽屉展开侧栏；主区域保留极光光球。档案列表为独立页面，创建 / 编辑通过弹窗完成，提问区可快捷打开并保留草稿与对象；各任务仍有独立 URL，支持刷新与前进 / 后退。路由及实际验证见[页面与路由优化](./docs/implementation/页面与路由优化.md)。
 
 ## 本地启动
 
@@ -15,7 +15,7 @@ pnpm install --frozen-lockfile
 cp .env.example .env
 ```
 
-按 [T02 配置说明](./docs/T02认证与数据库.md#本地首次启动) 将 `.env` 中的数据库密码及认证密钥替换为随机值；已有 `.env` 时直接补齐配置。然后执行：
+按 [T02 配置说明](./docs/implementation/T02认证与数据库.md#本地首次启动) 将 `.env` 中的数据库密码及认证密钥替换为随机值；已有 `.env` 时直接补齐配置。然后执行：
 
 ```sh
 pnpm db:up
@@ -23,7 +23,7 @@ pnpm db:migrate
 pnpm dev
 ```
 
-打开 <http://127.0.0.1:5173>，点击“创建账号”，注册后使用邮箱密码登录。进入工作区后可创建孩子档案，也可直接使用临时背景记录问题；手动年龄跨日使用需确认，会话纠正不改变长期档案，AI 回答尚未接入。已有环境先执行 `pnpm db:migrate` 应用 T03 显式迁移。默认后端为 `127.0.0.1:3000`，前端通过 `/api` 代理连接。本批需要数据库与认证配置，不需要模型密钥。按 `Ctrl+C` 停止应用，`pnpm db:down` 停止数据库并保留数据卷。
+打开 <http://127.0.0.1:5173>，点击“创建账号”，注册后使用邮箱密码登录。进入工作区后可创建孩子档案，也可直接使用临时背景记录问题；手动年龄跨日使用需确认，首次发送后本次背景固定，更换背景请新建对话。已有环境先执行 `pnpm db:migrate` 应用增量迁移。默认后端为 `127.0.0.1:3000`，前端通过 `/api` 代理连接。模型默认 `disabled`；设置 `MODEL_MODE=fixture` 并重启后端可运行明确标识的本地替身，无需 Key；真实直连的免费资格、Key、型号与额度要求见[模型配置](./docs/implementation/模型与聊天实现及验收.md#模型配置)，当前行为见[当前实现与范围](./docs/implementation/模型与聊天实现及验收.md#当前实现与范围)。按 `Ctrl+C` 停止应用，`pnpm db:down` 停止数据库并保留数据卷。
 
 `pnpm dev` 同时监听共享契约、前端和后端。需要分别调试时，在两个终端运行 `pnpm dev:backend` 和 `pnpm dev:frontend`；修改共享契约后需重启命令，或另开终端运行 `pnpm --filter @parenting/contracts dev`。
 
@@ -75,20 +75,23 @@ Vite 预览仅用于本地检查，Linux 生产部署尚未实现。
 apps/frontend/        React 前端与 Vite 代理
 apps/backend/         Fastify 后端
 packages/contracts/   共享 JSON Schema、类型与运行时校验
-docs/                 需求、开发任务、实施计划与技术文档
+docs/                 文档索引、全局需求、技术设计与开发计划
+docs/implementation/  阶段实现与验收说明
+docs/acceptance/      结构化验收与联调证据
+docs/screenshots/     页面与验收截图
 openspec/             能力规格、变更与归档
 tests/fixtures/       虚构业务验收样例
 knowledge/sources/    待核查的公开资料候选
 ```
 
-当前提供 `GET /api/health/live`，返回 `{"status":"ok"}`，仅表示进程可响应，不执行数据库查询。未知 API 返回 JSON 404；认证接口见 [T02 说明](./docs/T02认证与数据库.md#认证与私有接口)，档案与会话契约见 [T03 说明](./docs/T03档案与会话.md#接口与迁移)。就绪检查和 SSE 尚未实现。
+当前提供 `GET /api/health/live`，返回 `{"status":"ok"}`，仅表示进程可响应，不执行数据库查询。未知 API 返回 JSON 404；认证接口见 [T02 说明](./docs/implementation/T02认证与数据库.md#认证与私有接口)，档案与会话契约见 [T03 说明](./docs/implementation/T03档案与会话.md#接口与迁移)，业务 SSE 文字增量、编辑旧版本及最新验收见[聊天组件说明](./docs/implementation/模型与聊天实现及验收.md)，run 查询与取消见 [T06 说明](./docs/implementation/模型与聊天实现及验收.md#接口协议与迁移)。就绪检查尚未实现。
 
 ## 前端开发
 
 - 路由入口位于 `apps/frontend/src/app.tsx`，认证与业务布局位于 `features/navigation`；`/login` / `/register` 独立于受保护业务页，不在一个工作区内按布尔状态切换所有页面。
-- `/ask` 保存问题后进入 `/conversations/:id`；`/conversations` 浏览历史；`/children` 管理档案，创建 / 编辑使用有独立地址的弹窗；`/account` 集中处理退出。深链接在开发与构建预览通过，Linux 的 SPA fallback 需随部署验收。
+- `/ask` 发送问题后直接进入 `/conversations/:id` 生成回答；会话内可继续输入，刷新和历史导航不重发；`/conversations` 浏览历史；`/children` 管理档案，创建 / 编辑使用有独立地址的弹窗；`/account` 集中处理退出。深链接在开发与构建预览通过，Linux 的 SPA fallback 需随部署验收。
 
-- 当前主题采用用户确认的蓝紫极光配色，新问题展示 CSS 珠光光球、组合提问区及五类话题示例；示例只填入草稿，保存仍使用真实档案和会话接口。登录 / 注册继续保留亲子共读插画双栏与手机表单结构，主题色统一调整，历史记录见 [登录页视觉记录](./docs/T02认证与数据库.md#登录页视觉更新2026-12-04)。
+- 当前主题采用用户确认的蓝紫极光配色，新问题展示 CSS 珠光光球、组合提问区及五类话题示例；示例只填入草稿，保存仍使用真实档案和会话接口。登录 / 注册继续保留亲子共读插画双栏与手机表单结构，主题色统一调整，历史记录见 [登录页视觉记录](./docs/implementation/T02认证与数据库.md#登录页视觉更新2026-12-04)。
 - 通用组件位于 `apps/frontend/src/components/ui`，优先使用 shadcn/ui 默认样式，通过 `apps/frontend/src/globals.css` 的主题 token 调整配色。
 - 组合提问区为用户确认的局部样式例外，允许调整 Textarea、对象选择及容器外观；不修改通用组件源文件。光球与渐变位于 `styles/aurora.css`，支持减少动态效果；年龄字段仍复用完整业务表单。
 - 页面布局使用 Tailwind，采用移动优先与内置断点，分别检查手机和 PC；业务状态放在 feature hook / 请求层。
@@ -116,9 +119,10 @@ pnpm --filter @parenting/backend test
 
 ## 文档入口
 
+- [文档导航](./docs/README.md)：全局文档、阶段实现与验收证据索引。
 - [开发约定](./AGENTS.md)：协作、OpenSpec 和提交规则。
 - [需求梳理](./docs/需求梳理.md)、[用户流程](./docs/MVP用户流程.md)：产品需求与交互。
 - [实施计划](./docs/实施计划.md)、[开发任务](./docs/MVP开发任务.md)：当前进度与验收要求。
-- [T02 认证与数据库](./docs/T02认证与数据库.md)：注册登录、配置、迁移、接口和实际验证记录。
+- [T02 认证与数据库](./docs/implementation/T02认证与数据库.md)：注册登录、配置、迁移、接口和实际验证记录。
 - [技术设计](./docs/技术设计.md)、[技术选型](./docs/技术选型与决策.md)：目标架构与选型决策。
 - [OpenSpec 归档](./openspec/changes/archive/)：历史变更与验证记录。

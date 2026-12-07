@@ -1,5 +1,5 @@
 import { index, pgTable, text, timestamp, boolean, integer, jsonb, uniqueIndex } from 'drizzle-orm/pg-core';
-import type { Age } from '@parenting/contracts';
+import type { Age, PrototypeAnswer, RunReason, RunStatus } from '@parenting/contracts';
 
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
@@ -65,8 +65,43 @@ export const conversations = pgTable('conversations', {
   subjectName: text('subject_name').notNull(),
   age: jsonb('age').$type<Age>(),
   question: text('question').notNull(),
+  historyStartAt: timestamp('history_start_at', { withTimezone: true }).notNull().defaultNow(),
   version: integer('version').notNull().default(1),
   operationId: text('operation_id').notNull(),
   requestHash: text('request_hash').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, table => [index('conversations_owner_created_idx').on(table.ownerId, table.createdAt), uniqueIndex('conversations_owner_operation_idx').on(table.ownerId, table.operationId)]);
+
+export const runs = pgTable('runs', {
+  id: text('id').primaryKey(),
+  ownerId: text('owner_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  conversationId: text('conversation_id').notNull().references(() => conversations.id, { onDelete: 'cascade' }),
+  originSessionId: text('origin_session_id').notNull(),
+  operationId: text('operation_id').notNull(),
+  requestHash: text('request_hash').notNull(),
+  conversationVersion: integer('conversation_version').notNull(),
+  profileVersion: integer('profile_version'),
+  contextVersion: text('context_version').notNull(),
+  scenario: text('scenario').notNull(),
+  inputText: text('input_text'),
+  supersededAt: timestamp('superseded_at', { withTimezone: true }),
+  mode: text('mode').$type<'fixture' | 'google'>().notNull(),
+  project: text('project').notNull(),
+  model: text('model').notNull(),
+  status: text('status').$type<RunStatus>().notNull(),
+  reason: text('reason').$type<RunReason>(),
+  deadline: timestamp('deadline', { withTimezone: true }).notNull(),
+  result: jsonb('result').$type<PrototypeAnswer>(),
+  inputTokens: integer('input_tokens'),
+  outputTokens: integer('output_tokens'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, table => [uniqueIndex('runs_owner_operation_idx').on(table.ownerId, table.operationId), index('runs_conversation_created_idx').on(table.conversationId, table.createdAt), index('runs_project_status_idx').on(table.project, table.status)]);
+
+export const modelQuotaBuckets = pgTable('model_quota_buckets', {
+  id: text('id').primaryKey(),
+  project: text('project').notNull(),
+  model: text('model').notNull(),
+  dimension: text('dimension').notNull(),
+  window: text('window').notNull(),
+  reserved: integer('reserved').notNull(),
+}, table => [uniqueIndex('model_quota_window_idx').on(table.project, table.model, table.dimension, table.window)]);

@@ -29,7 +29,7 @@ export function AskPage() {
     {selectedChild.error ? <div className="mt-5"><Button variant="outline" onClick={() => { void setParams({}); }}>改用临时对象</Button></div> : null}
     {ready ? <>
       {mutation.error ? <div className="mb-6 flex flex-col items-start gap-3"><MutationError message={mutation.error} /><Button variant="outline" disabled={mutation.pending || loading} onClick={() => { children.reload(); selectedChild.reload(); }}>重新加载档案</Button></div> : null}
-      <NewQuestion children={options} selected={selected} onSelect={id => { void setParams(id ? { child: id } : {}, { replace: true }); }} pending={mutation.pending || loading} perform={mutation.perform} onCreated={row => { window.dispatchEvent(new Event('parenting:conversations-changed')); void navigate(`/conversations/${row.id}`, { replace: true }); }} />
+      <NewQuestion children={options} selected={selected} onSelect={id => { void setParams(id ? { child: id } : {}, { replace: true }); }} pending={mutation.pending || loading} perform={mutation.perform} onCreated={row => { window.dispatchEvent(new Event('parenting:conversations-changed')); void navigate(`/conversations/${row.id}`, { replace: true, state: { sendInitial: true } }); }} />
       <MutationError message={children.moreError} />
       {children.hasMore ? <div className="mt-6"><Button variant="ghost" disabled={children.pending} onClick={() => { void children.loadMore(); }}>加载更多可选档案</Button></div> : null}
     </> : null}

@@ -23,7 +23,7 @@ export const apiErrorSchema = {
   additionalProperties: false,
   required: ['code', 'message'],
   properties: {
-    code: { type: 'string', enum: ['NOT_FOUND', 'BAD_REQUEST', 'INTERNAL_ERROR', 'UNAUTHORIZED', 'FORBIDDEN', 'AUTH_FAILED', 'REGISTRATION_CLOSED', 'RATE_LIMITED', 'CONFLICT', 'AGE_CONFIRMATION_REQUIRED'] },
+    code: { type: 'string', enum: ['NOT_FOUND', 'BAD_REQUEST', 'INTERNAL_ERROR', 'UNAUTHORIZED', 'FORBIDDEN', 'AUTH_FAILED', 'REGISTRATION_CLOSED', 'RATE_LIMITED', 'CONFLICT', 'AGE_CONFIRMATION_REQUIRED', 'MODEL_DISABLED'] },
     message: { type: 'string' },
   },
 } as const;
@@ -36,3 +36,5 @@ export type ApiError = {
 export * from './account.js';
 export * from './auth-validation.js';
 export * from './children.js';
+export * from './streaming.js';
+export * from './chat.js';

@@ -1,0 +1,159 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { and, desc, eq, gt, gte, inArray, isNotNull, isNull, lte, sql } from 'drizzle-orm';
+import { activeRunStatuses, ageInMonths, answerText, getChatInputError, normalizeChatInput, todayInShanghai, type ApiError, type ChatModelMessage, type ChatTurn, type DemoScenario, type Pagination, type PrototypeAnswer, type RunCreate, type RunReason, type RunView, type TerminalRunStatus } from '@parenting/contracts';
+import type { Database } from '../db/client.js';
+import { conversations, modelQuotaBuckets, profiles, runs, session } from '../db/schema.js';
+import type { ModelConfig } from '../models/config.js';
+import type { ChatModelInput, ModelUsage } from '../models/models.js';
+
+export class RunError extends Error {
+  constructor(public statusCode: number, public code: ApiError['code'], message: string) { super(message); }
+}
+type RunRow = typeof runs.$inferSelect;
+const active = (row: RunRow) => (activeRunStatuses as readonly string[]).includes(row.status);
+export const runView = (row: RunRow): RunView => ({
+  id: row.id, conversationId: row.conversationId, operationId: row.operationId, conversationVersion: row.conversationVersion,
+  contextVersion: row.contextVersion, mode: row.mode, status: row.status, reason: row.reason,
+  deadline: row.deadline.toISOString(), result: row.status === 'completed' ? row.result : null,
+});
+export function quotaWindows(now: Date) {
+  return { minute: now.toISOString().slice(0, 16), day: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now) };
+}
+export function runRepository(db: Database, config: ModelConfig) {
+  const find = async (ownerId: string, id: string) => (await db.select().from(runs).where(and(eq(runs.ownerId, ownerId), eq(runs.id, id))))[0];
+  const notFound = () => new RunError(404, 'NOT_FOUND', '接口不存在');
+  // 同一项目准入与发布共用事务锁；取消只锁 run，不依赖进程内控制器。
+  const lockProject = (tx: Parameters<Parameters<Database['transaction']>[0]>[0], project: string) => tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`parenting-model:${project}`}))`);
+  async function check(ownerId: string, id: string, change?: { status: 'streaming' | 'validating' } | { result: PrototypeAnswer }) {
+    const initial = await find(ownerId, id);
+    if (!initial) throw notFound();
+    return db.transaction(async tx => {
+      await lockProject(tx, initial.project);
+      const [row] = await tx.select().from(runs).where(and(eq(runs.ownerId, ownerId), eq(runs.id, id))).for('update');
+      if (!row) throw notFound();
+      if (!active(row)) return row;
+      const [conversation] = await tx.select().from(conversations).where(and(eq(conversations.id, row.conversationId), eq(conversations.ownerId, ownerId))).for('update');
+      const child = conversation?.childId ? (await tx.select().from(profiles).where(and(eq(profiles.id, conversation.childId), eq(profiles.ownerId, ownerId))).for('update'))[0] : null;
+      let reason: RunReason | null = !conversation || conversation.version !== row.conversationVersion || (row.inputText === null && (child?.version ?? null) !== row.profileVersion) ? 'CONTEXT_CHANGED' : null;
+      if (active(row)) {
+        const [origin] = await tx.select().from(session).where(and(eq(session.id, row.originSessionId), eq(session.userId, ownerId))).for('update');
+        if (!origin || origin.expiresAt <= new Date()) reason = 'SESSION_ENDED';
+        else if (row.deadline <= new Date()) reason = 'TIMEOUT';
+      }
+      if (reason) return (await tx.update(runs).set({ status: reason === 'CONTEXT_CHANGED' ? 'rejected' : reason === 'SESSION_ENDED' ? 'cancelled' : 'failed', reason, result: null }).where(eq(runs.id, id)).returning())[0]!;
+      if (!active(row) || !change) return row;
+      return (await tx.update(runs).set('result' in change ? { status: 'completed', reason: 'OK', result: change.result } : change).where(eq(runs.id, id)).returning())[0]!;
+    });
+  }
+  return {
+    check,
+    async create(ownerId: string, originSessionId: string, conversationId: string, input: RunCreate) {
+      const inputText = input.message === undefined ? null : normalizeChatInput(input.message);
+      const requestParts: unknown[] = [conversationId, input.expectedVersion, inputText ?? input.scenario];
+      // 普通请求沿用既有摘要，升级后重试仍返回旧 run；只有编辑追加分支参数。
+      if ('replacesRunId' in input || 'expectedHeadId' in input) requestParts.push(input.replacesRunId ?? null, input.expectedHeadId ?? null);
+      const requestHash = createHash('sha256').update(JSON.stringify(requestParts)).digest('hex');
+      return db.transaction(async tx => {
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`parenting-operation:${ownerId}:${input.operationId}`}))`);
+        await lockProject(tx, config.project);
+        const [conversation] = await tx.select().from(conversations).where(and(eq(conversations.id, conversationId), eq(conversations.ownerId, ownerId))).for('update');
+        if (!conversation) throw notFound();
+        const [existing] = await tx.select().from(runs).where(and(eq(runs.ownerId, ownerId), eq(runs.operationId, input.operationId)));
+        if (existing) {
+          if (existing.requestHash !== requestHash) throw new RunError(409, 'CONFLICT', '操作编号已用于其他内容，请重新确认');
+          return { row: existing, created: false };
+        }
+        if (conversation.version !== input.expectedVersion) throw new RunError(409, 'CONFLICT', '会话背景已变化，请重新加载');
+        if (inputText !== null && getChatInputError(inputText)) throw new RunError(400, 'BAD_REQUEST', getChatInputError(inputText));
+        const replaces = 'replacesRunId' in input ? input.replacesRunId : undefined;
+        const expectedHead = 'expectedHeadId' in input ? input.expectedHeadId : undefined;
+        if (!!replaces !== !!expectedHead) throw new RunError(400, 'BAD_REQUEST', '编辑需要目标及当前末轮编号');
+        const [target] = replaces ? await tx.select().from(runs).where(and(eq(runs.id, replaces), eq(runs.ownerId, ownerId), eq(runs.conversationId, conversationId), isNotNull(runs.inputText))) : [];
+        if (replaces && !target) throw notFound();
+        if (target) {
+          const [head] = await tx.select({ id: runs.id }).from(runs).where(and(eq(runs.ownerId, ownerId), eq(runs.conversationId, conversationId), isNotNull(runs.inputText), isNull(runs.supersededAt))).orderBy(desc(runs.createdAt), desc(runs.id)).limit(1);
+          if (target.supersededAt || head?.id !== expectedHead) throw new RunError(409, 'CONFLICT', '对话已有新消息或该消息已属于旧版本，请刷新后再编辑');
+        }
+        if (config.mode === 'disabled') throw new RunError(503, 'MODEL_DISABLED', '模型尚未开启，请先配置模型模式');
+        const [origin] = await tx.select().from(session).where(and(eq(session.id, originSessionId), eq(session.userId, ownerId), gt(session.expiresAt, new Date()))).for('update');
+        if (!origin) throw new RunError(401, 'UNAUTHORIZED', '请先登录后继续');
+        const now = new Date();
+        await tx.update(runs).set({ status: 'failed', reason: 'INTERRUPTED', result: null }).where(and(eq(runs.project, config.project), inArray(runs.status, [...activeRunStatuses]), lte(runs.deadline, now)));
+        const current = await tx.select({ id: runs.id, conversationId: runs.conversationId }).from(runs).where(and(inArray(runs.status, [...activeRunStatuses]), sql`(${runs.project} = ${config.project} or ${runs.conversationId} = ${conversationId})`));
+        if (current.some(row => row.conversationId === conversationId)) throw new RunError(409, 'CONFLICT', '本会话已有运行中的回答，请查询或停止');
+        if (current.filter(row => row.conversationId !== conversationId).length >= config.maxConcurrent) throw new RunError(429, 'RATE_LIMITED', '模型正在处理其他请求，请稍后再试');
+        const windows = quotaWindows(now);
+        const reservations = [
+          { dimension: 'rpm', window: windows.minute, amount: 1, limit: config.rpm },
+          { dimension: 'tpm', window: windows.minute, amount: config.inputTokenReserve + config.maxOutputTokens, limit: config.tpm },
+          { dimension: 'rpd', window: windows.day, amount: 1, limit: config.rpd },
+        ];
+        for (const bucket of reservations) {
+          const id = createHash('sha256').update(JSON.stringify([config.project, config.model, bucket.dimension, bucket.window])).digest('hex');
+          const [prior] = await tx.select().from(modelQuotaBuckets).where(eq(modelQuotaBuckets.id, id));
+          if ((prior?.reserved ?? 0) + bucket.amount > bucket.limit) throw new RunError(429, 'RATE_LIMITED', '当前模型预留额度不足，请等待额度窗口重置');
+          await tx.insert(modelQuotaBuckets).values({ id, project: config.project, model: config.model, dimension: bucket.dimension, window: bucket.window, reserved: bucket.amount })
+            .onConflictDoUpdate({ target: modelQuotaBuckets.id, set: { reserved: sql`${modelQuotaBuckets.reserved} + ${bucket.amount}` } });
+        }
+        const [child] = conversation.childId ? await tx.select().from(profiles).where(and(eq(profiles.id, conversation.childId), eq(profiles.ownerId, ownerId))).for('update') : [];
+        if (conversation.childId && !child) throw notFound();
+        if (target) await tx.update(runs).set({ supersededAt: now }).where(and(eq(runs.ownerId, ownerId), eq(runs.conversationId, conversationId), isNull(runs.supersededAt), sql`(${runs.createdAt}, ${runs.id}) >= (select created_at, id from runs where id = ${target.id})`));
+        const [row] = await tx.insert(runs).values({
+          id: randomUUID(), ownerId, originSessionId, conversationId, operationId: input.operationId, requestHash,
+          conversationVersion: conversation.version, profileVersion: inputText === null ? child?.version ?? null : null, contextVersion: `${conversation.version}:${inputText === null ? child?.version ?? 0 : 0}`,
+          scenario: input.scenario ?? 'chat', inputText, mode: config.mode, project: config.project, model: config.model,
+          status: 'running', deadline: new Date(now.getTime() + config.timeoutMs),
+        }).returning();
+        return { row: row!, created: true };
+      });
+    },
+    async get(ownerId: string, id: string) { return runView(await check(ownerId, id)); },
+    async history(ownerId: string, conversationId: string, { limit, offset }: Pagination, oldVersions = false) {
+      const [conversation] = await db.select({ id: conversations.id }).from(conversations).where(and(eq(conversations.id, conversationId), eq(conversations.ownerId, ownerId)));
+      if (!conversation) throw notFound();
+      const rows = await db.select().from(runs).where(and(eq(runs.ownerId, ownerId), eq(runs.conversationId, conversationId), isNotNull(runs.inputText), oldVersions ? isNotNull(runs.supersededAt) : isNull(runs.supersededAt))).orderBy(desc(runs.createdAt), desc(runs.id)).limit(limit + 1).offset(offset);
+      const items: ChatTurn[] = [];
+      for (const prior of rows.slice(0, limit)) {
+        const row = await check(ownerId, prior.id);
+        items.push({ ...runView(row), inputText: row.inputText!, createdAt: row.createdAt.toISOString() });
+      }
+      return { items, hasMore: rows.length > limit };
+    },
+    async context(ownerId: string, id: string): Promise<DemoScenario | ChatModelInput> {
+      const row = await check(ownerId, id);
+      if (row.inputText === null) return row.scenario as DemoScenario;
+      const [conversation] = await db.select().from(conversations).where(and(eq(conversations.id, row.conversationId), eq(conversations.ownerId, ownerId)));
+      if (!conversation) throw notFound();
+      const prior = await db.select().from(runs).where(and(eq(runs.ownerId, ownerId), eq(runs.conversationId, row.conversationId), eq(runs.status, 'completed'), eq(runs.mode, row.mode), isNotNull(runs.inputText), eq(runs.conversationVersion, row.conversationVersion), isNull(runs.supersededAt), gte(runs.createdAt, conversation.historyStartAt))).orderBy(desc(runs.createdAt), desc(runs.id)).limit(6);
+      const pairs: ChatModelMessage[][] = [];
+      let size = 0;
+      for (const turn of prior) {
+        if (!turn.result || getChatInputError(turn.inputText!)) continue;
+        const pair: ChatModelMessage[] = [{ role: 'user', content: turn.inputText! }, { role: 'assistant', content: answerText(turn.result) }];
+        size += Buffer.byteLength(JSON.stringify(pair));
+        if (size > 8000) break;
+        pairs.unshift(pair);
+      }
+      return {
+        ageMonths: conversation.age ? ageInMonths(conversation.age, todayInShanghai(conversation.createdAt)) : null,
+        messages: [...pairs.flat(), { role: 'user', content: row.inputText }],
+      };
+    },
+    async latest(ownerId: string, conversationId: string) {
+      const [conversation] = await db.select({ id: conversations.id }).from(conversations).where(and(eq(conversations.id, conversationId), eq(conversations.ownerId, ownerId)));
+      if (!conversation) throw notFound();
+      const [row] = await db.select({ id: runs.id }).from(runs).where(and(eq(runs.ownerId, ownerId), eq(runs.conversationId, conversationId), isNull(runs.supersededAt))).orderBy(desc(runs.createdAt), desc(runs.id)).limit(1);
+      return row ? runView(await check(ownerId, row.id)) : null;
+    },
+    async stop(ownerId: string, id: string, reason: RunReason = 'USER_CANCELLED', status: TerminalRunStatus = 'cancelled') {
+      await db.update(runs).set({ status, reason, result: null }).where(and(eq(runs.ownerId, ownerId), eq(runs.id, id), inArray(runs.status, [...activeRunStatuses])));
+      const row = await find(ownerId, id);
+      if (!row) throw notFound();
+      return runView(row);
+    },
+    async usage(ownerId: string, id: string, usage: ModelUsage) {
+      await db.update(runs).set(usage).where(and(eq(runs.id, id), eq(runs.ownerId, ownerId)));
+    },
+  };
+}
+export type RunRepository = ReturnType<typeof runRepository>;

@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { ArrowUpRight, ChevronDown, NotebookPen, SlidersHorizontal } from 'lucide-react';
-import { describeAge, getAgeError, needsAgeConfirmation, todayInShanghai, type Child, type Conversation } from '@parenting/contracts';
+import { describeAge, getChatInputError, getAgeError, needsAgeConfirmation, todayInShanghai, type Child, type Conversation } from '@parenting/contracts';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { FieldGroup, FieldLabel } from '@/components/ui/field';
@@ -31,7 +31,7 @@ export function NewQuestion({ children, selected, onSelect, pending, perform, on
   async function submit(event: FormEvent) {
     event.preventDefault();
     const age = child ? child.age : readAge(draft);
-    const message = selected && !child ? '当前档案未加载，请重新选择对象' : !question.trim() ? '请先写下问题' : getAgeError(age) || (needsConfirmation && confirmed !== confirmationKey ? '请先确认本次使用的年龄，或编辑档案更新月龄' : '');
+    const message = selected && !child ? '当前档案未加载，请重新选择对象' : getChatInputError(question) || getAgeError(age) || (needsConfirmation && confirmed !== confirmationKey ? '请先确认本次使用的年龄，或编辑档案更新月龄' : '');
     setError(message);
     if (message) return;
     const body = child ? { kind: 'child' as const, childId: child.id, childVersion: child.version, question: question.trim(), ...(confirmed === confirmationKey ? { confirmedOn: todayInShanghai() } : {}) }
@@ -46,7 +46,7 @@ export function NewQuestion({ children, selected, onSelect, pending, perform, on
     }}>
       <div className="rounded-[20px] border border-composer-border bg-card px-4 pt-5 pb-4 shadow-[var(--composer-shadow)] transition-[border-color,box-shadow] focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/10 sm:rounded-[23px] sm:px-6 sm:pt-6 sm:pb-5">
         <FieldLabel htmlFor="new-question" className="mb-2 block text-xs font-normal text-muted-foreground">写下此刻想聊的事</FieldLabel>
-        <Textarea ref={questionInput} id="new-question" required maxLength={4000} rows={3} disabled={pending} aria-invalid={!!error} aria-describedby={error ? 'new-question-error new-question-capability' : 'new-question-capability'} value={question} onChange={event => setQuestion(event.target.value)} className="field-sizing-fixed min-h-[129px] resize-y rounded-none border-0 px-0 py-0 leading-[1.85] shadow-none focus-visible:ring-0 sm:min-h-28 md:text-[15px]" placeholder="比如：每次提醒孩子收玩具，他都会发脾气，我可以怎么说？" />
+        <Textarea ref={questionInput} id="new-question" required maxLength={1000} rows={3} disabled={pending} aria-invalid={!!error} aria-describedby={error ? 'new-question-error new-question-capability' : 'new-question-capability'} value={question} onChange={event => setQuestion(event.target.value)} className="field-sizing-fixed min-h-[129px] resize-y rounded-none border-0 px-0 py-0 leading-[1.85] shadow-none focus-visible:ring-0 sm:min-h-28 md:text-[15px] dark:bg-transparent" placeholder="比如：每次提醒孩子收玩具，他都会发脾气，我可以怎么说？" />
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-3 gap-y-2 has-[details[open]]:w-full">
             <QuestionSubjectMenu children={children} selected={selected} disabled={pending} onSelect={id => { onSelect(id); setError(''); }} onCreate={() => { void navigate('/children/new', childDialogNavigation(location)); }} />
@@ -56,7 +56,7 @@ export function NewQuestion({ children, selected, onSelect, pending, perform, on
               <div className="mt-4 border-t pt-5"><FieldGroup><AgeFields value={draft} onChange={setDraft} allowUnknown disabled={pending} /></FieldGroup></div>
             </details> : null}
           </div>
-          <Button type="submit" disabled={pending} className="ml-auto">{pending ? '正在保存…' : '保存问题'}<ArrowUpRight aria-hidden="true" /></Button>
+          <Button type="submit" disabled={pending} className="ml-auto">{pending ? '正在发送…' : '发送'}<ArrowUpRight aria-hidden="true" /></Button>
         </div>
         {child && (!child.age || awaitingConfirmation) ? <div className="mt-3 flex flex-col items-start gap-2">
           <p className="text-xs leading-5 text-muted-foreground">{awaitingConfirmation ? '这份手动年龄不是今天确认的，请核实；如有变化，请编辑档案。' : '这份档案尚无年龄，可先记录问题，也可编辑档案补充。'}</p>
@@ -68,7 +68,7 @@ export function NewQuestion({ children, selected, onSelect, pending, perform, on
         {error ? <Alert id="new-question-error" className="mt-4" variant="destructive"><AlertDescription>{error}</AlertDescription></Alert> : null}
       </div>
     </form>
-    <p id="new-question-capability" className="mt-4 flex items-start justify-center gap-1.5 text-center text-[11px] leading-5 text-muted-foreground"><NotebookPen aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />当前仅记录问题与背景，暂不生成 AI 回答。</p>
+    <p id="new-question-capability" className="mt-4 flex items-start justify-center gap-1.5 text-center text-[11px] leading-5 text-muted-foreground"><NotebookPen aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />发送通用或虚构问题，开始对话；孩子档案不会自动发送给模型。</p>
     <QuestionTopics disabled={pending} onChoose={prompt => { setQuestion(prompt); setError(''); questionInput.current?.focus({ preventScroll: true }); }} />
   </>;
 }

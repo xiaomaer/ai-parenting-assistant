@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-07",
+  "model": "gemini-3.1-flash-lite",
+  "realRuns": [
+    {
+      "id": "f9191203-a994-4536-a767-b1e0dea49020",
+      "conversation_id": "7abf381c-c612-406c-bf2b-8bdfae370868",
+      "mode": "google",
+      "status": "completed",
+      "reason": "OK",
+      "input_tokens": 165,
+      "output_tokens": 218,
+      "reasoning_length": 0,
+      "answer_length": 313,
+      "thinkingLevel": "provider-default"
+    },
+    {
+      "id": "60a0bca9-3d75-4b89-be10-9c1fff96dd0d",
+      "conversation_id": "104828df-1817-4e2f-81a7-b4c1d820a58f",
+      "mode": "google",
+      "status": "completed",
+      "reason": "OK",
+      "input_tokens": 165,
+      "output_tokens": 431,
+      "reasoning_length": 0,
+      "answer_length": 443,
+      "thinkingLevel": "low（仅独立验收覆盖）"
+    }
+  ],
+  "fixture": {
+    "total": 8,
+    "completed": 4,
+    "failed": 3,
+    "cancelled": 1
+  },
+  "cleanup": {
+    "accounts": 1,
+    "conversations": 5,
+    "runs": 10,
+    "remainingConversations": 0,
+    "remainingRuns": 0
+  },
+  "notes": [
+    "两次真实调用均完成，但没有返回思考摘要；未将受控摘要冒充真实模型输出。",
+    "仅独立验收实例临时指定 low，项目默认思考强度未变。",
+    "受控 HTTP 已验证 includeThoughts、摘要正文分离、签名不暴露至前端及思考 token 计入输出用量。",
+    "初次浏览器失败场景发现 SDK end 与 reset 顺序错误，已修复并补充实际 SDK 消费回归。",
+    "不含 Key、Cookie 或对话正文；真实模型预算预留未删除。"
+  ]
+}

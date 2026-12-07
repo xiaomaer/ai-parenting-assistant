@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "model": "gemini-3.1-flash-lite",
+  "realEditPartial": {
+    "active": true,
+    "spinner": [
+      "spin"
+    ],
+    "text": "针"
+  },
+  "realCompleted": {
+    "active": false,
+    "answerLength": 206,
+    "overflow": false
+  },
+  "observations": [
+    "首轮完成",
+    "一次编辑重生成上游无正文失败，无自动重试",
+    "显式再次编辑重生成成功，观察到首个汉字时仍在生成",
+    "旧回答与失败轮保留旧版本",
+    "刷新恢复后继续追问成功"
+  ],
+  "protocol": "业务 SSE 转 SDK UIMessageChunk；真实上游文字增量"
+}

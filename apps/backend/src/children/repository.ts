@@ -89,11 +89,7 @@ export function contextRepository(db: Database) {
     async updateConversation(ownerId: string, id: string, input: ConversationUpdate) {
       const where = and(eq(conversations.ownerId, ownerId), eq(conversations.id, id));
       if (!(await db.select({ id: conversations.id }).from(conversations).where(where))[0]) throw notFound();
-      validateAge(input.age, true);
-      const [row] = await db.update(conversations).set({ age: input.age, version: sql`${conversations.version} + 1` })
-        .where(and(where, eq(conversations.version, input.expectedVersion))).returning(conversationFields);
-      if (!row) throw conflict();
-      return row;
+      throw new ContextError(409, 'CONFLICT', '首次发送后本次背景已固定，如需调整请新建对话');
     },
   };
 }

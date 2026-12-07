@@ -34,14 +34,15 @@ export function ProtectedLayout() {
   if (auth.loading || auth.unavailable) return <AccountGate />;
   if (!auth.user) return <Navigate to="/login" replace state={{ from: `${location.pathname}${location.search}` }} />;
   const asking = location.pathname === '/ask';
-  return <div key={auth.user.id} className="aurora-app min-h-svh lg:grid lg:grid-cols-[280px_minmax(0,1fr)]">
+  const chatting = /^\/conversations\/[^/]+$/.test(location.pathname);
+  return <div key={auth.user.id} className={`aurora-app lg:grid lg:grid-cols-[280px_minmax(0,1fr)] ${chatting ? 'h-dvh overflow-hidden' : 'min-h-svh'}`}>
     <AppSidebar accountInitial={auth.user.email.charAt(0).toUpperCase()} />
-    <div className="flex min-h-[calc(100svh-69px)] min-w-0 flex-col lg:min-h-svh">
-      <main id="main-content" className={`mx-auto w-full min-w-0 flex-1 ${asking ? 'max-w-[824px] px-5 pt-2 pb-10 sm:px-8 sm:pt-4 xl:pt-7' : 'max-w-5xl px-5 py-10 sm:px-10 sm:py-16'}`}><Outlet /></main>
-      <footer className="mx-5 flex flex-wrap items-center justify-center gap-3 border-t py-5 text-center text-[11px] text-muted-foreground sm:mx-8">
+    <div className={`flex min-w-0 flex-col ${chatting ? 'h-[calc(100dvh-69px)] min-h-0 lg:h-dvh' : 'min-h-[calc(100svh-69px)] lg:min-h-svh'}`}>
+      <main id="main-content" className={`mx-auto w-full min-w-0 flex-1 ${chatting ? 'flex min-h-0 flex-col max-w-5xl px-4 sm:px-8' : asking ? 'max-w-[824px] px-5 pt-2 pb-10 sm:px-8 sm:pt-4 xl:pt-7' : 'max-w-5xl px-5 py-10 sm:px-10 sm:py-16'}`}><Outlet /></main>
+      {!chatting ? <footer className="mx-5 flex flex-wrap items-center justify-center gap-3 border-t py-5 text-center text-[11px] text-muted-foreground sm:mx-8">
         <span className="flex items-center justify-center gap-1"><ShieldCheck aria-hidden="true" className="size-3" />档案与问题不会自动发送给模型。</span>
         <span>给 0–6 岁家长的陪伴空间</span>
-      </footer>
+      </footer> : null}
     </div>
     <RouteFocus />
   </div>;

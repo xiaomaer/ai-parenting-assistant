@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-04T10:54:09.051Z",
+  "model": "gemini-3.1-flash-lite",
+  "quota": {
+    "rpm": 15,
+    "tpm": 250000,
+    "rpd": 500
+  },
+  "actualRuns": 2,
+  "turns": [
+    {
+      "runId": "93c755f9-7b28-4493-b7bf-0406a103382f",
+      "operationId": "7309f71c-aad5-4319-bf0e-c67ea1107e7e",
+      "mode": "google",
+      "model": "gemini-3.1-flash-lite",
+      "status": "completed",
+      "reason": "OK",
+      "conversationVersion": 1,
+      "inputTokens": 147,
+      "outputTokens": 269,
+      "blockCount": 4,
+      "saveAllowed": false,
+      "inputText": "在家可以和18个月的宝宝玩什么?希望材料简单、十分钟左右。"
+    },
+    {
+      "runId": "b339af92-4d31-4543-b3cb-5e0ccfd9d00c",
+      "operationId": "892baac6-3a97-4a6c-8ce3-bd081d062a74",
+      "mode": "google",
+      "model": "gemini-3.1-flash-lite",
+      "status": "completed",
+      "reason": "OK",
+      "conversationVersion": 1,
+      "inputTokens": 281,
+      "outputTokens": 315,
+      "blockCount": 4,
+      "saveAllowed": false,
+      "inputText": "不用积木和胶带,可以换成什么?请沿用十分钟的安排。"
+    }
+  ],
+  "allCompleted": true
+}

@@ -1,0 +1,44 @@
+.chat-thinking-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  color: var(--primary);
+}
+
+.chat-thinking-dot::before,
+.chat-thinking-dot::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.chat-thinking-dot::before {
+  width: 18px;
+  height: 18px;
+  animation: chat-thinking-halo 1.25s ease-out infinite;
+}
+
+.chat-thinking-dot::after {
+  width: 13px;
+  height: 13px;
+  animation: chat-thinking-breathe 1.25s ease-in-out infinite;
+}
+
+@keyframes chat-thinking-breathe {
+  0%, 100% { transform: scale(.68); opacity: .58; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes chat-thinking-halo {
+  0% { transform: scale(.55); opacity: .3; }
+  85%, 100% { transform: scale(1.85); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-thinking-dot::before { display: none; }
+  .chat-thinking-dot::after { animation: none; }
+}

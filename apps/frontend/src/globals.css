@@ -1,5 +1,8 @@
 @import "tailwindcss";
+@import "shadcn/tailwind.css";
 @import "./styles/aurora.css";
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/cjk/dist/*.js";
 
 @theme inline {
   --color-background: var(--background);

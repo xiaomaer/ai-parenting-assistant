@@ -142,18 +142,18 @@ test('T03 真实 PostgreSQL：迁移、年龄、固定对象、幂等与版本',
     assert.equal((await call('GET', '/api/children')).json().items.length, before);
     assert.equal((await call('GET', '/api/conversations?limit=1')).json().hasMore, true);
   });
-  await t.test('本次年龄纠正不改长期档案，禁止改绑，冲突不覆盖', async () => {
+  await t.test('首次发送后年龄锁定，禁止改绑，长期档案修改不改变会话快照', async () => {
     const body = { expectedVersion: 1, age: { ...manual, months: 30 } };
     const response = await call('PATCH', `/api/conversations/${conversationId}`, body);
-    assert.equal(response.statusCode, 200, response.body); assert.equal(response.json().version, 2);
+    assert.equal(response.statusCode, 409, response.body);
     assert.equal((await call('PATCH', `/api/conversations/${conversationId}`, body)).statusCode, 409);
     assert.equal((await call('PATCH', `/api/conversations/${conversationId}`, { ...body, childId: childB.id })).statusCode, 400);
     const detail = (await call('GET', `/api/conversations/${conversationId}`)).json();
-    assert.equal(detail.age.months, 30); assert.equal(detail.currentChild.age.months, 27);
+    assert.equal(detail.age.months, 27); assert.equal(detail.currentChild.age.months, 27);
     assert.equal(detail.childId, childA.id);
     await call('PATCH', `/api/children/${childA.id}`, { expectedVersion: childA.version, displayName: '最新长期昵称', age: { ...manual, months: 31 } });
     const latest = (await call('GET', `/api/conversations/${conversationId}`)).json();
-    assert.equal(latest.age.months, 30); assert.equal(latest.currentChild.age.months, 31);
+    assert.equal(latest.age.months, 27); assert.equal(latest.currentChild.age.months, 31);
   });
   await t.test('会话越权与失效登录拒绝，退出后旧 Cookie 无效', async () => {
     assert.deepEqual((await call('GET', '/api/conversations', undefined, cookieB)).json().items, []);

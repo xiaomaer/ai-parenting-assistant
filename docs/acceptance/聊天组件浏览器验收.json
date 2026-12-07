@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-07",
+  "mode": "fixture",
+  "partial1": {
+    "active": true,
+    "text": "本地测试回复：已收到“通用场景:改成纸杯轮"
+  },
+  "mobileCheck": {
+    "composer": {
+      "bottom": 717,
+      "height": 64,
+      "left": 17,
+      "right": 358,
+      "top": 653,
+      "width": 341,
+      "x": 17,
+      "y": 653
+    },
+    "oldPreview": false,
+    "scrollWidth": 375,
+    "width": 375
+  },
+  "scroll": {
+    "before": {
+      "client": 405,
+      "height": 1239,
+      "top": 0
+    },
+    "after": {
+      "client": 405,
+      "height": 1374,
+      "top": 0
+    }
+  },
+  "responsive": [
+    {
+      "composerBottom": 805,
+      "scrollWidth": 639,
+      "viewportHeight": 900,
+      "width": 639
+    },
+    {
+      "composerBottom": 805,
+      "scrollWidth": 640,
+      "viewportHeight": 900,
+      "width": 640
+    },
+    {
+      "composerBottom": 805,
+      "scrollWidth": 768,
+      "viewportHeight": 900,
+      "width": 768
+    },
+    {
+      "composerBottom": 805,
+      "scrollWidth": 1440,
+      "viewportHeight": 900,
+      "width": 1440
+    }
+  ],
+  "cases": [
+    "发送立即出现用户消息并显示 spin 动画",
+    "正文在完成前逐字增长",
+    "编辑首轮后原两轮仅见于旧版本",
+    "用户与回答复制显示已复制反馈（虚拟剪贴板未返回系统剪贴板内容）",
+    "背景锁定",
+    "窄屏停止撤回",
+    "刷新恢复历史且不自动调用"
+  ],
+  "preview": {
+    "desktopWidth": 1440,
+    "mobileWidth": 375,
+    "complete": true,
+    "stopped": true,
+    "consoleErrors": [],
+    "scrollWidth": 1440,
+    "stopMessage": true,
+    "width": 1440
+  }
+}

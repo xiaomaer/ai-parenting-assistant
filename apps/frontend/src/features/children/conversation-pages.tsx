@@ -1,9 +1,9 @@
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import type { Conversation, ConversationDetail } from '@parenting/contracts';
 import { Button } from '@/components/ui/button';
 import { PageHeader, MutationError, RequestState } from '@/features/navigation/page';
 import { ConversationView } from './conversation-view';
-import { useMutation, usePageData, usePageList } from './use-page-data';
+import { usePageData, usePageList } from './use-page-data';
 
 export function HistoryPage() {
   const page = usePageList<Conversation>('/conversations');
@@ -24,11 +24,11 @@ export function HistoryPage() {
 
 export function ConversationPage() {
   const { id } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const page = usePageData<ConversationDetail>(`/conversations/${id}`, 'parenting:children-changed');
-  const mutation = useMutation();
-  return <div className="max-w-2xl"><PageHeader title="会话详情" back={{ to: '/conversations', label: '历史会话' }} />
+  return <div className="flex h-full min-h-0 flex-col">
     <RequestState loading={page.loading} error={page.error} status={page.status} retry={page.reload} />
-    <div className="mb-6"><MutationError message={mutation.error} /></div>
-    {page.data ? <ConversationView key={`${page.data.id}:${page.data.version}`} detail={page.data} pending={mutation.pending} perform={mutation.perform} onUpdated={page.reload} /> : null}
+    {page.data ? <ConversationView key={`${page.data.id}:${page.data.version}`} detail={page.data} autoSend={location.state?.sendInitial === true} onInitialHandled={() => { void navigate(location.pathname, { replace: true, state: null }); }} /> : null}
   </div>;
 }

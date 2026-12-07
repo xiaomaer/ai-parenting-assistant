@@ -1,0 +1,26 @@
+{
+  "scrollEvidence": {
+    "distanceFromBottom": 1119,
+    "overflow": false,
+    "top": 0
+  },
+  "previewChecks": [
+    {
+      "inputBottom": 703,
+      "overflow": false,
+      "status": "正在回答…",
+      "viewportHeight": 812,
+      "width": 375
+    },
+    {
+      "inputBottom": 887,
+      "overflow": false,
+      "status": "正在回答…",
+      "viewportHeight": 1000,
+      "width": 1440
+    }
+  ],
+  "localStopAndRefreshPassed": true,
+  "note": "控制行为采用本地替身；真实 Gemini 两轮另有记录。",
+  "errors": []
+}

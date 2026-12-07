@@ -30,3 +30,11 @@ test('日期拒绝不存在日、未来日及超出范围；手动依据不伪�
 test('年龄依据的当天按上海时区一致计算', () => {
   assert.equal(todayInShanghai(new Date('2026-12-03T16:01:00Z')), '2026-12-04');
 });
+
+test('会话标题使用建立日年龄，跨月回看仍与模型的固定月龄一致', () => {
+  const age = { kind: 'birthDate', birthDate: '2024-01-31' } as const;
+  const date = todayInShanghai(new Date('2024-02-28T16:30:00Z'));
+  assert.equal(ageInMonths(age, date), 1);
+  assert.equal(describeAge(age, date), '1 个月 · 按生日计算');
+  assert.equal(describeAge(age, '2024-03-31'), '2 个月 · 按生日计算');
+});

@@ -1,0 +1,123 @@
+# 实施记录与 OpenSpec 追溯
+
+> 核对日期：2026-12-07。范围：5 份正式实施文档、10 份验收 JSON、25 张截图，以及 20 个已归档 OpenSpec change。按用户确认更新四份实施文档，并将原三份模型 / 聊天记录合为一份；保留各 change 和批次，不改原始 JSON / 截图，不重新运行业务验收。本机笔记不纳入正式索引。
+
+## 1. 阅读与归属规则
+
+- 阶段和父任务沿用[实施计划](../实施计划.md#3-阶段总览)及 [MVP 开发任务](../MVP开发任务.md)；阶段负责组织入口，不作为合并依据。
+- `openspec/specs/` 保存当前能力契约；归档 change 的 `specs/` 保存当次增量，`tasks.md` 保存子任务及完成记录。下表链接到具体 change 的任务，能力列按该归档中实际存在的增量文件列出。
+- 实施记录保存实现细节、验证过程和边界；JSON 和截图保存对应批次的证据。一份实施记录可覆盖多个 change，一个 change 也可有多批实施和证据。
+- `skip_specs` 的工程或视觉变更没有增量规格是已记录的处理，不补造规格。未找到独立 change 的局部修正如实列出，不挂靠到名称相似的变更。
+- 归档、任务勾选、格式检查、真实模型成功与全局阶段完成分别判断。T07 / T09 前置交互已实现，不等于 S3 的 RAG、引用、长对话摘要和完整复核已交付。
+
+## 2. 阶段、任务、change 与实施记录
+
+### S0：实施基线
+
+| 父任务 | OpenSpec change | 增量能力 | 实施与验证入口 |
+| --- | --- | --- | --- |
+| T00；T01 仓库子项 | [establish-development-baseline](../../openspec/changes/archive/2026-12-03-establish-development-baseline/tasks.md) | 无；工程 / 文档准备例外 | [开发基线](./开发基线.md)，含固定样例、来源候选和当时环境检查 |
+
+### S1：工程、认证、档案与页面基础
+
+T09 在本阶段只表示页面与组件前置子项，不表示问答界面全项验收。
+
+| 父任务 | OpenSpec change | 增量能力 | 实施与验证入口 |
+| --- | --- | --- | --- |
+| T01 / A07 子项 | [establish-application-workspace](../../openspec/changes/archive/2026-12-03-establish-application-workspace/tasks.md) | application-health | [项目 README](../../README.md)、change 任务及其 [README](../../openspec/changes/archive/2026-12-03-establish-application-workspace/README.md) |
+| T01 / T09 前置 | [migrate-frontend-to-tailwind](../../openspec/changes/archive/2026-12-04-migrate-frontend-to-tailwind/tasks.md) | 无；skip_specs | [实施计划的历史交接记录](../实施计划.md#7-当前状态与交接格式)、change 任务中的完成证据 |
+| T01 / T09 前置 | [use-default-component-styles](../../openspec/changes/archive/2026-12-04-use-default-component-styles/tasks.md) | 无；skip_specs | 实施计划的历史交接记录、change 任务中的完成证据 |
+| T01 / T09 前置 | [use-tailwind-responsive-breakpoints](../../openspec/changes/archive/2026-12-04-use-tailwind-responsive-breakpoints/tasks.md) | 无；skip_specs | 实施计划的历史交接记录、change 任务中的完成证据 |
+| T02；T03 / T09 / T19 / T21 基础子项 | [add-email-password-auth](../../openspec/changes/archive/2026-12-04-add-email-password-auth/tasks.md) | account-auth、application-health、database-foundation | [T02 认证与数据库](./T02认证与数据库.md#验证记录) |
+| T02 / A07 子项 | [validate-auth-fields](../../openspec/changes/archive/2026-12-04-validate-auth-fields/tasks.md) | account-auth | [字段校验补充](./T02认证与数据库.md#字段校验补充2026-12-04) |
+| T02 / T09 前置 | [refresh-auth-visual-design](../../openspec/changes/archive/2026-12-04-refresh-auth-visual-design/tasks.md) | 无；skip_specs | [登录页视觉更新](./T02认证与数据库.md#登录页视觉更新2026-12-04) |
+| T03；T07 / T09 前置 | [add-profile-context](../../openspec/changes/archive/2026-12-04-add-profile-context/tasks.md) | profile-context | [T03 档案与会话](./T03档案与会话.md#验证记录) |
+| T03 / T09 前置 | [separate-routed-pages](../../openspec/changes/archive/2026-12-04-separate-routed-pages/tasks.md) | page-navigation | [页面与路由优化的初次记录](./页面与路由优化.md#验证记录) |
+| T03 / T09 前置 | [refresh-aurora-interface](../../openspec/changes/archive/2026-12-04-refresh-aurora-interface/tasks.md) | page-navigation | [极光主题与顶部导航](./页面与路由优化.md#极光主题与顶部导航2026-12-04) |
+| T03 / T09 前置 | [restore-conversation-sidebar](../../openspec/changes/archive/2026-12-04-restore-conversation-sidebar/tasks.md) | page-navigation | [会话侧栏与档案弹窗](./页面与路由优化.md#会话侧栏与档案弹窗2026-12-04)、[档案列表补充验收](./页面与路由优化.md#档案列表独立页面补充验收) |
+| T02 / T09 前置 | [account-dropdown-menu](../../openspec/changes/archive/2026-12-04-account-dropdown-menu/tasks.md) | page-navigation | [账号名称与直接退出菜单](./页面与路由优化.md#账号名称与直接退出菜单2026-12-04) |
+| T03 / T09 前置 | [simplify-question-profile-actions](../../openspec/changes/archive/2026-12-04-simplify-question-profile-actions/tasks.md) | page-navigation | [提问区档案入口精简](./页面与路由优化.md#提问区档案入口精简2026-12-04) |
+
+### S2：模型接入及 T07 / T09 的聊天前置子项
+
+以下变更涉及相邻任务，沿用原父任务映射，不因集中列于本节而将其计入 S2 或 S3 整项完成。
+
+| 父任务 | OpenSpec change | 增量能力 | 实施与验证入口 |
+| --- | --- | --- | --- |
+| T06；T07 / T09 / T16 前置 | [add-model-block-stream](../../openspec/changes/archive/2026-12-04-add-model-block-stream/tasks.md) | answer-streaming、profile-context、page-navigation | [T06 早期模型与块流](./模型与聊天实现及验收.md#早期模型与块流2026-12-04)对应任务 1–4 的早期批次；[聊天交互与模型验证](./模型与聊天实现及验收.md#标准聊天与真实两轮2026-12-04)对应任务 4.2、5.1–5.4 的后续批次 |
+| T06 / T07 基础 / T09 | [refine-chat-streaming-actions](../../openspec/changes/archive/2026-12-07-refine-chat-streaming-actions/tasks.md) | answer-streaming、profile-context | [文字流与编辑](./模型与聊天实现及验收.md#文字流与编辑2026-12-07) |
+| T09 / A07 子项 | [simplify-conversation-toolbar](../../openspec/changes/archive/2026-12-07-simplify-conversation-toolbar/tasks.md) | answer-streaming | [会话页精简补充](./模型与聊天实现及验收.md#会话页精简补充2026-12-07) |
+| T03 / T06 / T07；T09 相关子项 | [fix-chat-age-context](../../openspec/changes/archive/2026-12-07-fix-chat-age-context/tasks.md) | answer-streaming、profile-context | [匿名对象及固定年龄上下文](./模型与聊天实现及验收.md#匿名对象及固定年龄上下文2026-12-07) |
+| T06 / T07 基础 / T09 | [refine-chat-reasoning-presentation](../../openspec/changes/archive/2026-12-07-refine-chat-reasoning-presentation/tasks.md) | answer-streaming | [思考摘要与消息状态](./模型与聊天实现及验收.md#思考摘要与消息状态2026-12-07) |
+| T09 / A07 子项 | [animate-chat-waiting](../../openspec/changes/archive/2026-12-07-animate-chat-waiting/tasks.md) | answer-streaming | [呼吸等待动效](./模型与聊天实现及验收.md#呼吸等待动效2026-12-07)；已归档，任务 2/2，本批为受控组件状态验收 |
+
+### 没有独立命名 change 的记录与跨变更说明
+
+| 记录 | 归属说明 | 处理建议 |
+| --- | --- | --- |
+| [认证反馈统一](./T02认证与数据库.md#认证反馈统一2026-12-04) | 原记录明确直接修改、未新建 spec | 留在 T02 文档，不追补虚构 change |
+| [提问框底色一致性修复](./页面与路由优化.md#提问框底色一致性修复2026-12-04) | 既有效果稿的局部实现修正，未找到独立命名 change | 留在页面记录；所在分支名不是 change 归属依据 |
+| [历史问题操作栏](./模型与聊天实现及验收.md#历史问题操作栏2026-12-07) | 原记录保存用户确认及验证，但未标注独立命名 change | 保留为局部调整，不推定属于邻近的摘要或等待动画变更 |
+
+## 3. 验收 JSON 对应表
+
+所有 JSON 均有实施记录引用；未发现应用或测试读取这些文件。没有字节完全相同的 JSON。日期相同或属于同一 change，均不足以认定为同一次执行。
+
+| change / 批次 | 文件 | 独立证明内容与建议 |
+| --- | --- | --- |
+| add-model-block-stream / 早期原型 | [T06浏览器验收](../acceptance/T06浏览器验收.json) | 固定替身、开发 / 构建入口、块流与停止恢复；保留为历史批次 |
+| add-model-block-stream / 早期真实失败 | [T06真实联调](../acceptance/T06真实联调.json) | 3.5 型号单次失败、事件时序和已知消耗；保留，不用后续成功覆盖 |
+| add-model-block-stream / 后续聊天 | [聊天浏览器验收](../acceptance/聊天浏览器验收.json) | 真实两轮对应的历史恢复、隐私拦截及响应式观察；保留 |
+| add-model-block-stream / 后续聊天替身 | [聊天替身交互验收](../acceptance/聊天替身交互验收.json) | 构建入口、停止刷新、回看不强制滚底；与真实调用分开保留 |
+| add-model-block-stream / 后续真实两轮 | [聊天真实联调](../acceptance/聊天真实联调.json) | 3.1 型号两次成功、run 标识及用量；与早期失败分开保留 |
+| refine-chat-streaming-actions / 替身浏览器 | [聊天组件浏览器验收](../acceptance/聊天组件浏览器验收.json) | 文字增量、编辑、复制反馈、背景锁定、滚动及预览；保留历史范围 |
+| refine-chat-streaming-actions / 真实浏览器 | [聊天组件真实浏览器验收](../acceptance/聊天组件真实浏览器验收.json) | 未完成时已出现首字、编辑失败后显式重试成功；不是前一份替身数据的副本 |
+| refine-chat-streaming-actions / 真实 API | [聊天组件真实联调](../acceptance/聊天组件真实联调.json) | 4 次调用、3 成功 / 1 失败、未知用量及旧版本；与浏览器观察分开保留 |
+| fix-chat-age-context / 真实 API | [年龄上下文真实联调](../acceptance/年龄上下文真实联调.json) | 匿名年龄出站、两轮识别及昵称 / 依据日期未自动拼入；保留 |
+| refine-chat-reasoning-presentation / 真实 API 与替身汇总 | [思考摘要真实联调](../acceptance/思考摘要真实联调.json) | 两次真实摘要长度为 0，含替身及清理计数；保留真实 / 替身字段边界 |
+
+会话页精简、历史问题操作栏和呼吸等待动效没有另存独立 JSON，实际结果已记录在相应章节。缺少独立 JSON 不等于未验收，也不新增空文件补齐数量。
+
+## 4. 截图对应表
+
+25 张截图均有原实施记录引用，没有字节完全相同的副本。以下全部是相应批次的证据，后续实现替代旧界面，不改变图片当时的归属。部分归档任务明确要求保留截图，不能因当前页面不同直接清除。
+
+| change / 批次 | 截图 | 评估 |
+| --- | --- | --- |
+| refresh-aurora-interface | [aurora-desktop](../screenshots/aurora-desktop.png)、[aurora-mobile](../screenshots/aurora-mobile.png) | 旧顶部导航；任务 3.1 明确保留两端截图。保留为该次视觉验收，勿作当前效果图 |
+| restore-conversation-sidebar / 侧栏及弹窗 | [conversation-sidebar-desktop](../screenshots/conversation-sidebar-desktop.png)、[conversation-sidebar-mobile](../screenshots/conversation-sidebar-mobile.png)、[conversation-sidebar-drawer](../screenshots/conversation-sidebar-drawer.png)、[child-create-dialog](../screenshots/child-create-dialog.png)、[child-edit-dialog](../screenshots/child-edit-dialog.png) | 同一 change 的不同视口、抽屉及弹窗状态；后续首页图片不覆盖全部状态，保留 |
+| restore-conversation-sidebar / 档案列表补充 | [children-page-desktop](../screenshots/children-page-desktop.png)、[children-page-mobile](../screenshots/children-page-mobile.png)、[children-quick-dialog](../screenshots/children-quick-dialog.png) | 同一 change 的补充验收，含独立列表和快捷弹窗；保留 |
+| account-dropdown-menu | [account-menu-desktop](../screenshots/account-menu-desktop.png)、[account-menu-mobile](../screenshots/account-menu-mobile.png) | 两端菜单位置不同；任务 1.2 要求保留截图证据，保留 |
+| simplify-question-profile-actions | [question-profile-desktop](../screenshots/question-profile-desktop.png)、[question-profile-mobile](../screenshots/question-profile-mobile.png)、[question-profile-menu-desktop](../screenshots/question-profile-menu-desktop.png)、[question-profile-menu-mobile](../screenshots/question-profile-menu-mobile.png) | 普通状态与菜单边界、两端布局分别有价值，保留 |
+| add-model-block-stream / 早期原型及失败 | [t06-desktop](../screenshots/t06-desktop.jpg)、[t06-mobile](../screenshots/t06-mobile.jpg)、[t06-mobile-streaming](../screenshots/t06-mobile-streaming.jpg)、[t06-real-failure](../screenshots/t06-real-failure.jpg) | 分别证明原型布局、生成中及真实失败撤回；可随同 change 的文档合并统一引用，当前保留图片 |
+| add-model-block-stream / 后续聊天 | [chat-desktop](../screenshots/chat-desktop.jpg)、[chat-mobile](../screenshots/chat-mobile.jpg) | 标准聊天替代演示的独立批次；任务 5.4 包含截图交付，保留历史证据 |
+| refine-chat-streaming-actions | [chat-elements-desktop](../screenshots/chat-elements-desktop.jpg)、[chat-elements-mobile](../screenshots/chat-elements-mobile.jpg)、[chat-elements-real-streaming](../screenshots/chat-elements-real-streaming.jpg) | 文字流、编辑操作及真实增量的历史证据；未覆盖之后的摘要、精简与呼吸等待，保留且不标成最终界面 |
+
+摘要和呼吸等待记录未另存最终截图文件。已有文字及数值证据保留，不借用旧图证明新效果，也不为本次文档评估调用模型或补做业务截图。
+
+## 5. 本次更新与合并
+
+### 四份实施文档按当前代码更新
+
+| 文档 | 更新结果 |
+| --- | --- |
+| [开发基线](./开发基线.md) | 当前工具清单、工程 / 数据库 / 聊天基础及剩余任务置于前面；初始 S0 环境与验收独立标为历史 |
+| [T02认证与数据库](./T02认证与数据库.md) | 当前认证、兼容昵称接口、已交付的档案 / run 边界与 change 对应；保留原启动命令及逐批验证 |
+| [T03档案与会话](./T03档案与会话.md) | 固定会话快照、PATCH 拒绝更新、匿名月龄和当前接口；早期可纠正年龄的验证保留为旧行为 |
+| [页面与路由优化](./页面与路由优化.md) | 当前侧栏 / 抽屉、独立列表、创建 / 编辑弹窗、对象菜单与直接聊天路由；逐批截图继续归属原 change |
+
+### 三份模型 / 聊天记录合并
+
+原 T06 模型与块流、聊天交互与模型验证、聊天组件与文字流验收，统一为[模型与聊天实现及验收](./模型与聊天实现及验收.md)。这是本轮用户确认的文档合并范围；文内仍分开维护六个命名 change 及未单建 change 的局部调整，不合并或改写 OpenSpec 规格。
+
+- 文首集中说明当前实现、模型配置、接口、八类事件与迁移，并直接关联配置、provider、上下文、runner 和前端等待组件的源码。
+- add-model-block-stream 的早期失败、后续两轮成功分别成节；文字流、背景锁定、页面精简、年龄、思考摘要、历史问题操作栏与呼吸等待保留各自批次。
+- 3.5 型号旧失败没有因 3.1 成功而被写成已修复，编辑失败及未知用量、真实摘要长度为 0、受控组件动效验收等独立事实继续保留。
+- 原三份文件被合并文件替代，相关入口与路径 / 章节引用同步更新；10 份 JSON、25 张截图及原 change 目录保持不变。
+
+## 6. 维护边界
+
+- `_docs/` 保留为 Git 忽略的本机笔记，不作为正式文档依赖或验收依据；不移动笔记、不修改忽略规则，也不自动将本机资料纳入版本管理。
+- 实施计划的当前状态与下一批入口已依据现有交付记录校正；S2 本地原型和真实聊天通过，S3 只完成部分前置能力，完整知识问答、T07 / T08 / T09 及 Linux 边界继续保留。历史批次与原任务勾选不因本次说明修订而改变。
+- 不因旧截图与当前界面不同而清除其历史证据；不把思考摘要当作长对话压缩摘要，不把前置交互或本地原型当作完整 T07 / T08 / T09 或 Linux 交付。
+- 后续记录继续关联 change、父任务、批次、模式、实际结果及证据；无独立 change 的局部修正如实标明，不补造规格。

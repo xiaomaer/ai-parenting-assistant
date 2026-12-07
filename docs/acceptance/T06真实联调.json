@@ -1,0 +1,51 @@
+{
+  "executedAt": "2026-12-04T10:29:20.952Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "google",
+  "projectAlias": "parenting-gemini-free",
+  "temporaryLimits": {
+    "rpm": 1,
+    "tpm": 5120,
+    "rpd": 1
+  },
+  "conversationId": "c6be0ea4-6165-4921-abb5-1f6188953793",
+  "runId": "ea6c7376-82a8-43fb-80a6-24d0b23e000a",
+  "requestCount": 1,
+  "httpStatus": 200,
+  "events": [
+    {
+      "type": "run.started",
+      "elapsedMs": 65
+    },
+    {
+      "type": "run.progress",
+      "elapsedMs": 71
+    },
+    {
+      "type": "answer.block",
+      "elapsedMs": 9860
+    },
+    {
+      "type": "answer.block",
+      "elapsedMs": 9970
+    },
+    {
+      "type": "answer.retract",
+      "elapsedMs": 10041
+    },
+    {
+      "type": "run.ended",
+      "elapsedMs": 10041,
+      "status": "failed",
+      "reason": "UPSTREAM_ERROR"
+    }
+  ],
+  "usage": {
+    "input_tokens": 118,
+    "output_tokens": 117
+  },
+  "status": "failed",
+  "reason": "UPSTREAM_ERROR",
+  "blockCount": 0,
+  "saveAllowed": false
+}

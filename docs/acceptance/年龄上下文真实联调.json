@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-07",
+  "model": "gemini-3.1-flash-lite",
+  "scope": "本地真实业务 API / Google 两轮；虚构账号、匿名 51 月龄；无浏览器及 Linux 验收",
+  "rounds": [
+    {
+      "status": "completed",
+      "reason": "OK",
+      "usage": {
+        "input_tokens": 223,
+        "output_tokens": 265
+      },
+      "ageMentioned": true,
+      "infantAssumptionsAbsent": true,
+      "textLength": 361
+    },
+    {
+      "status": "completed",
+      "reason": "OK",
+      "usage": {
+        "input_tokens": 508,
+        "output_tokens": 218
+      },
+      "ageMentioned": true,
+      "infantAssumptionsAbsent": true,
+      "textLength": 290
+    }
+  ],
+  "providerCalls": 2,
+  "outbound": [
+    {
+      "agePresent": true,
+      "nicknameAbsent": true,
+      "ageBasisDateAbsent": true
+    },
+    {
+      "agePresent": true,
+      "nicknameAbsent": true,
+      "ageBasisDateAbsent": true
+    }
+  ],
+  "cleanup": "已退出并删除本轮虚构账号、档案、会话及 run；保留额度预留",
+  "validationBoundary": "仅验证匿名年龄传递与本次年龄阶段表现，不代表养育或健康内容质量已审核。"
+}

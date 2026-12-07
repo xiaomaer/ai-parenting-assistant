@@ -7,8 +7,9 @@ import type { Database } from '../db/client.js';
 import { checkBusinessCsrf, checkWriteOrigin } from './security.js';
 import { profileRepository } from '../profiles/repository.js';
 import { registerContextRoutes } from '../children/routes.js';
+import { registerRunRoutes, type ModelServices } from '../runs/routes.js';
 
-export type IdentityServices = { auth: Auth; config: AuthConfig; db: Database };
+export type IdentityServices = { auth: Auth; config: AuthConfig; db: Database; models?: ModelServices };
 
 const authPaths = new Set(['/get-session', '/sign-up/email', '/sign-in/email', '/sign-out', '/list-sessions', '/revoke-session', '/revoke-other-sessions', '/revoke-sessions']);
 const authMessages: Record<string, string> = {
@@ -21,7 +22,7 @@ const authMessages: Record<string, string> = {
   INVALID_EMAIL_OR_PASSWORD: '邮箱或密码不正确',
 };
 
-export function registerIdentity(app: FastifyInstance, { auth, config, db }: IdentityServices) {
+export function registerIdentity(app: FastifyInstance, { auth, config, db, models }: IdentityServices) {
   app.register(async scope => {
     scope.addHook('onRequest', async (request, reply) => {
       reply.header('Cache-Control', 'no-store');
@@ -64,10 +65,12 @@ export function registerIdentity(app: FastifyInstance, { auth, config, db }: Ide
 
     scope.register(async privateApi => {
       privateApi.decorateRequest('accountId', '');
+      privateApi.decorateRequest('loginSessionId', '');
       privateApi.addHook('onRequest', async (request, reply) => {
         const session = await auth.api.getSession({ headers: fromNodeHeaders(request.headers), query: { disableCookieCache: true } });
         if (!session) return reply.code(401).send({ code: 'UNAUTHORIZED', message: '请先登录后继续' } satisfies ApiError);
         request.accountId = session.user.id;
+        request.loginSessionId = session.session.id;
         return checkBusinessCsrf(request, reply);
       });
 
@@ -79,6 +82,7 @@ export function registerIdentity(app: FastifyInstance, { auth, config, db }: Ide
 
       const repository = profileRepository(db);
       registerContextRoutes(privateApi, db);
+      registerRunRoutes(privateApi, db, models);
       const idSchema = { type: 'object', required: ['id'], properties: { id: { type: 'string', format: 'uuid' } } };
       privateApi.get('/api/profiles', { schema: { response: { 200: { type: 'array', items: profileSchema } } } }, request => repository.list(request.accountId));
       privateApi.post<{ Body: ProfileInput }>('/api/profiles',
@@ -100,5 +104,5 @@ export function registerIdentity(app: FastifyInstance, { auth, config, db }: Ide
 }
 
 declare module 'fastify' {
-  interface FastifyRequest { accountId: string }
+  interface FastifyRequest { accountId: string; loginSessionId: string }
 }
