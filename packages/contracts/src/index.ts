@@ -10,12 +10,14 @@ export type HealthResponse = {
 };
 
 export function isHealthResponse(value: unknown): value is HealthResponse {
-  return typeof value === 'object'
-    && value !== null
-    && !Array.isArray(value)
-    && Object.keys(value).length === 1
-    && 'status' in value
-    && value.status === healthResponseSchema.properties.status.const;
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.keys(value).length === 1 &&
+    'status' in value &&
+    value.status === healthResponseSchema.properties.status.const
+  );
 }
 
 export const apiErrorSchema = {
@@ -23,13 +25,28 @@ export const apiErrorSchema = {
   additionalProperties: false,
   required: ['code', 'message'],
   properties: {
-    code: { type: 'string', enum: ['NOT_FOUND', 'BAD_REQUEST', 'INTERNAL_ERROR', 'UNAUTHORIZED', 'FORBIDDEN', 'AUTH_FAILED', 'REGISTRATION_CLOSED', 'RATE_LIMITED', 'CONFLICT', 'AGE_CONFIRMATION_REQUIRED', 'MODEL_DISABLED'] },
+    code: {
+      type: 'string',
+      enum: [
+        'NOT_FOUND',
+        'BAD_REQUEST',
+        'INTERNAL_ERROR',
+        'UNAUTHORIZED',
+        'FORBIDDEN',
+        'AUTH_FAILED',
+        'REGISTRATION_CLOSED',
+        'RATE_LIMITED',
+        'CONFLICT',
+        'AGE_CONFIRMATION_REQUIRED',
+        'MODEL_DISABLED',
+      ],
+    },
     message: { type: 'string' },
   },
 } as const;
 
 export type ApiError = {
-  code: typeof apiErrorSchema.properties.code.enum[number];
+  code: (typeof apiErrorSchema.properties.code.enum)[number];
   message: string;
 };
 

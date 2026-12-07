@@ -6,7 +6,9 @@ import { readDatabaseUrl } from '../config.js';
 async function main() {
   const { db, pool } = createDatabase(readDatabaseUrl());
   try {
-    await migrate(db, { migrationsFolder: fileURLToPath(new URL('./migrations', import.meta.url)) });
+    await migrate(db, {
+      migrationsFolder: fileURLToPath(new URL('./migrations', import.meta.url)),
+    });
     console.info('数据库迁移完成');
   } finally {
     await pool.end();

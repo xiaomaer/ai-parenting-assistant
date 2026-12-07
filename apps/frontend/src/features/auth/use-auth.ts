@@ -13,9 +13,14 @@ export function useAuth() {
   const submitting = useRef(false);
 
   useEffect(() => {
-    const invalidate = () => { setInvalidated(true); void session.refetch(); };
+    const invalidate = () => {
+      setInvalidated(true);
+      void session.refetch();
+    };
+
     window.addEventListener('parenting:unauthorized', invalidate);
-    return () => window.removeEventListener('parenting:unauthorized', invalidate);
+    return () =>
+      window.removeEventListener('parenting:unauthorized', invalidate);
   }, [session.refetch]);
 
   useEffect(() => {
@@ -23,19 +28,38 @@ export function useAuth() {
     let current = true;
     const timeout = setTimeout(() => controller.abort(), 10000);
     setConfigError(false);
-    void fetch('/api/auth-config', { credentials: 'same-origin', signal: controller.signal, cache: 'no-store' })
-      .then(async response => {
+    void fetch('/api/auth-config', {
+      credentials: 'same-origin',
+      signal: controller.signal,
+      cache: 'no-store',
+    })
+      .then(async (response) => {
         if (!response.ok) throw new Error();
         const body: unknown = await response.json();
-        if (!body || typeof body !== 'object' || !('allowRegistration' in body) || typeof body.allowRegistration !== 'boolean') throw new Error();
-        if (!controller.signal.aborted) setConfig({ allowRegistration: body.allowRegistration });
+        if (
+          !body ||
+          typeof body !== 'object' ||
+          !('allowRegistration' in body) ||
+          typeof body.allowRegistration !== 'boolean'
+        )
+          throw new Error();
+        if (!controller.signal.aborted)
+          setConfig({ allowRegistration: body.allowRegistration });
       })
-      .catch(() => { if (current) setConfigError(true); })
+      .catch(() => {
+        if (current) setConfigError(true);
+      })
       .finally(() => clearTimeout(timeout));
-    return () => { current = false; clearTimeout(timeout); controller.abort(); };
+    return () => {
+      current = false;
+      clearTimeout(timeout);
+      controller.abort();
+    };
   }, [attempt]);
 
-  async function run(action: () => Promise<{ error: { message?: string | undefined } | null }>) {
+  async function run(
+    action: () => Promise<{ error: { message?: string | undefined } | null }>,
+  ) {
     if (submitting.current) return false;
     submitting.current = true;
     setPending(true);
@@ -59,16 +83,27 @@ export function useAuth() {
   }
 
   return {
-    user: invalidated ? null : session.data?.user ?? null,
+    user: invalidated ? null : (session.data?.user ?? null),
     loading: session.isPending || (!config && !configError),
     unavailable: !!session.error || configError,
     allowRegistration: config?.allowRegistration ?? false,
     pending,
     error,
     clearError: () => setError(''),
-    retry: () => { setAttempt(value => value + 1); void session.refetch(); },
-    signUp: (email: string, password: string) => run(() => authClient.signUp.email({ email, password, name: email.split('@')[0]! })),
-    signIn: (email: string, password: string) => run(() => authClient.signIn.email({ email, password })),
+    retry: () => {
+      setAttempt((value) => value + 1);
+      void session.refetch();
+    },
+    signUp: (email: string, password: string) =>
+      run(() =>
+        authClient.signUp.email({
+          email,
+          password,
+          name: email.split('@')[0]!,
+        }),
+      ),
+    signIn: (email: string, password: string) =>
+      run(() => authClient.signIn.email({ email, password })),
     signOut: () => run(() => authClient.signOut()),
     revokeSessions: () => run(() => authClient.revokeSessions()),
   };

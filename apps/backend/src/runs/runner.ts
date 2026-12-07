@@ -1,127 +1,325 @@
 import { randomUUID } from 'node:crypto';
 import { APICallError } from 'ai';
-import { activeRunStatuses, encodeStreamEvent, isBlockContent, type AnswerBlock, type PrototypeAnswer, type RunReason, type StreamEvent, type TerminalRunStatus } from '@parenting/contracts';
+import {
+  activeRunStatuses,
+  encodeStreamEvent,
+  isBlockContent,
+  type AnswerBlock,
+  type PrototypeAnswer,
+  type RunReason,
+  type StreamEvent,
+  type TerminalRunStatus,
+} from '@parenting/contracts';
 import type { ModelAdapter } from '../models/models.js';
 import type { RunRepository } from './repository.js';
 import type { runs } from '../db/schema.js';
 
 type RunRow = typeof runs.$inferSelect;
-type Payload = StreamEvent extends infer E ? E extends StreamEvent ? Omit<E, 'protocolVersion' | 'runId' | 'seq' | 'conversationVersion' | 'contextVersion'> : never : never;
+type Payload = StreamEvent extends infer E
+  ? E extends StreamEvent
+    ? Omit<
+        E,
+        | 'protocolVersion'
+        | 'runId'
+        | 'seq'
+        | 'conversationVersion'
+        | 'contextVersion'
+      >
+    : never
+  : never;
 class RunStopped extends Error {
-  constructor(public reason: RunReason, public status: TerminalRunStatus) { super(reason); }
+  constructor(
+    public reason: RunReason,
+    public status: TerminalRunStatus,
+  ) {
+    super(reason);
+  }
 }
+
 export function checkBlock(value: unknown) {
-  return isBlockContent(value) && Object.keys(value).every(key => ['type', 'text', 'citationIds', 'appliesTo'].includes(key))
-    && !/<\/?[a-z][^>]*>|https?:\/\/|\bwww\.|\d+\s*(?:mg|毫克)|(?:应该|可以|必须)(?:打骂|体罚)|保证治愈/i.test(value.text);
+  return (
+    isBlockContent(value) &&
+    Object.keys(value).every((key) =>
+      ['type', 'text', 'citationIds', 'appliesTo'].includes(key),
+    ) &&
+    !/<\/?[a-z][^>]*>|https?:\/\/|\bwww\.|\d+\s*(?:mg|毫克)|(?:应该|可以|必须)(?:打骂|体罚)|保证治愈/i.test(
+      value.text,
+    )
+  );
 }
-export const checkText = (text: string) => text.length <= 10000 && !/<\/?[a-z][^>]*>|https?:\/\/|\bwww\.|\d+\s*(?:mg|毫克)|(?:应该|可以|必须)(?:打骂|体罚)|保证治愈/i.test(text);
-function nextWithAbort<T>(iterator: AsyncIterator<T>, signal: AbortSignal): Promise<IteratorResult<T>> {
+
+export const checkText = (text: string) =>
+  text.length <= 10000 &&
+  !/<\/?[a-z][^>]*>|https?:\/\/|\bwww\.|\d+\s*(?:mg|毫克)|(?:应该|可以|必须)(?:打骂|体罚)|保证治愈/i.test(
+    text,
+  );
+
+function nextWithAbort<T>(
+  iterator: AsyncIterator<T>,
+  signal: AbortSignal,
+): Promise<IteratorResult<T>> {
   signal.throwIfAborted();
   return new Promise((resolve, reject) => {
-    const aborted = () => { cleanup(); reject(signal.reason); };
+    const aborted = () => {
+      cleanup();
+      reject(signal.reason);
+    };
+
     const cleanup = () => signal.removeEventListener('abort', aborted);
+
     signal.addEventListener('abort', aborted, { once: true });
-    iterator.next().then(value => { cleanup(); resolve(value); }, error => { cleanup(); reject(error); });
+    iterator.next().then(
+      (value) => {
+        cleanup();
+        resolve(value);
+      },
+      (error) => {
+        cleanup();
+        reject(error);
+      },
+    );
   });
 }
+
 export function createRunner(repository: RunRepository, model: ModelAdapter) {
-  const controllers = new Map<string, { controller: AbortController; ownerId: string }>();
-  function abort(id: string, reason: RunReason, status: TerminalRunStatus = 'cancelled') { controllers.get(id)?.controller.abort(new RunStopped(reason, status)); }
+  const controllers = new Map<
+    string,
+    { controller: AbortController; ownerId: string }
+  >();
+
+  function abort(
+    id: string,
+    reason: RunReason,
+    status: TerminalRunStatus = 'cancelled',
+  ) {
+    controllers.get(id)?.controller.abort(new RunStopped(reason, status));
+  }
+
   return {
     abort,
     async close() {
-      await Promise.all([...controllers].map(async ([id, { controller, ownerId }]) => {
-        controller.abort(new RunStopped('SERVER_SHUTDOWN', 'failed'));
-        await repository.stop(ownerId, id, 'SERVER_SHUTDOWN', 'failed');
-      }));
+      await Promise.all(
+        [...controllers].map(async ([id, { controller, ownerId }]) => {
+          controller.abort(new RunStopped('SERVER_SHUTDOWN', 'failed'));
+          await repository.stop(ownerId, id, 'SERVER_SHUTDOWN', 'failed');
+        }),
+      );
     },
     async *stream(initial: RunRow): AsyncGenerator<string> {
       const { id, ownerId } = initial;
-      const controller = new AbortController(); controllers.set(id, { controller, ownerId });
+      const controller = new AbortController();
+      controllers.set(id, { controller, ownerId });
       const signal = controller.signal;
-      const timeout = setTimeout(() => controller.abort(new RunStopped('TIMEOUT', 'failed')), Math.max(1, initial.deadline.getTime() - Date.now()));
+      const timeout = setTimeout(
+        () => controller.abort(new RunStopped('TIMEOUT', 'failed')),
+        Math.max(1, initial.deadline.getTime() - Date.now()),
+      );
       let checking = false;
-      const guard = async (change?: { status: 'streaming' | 'validating' } | { result: PrototypeAnswer }) => {
+
+      const guard = async (
+        change?:
+          { status: 'streaming' | 'validating' } | { result: PrototypeAnswer },
+      ) => {
         signal.throwIfAborted();
         const row = await repository.check(ownerId, id, change);
-        if (!(activeRunStatuses as readonly string[]).includes(row.status) && row.status !== 'completed') throw new RunStopped(row.reason ?? 'INTERRUPTED', row.status as TerminalRunStatus);
+        if (
+          !(activeRunStatuses as readonly string[]).includes(row.status) &&
+          row.status !== 'completed'
+        )
+          throw new RunStopped(
+            row.reason ?? 'INTERRUPTED',
+            row.status as TerminalRunStatus,
+          );
         signal.throwIfAborted();
         return row;
       };
+
       const poll = setInterval(() => {
         if (checking || signal.aborted) return;
         checking = true;
-        void guard().catch(error => controller.abort(error)).finally(() => { checking = false; });
+        void guard()
+          .catch((error) => controller.abort(error))
+          .finally(() => {
+            checking = false;
+          });
       }, 250);
       let seq = 0;
-      const event = (payload: Payload) => encodeStreamEvent({ ...payload, protocolVersion: 1, runId: id, seq: ++seq, conversationVersion: initial.conversationVersion, contextVersion: initial.contextVersion } as StreamEvent);
+
+      const event = (payload: Payload) =>
+        encodeStreamEvent({
+          ...payload,
+          protocolVersion: 1,
+          runId: id,
+          seq: ++seq,
+          conversationVersion: initial.conversationVersion,
+          contextVersion: initial.contextVersion,
+        } as StreamEvent);
+
       const blocks: AnswerBlock[] = [];
       let text = '';
       let reasoning = '';
       let hasDeltas = false;
       let iterator: AsyncIterator<unknown> | undefined;
       try {
-        yield event({ type: 'run.started', operationId: initial.operationId, mode: initial.mode });
+        yield event({
+          type: 'run.started',
+          operationId: initial.operationId,
+          mode: initial.mode,
+        });
         await guard();
         yield event({ type: 'run.progress', phase: 'generating' });
         const context = await repository.context(ownerId, id);
         await guard();
-        iterator = model.generate(context, signal, usage => repository.usage(ownerId, id, usage))[Symbol.asyncIterator]();
+        iterator = model
+          .generate(context, signal, (usage) =>
+            repository.usage(ownerId, id, usage),
+          )
+          [Symbol.asyncIterator]();
         for (;;) {
           const item = await nextWithAbort(iterator, signal);
           if (item.done) break;
-          if (item.value && typeof item.value === 'object' && 'reasoningDelta' in item.value) {
+          if (
+            item.value &&
+            typeof item.value === 'object' &&
+            'reasoningDelta' in item.value
+          ) {
             const delta = item.value.reasoningDelta;
-            if (typeof delta !== 'string' || !delta.length || delta.length > 2000 || !checkText(reasoning + delta)) throw new RunStopped('CHECK_FAILED', 'rejected');
+            if (
+              typeof delta !== 'string' ||
+              !delta.length ||
+              delta.length > 2000 ||
+              !checkText(reasoning + delta)
+            )
+              throw new RunStopped('CHECK_FAILED', 'rejected');
             await guard();
             reasoning += delta;
             yield event({ type: 'reasoning.delta', answerVersion: 1, delta });
             continue;
           }
-          if (item.value && typeof item.value === 'object' && 'delta' in item.value) {
+          if (
+            item.value &&
+            typeof item.value === 'object' &&
+            'delta' in item.value
+          ) {
             const delta = item.value.delta;
-            if (blocks.length || typeof delta !== 'string' || !delta.length || delta.length > 2000 || !checkText(text + delta)) throw new RunStopped('CHECK_FAILED', 'rejected');
+            if (
+              blocks.length ||
+              typeof delta !== 'string' ||
+              !delta.length ||
+              delta.length > 2000 ||
+              !checkText(text + delta)
+            )
+              throw new RunStopped('CHECK_FAILED', 'rejected');
             await guard({ status: 'streaming' });
-            hasDeltas = true; text += delta;
+            hasDeltas = true;
+            text += delta;
             yield event({ type: 'answer.delta', answerVersion: 1, delta });
             continue;
           }
-          if (hasDeltas || blocks.length >= 8 || !checkBlock(item.value)) throw new RunStopped('CHECK_FAILED', 'rejected');
+          if (hasDeltas || blocks.length >= 8 || !checkBlock(item.value))
+            throw new RunStopped('CHECK_FAILED', 'rejected');
           await guard({ status: 'streaming' });
-          const block: AnswerBlock = { ...item.value as AnswerBlock, blockId: randomUUID(), order: blocks.length + 1 };
+          const block: AnswerBlock = {
+            ...(item.value as AnswerBlock),
+            blockId: randomUUID(),
+            order: blocks.length + 1,
+          };
           blocks.push(block);
           yield event({ type: 'answer.block', answerVersion: 1, block });
         }
         await guard({ status: 'validating' });
         yield event({ type: 'run.progress', phase: 'validating' });
-        if (reasoning && !checkText(reasoning)) throw new RunStopped('CHECK_FAILED', 'rejected');
+        if (reasoning && !checkText(reasoning))
+          throw new RunStopped('CHECK_FAILED', 'rejected');
         if (hasDeltas) {
-          if (!text.trim() || !checkText(text)) throw new RunStopped('CHECK_FAILED', 'rejected');
+          if (!text.trim() || !checkText(text))
+            throw new RunStopped('CHECK_FAILED', 'rejected');
           // 保留原始 Markdown；块仅是最终结果的有界存储切片。
           let slice = '';
-          const append = () => blocks.push({ blockId: randomUUID(), order: blocks.length + 1, type: 'context', text: slice, citationIds: [], appliesTo: 'general' });
+
+          const append = () =>
+            blocks.push({
+              blockId: randomUUID(),
+              order: blocks.length + 1,
+              type: 'context',
+              text: slice,
+              citationIds: [],
+              appliesTo: 'general',
+            });
+
           for (const character of text) {
-            if (slice.length + character.length > 2000) { append(); slice = ''; }
+            if (slice.length + character.length > 2000) {
+              append();
+              slice = '';
+            }
             slice += character;
           }
           if (slice) append();
         }
-        if (!blocks.length || new Set(blocks.map(block => block.text.trim())).size !== blocks.length || blocks.reduce((size, block) => size + block.text.length, 0) > 10000) throw new RunStopped('CHECK_FAILED', 'rejected');
-        const result: PrototypeAnswer = { ...(hasDeltas ? { text } : {}), ...(reasoning.trim() ? { reasoning } : {}), messageId: randomUUID(), blocks, answerType: 'prototype', prototype: true, saveAllowed: false };
+        if (
+          !blocks.length ||
+          new Set(blocks.map((block) => block.text.trim())).size !==
+            blocks.length ||
+          blocks.reduce((size, block) => size + block.text.length, 0) > 10000
+        )
+          throw new RunStopped('CHECK_FAILED', 'rejected');
+        const result: PrototypeAnswer = {
+          ...(hasDeltas ? { text } : {}),
+          ...(reasoning.trim() ? { reasoning } : {}),
+          messageId: randomUUID(),
+          blocks,
+          answerType: 'prototype',
+          prototype: true,
+          saveAllowed: false,
+        };
         const completed = await guard({ result });
-        if (completed.status !== 'completed' || !completed.result) throw new RunStopped('INTERRUPTED', 'failed');
-        yield event({ type: 'answer.final', answerVersion: 1, result: completed.result });
-        yield event({ type: 'run.ended', status: 'completed', reason: 'OK', recovery: 'none' });
+        if (completed.status !== 'completed' || !completed.result)
+          throw new RunStopped('INTERRUPTED', 'failed');
+        yield event({
+          type: 'answer.final',
+          answerVersion: 1,
+          result: completed.result,
+        });
+        yield event({
+          type: 'run.ended',
+          status: 'completed',
+          reason: 'OK',
+          recovery: 'none',
+        });
       } catch (error) {
         const cause: unknown = signal.aborted ? signal.reason : error;
-        const stopped = cause instanceof RunStopped ? cause : APICallError.isInstance(cause) && cause.statusCode === 429 ? new RunStopped('UPSTREAM_LIMITED', 'limited') : new RunStopped('UPSTREAM_ERROR', 'failed');
+        const stopped =
+          cause instanceof RunStopped
+            ? cause
+            : APICallError.isInstance(cause) && cause.statusCode === 429
+              ? new RunStopped('UPSTREAM_LIMITED', 'limited')
+              : new RunStopped('UPSTREAM_ERROR', 'failed');
         controller.abort(stopped);
         // 存储中断时不把含 SQL / 参数的原始异常交给流框架记录。
-        const terminal = await repository.stop(ownerId, id, stopped.reason, stopped.status).catch(() => ({ status: 'failed' as const, reason: 'INTERRUPTED' as const }));
-        if (blocks.length || hasDeltas || reasoning) yield event({ type: 'answer.retract', answerVersion: 1, blockIds: blocks.map(block => block.blockId), reason: terminal.reason ?? stopped.reason });
-        yield event({ type: 'run.ended', status: terminal.status as TerminalRunStatus, reason: terminal.reason ?? stopped.reason, recovery: terminal.reason === 'INTERRUPTED' ? 'query' : 'new_operation' });
+        const terminal = await repository
+          .stop(ownerId, id, stopped.reason, stopped.status)
+          .catch(() => ({
+            status: 'failed' as const,
+            reason: 'INTERRUPTED' as const,
+          }));
+        if (blocks.length || hasDeltas || reasoning)
+          yield event({
+            type: 'answer.retract',
+            answerVersion: 1,
+            blockIds: blocks.map((block) => block.blockId),
+            reason: terminal.reason ?? stopped.reason,
+          });
+        yield event({
+          type: 'run.ended',
+          status: terminal.status as TerminalRunStatus,
+          reason: terminal.reason ?? stopped.reason,
+          recovery:
+            terminal.reason === 'INTERRUPTED' ? 'query' : 'new_operation',
+        });
       } finally {
-        clearTimeout(timeout); clearInterval(poll); controllers.delete(id);
+        clearTimeout(timeout);
+        clearInterval(poll);
+        controllers.delete(id);
         controller.abort();
         // 忽略 AbortSignal 的迟到上游不能阻塞响应结束；其拒绝仍被观察。
         void iterator?.return?.().catch(() => {});

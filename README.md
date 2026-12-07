@@ -50,12 +50,20 @@ pnpm dev
 
 | 命令 | 用途 |
 | --- | --- |
-| `pnpm check` | 依次执行类型检查、测试和构建 |
+| `pnpm check` | 依次执行格式检查、函数间距检查、类型检查、测试和构建 |
+| `pnpm format` | 自动补齐函数间空行，并统一代码格式 |
+| `pnpm format:check` | 检查 Prettier 格式，不修改文件 |
+| `pnpm lint` | 检查函数间空行，不修改文件 |
+| `pnpm lint:fix` | 自动修复函数间空行 |
 | `pnpm typecheck` | 类型检查 |
 | `pnpm test` | 运行测试 |
 | `pnpm build` | 按包依赖顺序构建 |
 | `pnpm db:migrate` | 显式迁移应用数据库；启动不自动迁移 |
 | `pnpm test:integration` | 独立 `_test` 数据库的真实认证 / 归属测试，准备方法见 T02 说明 |
+
+代码统一使用 Prettier：80 字符目标行宽、2 空格缩进、单引号、分号和 LF 换行；长字符串与 Tailwind 类名等不可直接拆分的内容可能超过目标行宽。ESLint 仅负责普通函数、导出函数、箭头函数 / 函数表达式声明和类方法之间的空行，不启用无关业务规则。修改后运行 `pnpm format`，验收运行 `pnpm check`。文档、OpenSpec、依赖锁文件、数据库迁移与生成产物不参与本次代码格式化。
+
+编译继续使用 TypeScript 7.0.2（`typescript-native` 别名提供 `tsc`）；`typescript` 别名指向微软的 `@typescript/typescript6` 兼容包，仅为 typescript-eslint 等工具提供编译器 API，避免 TypeScript 7.0 缺少 JavaScript API 导致 ESLint 无法启动。
 
 构建后端和前端分别输出到 `apps/backend/dist`、`apps/frontend/dist`。执行 `pnpm build` 后，在两个终端分别运行以下命令，即可打开 <http://127.0.0.1:4173> 检查构建产物：
 

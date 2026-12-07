@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "shadcn/tailwind.css";
-@import "./styles/aurora.css";
+@import 'tailwindcss';
+@import 'shadcn/tailwind.css';
+@import './styles/aurora.css';
 @source "../node_modules/streamdown/dist/*.js";
 @source "../node_modules/@streamdown/cjk/dist/*.js";
 
@@ -32,9 +32,11 @@
   --color-app-background: var(--app-background);
   --color-composer-border: var(--composer-border);
   --color-brand-start: var(--brand-start);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-display: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-serif: "Songti SC", "Noto Serif SC", STSong, serif;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-display: 'Avenir Next', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Songti SC', 'Noto Serif SC', STSong, serif;
   --font-mono: ui-monospace, monospace;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -82,7 +84,8 @@
     font-synthesis: none;
   }
 
-  button, a {
+  button,
+  a {
     -webkit-tap-highlight-color: transparent;
   }
 }

@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { fetchHealth } from '../../lib/health';
 
 export function useConnection() {
-  const [status, setStatus] = useState<'checking' | 'connected' | 'failed'>('checking');
+  const [status, setStatus] = useState<'checking' | 'connected' | 'failed'>(
+    'checking',
+  );
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -11,8 +13,12 @@ export function useConnection() {
     setStatus('checking');
     const timeout = setTimeout(() => controller.abort(), 5000);
     void fetchHealth(controller.signal)
-      .then(() => { if (current) setStatus('connected'); })
-      .catch(() => { if (current) setStatus('failed'); })
+      .then(() => {
+        if (current) setStatus('connected');
+      })
+      .catch(() => {
+        if (current) setStatus('failed');
+      })
       .finally(() => clearTimeout(timeout));
     return () => {
       current = false;
@@ -21,5 +27,5 @@ export function useConnection() {
     };
   }, [attempt]);
 
-  return { status, retry: () => setAttempt(value => value + 1) };
+  return { status, retry: () => setAttempt((value) => value + 1) };
 }

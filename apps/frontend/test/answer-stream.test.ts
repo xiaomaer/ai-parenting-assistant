@@ -1,59 +1,198 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
-import { encodeStreamEvent, isStreamEvent, type StreamEvent } from '@parenting/contracts';
-import { applyAnswerEvent, consumeAnswerStream, restoredAnswer } from '../src/lib/answer-stream.js';
+import {
+  encodeStreamEvent,
+  isStreamEvent,
+  type StreamEvent,
+} from '@parenting/contracts';
+import {
+  applyAnswerEvent,
+  consumeAnswerStream,
+  restoredAnswer,
+} from '../src/lib/answer-stream.js';
 
-const operationId = randomUUID(); const runId = randomUUID();
-const common = { protocolVersion: 1 as const, runId, conversationVersion: 1, contextVersion: '1:0' };
-const block = { blockId: randomUUID(), order: 1, type: 'context' as const, text: '中文完整块 🌱', citationIds: [], appliesTo: 'general' as const };
+const operationId = randomUUID();
+const runId = randomUUID();
+const common = {
+  protocolVersion: 1 as const,
+  runId,
+  conversationVersion: 1,
+  contextVersion: '1:0',
+};
+const block = {
+  blockId: randomUUID(),
+  order: 1,
+  type: 'context' as const,
+  text: '中文完整块 🌱',
+  citationIds: [],
+  appliesTo: 'general' as const,
+};
 const events: StreamEvent[] = [
   { ...common, seq: 1, type: 'run.started', operationId, mode: 'fixture' },
   { ...common, seq: 2, type: 'answer.block', answerVersion: 1, block },
-  { ...common, seq: 3, type: 'answer.final', answerVersion: 1, result: { messageId: randomUUID(), blocks: [block], answerType: 'prototype', prototype: true, saveAllowed: false } },
-  { ...common, seq: 4, type: 'run.ended', status: 'completed', reason: 'OK', recovery: 'none' },
+  {
+    ...common,
+    seq: 3,
+    type: 'answer.final',
+    answerVersion: 1,
+    result: {
+      messageId: randomUUID(),
+      blocks: [block],
+      answerType: 'prototype',
+      prototype: true,
+      saveAllowed: false,
+    },
+  },
+  {
+    ...common,
+    seq: 4,
+    type: 'run.ended',
+    status: 'completed',
+    reason: 'OK',
+    recovery: 'none',
+  },
 ];
+
 function body(text: string, chunkSize = 1) {
   const bytes = new TextEncoder().encode(text);
-  return new ReadableStream<Uint8Array>({ start(controller) { for (let offset = 0; offset < bytes.length; offset += chunkSize) controller.enqueue(bytes.slice(offset, offset + chunkSize)); controller.close(); } });
+  return new ReadableStream<Uint8Array>({
+    start(controller) {
+      for (let offset = 0; offset < bytes.length; offset += chunkSize)
+        controller.enqueue(bytes.slice(offset, offset + chunkSize));
+      controller.close();
+    },
+  });
 }
+
 test('SSE 任意字节切分、中文 UTF-8、CRLF、多行 data 与心跳', async () => {
-  const text = ': heartbeat\r\n\r\n' + events.map(event => encodeStreamEvent(event).replace(/\n/g, '\r\n')).join('');
+  const text =
+    ': heartbeat\r\n\r\n' +
+    events
+      .map((event) => encodeStreamEvent(event).replace(/\n/g, '\r\n'))
+      .join('');
   const received: StreamEvent[] = [];
-  await consumeAnswerStream(body(text), event => received.push(event));
+  await consumeAnswerStream(body(text), (event) => received.push(event));
   assert.deepEqual(received, events);
   const repeated: StreamEvent[] = [];
-  await consumeAnswerStream(body(events.map(encodeStreamEvent).join('') + encodeStreamEvent(events[3]!)), event => repeated.push(event));
+  await consumeAnswerStream(
+    body(
+      events.map(encodeStreamEvent).join('') + encodeStreamEvent(events[3]!),
+    ),
+    (event) => repeated.push(event),
+  );
   assert.equal(repeated.length, events.length);
-  const multiline = events.map(event => `event: ${event.type}\ndata: ${JSON.stringify(event, null, 2).replace(/\n/g, '\ndata: ')}\n\n`).join('');
+  const multiline = events
+    .map(
+      (event) =>
+        `event: ${event.type}\ndata: ${JSON.stringify(event, null, 2).replace(/\n/g, '\ndata: ')}\n\n`,
+    )
+    .join('');
   await consumeAnswerStream(body(multiline, 7), () => {});
 });
 
 test('摘要按字节恢复、去重和校验顺序；撤回与失败清空，迟到摘要无效', async () => {
-  const summary: StreamEvent = { ...common, seq: 2, type: 'reasoning.delta', answerVersion: 1, delta: '先考虑年龄与安全。🌱' };
-  const failed: StreamEvent = { ...common, seq: 4, type: 'run.ended', status: 'cancelled', reason: 'USER_CANCELLED', recovery: 'new_operation' };
-  const retracted: StreamEvent = { ...common, seq: 3, type: 'answer.retract', answerVersion: 1, blockIds: [], reason: 'USER_CANCELLED' };
+  const summary: StreamEvent = {
+    ...common,
+    seq: 2,
+    type: 'reasoning.delta',
+    answerVersion: 1,
+    delta: '先考虑年龄与安全。🌱',
+  };
+  const failed: StreamEvent = {
+    ...common,
+    seq: 4,
+    type: 'run.ended',
+    status: 'cancelled',
+    reason: 'USER_CANCELLED',
+    recovery: 'new_operation',
+  };
+  const retracted: StreamEvent = {
+    ...common,
+    seq: 3,
+    type: 'answer.retract',
+    answerVersion: 1,
+    blockIds: [],
+    reason: 'USER_CANCELLED',
+  };
   const received: StreamEvent[] = [];
-  await consumeAnswerStream(body([events[0]!, summary, retracted, failed].map(encodeStreamEvent).join('')), event => received.push(event));
+  await consumeAnswerStream(
+    body(
+      [events[0]!, summary, retracted, failed].map(encodeStreamEvent).join(''),
+    ),
+    (event) => received.push(event),
+  );
   assert.deepEqual(received, [events[0], summary, retracted, failed]);
   let state = applyAnswerEvent(null, events[0]!, operationId, 1);
   state = applyAnswerEvent(state, summary, operationId, 1);
-  assert.equal(state?.reasoning, summary.delta); assert.equal(state?.text, '');
+  assert.equal(state?.reasoning, summary.delta);
+  assert.equal(state?.text, '');
   assert.equal(applyAnswerEvent(state, summary, operationId, 1), state);
-  assert.throws(() => applyAnswerEvent(state, { ...summary, seq: 4 }, operationId, 1), /缺失/);
-  assert.throws(() => applyAnswerEvent({ ...state!, reasoning: '字'.repeat(10000) }, { ...summary, seq: 3 }, operationId, 1), /超出/);
+  assert.throws(
+    () => applyAnswerEvent(state, { ...summary, seq: 4 }, operationId, 1),
+    /缺失/,
+  );
+  assert.throws(
+    () =>
+      applyAnswerEvent(
+        { ...state!, reasoning: '字'.repeat(10000) },
+        { ...summary, seq: 3 },
+        operationId,
+        1,
+      ),
+    /超出/,
+  );
   state = applyAnswerEvent(state, retracted, operationId, 1);
   assert.equal(state?.reasoning, '');
   state = applyAnswerEvent(state, failed, operationId, 1);
-  assert.equal(applyAnswerEvent(state, { ...summary, seq: 5 }, operationId, 1), state);
-  const saved = { id: runId, operationId, conversationId: randomUUID(), conversationVersion: 1, contextVersion: '1:0', mode: 'google' as const, status: 'completed' as const, reason: 'OK' as const, deadline: new Date().toISOString(), result: { messageId: randomUUID(), reasoning: summary.delta, blocks: [block], answerType: 'prototype' as const, prototype: true as const, saveAllowed: false as const } };
+  assert.equal(
+    applyAnswerEvent(state, { ...summary, seq: 5 }, operationId, 1),
+    state,
+  );
+  const saved = {
+    id: runId,
+    operationId,
+    conversationId: randomUUID(),
+    conversationVersion: 1,
+    contextVersion: '1:0',
+    mode: 'google' as const,
+    status: 'completed' as const,
+    reason: 'OK' as const,
+    deadline: new Date().toISOString(),
+    result: {
+      messageId: randomUUID(),
+      reasoning: summary.delta,
+      blocks: [block],
+      answerType: 'prototype' as const,
+      prototype: true as const,
+      saveAllowed: false as const,
+    },
+  };
   assert.equal(restoredAnswer(saved).reasoning, summary.delta);
   const { reasoning: _reasoning, ...legacyResult } = saved.result;
-  assert.equal(restoredAnswer({ ...saved, result: legacyResult }).reasoning, '');
+  assert.equal(
+    restoredAnswer({ ...saved, result: legacyResult }).reasoning,
+    '',
+  );
 });
 test('非法协议、字段、ID、缺失终态、截断与过大事件不能当作完成', async () => {
-  for (const invalid of [{ ...events[0], protocolVersion: 2 }, { ...events[0], secret: 'extra' }, { ...events[1], block: { ...block, citationIds: ['invented'] } }]) assert.equal(isStreamEvent(invalid), false);
-  for (const text of [events.slice(0, 3).map(encodeStreamEvent).join(''), 'data: {"broken":', 'a'.repeat(65537), encodeStreamEvent(events[0]!).replace('event: run.started', 'event: unknown'), encodeStreamEvent(events[0]!).replace(`id: ${runId}:1`, 'id: wrong')]) await assert.rejects(() => consumeAnswerStream(body(text, 1024), () => {}));
+  for (const invalid of [
+    { ...events[0], protocolVersion: 2 },
+    { ...events[0], secret: 'extra' },
+    { ...events[1], block: { ...block, citationIds: ['invented'] } },
+  ])
+    assert.equal(isStreamEvent(invalid), false);
+  for (const text of [
+    events.slice(0, 3).map(encodeStreamEvent).join(''),
+    'data: {"broken":',
+    'a'.repeat(65537),
+    encodeStreamEvent(events[0]!).replace(
+      'event: run.started',
+      'event: unknown',
+    ),
+    encodeStreamEvent(events[0]!).replace(`id: ${runId}:1`, 'id: wrong'),
+  ])
+    await assert.rejects(() => consumeAnswerStream(body(text, 1024), () => {}));
 });
 test('状态按 run / 版本 / 序号隔离，重复去重，终态后忽略迟到结果', () => {
   let state = applyAnswerEvent(null, events[0]!, operationId, 1);
@@ -61,31 +200,136 @@ test('状态按 run / 版本 / 序号隔离，重复去重，终态后忽略迟�
   assert.equal(applyAnswerEvent(null, events[0]!, operationId, 2), null);
   state = applyAnswerEvent(state, events[1]!, operationId, 1);
   assert.equal(applyAnswerEvent(state, events[1]!, operationId, 1), state);
-  assert.equal(applyAnswerEvent(state, { ...events[2]!, runId: randomUUID() }, operationId, 1), state);
-  assert.throws(() => applyAnswerEvent(state, events[3]!, operationId, 1), /缺失/);
-  assert.throws(() => applyAnswerEvent(state, { ...events[3]!, seq: 3 }, operationId, 1), /最终确认/);
+  assert.equal(
+    applyAnswerEvent(
+      state,
+      { ...events[2]!, runId: randomUUID() },
+      operationId,
+      1,
+    ),
+    state,
+  );
+  assert.throws(
+    () => applyAnswerEvent(state, events[3]!, operationId, 1),
+    /缺失/,
+  );
+  assert.throws(
+    () => applyAnswerEvent(state, { ...events[3]!, seq: 3 }, operationId, 1),
+    /最终确认/,
+  );
   state = applyAnswerEvent(state, events[2]!, operationId, 1);
   assert.equal(state?.status, 'validating');
   state = applyAnswerEvent(state, events[3]!, operationId, 1);
   assert.equal(state?.status, 'completed');
-  assert.equal(applyAnswerEvent(state, { ...events[1]!, seq: 5 }, operationId, 1), state);
+  assert.equal(
+    applyAnswerEvent(state, { ...events[1]!, seq: 5 }, operationId, 1),
+    state,
+  );
 });
 test('撤回和失败终态清空正文，不能恢复最终答案', () => {
   let state = applyAnswerEvent(null, events[0]!, operationId, 1);
   state = applyAnswerEvent(state, events[1]!, operationId, 1);
-  state = applyAnswerEvent(state, { ...common, seq: 3, type: 'answer.retract', answerVersion: 1, blockIds: [block.blockId], reason: 'CHECK_FAILED' }, operationId, 1);
+  state = applyAnswerEvent(
+    state,
+    {
+      ...common,
+      seq: 3,
+      type: 'answer.retract',
+      answerVersion: 1,
+      blockIds: [block.blockId],
+      reason: 'CHECK_FAILED',
+    },
+    operationId,
+    1,
+  );
   assert.equal(state?.blocks.length, 0);
-  state = applyAnswerEvent(state, { ...common, seq: 4, type: 'run.ended', status: 'rejected', reason: 'CHECK_FAILED', recovery: 'new_operation' }, operationId, 1);
-  assert.equal(applyAnswerEvent(state, { ...events[2]!, seq: 5 }, operationId, 1), state);
+  state = applyAnswerEvent(
+    state,
+    {
+      ...common,
+      seq: 4,
+      type: 'run.ended',
+      status: 'rejected',
+      reason: 'CHECK_FAILED',
+      recovery: 'new_operation',
+    },
+    operationId,
+    1,
+  );
+  assert.equal(
+    applyAnswerEvent(state, { ...events[2]!, seq: 5 }, operationId, 1),
+    state,
+  );
 });
 
 test('真实文字增量顺序累积、UTF-8 分片及撤回，最终确认不能被迟到增量改写', () => {
   let state = applyAnswerEvent(null, events[0]!, operationId, 1);
-  state = applyAnswerEvent(state, { ...common, seq: 2, type: 'answer.delta', answerVersion: 1, delta: '先轮流' }, operationId, 1);
-  state = applyAnswerEvent(state, { ...common, seq: 3, type: 'answer.delta', answerVersion: 1, delta: '玩。🌱' }, operationId, 1);
-  assert.equal(state?.text, '先轮流玩。🌱'); assert.equal(state?.status, 'streaming');
-  state = applyAnswerEvent(state, { ...common, seq: 4, type: 'answer.retract', answerVersion: 1, blockIds: [], reason: 'CHECK_FAILED' }, operationId, 1);
+  state = applyAnswerEvent(
+    state,
+    {
+      ...common,
+      seq: 2,
+      type: 'answer.delta',
+      answerVersion: 1,
+      delta: '先轮流',
+    },
+    operationId,
+    1,
+  );
+  state = applyAnswerEvent(
+    state,
+    {
+      ...common,
+      seq: 3,
+      type: 'answer.delta',
+      answerVersion: 1,
+      delta: '玩。🌱',
+    },
+    operationId,
+    1,
+  );
+  assert.equal(state?.text, '先轮流玩。🌱');
+  assert.equal(state?.status, 'streaming');
+  state = applyAnswerEvent(
+    state,
+    {
+      ...common,
+      seq: 4,
+      type: 'answer.retract',
+      answerVersion: 1,
+      blockIds: [],
+      reason: 'CHECK_FAILED',
+    },
+    operationId,
+    1,
+  );
   assert.equal(state?.text, '');
-  state = applyAnswerEvent(state, { ...common, seq: 5, type: 'run.ended', status: 'rejected', reason: 'CHECK_FAILED', recovery: 'new_operation' }, operationId, 1);
-  assert.equal(applyAnswerEvent(state, { ...common, seq: 6, type: 'answer.delta', answerVersion: 1, delta: '迟到' }, operationId, 1), state);
+  state = applyAnswerEvent(
+    state,
+    {
+      ...common,
+      seq: 5,
+      type: 'run.ended',
+      status: 'rejected',
+      reason: 'CHECK_FAILED',
+      recovery: 'new_operation',
+    },
+    operationId,
+    1,
+  );
+  assert.equal(
+    applyAnswerEvent(
+      state,
+      {
+        ...common,
+        seq: 6,
+        type: 'answer.delta',
+        answerVersion: 1,
+        delta: '迟到',
+      },
+      operationId,
+      1,
+    ),
+    state,
+  );
 });
