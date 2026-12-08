@@ -24,6 +24,9 @@ import {
 import type { AnswerState } from '@/lib/answer-stream';
 import { ChatActivity, ChatReasoning } from './chat-activity';
 
+import { knowledgeNotice } from '@/lib/knowledge-notice';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+
 const markdownPlugins = { cjk };
 
 function CopyAction({ text, label }: { text: string; label: string }) {
@@ -80,6 +83,8 @@ export function ChatMessageRow({
   edit,
   editor,
   send,
+  checking = false,
+  retry,
 }: {
   message: ChatMessage;
   current?: AnswerState | null;
@@ -88,6 +93,8 @@ export function ChatMessageRow({
   edit?: (id: string, text: string) => void;
   editor?: ReactNode;
   send?: () => void;
+  checking?: boolean;
+  retry?: () => void;
 }) {
   const user = message.role === 'user';
   const run: RunView | AnswerState | undefined =
@@ -97,8 +104,13 @@ export function ChatMessageRow({
     !user &&
     (!status || ['running', 'streaming', 'validating'].includes(status));
   const failed = !!status && !active && status !== 'completed' && !user;
-  const text = failed ? '' : messageText(message);
-  const reasoning = failed ? '' : messageReasoning(message);
+  const notice = user
+    ? null
+    : knowledgeNotice(message.metadata?.run?.knowledge);
+  const reviewing = !user && !active && checking;
+  const blocked = reviewing || notice?.blocked;
+  const text = failed || blocked ? '' : messageText(message);
+  const reasoning = failed || blocked ? '' : messageReasoning(message);
   const thinking = active && !text && status !== 'validating';
   return (
     <Message align={user ? 'end' : 'start'}>
@@ -107,6 +119,25 @@ export function ChatMessageRow({
           <div>
             <Badge variant="secondary">本地测试</Badge>
           </div>
+        ) : null}
+        {!user && !active && (reviewing || notice) ? (
+          <Alert role="status">
+            <AlertTitle>
+              {reviewing ? '历史回答待核验' : notice?.title}
+            </AlertTitle>
+            <AlertDescription>
+              <p>
+                {reviewing
+                  ? '核验完成前暂时隐藏回答；检查失败时可点击下方重新检查历史。'
+                  : notice?.description}
+              </p>
+              {!reviewing && notice?.blocked && retry ? (
+                <Button variant="outline" size="sm" onClick={retry}>
+                  重新检查历史
+                </Button>
+              ) : null}
+            </AlertDescription>
+          </Alert>
         ) : null}
         {!user && reasoning.trim() ? (
           <ChatReasoning text={reasoning} active={thinking} />

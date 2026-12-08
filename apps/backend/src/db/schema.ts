@@ -18,6 +18,7 @@ import {
 import { sql } from 'drizzle-orm';
 import type { KnowledgeMetadata } from '../knowledge/manifest.js';
 import type { EmbeddingProfile } from '../knowledge/embedding-profile.js';
+import type { RunKnowledgeSnapshot } from '../knowledge/run-validity.js';
 import type {
   Age,
   PrototypeAnswer,
@@ -208,6 +209,15 @@ export const runs = pgTable(
     index('runs_project_status_idx').on(table.project, table.status),
   ],
 );
+
+export const runKnowledge = pgTable('run_knowledge', {
+  runId: text('run_id')
+    .primaryKey()
+    .references(() => runs.id, { onDelete: 'cascade' }),
+  snapshot: jsonb('snapshot').$type<RunKnowledgeSnapshot>(),
+  invalidatedAt: timestamp('invalidated_at', { withTimezone: true }),
+  reason: text('reason').$type<'SOURCE_UNAVAILABLE' | 'CONTEXT_RESET'>(),
+});
 
 export const modelQuotaBuckets = pgTable(
   'model_quota_buckets',

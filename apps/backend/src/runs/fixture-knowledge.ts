@@ -4,6 +4,7 @@ import { createFixtureVectorRepository } from '../knowledge/fixture-vector-repos
 import { KnowledgeError } from '../knowledge/errors.js';
 import type { KnowledgeChunk } from '../knowledge/chunks.js';
 import type { RunRepository } from './repository.js';
+import { runKnowledge } from '../db/schema.js';
 
 export type FixtureKnowledgeConfig = {
   profile: unknown;
@@ -42,10 +43,10 @@ export function withFixtureKnowledge(
   return {
     ...base,
     async context(ownerId, id) {
-      const context = await base.context(ownerId, id);
       const row = await base.check(ownerId, id);
-      if (!active(row.status)) return context;
+      if (!active(row.status)) return { ageMonths: null, messages: [] };
       try {
+        const context = await base.context(ownerId, id, true);
         if (row.mode !== 'fixture' || typeof context === 'string')
           throw new KnowledgeError(
             'FIXTURE_CONTEXT_REQUIRED',
@@ -72,7 +73,7 @@ export function withFixtureKnowledge(
         return { ...context, knowledge: structuredClone(snapshot.chunks) };
       } catch (error) {
         await reject(ownerId, id, error);
-        return context;
+        return { ageMonths: null, messages: [] };
       }
     },
     async check(ownerId, id, change) {
@@ -105,7 +106,31 @@ export function withFixtureKnowledge(
             snapshot.ids,
             snapshot.ids,
             snapshot.ageMonths,
-            (tx) => base.checkInTransaction(tx, ownerId, id, change),
+            async (tx) => {
+              const completed = await base.checkInTransaction(
+                tx,
+                ownerId,
+                id,
+                change,
+              );
+              if (completed.status === 'completed')
+                await tx.insert(runKnowledge).values({
+                  runId: id,
+                  snapshot: {
+                    purpose: 'localRetrieval',
+                    ageMonths: snapshot.ageMonths,
+                    chunks: snapshot.chunks.map(
+                      ({ id, sourceId, version, sourceHash }) => ({
+                        id,
+                        sourceId,
+                        version,
+                        sourceHash,
+                      }),
+                    ),
+                  },
+                });
+              return completed;
+            },
           );
         } else {
           await knowledge.citations(

@@ -123,7 +123,14 @@ export type PrototypeAnswer = {
   prototype: true;
   saveAllowed: false;
 };
+export type KnowledgeValidity = {
+  state: 'verified' | 'invalidated' | 'untracked' | 'unavailable';
+  reason: 'SOURCE_UNAVAILABLE' | 'CONTEXT_RESET' | null;
+  checkedAt: string;
+};
 export type RunView = {
+  knowledge?: KnowledgeValidity;
+
   id: string;
   conversationId: string;
   operationId: string;

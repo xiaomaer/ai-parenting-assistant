@@ -62,7 +62,7 @@ function frameEvent(frame: string): StreamEvent {
 
 test(
   'T05/T08 真实HTTP与数据库：受控生成来源复查和撤回',
-  { timeout: 45000 },
+  { timeout: 90000 },
   async (t) => {
     const adminUrl = readDatabaseUrl({
       DATABASE_URL: process.env.TEST_DATABASE_URL,
@@ -373,6 +373,93 @@ test(
       assert.equal(row.result, null);
       return events;
     };
+
+    const finishRun = async (id: string, payload = body()) => {
+      handler = async function* () {
+        yield { reasoningDelta: '虚构持久摘要。' };
+        yield { delta: '虚构持久回答。' };
+      };
+      const stream = await open(id, payload);
+      try {
+        const events = await stream.finish();
+        assert.ok(
+          events.some((event) => event.type === 'answer.final'),
+          JSON.stringify(events),
+        );
+        return stream.runId;
+      } finally {
+        stream.close();
+      }
+    };
+
+    await t.test(
+      '0006旧库升级与重复迁移保留旧回答，不猜测绑定；受控上下文不复用旧记录',
+      async () => {
+        const plain = buildApp(
+          {},
+          { ...services(), models: { config: modelConfig, adapter } },
+        );
+        const id = await conversation();
+        let legacy = '';
+        try {
+          handler = async function* () {
+            yield { delta: '虚构未追踪旧回答。' };
+          };
+          const response = await plain.inject({
+            method: 'POST',
+            url: `/api/conversations/${id}/runs`,
+            headers: { ...headers, cookie: a.cookie },
+            payload: body(),
+          });
+          assert.equal(response.statusCode, 200);
+          legacy = (
+            await pool.query('SELECT id FROM runs WHERE conversation_id=$1', [
+              id,
+            ])
+          ).rows[0].id;
+          await pool.query('DROP TABLE run_knowledge');
+          await pool.query(
+            'DELETE FROM drizzle.__drizzle_migrations WHERE id=(SELECT max(id) FROM drizzle.__drizzle_migrations)',
+          );
+          for (let i = 0; i < 2; i++)
+            await migrate(db, {
+              migrationsFolder: fileURLToPath(
+                new URL('../src/db/migrations', import.meta.url),
+              ),
+            });
+          assert.equal(
+            (await pool.query('SELECT count(*) FROM run_knowledge')).rows[0]
+              .count,
+            '0',
+          );
+          const old = (
+            await plain.inject({
+              method: 'GET',
+              url: `/api/runs/${legacy}`,
+              headers: { ...headers, cookie: a.cookie },
+            })
+          ).json();
+          assert.equal(old.knowledge.state, 'untracked');
+          assert.equal(old.result.text, '虚构未追踪旧回答。');
+        } finally {
+          await plain.close();
+        }
+        await seed('history-legacy');
+        await finishRun(id);
+        const input = modelInputs.at(-1)!;
+        assert.notEqual(typeof input, 'string');
+        if (typeof input !== 'string') assert.equal(input.messages.length, 1);
+        assert.equal(
+          (
+            await pool.query(
+              'SELECT count(*) FROM run_knowledge WHERE run_id=$1',
+              [legacy],
+            )
+          ).rows[0].count,
+          '0',
+        );
+      },
+    );
 
     await t.test(
       '真实HTTP正常流：依据和会话月龄进入替身，原型空引用/禁保存及幂等保持',
@@ -765,6 +852,444 @@ test(
         await repository.stop(a.id, created.row.id, 'INTERRUPTED', 'failed');
       },
     );
+    await t.test(
+      '依据与完成原子提交，重建应用后所有读取入口仍能识别失效',
+      async () => {
+        const source = await seed('history-read');
+        const id = await conversation();
+        const payload = body();
+        const runId = await finishRun(id, payload);
+        const stored = (
+          await pool.query(
+            'SELECT snapshot FROM run_knowledge WHERE run_id=$1',
+            [runId],
+          )
+        ).rows[0].snapshot;
+        assert.equal(stored.purpose, 'localRetrieval');
+        assert.equal(stored.ageMonths, 6);
+        assert.equal(stored.chunks[0].sourceId, source.sourceId);
+        assert.equal(stored.chunks[0].version, source.version);
+        assert.equal(stored.chunks[0].sourceHash, manifestHash(source));
+        assert.equal(
+          JSON.stringify(stored).includes(source.originalText),
+          false,
+        );
+        const restarted = buildApp(
+          {},
+          { ...services(), models: { config: modelConfig, adapter } },
+        );
+        try {
+          const before = await restarted.inject({
+            method: 'GET',
+            url: `/api/runs/${runId}`,
+            headers: { ...headers, cookie: a.cookie },
+          });
+          assert.equal(before.json().knowledge.state, 'verified');
+          const count = modelInputs.length;
+          await sources.withdraw(source.sourceId, 1, '虚构历史来源撤下');
+          const checks = [
+            ['GET', `/api/runs/${runId}`, undefined],
+            ['GET', `/api/conversations/${id}/runs/latest`, undefined],
+            ['POST', `/api/runs/${runId}/cancel`, {}],
+            ['POST', `/api/conversations/${id}/runs`, payload],
+          ] as const;
+          for (const [method, url, input] of checks) {
+            const response = await restarted.inject({
+              method,
+              url,
+              headers: { ...headers, cookie: a.cookie },
+              ...(input ? { payload: input } : {}),
+            });
+            assert.equal(response.statusCode, 200);
+            assert.equal(response.json().status, 'completed');
+            assert.equal(response.json().result, null);
+            assert.equal(response.json().knowledge.state, 'invalidated');
+            assert.equal(
+              response.json().knowledge.reason,
+              'SOURCE_UNAVAILABLE',
+            );
+            assert.ok(
+              !Number.isNaN(Date.parse(response.json().knowledge.checkedAt)),
+            );
+            assert.equal(response.body.includes('虚构持久回答'), false);
+            assert.equal(response.body.includes(source.originalText), false);
+          }
+          const history = await call(
+            'GET',
+            `/api/conversations/${id}/messages`,
+          );
+          assert.equal(history.json().items[0].result, null);
+          assert.equal(history.json().items[0].inputText, payload.message);
+          assert.ok(history.json().items[0].createdAt);
+          // 旧版接口也必须经过相同投影，不依赖前端是否显示入口。
+          await pool.query('UPDATE runs SET superseded_at=now() WHERE id=$1', [
+            runId,
+          ]);
+          const versions = await call(
+            'GET',
+            `/api/conversations/${id}/messages/versions`,
+          );
+          assert.equal(versions.json().items[0].result, null);
+          assert.equal(versions.json().items[0].knowledge.state, 'invalidated');
+          for (const url of [
+            `/api/runs/${runId}`,
+            `/api/conversations/${id}/messages`,
+            `/api/conversations/${id}/messages/versions`,
+            `/api/conversations/${id}/runs/latest`,
+          ])
+            assert.equal(
+              (await call('GET', url, undefined, b.cookie)).statusCode,
+              404,
+            );
+          assert.equal(
+            (await call('POST', `/api/runs/${runId}/cancel`, {}, b.cookie))
+              .statusCode,
+            404,
+          );
+          assert.equal(modelInputs.length, count);
+          assert.ok(
+            (await pool.query('SELECT result FROM runs WHERE id=$1', [runId]))
+              .rows[0].result,
+          );
+        } finally {
+          await restarted.close();
+        }
+      },
+    );
+
+    await t.test(
+      '绑定写入失败不产生completed或半份依据，可在下轮恢复生成',
+      async () => {
+        await seed('history-bind-failure');
+        const id = await conversation();
+        await pool.query(
+          `CREATE FUNCTION fail_fixture_binding() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.snapshot IS NOT NULL THEN RAISE EXCEPTION 'fictional binding failure'; END IF; RETURN NEW; END $$`,
+        );
+        await pool.query(
+          'CREATE TRIGGER fail_fixture_binding BEFORE INSERT ON run_knowledge FOR EACH ROW EXECUTE FUNCTION fail_fixture_binding()',
+        );
+        let runId = '';
+        try {
+          const stream = await open(id);
+          runId = stream.runId;
+          try {
+            await assertRejected(stream, 'INTERRUPTED');
+          } finally {
+            stream.close();
+          }
+          const row = (
+            await pool.query('SELECT status,result FROM runs WHERE id=$1', [
+              runId,
+            ])
+          ).rows[0];
+          assert.equal(row.result, null);
+          assert.notEqual(row.status, 'completed');
+          assert.equal(
+            (
+              await pool.query(
+                'SELECT count(*) FROM run_knowledge WHERE run_id=$1',
+                [runId],
+              )
+            ).rows[0].count,
+            '0',
+          );
+        } finally {
+          await pool.query(
+            'DROP TRIGGER fail_fixture_binding ON run_knowledge',
+          );
+          await pool.query('DROP FUNCTION fail_fixture_binding()');
+        }
+        assert.equal(
+          (await state(await finishRun(id))).knowledge.state,
+          'verified',
+        );
+      },
+    );
+
+    await t.test(
+      '窗口外直接依据失效也重置整段，间接历史不回流，新批准不复活旧回答',
+      async () => {
+        const original = await seed('history-root');
+        const id = await conversation();
+        const first = await finishRun(id);
+        const replacement = await seed('history-descendants');
+        const descendants: string[] = [];
+        for (let i = 0; i < 7; i++)
+          descendants.push(
+            await finishRun(id, { ...body(), message: `虚构后续问题${i}` }),
+          );
+        const independentId = await conversation();
+        const independent = await finishRun(independentId);
+        const start = (await call('GET', `/api/conversations/${id}`)).json();
+        const count = modelInputs.length;
+        await sources.withdraw(original.sourceId, 1, '虚构窗口外依据撤下');
+        await sources.withdraw(original.sourceId, 1, '虚构窗口外依据撤下');
+        const detail = (await call('GET', `/api/conversations/${id}`)).json();
+        assert.equal(detail.version, 2);
+        assert.equal(detail.subjectName, start.subjectName);
+        assert.deepEqual(detail.age, start.age);
+        assert.equal(
+          (await state(first)).knowledge.reason,
+          'SOURCE_UNAVAILABLE',
+        );
+        for (const runId of descendants) {
+          const row = await state(runId);
+          assert.equal(row.status, 'completed');
+          assert.equal(row.result, null);
+          assert.equal(row.knowledge.reason, 'CONTEXT_RESET');
+        }
+        assert.equal((await state(independent)).knowledge.state, 'verified');
+        assert.equal(
+          (await call('GET', `/api/conversations/${independentId}`)).json()
+            .version,
+          1,
+        );
+        const conflict = await call(
+          'POST',
+          `/api/conversations/${id}/runs`,
+          body(),
+        );
+        assert.equal(conflict.statusCode, 409);
+        assert.equal(modelInputs.length, count);
+        const fresh = await finishRun(id, { ...body(), expectedVersion: 2 });
+        const input = modelInputs.at(-1)!;
+        assert.notEqual(typeof input, 'string');
+        if (typeof input !== 'string') {
+          assert.equal(input.ageMonths, 6);
+          assert.equal(input.messages.length, 1);
+          assert.equal(input.knowledge?.[0]?.sourceId, replacement.sourceId);
+        }
+        const renewed = { ...original, version: '2.0.0' };
+        await sources.import(renewed, 2);
+        knowledgeConfig.profile = profile('history-renewed');
+        await vectors.index(
+          renewed.sourceId,
+          manifestHash(renewed),
+          knowledgeConfig.profile,
+          [[1, 0, 0]],
+        );
+        assert.equal((await state(first)).knowledge.state, 'invalidated');
+        assert.equal((await state(fresh)).knowledge.state, 'verified');
+        assert.equal(
+          (await call('GET', `/api/conversations/${id}`)).json().version,
+          2,
+        );
+        const latest = await finishRun(id, { ...body(), expectedVersion: 2 });
+        const snapshot = (
+          await pool.query(
+            'SELECT snapshot FROM run_knowledge WHERE run_id=$1',
+            [latest],
+          )
+        ).rows[0].snapshot;
+        assert.equal(snapshot.chunks[0].version, '2.0.0');
+      },
+    );
+
+    await t.test(
+      '失效传播写入失败时，来源/原文/向量/绑定/会话共同回滚',
+      async () => {
+        const source = await seed('history-reset-failure');
+        const id = await conversation();
+        const runId = await finishRun(id);
+        await pool.query(
+          `CREATE FUNCTION fail_fixture_reset() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'fictional reset failure'; END $$`,
+        );
+        await pool.query(
+          'CREATE TRIGGER fail_fixture_reset BEFORE UPDATE ON conversations FOR EACH ROW EXECUTE FUNCTION fail_fixture_reset()',
+        );
+        try {
+          await assert.rejects(
+            sources.withdraw(source.sourceId, 1, '虚构重置失败'),
+          );
+          const status = await sources.status(source.sourceId);
+          assert.equal(status.status, 'active');
+          assert.equal(status.revision, 1);
+          assert.equal(
+            (
+              await pool.query(
+                'SELECT original_text FROM knowledge_document_versions WHERE source_id=$1',
+                [source.sourceId],
+              )
+            ).rows[0].original_text,
+            source.originalText,
+          );
+          assert.equal(
+            (
+              await pool.query(
+                'SELECT count(*) FROM knowledge_chunk_vectors WHERE source_id=$1',
+                [source.sourceId],
+              )
+            ).rows[0].count,
+            '1',
+          );
+          assert.equal((await state(runId)).knowledge.state, 'verified');
+          assert.equal(
+            (await call('GET', `/api/conversations/${id}`)).json().version,
+            1,
+          );
+        } finally {
+          await pool.query('DROP TRIGGER fail_fixture_reset ON conversations');
+          await pool.query('DROP FUNCTION fail_fixture_reset()');
+        }
+        await sources.withdraw(source.sourceId, 1, '虚构重置失败');
+        assert.equal((await state(runId)).knowledge.state, 'invalidated');
+        assert.equal(
+          (await call('GET', `/api/conversations/${id}`)).json().version,
+          2,
+        );
+      },
+    );
+
+    await t.test(
+      '历史核验临时故障返回不可核验，不泄露SQL或永久重置，恢复后重查',
+      async () => {
+        await seed('history-read-fault');
+        const id = await conversation();
+        const payload = body();
+        const runId = await finishRun(id, payload);
+        const count = modelInputs.length;
+        await pool.query(
+          'ALTER TABLE knowledge_documents RENAME TO fixture_history_hidden_documents',
+        );
+        try {
+          for (const response of [
+            await call('GET', `/api/runs/${runId}`),
+            await call('POST', `/api/conversations/${id}/runs`, payload),
+          ]) {
+            assert.equal(response.statusCode, 200);
+            assert.equal(response.json().status, 'completed');
+            assert.equal(response.json().knowledge.state, 'unavailable');
+            assert.equal(response.json().result, null);
+            assert.equal(
+              /select|knowledge_documents|postgres|虚构持久回答/i.test(
+                response.body,
+              ),
+              false,
+            );
+          }
+          assert.equal(
+            (
+              await pool.query(
+                'SELECT version FROM conversations WHERE id=$1',
+                [id],
+              )
+            ).rows[0].version,
+            1,
+          );
+          assert.equal(
+            (
+              await pool.query(
+                'SELECT invalidated_at FROM run_knowledge WHERE run_id=$1',
+                [runId],
+              )
+            ).rows[0].invalidated_at,
+            null,
+          );
+        } finally {
+          await pool.query(
+            'ALTER TABLE fixture_history_hidden_documents RENAME TO knowledge_documents',
+          );
+        }
+        assert.equal((await state(runId)).knowledge.state, 'verified');
+        assert.equal(modelInputs.length, count);
+      },
+    );
+
+    await t.test(
+      '已完成回答对用途/片段年龄换版及依赖支撑撤下均传播失效',
+      async () => {
+        for (const change of ['purpose', 'age', 'dependency']) {
+          const support =
+            change === 'dependency' ? data('history-support') : null;
+          if (support) await sources.import(support, 0);
+          const source = await seed(
+            `history-${change}`,
+            support
+              ? {
+                  dependencies: [
+                    {
+                      sourceId: support.sourceId,
+                      version: support.version,
+                      hash: manifestHash(support),
+                    },
+                  ],
+                }
+              : {},
+          );
+          const id = await conversation();
+          const runId = await finishRun(id);
+          if (support)
+            await sources.withdraw(support.sourceId, 1, '虚构历史依赖撤下');
+          else {
+            const next = { ...structuredClone(source), version: '2.0.0' };
+            if (change === 'purpose')
+              next.retrievalPolicy.purposes.localRetrieval.status = 'denied';
+            else
+              next.retrievalPolicy.chunks[0]!.age = {
+                minMonths: 24,
+                maxMonths: 24,
+              };
+            await sources.import(next, 1);
+          }
+          assert.equal(
+            (await state(runId)).knowledge.reason,
+            'SOURCE_UNAVAILABLE',
+          );
+          assert.equal(
+            (await call('GET', `/api/conversations/${id}`)).json().version,
+            2,
+          );
+        }
+      },
+    );
+
+    await t.test(
+      '完成历史触发重置时，在途旧版本撤回；已取消状态保持',
+      async () => {
+        const source = await seed('history-active');
+        const id = await conversation();
+        await finishRun(id);
+        const gate = deferred();
+        handler = async function* () {
+          yield { delta: '虚构旧版本正文。' };
+          await gate.promise;
+          yield { delta: '不得出现的迟到历史正文' };
+        };
+        const stream = await open(id);
+        try {
+          await stream.until('answer.delta');
+          await sources.withdraw(source.sourceId, 1, '虚构在途上下文重置');
+          const events = await assertRejected(stream, 'CONTEXT_CHANGED');
+          assert.equal(
+            events.filter((event) => event.type === 'answer.delta').length,
+            1,
+          );
+        } finally {
+          gate.resolve();
+          stream.close();
+        }
+        const second = await seed('history-cancelled');
+        const other = await conversation();
+        await finishRun(other);
+        const cancelledGate = deferred();
+        handler = async function* () {
+          yield { delta: '虚构待取消正文。' };
+          await cancelledGate.promise;
+        };
+        const cancelled = await open(other);
+        try {
+          await cancelled.until('answer.delta');
+          await call('POST', `/api/runs/${cancelled.runId}/cancel`, {});
+          await sources.withdraw(second.sourceId, 1, '虚构停止后失效');
+          await assertRejected(cancelled, 'USER_CANCELLED');
+          assert.equal((await state(cancelled.runId)).status, 'cancelled');
+        } finally {
+          cancelledGate.resolve();
+          cancelled.close();
+        }
+      },
+    );
+
     await t.test(
       '可观察锁等待：撤下先于最终提交，最终结果不能落库',
       async () => {

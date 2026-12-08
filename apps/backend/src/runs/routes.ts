@@ -11,7 +11,7 @@ import {
 import type { Database } from '../db/client.js';
 import { readModelConfig, type ModelConfig } from '../models/config.js';
 import { createModels, type ModelAdapter } from '../models/models.js';
-import { RunError, runRepository, runView } from './repository.js';
+import { RunError, runRepository } from './repository.js';
 import { createRunner } from './runner.js';
 import {
   withFixtureKnowledge,
@@ -112,7 +112,9 @@ export function registerRunRoutes(
           request.body,
         );
         if (!created)
-          return runView(await repository.check(request.accountId, row.id));
+          return repository.view(
+            await repository.check(request.accountId, row.id),
+          );
         // 单一 stream 发送路径，Readable.from 按下游需求拉取，避免无界积压。
         const stream = Readable.from(runner.stream(row), {
           highWaterMark: 1,

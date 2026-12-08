@@ -7,6 +7,7 @@ import {
 import { KnowledgeError } from './errors.js';
 import { manifestHash, parseManifest, splitManifest } from './manifest.js';
 import { lockKnowledgeMutation, purgeSourceVectors } from './vector-cleanup.js';
+import { reconcileRunKnowledge } from './run-validity.js';
 
 export function checkRevision(value: number) {
   if (!Number.isSafeInteger(value) || value < 0 || value >= 2147483647) {
@@ -60,6 +61,7 @@ export function createKnowledgeRepository(db: Database) {
                 'VERSION_CONFLICT',
                 '同一内容版本已存在不同内容或批准记录',
               );
+            await reconcileRunKnowledge(tx, () => readActiveKnowledge(tx));
             return {
               ...document!,
               importedVersion: manifest.version,
@@ -90,6 +92,7 @@ export function createKnowledgeRepository(db: Database) {
             })
             .where(eq(documents.sourceId, manifest.sourceId))
             .returning();
+          await reconcileRunKnowledge(tx, () => readActiveKnowledge(tx));
           return {
             ...updated!,
             importedVersion: manifest.version,
@@ -156,23 +159,20 @@ export function createKnowledgeRepository(db: Database) {
             document.withdrawalReason === reason.trim() &&
             document.revision === expectedRevision + 1
           ) {
-            return {
-              ...document,
-              duplicate: true,
-              deletedVectors: await purgeSourceVectors(tx, sourceId),
-            };
+            const deletedVectors = await purgeSourceVectors(tx, sourceId);
+            await reconcileRunKnowledge(tx, () => readActiveKnowledge(tx));
+            return { ...document, duplicate: true, deletedVectors };
           }
           if (document.revision !== expectedRevision)
             throw new KnowledgeError(
               'REVISION_CONFLICT',
               '资料状态已变化，请先查询最新状态',
             );
-          if (document.status === 'withdrawn')
-            return {
-              ...document,
-              duplicate: true,
-              deletedVectors: await purgeSourceVectors(tx, sourceId),
-            };
+          if (document.status === 'withdrawn') {
+            const deletedVectors = await purgeSourceVectors(tx, sourceId);
+            await reconcileRunKnowledge(tx, () => readActiveKnowledge(tx));
+            return { ...document, duplicate: true, deletedVectors };
+          }
           const now = new Date();
           await tx
             .update(versions)
@@ -195,6 +195,7 @@ export function createKnowledgeRepository(db: Database) {
             })
             .where(eq(documents.sourceId, sourceId))
             .returning();
+          await reconcileRunKnowledge(tx, () => readActiveKnowledge(tx));
           return {
             ...updated!,
             duplicate: false,

@@ -34,11 +34,15 @@ import {
   conversations,
   modelQuotaBuckets,
   profiles,
+  runKnowledge,
   runs,
   session,
 } from '../db/schema.js';
 import type { ModelConfig } from '../models/config.js';
 import type { ChatModelInput, ModelUsage } from '../models/models.js';
+import { reconcileRunKnowledge } from '../knowledge/run-validity.js';
+import { readActiveKnowledge } from '../knowledge/repository.js';
+import { KnowledgeError } from '../knowledge/errors.js';
 
 export class RunError extends Error {
   constructor(
@@ -203,9 +207,53 @@ export function runRepository(db: Database, config: ModelConfig) {
     return db.transaction((tx) => checkInTransaction(tx, ownerId, id, change));
   }
 
+  const refreshKnowledge = () =>
+    db.transaction(
+      (tx) => reconcileRunKnowledge(tx, () => readActiveKnowledge(tx)),
+      { isolationLevel: 'read committed' },
+    );
+
+  async function view(row: RunRow): Promise<RunView> {
+    const result = runView(row);
+    if (row.status !== 'completed') return result;
+    try {
+      const present = await refreshKnowledge();
+      const [binding] = present
+        ? await db
+            .select()
+            .from(runKnowledge)
+            .where(eq(runKnowledge.runId, row.id))
+        : [];
+      return {
+        ...result,
+        result: binding?.invalidatedAt ? null : result.result,
+        knowledge: {
+          state: binding?.invalidatedAt
+            ? 'invalidated'
+            : binding?.snapshot
+              ? 'verified'
+              : 'untracked',
+          reason: binding?.reason ?? null,
+          checkedAt: new Date().toISOString(),
+        },
+      };
+    } catch {
+      return {
+        ...result,
+        result: null,
+        knowledge: {
+          state: 'unavailable',
+          reason: null,
+          checkedAt: new Date().toISOString(),
+        },
+      };
+    }
+  }
+
   return {
     check,
     checkInTransaction,
+    view,
     async create(
       ownerId: string,
       originSessionId: string,
@@ -470,7 +518,7 @@ export function runRepository(db: Database, config: ModelConfig) {
       });
     },
     async get(ownerId: string, id: string) {
-      return runView(await check(ownerId, id));
+      return view(await check(ownerId, id));
     },
     async history(
       ownerId: string,
@@ -508,7 +556,7 @@ export function runRepository(db: Database, config: ModelConfig) {
       for (const prior of rows.slice(0, limit)) {
         const row = await check(ownerId, prior.id);
         items.push({
-          ...runView(row),
+          ...(await view(row)),
           inputText: row.inputText!,
           createdAt: row.createdAt.toISOString(),
         });
@@ -518,7 +566,16 @@ export function runRepository(db: Database, config: ModelConfig) {
     async context(
       ownerId: string,
       id: string,
+      knowledgeRequired = false,
     ): Promise<DemoScenario | ChatModelInput> {
+      // 先校验归属，再复查；复查可能推进会话版本，之后必须重新检查。
+      await check(ownerId, id);
+      const present = await refreshKnowledge();
+      if (knowledgeRequired && !present)
+        throw new KnowledgeError(
+          'KNOWLEDGE_HISTORY_REQUIRED',
+          '知识依据迁移尚未应用',
+        );
       const row = await check(ownerId, id);
       if (row.inputText === null) return row.scenario as DemoScenario;
       const [conversation] = await db
@@ -544,6 +601,13 @@ export function runRepository(db: Database, config: ModelConfig) {
             eq(runs.conversationVersion, row.conversationVersion),
             isNull(runs.supersededAt),
             gte(runs.createdAt, conversation.historyStartAt),
+            knowledgeRequired
+              ? sql`exists (
+              select 1 from ${runKnowledge} binding
+              where binding.run_id = ${runs.id}
+                and binding.snapshot is not null and binding.invalidated_at is null
+            )`
+              : undefined,
           ),
         )
         .orderBy(desc(runs.createdAt), desc(runs.id))
@@ -593,7 +657,7 @@ export function runRepository(db: Database, config: ModelConfig) {
         )
         .orderBy(desc(runs.createdAt), desc(runs.id))
         .limit(1);
-      return row ? runView(await check(ownerId, row.id)) : null;
+      return row ? view(await check(ownerId, row.id)) : null;
     },
     async stop(
       ownerId: string,
@@ -613,7 +677,7 @@ export function runRepository(db: Database, config: ModelConfig) {
         );
       const row = await find(ownerId, id);
       if (!row) throw notFound();
-      return runView(row);
+      return view(row);
     },
     async usage(ownerId: string, id: string, usage: ModelUsage) {
       await db

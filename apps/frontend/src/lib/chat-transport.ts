@@ -12,6 +12,8 @@ import {
   type AnswerState,
 } from './answer-stream.js';
 
+import { knowledgeNotice } from './knowledge-notice.js';
+
 export type ChatMessage = UIMessage<{ run?: RunView }>;
 
 export const messageText = (message: ChatMessage) =>
@@ -27,6 +29,7 @@ export const messageReasoning = (message: ChatMessage) =>
     .join('');
 
 export function turnMessages(turn: ChatTurn): ChatMessage[] {
+  const result = knowledgeNotice(turn.knowledge)?.blocked ? null : turn.result;
   return [
     {
       id: `${turn.operationId}:user`,
@@ -38,10 +41,10 @@ export function turnMessages(turn: ChatTurn): ChatMessage[] {
       id: turn.id,
       role: 'assistant',
       parts: [
-        ...(turn.result?.reasoning
-          ? [{ type: 'reasoning' as const, text: turn.result.reasoning }]
+        ...(result?.reasoning
+          ? [{ type: 'reasoning' as const, text: result.reasoning }]
           : []),
-        { type: 'text', text: answerText(turn.result) },
+        { type: 'text', text: answerText(result) },
       ],
       metadata: { run: turn },
     },

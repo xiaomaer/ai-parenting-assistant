@@ -74,6 +74,7 @@ export function ChatPanel({
       !autoSend ||
       initialHandled.current ||
       chat.history.loading ||
+      chat.reviewing ||
       !chat.info
     )
       return;
@@ -84,7 +85,7 @@ export function ChatPanel({
         void chat.send(detail.question, detail.id);
     }, 0);
     return () => clearTimeout(timer);
-  }, [autoSend, chat.history.loading, chat.info]);
+  }, [autoSend, chat.history.loading, chat.reviewing, chat.info]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -107,6 +108,76 @@ export function ChatPanel({
     if (!(await chat.send(previous.text, undefined, previous.id)))
       setEditing(previous);
   }
+
+  const missingEditTarget =
+    !!editing &&
+    !chat.messages.some(
+      (message) =>
+        message.role === 'user' && message.metadata?.run?.id === editing.id,
+    );
+
+  const editor = editing ? (
+    <form
+      onSubmit={(event) => {
+        void submitEdit(event);
+      }}
+      className="w-full"
+      aria-label="编辑消息表单"
+    >
+      <Label htmlFor="edit-message" className="sr-only">
+        编辑消息内容
+      </Label>
+      <InputGroup>
+        <InputGroupTextarea
+          id="edit-message"
+          autoFocus
+          value={editing!.text}
+          maxLength={1000}
+          onChange={(event) =>
+            setEditing({ id: editing!.id, text: event.target.value })
+          }
+        />
+        <InputGroupAddon align="block-end">
+          {missingEditTarget ? (
+            <InputGroupButton
+              type="button"
+              size="sm"
+              onClick={() => {
+                setDraft((previous) =>
+                  [previous, editing.text].filter(Boolean).join('\n\n'),
+                );
+                setEditing(null);
+              }}
+            >
+              作为新消息编辑
+            </InputGroupButton>
+          ) : null}
+          <InputGroupButton
+            type="button"
+            size="sm"
+            onClick={() => {
+              setEditing(null);
+              setValidation('');
+            }}
+          >
+            取消
+          </InputGroupButton>
+          <InputGroupButton
+            type="submit"
+            size="sm"
+            variant="default"
+            className="ml-auto"
+            disabled={!editing!.text.trim() || chat.generating}
+          >
+            保存并重新生成
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+      <p className="mt-2 text-xs text-muted-foreground">
+        这条消息及后续内容会保留为旧版本。
+      </p>
+    </form>
+  ) : null;
 
   const localOnly =
     !autoSend &&
@@ -155,6 +226,8 @@ export function ChatPanel({
                 current={chat.current}
                 busy={chat.generating || chat.history.loading}
                 mode={chat.info?.mode}
+                checking={chat.reviewing}
+                retry={chat.reload}
                 edit={(id, text) => {
                   setEditing({ id, text });
                   setValidation('');
@@ -162,54 +235,9 @@ export function ChatPanel({
                 editor={
                   editing &&
                   message.role === 'user' &&
-                  message.metadata?.run?.id === editing.id ? (
-                    <form
-                      onSubmit={(event) => {
-                        void submitEdit(event);
-                      }}
-                      className="w-full"
-                      aria-label="编辑消息表单"
-                    >
-                      <Label htmlFor="edit-message" className="sr-only">
-                        编辑消息内容
-                      </Label>
-                      <InputGroup>
-                        <InputGroupTextarea
-                          id="edit-message"
-                          autoFocus
-                          value={editing.text}
-                          maxLength={1000}
-                          onChange={(event) =>
-                            setEditing({ ...editing, text: event.target.value })
-                          }
-                        />
-                        <InputGroupAddon align="block-end">
-                          <InputGroupButton
-                            type="button"
-                            size="sm"
-                            onClick={() => {
-                              setEditing(null);
-                              setValidation('');
-                            }}
-                          >
-                            取消
-                          </InputGroupButton>
-                          <InputGroupButton
-                            type="submit"
-                            size="sm"
-                            variant="default"
-                            className="ml-auto"
-                            disabled={!editing.text.trim() || chat.generating}
-                          >
-                            保存并重新生成
-                          </InputGroupButton>
-                        </InputGroupAddon>
-                      </InputGroup>
-                      <p className="mt-2 text-xs text-muted-foreground">
-                        这条消息及后续内容会保留为旧版本。
-                      </p>
-                    </form>
-                  ) : undefined
+                  message.metadata?.run?.id === editing.id
+                    ? editor
+                    : undefined
                 }
               />
             </MessageScrollerItem>
@@ -219,10 +247,19 @@ export function ChatPanel({
           ) : null}
         </MessageList>
         <div className="mx-auto w-full max-w-3xl shrink-0 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          {missingEditTarget ? editor : null}
           {validation || chat.error || chat.history.error ? (
             <Alert variant="destructive" className="mb-3">
               <AlertDescription>
                 {validation || chat.error || chat.history.error}
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={chat.reload}
+                >
+                  重新检查历史
+                </Button>
               </AlertDescription>
             </Alert>
           ) : null}
@@ -291,6 +328,7 @@ export function ChatPanel({
                     disabled={
                       !draft.trim() ||
                       chat.history.loading ||
+                      chat.reviewing ||
                       !chat.info ||
                       !!editing
                     }

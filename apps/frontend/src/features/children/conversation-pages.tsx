@@ -97,7 +97,7 @@ export function ConversationPage() {
       />
       {page.data ? (
         <ConversationView
-          key={`${page.data.id}:${page.data.version}`}
+          key={page.data.id}
           detail={page.data}
           autoSend={location.state?.sendInitial === true}
           onInitialHandled={() => {
