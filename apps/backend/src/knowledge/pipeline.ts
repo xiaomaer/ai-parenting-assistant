@@ -1,4 +1,7 @@
-import { getChatInputError } from '@parenting/contracts';
+import {
+  validateRetrievalQuery,
+  type RetrievalQuery,
+} from '../runs/retrieval-query.js';
 import type { Database } from '../db/client.js';
 import { prepareKnowledgeChunks, type KnowledgeChunk } from './chunks.js';
 import type { KnowledgeServices } from './clients.js';
@@ -87,17 +90,14 @@ export async function indexKnowledge(
 export async function retrieveKnowledge(
   db: Database,
   services: KnowledgeServices,
-  input: string,
+  input: string | RetrievalQuery,
   age: number | null,
   signal: AbortSignal,
   check: () => Promise<unknown>,
 ) {
-  if (getChatInputError(input))
-    throw new KnowledgeError(
-      'INVALID_KNOWLEDGE_QUERY',
-      '问题不符合当前出站范围',
-    );
-  const query = input;
+  const query = validateRetrievalQuery(
+    typeof input === 'string' ? { message: input, text: input } : input,
+  );
   const repository = createVectorRepository(db);
   const purposes = requiredKnowledgePurposes(services.rerank !== null);
 

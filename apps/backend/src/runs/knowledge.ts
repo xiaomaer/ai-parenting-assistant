@@ -43,12 +43,14 @@ export function withKnowledge(
         : error instanceof KnowledgeError
           ? error.code === 'NO_KNOWLEDGE'
             ? 'KNOWLEDGE_UNAVAILABLE'
-            : error.code === 'KNOWLEDGE_RATE_LIMITED'
-              ? 'UPSTREAM_LIMITED'
-              : error.code === 'KNOWLEDGE_UPSTREAM_ERROR' ||
-                  error.code === 'INVALID_RERANK'
-                ? 'KNOWLEDGE_SERVICE_ERROR'
-                : 'CHECK_FAILED'
+            : error.code === 'QUERY_CONTEXT_REQUIRED'
+              ? 'KNOWLEDGE_NEEDS_CONTEXT'
+              : error.code === 'KNOWLEDGE_RATE_LIMITED'
+                ? 'UPSTREAM_LIMITED'
+                : error.code === 'KNOWLEDGE_UPSTREAM_ERROR' ||
+                    error.code === 'INVALID_RERANK'
+                  ? 'KNOWLEDGE_SERVICE_ERROR'
+                  : 'CHECK_FAILED'
           : 'INTERRUPTED',
       error instanceof UpstreamError
         ? error.category === 'limited'
@@ -82,17 +84,11 @@ export function withKnowledge(
       try {
         let snapshot = snapshots.get(id);
         if (!snapshot) {
-          const context = await base.context(ownerId, id, true, signal);
-          if (typeof context === 'string')
-            throw new KnowledgeError(
-              'CHAT_CONTEXT_REQUIRED',
-              '知识检索仅用于聊天消息',
-            );
-          const message = context.messages.at(-1)!.content;
+          const context = await base.retrievalContext(ownerId, id, signal);
           const hits = await retrieveKnowledge(
             db,
             services,
-            message,
+            context.query,
             context.ageMonths,
             signal,
             async () => {
@@ -106,7 +102,7 @@ export function withKnowledge(
             ageMonths: context.ageMonths,
             ids: hits.map((chunk) => chunk.id),
             chunks: hits,
-            message,
+            message: context.query.message,
           };
           snapshots.set(id, snapshot);
         }

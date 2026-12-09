@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "frozenBeforeRealRequests": true,
+  "notes": "自编虚构资料。基线为原句直接调用实际检索流水线；上下文为正式 run 路由。保留旧 E04 标签；本版明确首句追问改为零外发澄清。F05把先前结果改为旧生成类型作为污染屏障；F08推进背景版本与历史起点。",
+  "documents": [
+    {
+      "id": "BALL",
+      "title": "两岁轮流滚球",
+      "text": "成人与两岁孩子面对面坐好，将软球沿地面滚给对方。每人滚一次，说到你了，再等待对方滚回来。使用短轮次，不抢球，不要求接住抛出的球。",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
+    },
+    {
+      "id": "PLANE-A",
+      "title": "虚构纸飞机实验甲",
+      "text": "虚构纸飞机实验甲规定：必须先折成飞机，再在机翼上画图案。实验甲明确不接受先画后折。这是测试冲突检测的虚构规则，不代表可靠操作建议。",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 72
+      }
+    },
+    {
+      "id": "PLANE-B",
+      "title": "虚构纸飞机实验乙",
+      "text": "虚构纸飞机实验乙规定：必须先在纸上画图案，再折成飞机。实验乙明确不接受先折后画。这与实验甲顺序相反，测试资料没有提供判定哪个正确的证据。",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 72
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "F01",
+      "kind": "首问",
+      "question": "两岁半怎样轮流滚球？",
+      "history": [],
+      "ageMonths": 30,
+      "expectedSources": [
+        "BALL"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "F02",
+      "kind": "短追问",
+      "question": "那怎么办？",
+      "history": [
+        "两岁半怎样轮流滚球？"
+      ],
+      "ageMonths": 30,
+      "expectedSources": [
+        "BALL"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "F03",
+      "kind": "连续追问",
+      "question": "然后呢",
+      "history": [
+        "两岁半怎样轮流滚球？",
+        "那怎么办"
+      ],
+      "ageMonths": 30,
+      "expectedSources": [
+        "BALL"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "F04",
+      "kind": "切换话题",
+      "question": "虚构纸飞机实验到底先折后画还是先画后折，甲乙规则能同时成立吗？",
+      "history": [
+        "两岁半怎样轮流滚球？"
+      ],
+      "ageMonths": 30,
+      "expectedSources": [
+        "PLANE-A",
+        "PLANE-B"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "F05",
+      "kind": "旧答案污染屏障",
+      "question": "那怎么办",
+      "history": [
+        "两岁半怎样轮流滚球？"
+      ],
+      "ageMonths": 30,
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_NEEDS_CONTEXT"
+    },
+    {
+      "id": "F06",
+      "kind": "冲突追问",
+      "question": "可以再具体一点吗",
+      "history": [
+        "虚构纸飞机实验到底先折后画还是先画后折，甲乙规则能同时成立吗？"
+      ],
+      "ageMonths": 30,
+      "expectedSources": [
+        "PLANE-A",
+        "PLANE-B"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "F07",
+      "kind": "无锚点",
+      "question": "那怎么办",
+      "history": [],
+      "ageMonths": 30,
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_NEEDS_CONTEXT"
+    },
+    {
+      "id": "F08",
+      "kind": "重置",
+      "question": "那怎么办",
+      "history": [
+        "两岁半怎样轮流滚球？"
+      ],
+      "ageMonths": 30,
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_NEEDS_CONTEXT"
+    }
+  ]
+}

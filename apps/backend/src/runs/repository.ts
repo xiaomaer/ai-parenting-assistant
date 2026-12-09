@@ -27,6 +27,7 @@ import {
   type RunResult,
   isPrototypeAnswer,
   isRunResult,
+  isKnowledgeExcerptsAnswer,
   type RunCreate,
   type RunReason,
   type RunView,
@@ -45,7 +46,14 @@ import type { ModelConfig } from '../models/config.js';
 import type { ChatModelInput, ModelUsage } from '../models/models.js';
 import { reconcileRunKnowledge } from '../knowledge/run-validity.js';
 import { readRunReferences } from '../knowledge/run-references.js';
+import { snapshotSchema } from '../knowledge/run-validity.js';
+import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
 import { KnowledgeError } from '../knowledge/errors.js';
+import {
+  buildRetrievalQuery,
+  isKnowledgeFollowup,
+  type RetrievalTurn,
+} from './retrieval-query.js';
 
 export class RunError extends Error {
   constructor(
@@ -604,6 +612,97 @@ export function runRepository(
         });
       }
       return { items, hasMore: rows.length > limit };
+    },
+    async retrievalContext(ownerId: string, id: string, signal?: AbortSignal) {
+      await check(ownerId, id);
+      signal?.throwIfAborted();
+      await refreshKnowledge();
+      const row = await check(ownerId, id);
+      if (!active(row))
+        throw new KnowledgeError('RUN_INACTIVE', '本轮运行已结束');
+      if (row.inputText === null)
+        throw new KnowledgeError(
+          'CHAT_CONTEXT_REQUIRED',
+          '知识检索仅用于聊天消息',
+        );
+      const [conversation] = await db
+        .select()
+        .from(conversations)
+        .where(
+          and(
+            eq(conversations.id, row.conversationId),
+            eq(conversations.ownerId, ownerId),
+          ),
+        );
+      if (!conversation) throw notFound();
+      const history: RetrievalTurn[] = [];
+      if (isKnowledgeFollowup(row.inputText)) {
+        await db.transaction(async (tx) => {
+          await lockKnowledgeMutation(tx);
+          signal?.throwIfAborted();
+          // 状态、模式和绑定只能在限量之后判定，否则会跳过失败屏障。
+          // 不读取旧生成正文；摘录结果只包含类型和资料 ID。
+          const prior = await tx
+            .select({
+              inputText: runs.inputText,
+              status: runs.status,
+              mode: runs.mode,
+              result: sql<unknown>`case when ${runs.result}->>'answerType' = 'knowledge-excerpts' then ${runs.result} else null end`,
+              snapshot: runKnowledge.snapshot,
+              invalidatedAt: runKnowledge.invalidatedAt,
+            })
+            .from(runs)
+            .leftJoin(runKnowledge, eq(runKnowledge.runId, runs.id))
+            .where(
+              and(
+                eq(runs.ownerId, ownerId),
+                eq(runs.conversationId, row.conversationId),
+                eq(runs.conversationVersion, row.conversationVersion),
+                isNull(runs.supersededAt),
+                isNotNull(runs.inputText),
+                gte(runs.createdAt, conversation.historyStartAt),
+                sql`(${runs.createdAt}, ${runs.id}) < (${row.createdAt.toISOString()}::timestamptz, ${row.id})`,
+              ),
+            )
+            .orderBy(desc(runs.createdAt), desc(runs.id))
+            .limit(6);
+          for (const turn of prior) {
+            let usable =
+              turn.status === 'completed' &&
+              turn.mode === row.mode &&
+              isKnowledgeExcerptsAnswer(turn.result) &&
+              !turn.invalidatedAt &&
+              snapshotSchema.safeParse(turn.snapshot).success;
+            if (usable) {
+              try {
+                await readRunReferences(
+                  tx,
+                  turn.snapshot,
+                  turn.result as RunResult,
+                );
+              } catch (error) {
+                if (!(error instanceof KnowledgeError)) throw error;
+                usable = false;
+              }
+            }
+            history.push({ text: turn.inputText!, usable });
+            if (!usable || !isKnowledgeFollowup(turn.inputText!)) break;
+          }
+        });
+      }
+      signal?.throwIfAborted();
+      const checked = await check(ownerId, id);
+      if (!active(checked))
+        throw new KnowledgeError('RUN_INACTIVE', '本轮运行已结束');
+      return {
+        ageMonths: conversation.age
+          ? ageInMonths(
+              conversation.age,
+              todayInShanghai(conversation.createdAt),
+            )
+          : null,
+        query: buildRetrievalQuery(row.inputText, history),
+      };
     },
     async context(
       ownerId: string,

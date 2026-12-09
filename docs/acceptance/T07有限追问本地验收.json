@@ -1,0 +1,74 @@
+{
+  "日期": "2026-12-09",
+  "工程状态": "passed",
+  "真实语义状态": "规范化正式批次8/8固定预期匹配，三组原漏召回改善、独立新话题未退步；专业适用另审。",
+  "分支": "mmy/implement-followup-knowledge-retrieval",
+  "命令": [
+    {
+      "命令": "pnpm check",
+      "结果": "passed",
+      "前端单元": 46,
+      "后端单元": 70,
+      "格式_Lint_类型_构建": "passed",
+      "备注": "保留原有大于500kB产物提示，本次不扩展包体积优化范围。"
+    },
+    {
+      "命令": "MODEL_MODE=disabled KNOWLEDGE_ENABLED=false node --env-file=.env --import tsx --test apps/backend/test/*.integration.ts",
+      "结果": "passed",
+      "测试": 155,
+      "说明": "真实PostgreSQL随机测试库，外部服务明确替身。"
+    },
+    {
+      "命令": "同环境单跑 apps/backend/test/knowledge-followups.integration.ts",
+      "结果": "passed",
+      "测试": 30,
+      "说明": "含全量155后追加的超限历史、正式编辑、显式失效绑定及严格类型但资料ID不匹配四项；其余26与全量重叠。"
+    },
+    {
+      "命令": "openspec validate contextualize-knowledge-followups --strict",
+      "结果": "passed"
+    },
+    {
+      "命令": "git diff --check",
+      "结果": "passed"
+    }
+  ],
+  "新规则语料": {
+    "文件": "tests/fixtures/knowledge-query-context.json",
+    "项数": 30,
+    "执行前固定": true,
+    "Q01校正": "首轮预期漏用既有NFKC问号转换；保留corrections，未变更语义金标。"
+  },
+  "曾遇问题与修复": [
+    "首次格式和Lint检查未过，按现有规范修正后全量check通过。",
+    "SSR组件测试直接导入CSS失败；测试内仅忽略样式资源后真实组件渲染通过。",
+    "撤下夹具多张同文卡被去重导致并未绑定待撤卡；各生命周期场景重置隔离资料后验证。",
+    "来源撤下推进背景版本时，既有机制为在途run创建失效墓碑；断言无成功结果或有效绑定，而非错误地禁止墓碑。",
+    "浏览器发现历史用户消息被assistant摘录隐藏条件清空，限定!user后SSR和两端两环境通过。",
+    "真实首测网络故障和第二批基线未规范化的问题分别保留；规范化正式批次单独报告，不改旧金标。"
+  ],
+  "原暂存": {
+    "baseline": "1e2560f8f37558f01b566524f0de628ee2bd52096cedea855c0c6b8323f5bb93",
+    "current": "1e2560f8f37558f01b566524f0de628ee2bd52096cedea855c0c6b8323f5bb93",
+    "unchanged": true
+  },
+  "旧语料": {
+    "knowledge-excerpts.json": "22a0e964ee64aa053f4e4c1c26c2494beefc2270f68da94a0df2715b1cdbeed8",
+    "knowledge-grounding.json": "cfd69c1ede6f1337b9189499cc0ca300be19d816d2f7519c255225aa4c486e63",
+    "knowledge-grounding-regressions.json": "236fccd10029322d3d59daf8e1323c186da2f55685312aac5100041676f3d062"
+  },
+  "迁移": "未新增迁移，已有暂存迁移保持；测试只迁移随机测试库。",
+  "日常库": "未写入",
+  "提交_推送_部署": "未执行",
+  "前置状态": "完整短卡19/19、旧复核13/14及原失败证据保持。",
+  "真实证据": "T07追问真实检索规范化复测.json",
+  "清理": {
+    "随机知识测试库残留": 0,
+    "核验方式": "本机TEST_DATABASE_URL只读pg_database目录，parenting_rag_%_test为空",
+    "临时前端入口": "已删除",
+    "临时浏览器页": "已关闭",
+    "视口覆盖": "已重置",
+    "5189服务": "已停止",
+    "日常库写入": false
+  }
+}

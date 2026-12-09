@@ -1,0 +1,231 @@
+{
+  "日期": "2026-12-09",
+  "任务": "已验证知识摘录与有限追问规格同步归档",
+  "结果": "两项请求范围内同步归档完成；全量活动变更检查另有两项问题",
+  "schema": "spec-driven",
+  "依赖顺序": [
+    "render-extractive-knowledge-answers",
+    "contextualize-knowledge-followups"
+  ],
+  "归档": [
+    {
+      "变更": "render-extractive-knowledge-answers",
+      "路径": "openspec/changes/archive/2026-12-09-render-extractive-knowledge-answers",
+      "任务": 19,
+      "同步": [
+        {
+          "capability": "answer-references",
+          "new": false,
+          "operations": [
+            {
+              "operation": "MODIFIED",
+              "requirement": "完成回答展示参考资料"
+            },
+            {
+              "operation": "MODIFIED",
+              "requirement": "引用读取沿用权限及来源核验"
+            },
+            {
+              "operation": "MODIFIED",
+              "requirement": "知识回答受本轮片段约束"
+            }
+          ],
+          "purposePreserved": true,
+          "afterHash": "0620dae065e32d234cd393aea06bbac5a6ef2936198777e6baab21b46d2fe482"
+        },
+        {
+          "capability": "answer-streaming",
+          "new": false,
+          "operations": [
+            {
+              "operation": "MODIFIED",
+              "requirement": "持久幂等及运行预算"
+            },
+            {
+              "operation": "MODIFIED",
+              "requirement": "完整块和六类业务事件"
+            },
+            {
+              "operation": "MODIFIED",
+              "requirement": "手机和 PC 块流原型"
+            },
+            {
+              "operation": "MODIFIED",
+              "requirement": "有界且隔离的多轮上下文"
+            },
+            {
+              "operation": "MODIFIED",
+              "requirement": "思考摘要及统一消息状态"
+            },
+            {
+              "operation": "MODIFIED",
+              "requirement": "依据固定年龄回答"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "摘录等待与迟到结果隔离"
+            }
+          ],
+          "purposePreserved": true,
+          "afterHash": "3afcb0f141897cd343216328cbc38e02efccc1428c8e356c3f28a34d7345de94"
+        },
+        {
+          "capability": "knowledge-excerpts",
+          "new": true,
+          "operations": [
+            {
+              "operation": "ADDED",
+              "requirement": "仅完整短资料卡可作为摘录结果"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "摘录内容只由资料和固定模板构成"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "摘录路径不得调用聊天生成或独立复核"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "最终结果与展示资料原子对应"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "不足和分歧采用固定边界说明"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "来源一致性不得宣传为语义闭环"
+            }
+          ],
+          "purposePreserved": false,
+          "afterHash": "568b5060d95f20b06cf049f793067e5d625a8a65398d2c5cbebfaef59c026762"
+        }
+      ]
+    },
+    {
+      "变更": "contextualize-knowledge-followups",
+      "路径": "openspec/changes/archive/2026-12-09-contextualize-knowledge-followups",
+      "任务": 12,
+      "同步": [
+        {
+          "capability": "answer-streaming",
+          "new": false,
+          "operations": [
+            {
+              "operation": "MODIFIED",
+              "requirement": "有界且隔离的多轮上下文"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "知识追问澄清通过既有终态发布"
+            }
+          ],
+          "purposePreserved": true,
+          "afterHash": "ec444f982886d911ba535cab314ed99dc0626939f0753d3e0d6f2e3f664a2fee"
+        },
+        {
+          "capability": "retrieval-query-context",
+          "new": true,
+          "operations": [
+            {
+              "operation": "ADDED",
+              "requirement": "只为约定短追问构造历史查询"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "历史提问只能来自隔离的合格摘录轮次"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "衍生查询仅含用户原文和固定标签"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "原输入和衍生查询采用独立预算"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "无合格主题时使用固定澄清终态"
+            },
+            {
+              "operation": "ADDED",
+              "requirement": "一次操作只检索同一份查询"
+            }
+          ],
+          "purposePreserved": false,
+          "afterHash": "5333e409dff872673aeaec17eafb9d20870e30bd6316973d75971d0006072112"
+        }
+      ]
+    }
+  ],
+  "主规格": [
+    "answer-references",
+    "answer-streaming",
+    "knowledge-excerpts",
+    "retrieval-query-context"
+  ],
+  "验证": {
+    "主规格": {
+      "通过": 10,
+      "失败": 0
+    },
+    "全部归档任务检查": {
+      "通过": 24,
+      "失败": 0
+    },
+    "全量活动变更与主规格": {
+      "通过": 15,
+      "失败": 2,
+      "问题": [
+        {
+          "id": "improve-chat-context-budget",
+          "type": "change",
+          "valid": false,
+          "issues": [
+            {
+              "level": "ERROR",
+              "path": "file",
+              "message": "Change must have at least one delta. No deltas found. Ensure your change has a specs/ directory with capability folders (e.g. specs/http-server/spec.md) containing .md files that use delta headers (## ADDED/MODIFIED/REMOVED/RENAMED Requirements) and that each requirement includes at least one \"#### Scenario:\" block. If this change intentionally modifies no specs (pure refactor, tooling, docs), set \"skip_specs: true\" in the change's .openspec.yaml instead. Tip: run \"openspec change show <change-id> --json --deltas-only\" to inspect parsed deltas."
+            }
+          ],
+          "durationMs": 52
+        },
+        {
+          "id": "track-answer-source-validity",
+          "type": "change",
+          "valid": false,
+          "issues": [
+            {
+              "level": "ERROR",
+              "path": "answer-streaming/spec.md",
+              "message": "MODIFIED \"有界且隔离的多轮上下文\" omits scenario(s) the current spec still has: \"摘录后的简短追问\", \"独立新话题及旧分支\". The modified block has 2 scenarios; the current spec has 3 scenarios. It adds 1 scenario not in the current spec: \"来源失效后继续追问\". Copy the omitted scenarios into the MODIFIED block (a MODIFIED requirement replaces the whole block, so archive refuses to drop them)."
+            }
+          ],
+          "durationMs": 22
+        }
+      ]
+    },
+    "差异检查": "passed",
+    "本轮代码测试": "未重跑；只变更规格、文档及归档路径，沿用原始验收证据，不新增功能通过声明",
+    "相关链接": {
+      "检查": 67,
+      "失效": 0
+    },
+    "格式检查": "pnpm format:check passed"
+  },
+  "保留": {
+    "暂存指纹": "1e2560f8f37558f01b566524f0de628ee2bd52096cedea855c0c6b8323f5bb93",
+    "暂存保持": true,
+    "运行代码_测试_语料_原JSON验收": "逐文件SHA256与本轮开始前一致",
+    "归档增量规格及元数据": "移动前后SHA256一致",
+    "旧复核": "13/14，语义失败保持，不同步未通过复核能力",
+    "其他活动变更": "未修改或归档",
+    "提交_推送_部署": "未执行"
+  },
+  "限制": [
+    "原文一致与固定八组召回不代表通用消歧、权威资料或专业适用闭环。",
+    "旧来源有效性增量需先与新主规格对齐，后续不能用旧MODIFIED覆盖新增场景。",
+    "上下文预算变更无delta的问题在本轮前已存在，未擅自标为skip_specs或删除。"
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "日期": "2026-12-09",
+  "范围": "真实ChatPanel/useChat/transport；业务API与检索结果为明确的回环替身，不证明召回语义。",
+  "视口": [
+    "PC 1280×800",
+    "手机 375×812"
+  ],
+  "环境": [
+    "Vite开发代理",
+    "独立构建预览"
+  ],
+  "矩阵": [
+    {
+      "环境": "Vite开发代理",
+      "视口": "PC 1280×800",
+      "独立完整首问": "passed",
+      "无主题固定澄清与零回答复制": "passed",
+      "补全新操作与追问整卡": "passed",
+      "原文来源限制共同复制": "passed",
+      "刷新恢复用户消息和资料": "passed",
+      "编辑原锚点后旧分支资料不显示": "passed",
+      "停止后无资料卡": "passed",
+      "固定安全提示": "passed",
+      "横向溢出": false
+    },
+    {
+      "环境": "Vite开发代理",
+      "视口": "手机 375×812",
+      "独立完整首问": "passed",
+      "无主题固定澄清与零回答复制": "passed",
+      "补全新操作与追问整卡": "passed",
+      "原文来源限制共同复制": "passed",
+      "刷新恢复用户消息和资料": "passed",
+      "编辑原锚点后旧分支资料不显示": "passed",
+      "停止后无资料卡": "passed",
+      "固定安全提示": "passed",
+      "横向溢出": false
+    },
+    {
+      "环境": "独立构建预览",
+      "视口": "PC 1280×800",
+      "独立完整首问": "passed",
+      "无主题固定澄清与零回答复制": "passed",
+      "补全新操作与追问整卡": "passed",
+      "原文来源限制共同复制": "passed",
+      "刷新恢复用户消息和资料": "passed",
+      "编辑原锚点后旧分支资料不显示": "passed",
+      "停止后无资料卡": "passed",
+      "固定安全提示": "passed",
+      "横向溢出": false
+    },
+    {
+      "环境": "独立构建预览",
+      "视口": "手机 375×812",
+      "独立完整首问": "passed",
+      "无主题固定澄清与零回答复制": "passed",
+      "补全新操作与追问整卡": "passed",
+      "原文来源限制共同复制": "passed",
+      "刷新恢复用户消息和资料": "passed",
+      "编辑原锚点后旧分支资料不显示": "passed",
+      "停止后无资料卡": "passed",
+      "固定安全提示": "passed",
+      "横向溢出": false
+    }
+  ],
+  "发现与修复": "成功摘录历史的用户消息误套用assistant原文隐藏条件，导致原问与编辑消失；已限定到assistant并补真实组件SSR回归，两端两环境复测通过。",
+  "备注": [
+    "手机刷新后一次过早编辑被历史同步打断；等资料核验完成再打开编辑成功。",
+    "安全文本使用原有明确匹配“孩子无法呼吸”，未扩充识别器。",
+    "未声称实体手机软键盘、真实线上代理或Linux验收。"
+  ],
+  "请求记录": {
+    "dev": [
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "83a9db4e-f020-4e20-9dfa-c0640442a12f",
+        "message": "那怎么办?",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2201,
+        "status": "rejected"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "44ef4224-8ad5-49ea-94e9-bc72992bf96a",
+        "message": "两岁半怎样轮流滚球?",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2201,
+        "status": "completed"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "520b521d-f8e6-4ff3-b2bf-7bc7b7547268",
+        "message": "那怎么办",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2201,
+        "status": "completed"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "46e60995-4ba4-49b3-a266-71ce4b12574b",
+        "message": "那怎么办",
+        "edit": true
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2204,
+        "status": "rejected"
+      },
+      {
+        "stage": "request",
+        "scenario": 2,
+        "operationId": "2fcbabac-70b1-4e7d-a8d6-a940adab149a",
+        "message": "那怎么办",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 2,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 2,
+        "ms": 262,
+        "status": "cancelled"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "81ec9188-8800-4b39-b386-5c076cfad11d",
+        "message": "那怎么办",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2201,
+        "status": "rejected"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "5251da4f-b140-4ae7-ac3a-bd594b049682",
+        "message": "两岁半怎样轮流滚球?",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2201,
+        "status": "completed"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "be48cfb8-0c26-449a-b8a8-48a054b1cb71",
+        "message": "然后呢",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2202,
+        "status": "completed"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "7884b9d8-14f7-4c69-9be0-8288d71e6abc",
+        "message": "那怎么办",
+        "edit": true
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2204,
+        "status": "rejected"
+      },
+      {
+        "stage": "request",
+        "scenario": 2,
+        "operationId": "9d11c1f7-2575-45a0-b4e9-90f00062848f",
+        "message": "那怎么办",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 2,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 2,
+        "ms": 285,
+        "status": "cancelled"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "37d662d8-b10c-46fe-9d50-35355cbb1cbe",
+        "message": "孩子无法呼吸",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2203,
+        "status": "completed"
+      }
+    ],
+    "preview": [
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "6c008016-a3a1-4bb6-8cf7-675bcb4ae7f8",
+        "message": "那怎么办",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2201,
+        "status": "rejected"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "aa791eb0-4abf-4adb-8416-b484e015674a",
+        "message": "两岁半怎样轮流滚球?",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2202,
+        "status": "completed"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "205ba347-bb83-4fe9-aceb-d2aed44d45e7",
+        "message": "那怎么办",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2201,
+        "status": "completed"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "988dd73b-c6cd-421b-9116-3986c2fd2884",
+        "message": "那怎么办",
+        "edit": true
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2202,
+        "status": "rejected"
+      },
+      {
+        "stage": "request",
+        "scenario": 2,
+        "operationId": "3cf2600d-be61-481b-96ae-ad068bb1898c",
+        "message": "那怎么办",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 2,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 2,
+        "ms": 272,
+        "status": "cancelled"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "e575f0fb-1fc9-448c-927b-a21abb97394a",
+        "message": "那怎么办",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2201,
+        "status": "rejected"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "25da6977-ddce-4d65-914b-1bcf00a488d6",
+        "message": "两岁半怎样轮流滚球?",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2201,
+        "status": "completed"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "7b7d166b-6239-4d89-9f06-e383e1c74b4b",
+        "message": "然后呢",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2201,
+        "status": "completed"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "03ddaa92-a0b1-4c41-b561-dd00a3bd6e68",
+        "message": "那怎么办",
+        "edit": true
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2202,
+        "status": "rejected"
+      },
+      {
+        "stage": "request",
+        "scenario": 2,
+        "operationId": "4170d9d4-38ca-429f-97dc-1fd30a5f5bfe",
+        "message": "那怎么办",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 2,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 2,
+        "ms": 252,
+        "status": "cancelled"
+      },
+      {
+        "stage": "request",
+        "scenario": 9,
+        "operationId": "4a3e3dd5-2146-43da-a2ae-48ed85c55af7",
+        "message": "孩子无法呼吸",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 9,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 9,
+        "ms": 2200,
+        "status": "completed"
+      }
+    ],
+    "first-dev": [
+      {
+        "stage": "request",
+        "scenario": 1,
+        "operationId": "152776b4-f2aa-44dd-9793-d3f7017253c6",
+        "message": "两岁半怎样轮流滚球?",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 1,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 1,
+        "ms": 2202,
+        "status": "completed"
+      },
+      {
+        "stage": "request",
+        "scenario": 1,
+        "operationId": "bea0b25b-c986-47c8-8f0f-af2c330c6208",
+        "message": "两岁半怎样轮流滚球?",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 1,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 1,
+        "ms": 2201,
+        "status": "completed"
+      }
+    ],
+    "first-preview": [
+      {
+        "stage": "request",
+        "scenario": 1,
+        "operationId": "820d8c32-4a7c-4c9e-be7c-1bc5ef0f3a10",
+        "message": "两岁半怎样轮流滚球?",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 1,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 1,
+        "ms": 2203,
+        "status": "completed"
+      },
+      {
+        "stage": "request",
+        "scenario": 1,
+        "operationId": "728cbe7d-d5f0-40ba-8eec-d403a526f436",
+        "message": "两岁半怎样轮流滚球?",
+        "edit": false
+      },
+      {
+        "stage": "first_progress",
+        "scenario": 1,
+        "ms": 0
+      },
+      {
+        "stage": "ended",
+        "scenario": 1,
+        "ms": 2223,
+        "status": "completed"
+      }
+    ]
+  },
+  "清理": {
+    "浏览器临时页": "已关闭",
+    "视口覆盖": "已重置",
+    "5189及回环替身": "已停止",
+    "临时前端入口": "已删除",
+    "用户5173服务": "未重启"
+  }
+}
