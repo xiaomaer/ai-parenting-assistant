@@ -61,7 +61,7 @@ export function createKnowledgeRepository(db: Database) {
                 'VERSION_CONFLICT',
                 '同一内容版本已存在不同内容或批准记录',
               );
-            await reconcileRunKnowledge(tx, () => readActiveKnowledge(tx));
+            await reconcileRunKnowledge(tx);
             return {
               ...document!,
               importedVersion: manifest.version,
@@ -92,7 +92,7 @@ export function createKnowledgeRepository(db: Database) {
             })
             .where(eq(documents.sourceId, manifest.sourceId))
             .returning();
-          await reconcileRunKnowledge(tx, () => readActiveKnowledge(tx));
+          await reconcileRunKnowledge(tx);
           return {
             ...updated!,
             importedVersion: manifest.version,
@@ -160,7 +160,7 @@ export function createKnowledgeRepository(db: Database) {
             document.revision === expectedRevision + 1
           ) {
             const deletedVectors = await purgeSourceVectors(tx, sourceId);
-            await reconcileRunKnowledge(tx, () => readActiveKnowledge(tx));
+            await reconcileRunKnowledge(tx);
             return { ...document, duplicate: true, deletedVectors };
           }
           if (document.revision !== expectedRevision)
@@ -170,7 +170,7 @@ export function createKnowledgeRepository(db: Database) {
             );
           if (document.status === 'withdrawn') {
             const deletedVectors = await purgeSourceVectors(tx, sourceId);
-            await reconcileRunKnowledge(tx, () => readActiveKnowledge(tx));
+            await reconcileRunKnowledge(tx);
             return { ...document, duplicate: true, deletedVectors };
           }
           const now = new Date();
@@ -195,7 +195,7 @@ export function createKnowledgeRepository(db: Database) {
             })
             .where(eq(documents.sourceId, sourceId))
             .returning();
-          await reconcileRunKnowledge(tx, () => readActiveKnowledge(tx));
+          await reconcileRunKnowledge(tx);
           return {
             ...updated!,
             duplicate: false,

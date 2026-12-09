@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { KnowledgeError } from './errors.js';
 import { splitKnowledgeText } from './text-segments.js';
+import { chunkingVersion } from './embedding-profile.js';
 
 const label = z.string().trim().min(1).max(200);
 const date = z.string().refine((value) => {
@@ -36,12 +37,13 @@ const evidence = z
 const review = z.object({ reviewer: label, reviewedAt: date }).strict();
 const retrievalPolicy = z
   .object({
-    chunkingVersion: z.literal('paragraph-v1'),
+    chunkingVersion: z.literal(chunkingVersion),
     purposes: z
       .object({
         localRetrieval: evidence,
-        remoteEmbedding: evidence,
-        remoteGeneration: evidence,
+        remoteEmbedding: evidence.extend({ provider: z.literal('google') }),
+        remoteRerank: evidence.extend({ provider: z.literal('siliconflow') }),
+        remoteGeneration: evidence.extend({ provider: z.literal('google') }),
       })
       .strict(),
     chunks: z

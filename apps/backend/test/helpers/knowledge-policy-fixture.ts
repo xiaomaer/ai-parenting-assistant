@@ -19,11 +19,12 @@ export function withFixturePolicy(
   return {
     ...structuredClone(input),
     retrievalPolicy: {
-      chunkingVersion: 'paragraph-v1' as const,
+      chunkingVersion: 'structure-v1' as const,
       purposes: {
         localRetrieval: permission('allowed'),
-        remoteEmbedding: permission('denied'),
-        remoteGeneration: permission('denied'),
+        remoteEmbedding: { ...permission('denied'), provider: 'google' },
+        remoteRerank: { ...permission('denied'), provider: 'siliconflow' },
+        remoteGeneration: { ...permission('denied'), provider: 'google' },
       },
       chunks: splitKnowledgeText(input.chineseText ?? input.originalText).map(
         (text, ordinal) => ({

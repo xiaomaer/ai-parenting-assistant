@@ -6,6 +6,7 @@ import {
   isBlockContent,
   type AnswerBlock,
   type PrototypeAnswer,
+  type RunResult,
   type RunReason,
   type StreamEvent,
   type TerminalRunStatus,
@@ -82,7 +83,11 @@ function waitWithAbort<T>(
   });
 }
 
-export function createRunner(repository: RunRepository, model: ModelAdapter) {
+export function createRunner(
+  repository: RunRepository,
+  model: ModelAdapter,
+  knowledgeEnabled = false,
+) {
   const controllers = new Map<
     string,
     { controller: AbortController; ownerId: string }
@@ -118,8 +123,7 @@ export function createRunner(repository: RunRepository, model: ModelAdapter) {
       let checking = false;
 
       const guard = async (
-        change?:
-          { status: 'streaming' | 'validating' } | { result: PrototypeAnswer },
+        change?: { status: 'streaming' | 'validating' } | { result: RunResult },
       ) => {
         signal.throwIfAborted();
         const row = await repository.check(ownerId, id, change);
@@ -172,12 +176,59 @@ export function createRunner(repository: RunRepository, model: ModelAdapter) {
           mode: initial.mode,
         });
         await guard();
-        yield event({ type: 'run.progress', phase: 'generating' });
+        const extractive = knowledgeEnabled && initial.inputText !== null;
+        yield event({
+          type: 'run.progress',
+          phase: extractive ? 'retrieving' : 'generating',
+        });
         const context = await waitWithAbort(
-          () => repository.context(ownerId, id),
+          () => repository.context(ownerId, id, false, signal),
           signal,
         );
         await guard();
+        if (extractive) {
+          if (
+            typeof context === 'string' ||
+            !context.knowledge?.length ||
+            context.knowledge.some(
+              (chunk) =>
+                !checkText(chunk.text) ||
+                !checkText(chunk.title) ||
+                !checkText(chunk.limitations),
+            )
+          )
+            throw new RunStopped('CHECK_FAILED', 'rejected');
+          await guard({ status: 'validating' });
+          yield event({ type: 'run.progress', phase: 'validating' });
+          await repository.usage(ownerId, id, {
+            inputTokens: 0,
+            outputTokens: 0,
+          });
+          const completed = await guard({
+            result: {
+              messageId: randomUUID(),
+              answerType: 'knowledge-excerpts',
+              templateVersion: 'knowledge-excerpts-v1',
+              referenceIds: context.knowledge.map((chunk) => chunk.id),
+              prototype: true,
+              saveAllowed: false,
+            },
+          });
+          if (completed.status !== 'completed' || !completed.result)
+            throw new RunStopped('INTERRUPTED', 'failed');
+          yield event({
+            type: 'answer.final',
+            answerVersion: 1,
+            result: completed.result,
+          });
+          yield event({
+            type: 'run.ended',
+            status: 'completed',
+            reason: 'OK',
+            recovery: 'none',
+          });
+          return;
+        }
         iterator = model
           .generate(context, signal, recordUsage, {
             runId: id,

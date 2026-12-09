@@ -21,7 +21,7 @@ import type { EmbeddingProfile } from '../knowledge/embedding-profile.js';
 import type { RunKnowledgeSnapshot } from '../knowledge/run-validity.js';
 import type {
   Age,
-  PrototypeAnswer,
+  RunResult,
   RunReason,
   RunStatus,
 } from '@parenting/contracts';
@@ -190,7 +190,7 @@ export const runs = pgTable(
     status: text('status').$type<RunStatus>().notNull(),
     reason: text('reason').$type<RunReason>(),
     deadline: timestamp('deadline', { withTimezone: true }).notNull(),
-    result: jsonb('result').$type<PrototypeAnswer>(),
+    result: jsonb('result').$type<RunResult>(),
     inputTokens: integer('input_tokens'),
     outputTokens: integer('output_tokens'),
     createdAt: timestamp('created_at', { withTimezone: true })

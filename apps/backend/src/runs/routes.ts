@@ -14,15 +14,15 @@ import { readModelConfig, type ModelConfig } from '../models/config.js';
 import { createModels, type ModelAdapter } from '../models/models.js';
 import { RunError, runRepository } from './repository.js';
 import { createRunner } from './runner.js';
-import {
-  withFixtureKnowledge,
-  type FixtureKnowledgeConfig,
-} from './fixture-knowledge.js';
+import { withKnowledge } from './knowledge.js';
+import type { KnowledgeServices } from '../knowledge/clients.js';
+import { readKnowledgeConfig } from '../knowledge/config.js';
+import { createKnowledgeServices } from '../knowledge/services.js';
 
 export type ModelServices = {
   config: ModelConfig;
   adapter?: ModelAdapter;
-  fixtureKnowledge?: FixtureKnowledgeConfig;
+  knowledge?: KnowledgeServices;
 };
 
 export function registerRunRoutes(
@@ -31,15 +31,16 @@ export function registerRunRoutes(
   services: ModelServices = { config: readModelConfig() },
 ) {
   const { config } = services;
-  if (services.fixtureKnowledge && config.mode !== 'fixture')
-    throw new Error('知识联调配置仅允许 fixture 模式');
-  const base = runRepository(db, config);
-  const repository = services.fixtureKnowledge
-    ? withFixtureKnowledge(db, base, services.fixtureKnowledge)
-    : base;
+  const knowledgeConfig = services.knowledge ? null : readKnowledgeConfig();
+  const knowledge =
+    services.knowledge ??
+    (knowledgeConfig ? createKnowledgeServices(db, knowledgeConfig) : null);
+  const base = runRepository(db, config, !!knowledge);
+  const repository = knowledge ? withKnowledge(db, base, knowledge) : base;
   const runner = createRunner(
     repository,
     services.adapter ?? createModels(config),
+    !!knowledge,
   );
   app.addHook('preClose', async () => {
     await runner.close();

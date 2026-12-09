@@ -1,0 +1,106 @@
+import type { Database } from '../db/client.js';
+import { createKnowledgeClients } from './clients.js';
+import type { KnowledgeConfig } from './config.js';
+import { reserveKnowledgeQuota, type ServiceQuota } from './quota.js';
+import { KnowledgeError } from './errors.js';
+import {
+  classifyUpstream,
+  fetchUpstream,
+  logUpstream,
+  UpstreamError,
+  type UpstreamStage,
+} from '../models/upstream.js';
+
+export function createKnowledgeServices(
+  db: Database,
+  config: KnowledgeConfig,
+  transport: typeof fetch = fetch,
+) {
+  let active = 0;
+
+  const limited =
+    (
+      quota: ServiceQuota | null,
+      service: 'embedding' | 'rerank',
+    ): typeof fetch =>
+    async (input, init) => {
+      if (!quota)
+        throw new KnowledgeError('KNOWLEDGE_DISABLED', '重排尚未启用');
+      if (active >= config.maxConcurrent)
+        throw new KnowledgeError(
+          'KNOWLEDGE_RATE_LIMITED',
+          '知识服务并发已达到上限',
+        );
+      active++;
+      const stage: UpstreamStage =
+        service === 'embedding' && String(input).endsWith(':countTokens')
+          ? 'countTokens'
+          : service;
+      try {
+        const response = await fetchUpstream(transport, input, init, {
+          stage,
+          beforeAttempt: async () => {
+            await reserveKnowledgeQuota(
+              db,
+              quota,
+              Buffer.byteLength(
+                typeof init?.body === 'string' ? init.body : '',
+              ),
+            );
+          },
+        });
+        const body = await response.arrayBuffer();
+        init?.signal?.throwIfAborted();
+        return new Response(body, {
+          status: response.status,
+          headers: response.headers,
+        });
+      } catch (error) {
+        init?.signal?.throwIfAborted();
+        if (error instanceof UpstreamError && error.category === 'limited')
+          throw new KnowledgeError(
+            'KNOWLEDGE_RATE_LIMITED',
+            '知识服务上游额度受限',
+          );
+        if (error instanceof KnowledgeError || error instanceof UpstreamError)
+          throw error;
+        const failure = classifyUpstream(error, stage);
+        logUpstream(failure, 1, false);
+        throw failure;
+      } finally {
+        active--;
+      }
+    };
+
+  return createKnowledgeClients(
+    {
+      googleKey: config.googleKey,
+      minimumScore: config.minimumScore,
+      ...(config.rerankEnabled
+        ? { siliconflowKey: config.siliconflowKey }
+        : {}),
+    },
+    limited(
+      {
+        project: `embedding:${config.googleProject}`,
+        model: 'gemini-embedding-001',
+        rpm: config.embeddingRpm,
+        tpm: config.embeddingTpm,
+        rpd: config.embeddingRpd,
+      },
+      'embedding',
+    ),
+    limited(
+      config.rerankEnabled
+        ? {
+            project: `rerank:${config.siliconflowProject}`,
+            model: 'BAAI/bge-reranker-v2-m3',
+            rpm: config.rerankRpm,
+            tpm: config.rerankTpm,
+            rpd: config.rerankRpd,
+          }
+        : null,
+      'rerank',
+    ),
+  );
+}

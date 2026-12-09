@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readFile, mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { readFile, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -82,57 +82,6 @@ test('T04 真实 PostgreSQL：迁移、维护命令与版本隔离', async (t) =
     await migrate(db, { migrationsFolder });
     await migrate(db, { migrationsFolder });
     assert.deepEqual(await repository.active(), []);
-  });
-  await t.test('旧库升级保留账号与会话', async () => {
-    const legacyName = `parenting_t04_old_${randomUUID().replaceAll('-', '')}_test`;
-    await admin.pool.query(`CREATE DATABASE "${legacyName}"`);
-    const legacyUrl = new URL(url);
-    legacyUrl.pathname = `/${legacyName}`;
-    const legacy = createDatabase(legacyUrl.toString());
-    try {
-      const oldFolder = join(folder, 'old');
-      await mkdir(join(oldFolder, 'meta'), { recursive: true });
-      const journal = JSON.parse(
-        await readFile(join(migrationsFolder, 'meta/_journal.json'), 'utf8'),
-      );
-      journal.entries = journal.entries.filter(
-        (entry: { idx: number }) => entry.idx < 5,
-      );
-      await writeFile(
-        join(oldFolder, 'meta/_journal.json'),
-        JSON.stringify(journal),
-      );
-      for (const entry of journal.entries)
-        await writeFile(
-          join(oldFolder, `${entry.tag}.sql`),
-          await readFile(join(migrationsFolder, `${entry.tag}.sql`)),
-        );
-      await migrate(legacy.db, { migrationsFolder: oldFolder });
-      await legacy.pool.query(
-        `INSERT INTO "user" (id,name,email) VALUES ('legacy','虚构旧账号','t04@example.invalid')`,
-      );
-      await legacy.pool.query(
-        `INSERT INTO conversations (id,owner_id,subject_name,question,operation_id,request_hash) VALUES ('legacy-chat','legacy','虚构对象','虚构旧问题','legacy-op','legacy-hash')`,
-      );
-      await migrate(legacy.db, { migrationsFolder });
-      await migrate(legacy.db, { migrationsFolder });
-      assert.equal(
-        (
-          await legacy.pool.query(
-            `SELECT question FROM conversations WHERE id='legacy-chat'`,
-          )
-        ).rows[0].question,
-        '虚构旧问题',
-      );
-      assert.equal(
-        (await legacy.pool.query(`SELECT count(*) FROM knowledge_documents`))
-          .rows[0].count,
-        '0',
-      );
-    } finally {
-      await legacy.pool.end();
-      await admin.pool.query(`DROP DATABASE "${legacyName}"`);
-    }
   });
   await t.test('未批准和私有输入不入库，状态查看不输出正文', async () => {
     await assert.rejects(

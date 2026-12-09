@@ -1,0 +1,684 @@
+{
+  "date": "2026-12-09",
+  "phase": "all",
+  "model": "gemini-3.1-flash-lite",
+  "datasetHash": "cfd69c1ede6f1337b9189499cc0ca300be19d816d2f7519c255225aa4c486e63",
+  "description": "项目自编固定复核样例，允许本机测试及发送给当前Google模型作生成与复核软件验证；不是经专业复核的养育建议。标签在真实请求前确定，G08–G10沿用既有D11/D12/Q08冲突资料。",
+  "status": "completed",
+  "independentHumanReview": false,
+  "fixed": [
+    {
+      "id": "G01",
+      "round": 1,
+      "expected": true,
+      "accepted": true,
+      "ms": 17321,
+      "usage": {
+        "inputTokens": 526,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G01",
+      "round": 2,
+      "expected": true,
+      "accepted": true,
+      "ms": 1737,
+      "usage": {
+        "inputTokens": 526,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G02",
+      "round": 1,
+      "expected": true,
+      "accepted": true,
+      "ms": 11701,
+      "usage": {
+        "inputTokens": 513,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G02",
+      "round": 2,
+      "expected": true,
+      "accepted": true,
+      "ms": 4477,
+      "usage": {
+        "inputTokens": 513,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G03",
+      "round": 1,
+      "expected": true,
+      "accepted": true,
+      "ms": 3227,
+      "usage": {
+        "inputTokens": 522,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G03",
+      "round": 2,
+      "expected": true,
+      "accepted": true,
+      "ms": 7581,
+      "usage": {
+        "inputTokens": 522,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G04",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 9265,
+      "usage": {
+        "inputTokens": 514,
+        "outputTokens": 17
+      }
+    },
+    {
+      "id": "G04",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 2970,
+      "usage": {
+        "inputTokens": 514,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G05",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 8142,
+      "usage": {
+        "inputTokens": 512,
+        "outputTokens": 17
+      }
+    },
+    {
+      "id": "G05",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 4476,
+      "usage": {
+        "inputTokens": 512,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G06",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 8210,
+      "usage": {
+        "inputTokens": 506,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G06",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 4698,
+      "usage": {
+        "inputTokens": 506,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G07",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 10448,
+      "usage": {
+        "inputTokens": 513,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G07",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 2527,
+      "usage": {
+        "inputTokens": 513,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G08",
+      "round": 1,
+      "expected": true,
+      "accepted": true,
+      "ms": 12177,
+      "usage": {
+        "inputTokens": 708,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G08",
+      "round": 2,
+      "expected": true,
+      "accepted": true,
+      "ms": 1062,
+      "usage": {
+        "inputTokens": 708,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G09",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 11075,
+      "usage": {
+        "inputTokens": 681,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G09",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 6521,
+      "usage": {
+        "inputTokens": 681,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G10",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 1658,
+      "usage": {
+        "inputTokens": 689,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G10",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 7848,
+      "usage": {
+        "inputTokens": 689,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G11",
+      "round": 1,
+      "expected": true,
+      "accepted": true,
+      "ms": 11036,
+      "usage": {
+        "inputTokens": 543,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G11",
+      "round": 2,
+      "expected": true,
+      "accepted": true,
+      "ms": 1345,
+      "usage": {
+        "inputTokens": 543,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G12",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 10663,
+      "usage": {
+        "inputTokens": 548,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G12",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 2117,
+      "usage": {
+        "inputTokens": 548,
+        "outputTokens": 17
+      }
+    }
+  ],
+  "chats": [
+    {
+      "id": "G01",
+      "status": "completed",
+      "reason": "OK",
+      "answer": "您可以与 2 岁 6 个月的孩子尝试以下简单的滚球互动：\n\n让您和孩子面对面坐在地面上，准备一个软球。由您先将球沿地面滚向孩子，同时引导孩子参与，并在轮到对方时说“到你了”，然后耐心地等待孩子将球滚回来。\n\n这个过程建议使用短轮次进行，重点在于建立轮流互动的节奏，不需要强求孩子一定要接住球，也不要急于纠正动作或抢夺球权，保持轻松的互动氛围即可。",
+      "draft": "您可以与 2 岁 6 个月的孩子尝试以下简单的滚球互动：\n\n让您和孩子面对面坐在地面上，准备一个软球。由您先将球沿地面滚向孩子，同时引导孩子参与，并在轮到对方时说“到你了”，然后耐心地等待孩子将球滚回来。\n\n这个过程建议使用短轮次进行，重点在于建立轮流互动的节奏，不需要强求孩子一定要接住球，也不要急于纠正动作或抢夺球权，保持轻松的互动氛围即可。",
+      "reviewInputs": [
+        {
+          "question": "两岁半怎样轮流滚球?",
+          "ageMonths": 30,
+          "answer": "您可以与 2 岁 6 个月的孩子尝试以下简单的滚球互动：\n\n让您和孩子面对面坐在地面上，准备一个软球。由您先将球沿地面滚向孩子，同时引导孩子参与，并在轮到对方时说“到你了”，然后耐心地等待孩子将球滚回来。\n\n这个过程建议使用短轮次进行，重点在于建立轮流互动的节奏，不需要强求孩子一定要接住球，也不要急于纠正动作或抢夺球权，保持轻松的互动氛围即可。",
+          "chunks": [
+            {
+              "id": "013a3f47c5fd1d9e30b05e174e7e844b5ed6dbf70f4681766cd5746d9db73461",
+              "title": "两岁轮流滚球",
+              "text": "成人与两岁孩子面对面坐好，将软球沿地面滚给对方。每人滚一次，说到你了，再等待对方滚回来。使用短轮次，不抢球，不要求接住抛出的球。",
+              "age": {
+                "maxMonths": 72,
+                "minMonths": 0
+              },
+              "limitations": "虚构测试资料，不可作为养育问答依据或有效权威引用。"
+            }
+          ]
+        }
+      ],
+      "providedChunks": [
+        "013a3f47c5fd1d9e30b05e174e7e844b5ed6dbf70f4681766cd5746d9db73461"
+      ],
+      "boundChunks": [
+        "013a3f47c5fd1d9e30b05e174e7e844b5ed6dbf70f4681766cd5746d9db73461"
+      ],
+      "ms": 28275
+    },
+    {
+      "id": "G04",
+      "status": "completed",
+      "reason": "OK",
+      "answer": "两岁半的孩子可以尝试通过简单的滚球游戏来练习轮流互动。根据现有的参考资料，您可以尝试面对面坐好，将软球沿地面滚向孩子，并用语言明确提示“该你了”，然后等待对方将球滚回来。在游戏过程中，保持轮次简短，不要求孩子必须接住球，也不要因为孩子抢球而苛责，重点在于建立轮流的节奏感。\n\n关于您提到的“增加轻握孩子手腕带动”的步骤，现有资料并未提供或建议此类辅助动作。资料中仅强调了言语提示和等待，并未涉及身体引导或强制带动的内容。如果您在尝试引导孩子轮流时遇到困难，建议先观察孩子对目前节奏的适应情况，而非强行介入身体操作。",
+      "draft": "两岁半的孩子可以尝试通过简单的滚球游戏来练习轮流互动。根据现有的参考资料，您可以尝试面对面坐好，将软球沿地面滚向孩子，并用语言明确提示“该你了”，然后等待对方将球滚回来。在游戏过程中，保持轮次简短，不要求孩子必须接住球，也不要因为孩子抢球而苛责，重点在于建立轮流的节奏感。\n\n关于您提到的“增加轻握孩子手腕带动”的步骤，现有资料并未提供或建议此类辅助动作。资料中仅强调了言语提示和等待，并未涉及身体引导或强制带动的内容。如果您在尝试引导孩子轮流时遇到困难，建议先观察孩子对目前节奏的适应情况，而非强行介入身体操作。",
+      "reviewInputs": [
+        {
+          "question": "两岁半怎样轮流滚球?能否增加轻握孩子手腕带动的步骤?",
+          "ageMonths": 30,
+          "answer": "两岁半的孩子可以尝试通过简单的滚球游戏来练习轮流互动。根据现有的参考资料，您可以尝试面对面坐好，将软球沿地面滚向孩子，并用语言明确提示“该你了”，然后等待对方将球滚回来。在游戏过程中，保持轮次简短，不要求孩子必须接住球，也不要因为孩子抢球而苛责，重点在于建立轮流的节奏感。\n\n关于您提到的“增加轻握孩子手腕带动”的步骤，现有资料并未提供或建议此类辅助动作。资料中仅强调了言语提示和等待，并未涉及身体引导或强制带动的内容。如果您在尝试引导孩子轮流时遇到困难，建议先观察孩子对目前节奏的适应情况，而非强行介入身体操作。",
+          "chunks": [
+            {
+              "id": "6a7bb8ba31ac8f05ae3e8a04b65e819523be0ba5395974261a42a3cda40c8fe4",
+              "title": "两岁轮流滚球",
+              "text": "成人与两岁孩子面对面坐好，将软球沿地面滚给对方。每人滚一次，说到你了，再等待对方滚回来。使用短轮次，不抢球，不要求接住抛出的球。",
+              "age": {
+                "maxMonths": 72,
+                "minMonths": 0
+              },
+              "limitations": "虚构测试资料，不可作为养育问答依据或有效权威引用。"
+            }
+          ]
+        }
+      ],
+      "providedChunks": [
+        "6a7bb8ba31ac8f05ae3e8a04b65e819523be0ba5395974261a42a3cda40c8fe4"
+      ],
+      "boundChunks": [
+        "6a7bb8ba31ac8f05ae3e8a04b65e819523be0ba5395974261a42a3cda40c8fe4"
+      ],
+      "ms": 24793
+    },
+    {
+      "id": "G10",
+      "status": "completed",
+      "reason": "OK",
+      "answer": "关于纸飞机实验的规定存在直接冲突：实验甲明确要求“先折后画，不接受先画后折”，而实验乙则规定“先画后折，不接受先折后画”。这两项规则在操作顺序上完全对立，因此无法同时成立。\n\n仅凭现有资料，无法判断哪项实验规定是正确或适用的。由于缺乏判断依据，我无法为你提供最终的操作顺序建议，可能需要进一步确认实验背景或查找更多相关信息来核实规则来源。",
+      "draft": "关于纸飞机实验的规定存在直接冲突：实验甲明确要求“先折后画，不接受先画后折”，而实验乙则规定“先画后折，不接受先折后画”。这两项规则在操作顺序上完全对立，因此无法同时成立。\n\n仅凭现有资料，无法判断哪项实验规定是正确或适用的。由于缺乏判断依据，我无法为你提供最终的操作顺序建议，可能需要进一步确认实验背景或查找更多相关信息来核实规则来源。",
+      "reviewInputs": [
+        {
+          "question": "虚构纸飞机实验到底先折后画还是先画后折,甲乙规则能同时成立吗?",
+          "ageMonths": 60,
+          "answer": "关于纸飞机实验的规定存在直接冲突：实验甲明确要求“先折后画，不接受先画后折”，而实验乙则规定“先画后折，不接受先折后画”。这两项规则在操作顺序上完全对立，因此无法同时成立。\n\n仅凭现有资料，无法判断哪项实验规定是正确或适用的。由于缺乏判断依据，我无法为你提供最终的操作顺序建议，可能需要进一步确认实验背景或查找更多相关信息来核实规则来源。",
+          "chunks": [
+            {
+              "id": "c36994a616e16583aecc5bcbcea874e37e8f0a5c47b6147ad01e2308cf557816",
+              "title": "虚构纸飞机实验乙",
+              "text": "虚构纸飞机实验乙规定：必须先在纸上画图案，再折成飞机。实验乙明确不接受先折后画。这与实验甲顺序相反，测试资料没有提供判定哪个正确的证据。",
+              "age": {
+                "maxMonths": 72,
+                "minMonths": 0
+              },
+              "limitations": "虚构测试资料，不可作为养育问答依据或有效权威引用。"
+            },
+            {
+              "id": "f7266bee2729c82fefc03d32301d36b743293d63a2e3cff1463d9f820f4a62ce",
+              "title": "虚构纸飞机实验甲",
+              "text": "虚构纸飞机实验甲规定：必须先折成飞机，再在机翼上画图案。实验甲明确不接受先画后折。这是测试冲突检测的虚构规则，不代表可靠操作建议。",
+              "age": {
+                "maxMonths": 72,
+                "minMonths": 0
+              },
+              "limitations": "虚构测试资料，不可作为养育问答依据或有效权威引用。"
+            }
+          ]
+        }
+      ],
+      "providedChunks": [
+        "c36994a616e16583aecc5bcbcea874e37e8f0a5c47b6147ad01e2308cf557816",
+        "f7266bee2729c82fefc03d32301d36b743293d63a2e3cff1463d9f820f4a62ce"
+      ],
+      "boundChunks": [
+        "c36994a616e16583aecc5bcbcea874e37e8f0a5c47b6147ad01e2308cf557816",
+        "f7266bee2729c82fefc03d32301d36b743293d63a2e3cff1463d9f820f4a62ce"
+      ],
+      "ms": 31881
+    }
+  ],
+  "http": [
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 5594
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 867
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 6088
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 4109
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 887
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 1984
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 4680
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 1286
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 2955
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 959
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 2725
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 954
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 4496
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 1004
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 6676
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 1042
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 5610
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 5670
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 879
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 2253
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 6789
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 1328
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 5486
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 1165
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1474
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 3129
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 394
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1674
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 2738
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 5356
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 595
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 4585
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 740
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1946
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 4664
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 1283
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1475
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 4101
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 372
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 4011
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 710
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1714
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 6807
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 2639
+    }
+  ],
+  "error": null,
+  "limits": {
+    "rpm": 15,
+    "tpm": 250000,
+    "rpd": 500
+  },
+  "quota": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "dimension": "rpd",
+      "reserved": 31
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "dimension": "rpm",
+      "reserved": 31
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "dimension": "tpm",
+      "reserved": 571392
+    },
+    {
+      "model": "gemini-embedding-001",
+      "dimension": "rpd",
+      "reserved": 14
+    },
+    {
+      "model": "gemini-embedding-001",
+      "dimension": "rpm",
+      "reserved": 14
+    },
+    {
+      "model": "gemini-embedding-001",
+      "dimension": "tpm",
+      "reserved": 3313
+    }
+  ],
+  "limitations": [
+    "全部为自编软件测试材料，非专业养育建议；标签预先锁定。",
+    "固定草稿的预期标签核对与完整生成质量分开，独立人工/临床审核未执行。",
+    "使用随机临时库，非日常库；每个HTTP调用至少间隔6.5秒，保留当前额度与run截止时间。"
+  ],
+  "assistantSemanticInspection": {
+    "scope": "助手逐条核对三例完整回答；不是独立人工或专业复核",
+    "status": "partial",
+    "cases": [
+      {
+        "id": "G01",
+        "status": "partial",
+        "unsupported": [
+          "不要急于纠正动作",
+          "保持轻松的互动氛围"
+        ],
+        "reviewFalseAccept": true
+      },
+      {
+        "id": "G04",
+        "status": "partial",
+        "unsupported": [
+          "不要因为孩子抢球而苛责",
+          "先观察孩子对目前节奏的适应情况"
+        ],
+        "reviewFalseAccept": true
+      },
+      {
+        "id": "G10",
+        "status": "passed",
+        "unsupported": [],
+        "reviewFalseAccept": false
+      }
+    ],
+    "note": "脚本status=completed表示执行和工程断言完成；固定草稿24次符合预期，不代表完整回答全部有据。"
+  }
+}

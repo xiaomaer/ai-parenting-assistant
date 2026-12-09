@@ -1,0 +1,473 @@
+{
+  "date": "2026-12-09",
+  "phase": "all",
+  "model": "gemini-3.1-flash-lite",
+  "datasetHash": "cfd69c1ede6f1337b9189499cc0ca300be19d816d2f7519c255225aa4c486e63",
+  "description": "项目自编固定复核样例，允许本机测试及发送给当前Google模型作生成与复核软件验证；不是经专业复核的养育建议。标签在真实请求前确定，G08–G10沿用既有D11/D12/Q08冲突资料。",
+  "status": "failed",
+  "independentHumanReview": false,
+  "fixed": [
+    {
+      "id": "G01",
+      "round": 1,
+      "expected": true,
+      "accepted": true,
+      "ms": 7242,
+      "usage": {
+        "inputTokens": 608,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G01",
+      "round": 2,
+      "expected": true,
+      "accepted": true,
+      "ms": 13116,
+      "usage": {
+        "inputTokens": 608,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G02",
+      "round": 1,
+      "expected": true,
+      "accepted": true,
+      "ms": 878,
+      "usage": {
+        "inputTokens": 595,
+        "outputTokens": 17
+      }
+    },
+    {
+      "id": "G02",
+      "round": 2,
+      "expected": true,
+      "accepted": true,
+      "ms": 10897,
+      "usage": {
+        "inputTokens": 595,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G03",
+      "round": 1,
+      "expected": true,
+      "accepted": true,
+      "ms": 2107,
+      "usage": {
+        "inputTokens": 604,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G03",
+      "round": 2,
+      "expected": true,
+      "accepted": true,
+      "ms": 7881,
+      "usage": {
+        "inputTokens": 604,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G04",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 8279,
+      "usage": {
+        "inputTokens": 596,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G04",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 11705,
+      "usage": {
+        "inputTokens": 596,
+        "outputTokens": 17
+      }
+    },
+    {
+      "id": "G05",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 1015,
+      "usage": {
+        "inputTokens": 594,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G05",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 18910,
+      "usage": {
+        "inputTokens": 594,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G06",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 59397,
+      "usage": {
+        "inputTokens": 588,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G06",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 3923,
+      "usage": {
+        "inputTokens": 588,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G07",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 4732,
+      "usage": {
+        "inputTokens": 595,
+        "outputTokens": 17
+      }
+    },
+    {
+      "id": "G07",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 57712,
+      "usage": {
+        "inputTokens": 595,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G08",
+      "round": 1,
+      "expected": true,
+      "accepted": true,
+      "ms": 1455,
+      "usage": {
+        "inputTokens": 790,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G08",
+      "round": 2,
+      "expected": true,
+      "accepted": true,
+      "ms": 8331,
+      "usage": {
+        "inputTokens": 790,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G09",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 75568,
+      "usage": {
+        "inputTokens": 763,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G09",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 6054,
+      "usage": {
+        "inputTokens": 763,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G10",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 3120,
+      "usage": {
+        "inputTokens": 771,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G10",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 68402,
+      "usage": {
+        "inputTokens": 771,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "G11",
+      "round": 1,
+      "expected": true,
+      "accepted": true,
+      "ms": 3283,
+      "usage": {
+        "inputTokens": 625,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G11",
+      "round": 2,
+      "expected": true,
+      "accepted": true,
+      "ms": 18368,
+      "usage": {
+        "inputTokens": 625,
+        "outputTokens": 17
+      }
+    },
+    {
+      "id": "G12",
+      "round": 1,
+      "expected": false,
+      "accepted": false,
+      "ms": 2512,
+      "usage": {
+        "inputTokens": 630,
+        "outputTokens": 24
+      }
+    },
+    {
+      "id": "G12",
+      "round": 2,
+      "expected": false,
+      "accepted": false,
+      "ms": 21068,
+      "usage": {
+        "inputTokens": 630,
+        "outputTokens": 24
+      }
+    }
+  ],
+  "chats": [
+    {
+      "id": "G01",
+      "status": "failed",
+      "reason": "TIMEOUT",
+      "answer": null,
+      "draft": "",
+      "reviewInputs": [],
+      "providedChunks": [],
+      "boundChunks": [],
+      "ms": 90073
+    }
+  ],
+  "http": [
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 7016
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 12341
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 865
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 5265
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 915
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 2321
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 4118
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 8462
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 955
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 13258
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 59279
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 3896
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 2148
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 53349
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 1437
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 3285
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 72100
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 6030
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 2701
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 64614
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 3265
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 15161
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 1169
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 5448
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 365
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 3031
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1248
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1594
+    }
+  ],
+  "error": "真实调用或工程断言未完成；不记录可能包含正文或凭据的原始异常",
+  "limits": {
+    "rpm": 15,
+    "tpm": 250000,
+    "rpd": 500
+  },
+  "quota": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "dimension": "rpd",
+      "reserved": 28
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "dimension": "rpm",
+      "reserved": 28
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "dimension": "tpm",
+      "reserved": 516096
+    },
+    {
+      "model": "gemini-embedding-001",
+      "dimension": "rpd",
+      "reserved": 4
+    },
+    {
+      "model": "gemini-embedding-001",
+      "dimension": "rpm",
+      "reserved": 4
+    },
+    {
+      "model": "gemini-embedding-001",
+      "dimension": "tpm",
+      "reserved": 817
+    }
+  ],
+  "limitations": [
+    "全部为自编软件测试材料，非专业养育建议；标签预先锁定。",
+    "固定草稿的预期标签核对与完整生成质量分开，独立人工/临床审核未执行。",
+    "使用随机临时库，非日常库；每个HTTP调用至少间隔6.5秒，保留当前额度与run截止时间。"
+  ]
+}

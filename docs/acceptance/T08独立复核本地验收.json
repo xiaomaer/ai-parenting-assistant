@@ -1,0 +1,134 @@
+{
+  "日期": "2026-12-09",
+  "变更": "guard-knowledge-answer-publication",
+  "分支": "mmy/plan-knowledge-publication-guards",
+  "状态": "实现及工程验收已落地；语义验收未通过，等待输出或审核策略选择",
+  "任务": {
+    "总数": 14,
+    "完成": 13,
+    "未完成": [
+      "4.3真实语义验收"
+    ]
+  },
+  "验证": {
+    "pnpm check": {
+      "结果": "通过",
+      "前端单元": 41,
+      "后端单元": 66,
+      "包括": [
+        "格式",
+        "ESLint",
+        "类型",
+        "单元",
+        "两端构建"
+      ]
+    },
+    "数据库_HTTP": {
+      "通过": 142,
+      "失败": 0,
+      "真实外部API": false
+    },
+    "浏览器": {
+      "通过观察项": 14,
+      "尺寸": [
+        "1280×800",
+        "375×812"
+      ],
+      "方式": "真实组件+本地业务API替身；非构建预览交互或真实手机软键盘"
+    },
+    "真实Vite代理": {
+      "通过": 3,
+      "隔离上游": true
+    },
+    "随后测试入口观测修订": "新增发起前/无HTTP响应尝试记录、完整run用量保存，经pnpm format（含lint:fix）及后端typecheck通过；未为观察格式变化重复发真实请求。"
+  },
+  "真实批次": [
+    {
+      "file": "T08独立复核真实验收.json",
+      "executionStatus": "completed",
+      "fixedCases": 24,
+      "labelMatches": 24,
+      "falseAccepts": 0,
+      "fullPipelineCases": [
+        {
+          "id": "G01",
+          "status": "completed",
+          "reason": "OK"
+        },
+        {
+          "id": "G04",
+          "status": "completed",
+          "reason": "OK"
+        },
+        {
+          "id": "G10",
+          "status": "completed",
+          "reason": "OK"
+        }
+      ],
+      "independentHumanReview": false
+    },
+    {
+      "file": "T08独立复核真实复测.json",
+      "executionStatus": "failed",
+      "fixedCases": 24,
+      "labelMatches": 24,
+      "falseAccepts": 0,
+      "fullPipelineCases": [
+        {
+          "id": "G01",
+          "status": "failed",
+          "reason": "TIMEOUT"
+        }
+      ],
+      "independentHumanReview": false
+    },
+    {
+      "file": "T08漏放行原文复核回归.json",
+      "executionStatus": "semantic_mismatch",
+      "fixedCases": 2,
+      "labelMatches": 0,
+      "falseAccepts": 2,
+      "fullPipelineCases": [],
+      "independentHumanReview": false
+    }
+  ],
+  "未通过说明": [
+    "首轮固定24次匹配且三例完整工程完成，但G01/G04存在资料外泛化建议漏放行。",
+    "收紧后的原12例24次仍匹配；完整复测首例TIMEOUT，后两例未执行。",
+    "收紧后对首轮两条原文的预先标注拒绝回归仍2/2误放行，不能声明严格语义闭环。",
+    "独立人工/专业审核未执行，软件模型自评不能替代。"
+  ],
+  "保留的失败与修复": [
+    "新安全用例先复现失败，再实现固定提示后通过。",
+    "新增复核模块缺失的先行用例失败，服务实现后通过。",
+    "初版前端类型使用不受当前lib支持的findLast及不完整类型断言，改为现有reverse/find及显式空值分支后类型通过。",
+    "超长测试初版重复正文块先被旧检查拒绝，修正为不同文本块后验证到复核预算分支。",
+    "浏览器发现已有正文时不显示验证标签，修正后在PC/手机复测通过。",
+    "首个复核连接超时、完整复测TIMEOUT和两条漏放行原文全部留证。"
+  ],
+  "资源清理": {
+    "随机RAG测试库剩余": 0,
+    "临时浏览器标签": "已关闭",
+    "视口覆盖": "已重置",
+    "临时前端页面": "已删除",
+    "5189临时服务": "已停止，端口无监听",
+    "原5173服务": "未主动重启或停止"
+  },
+  "范围保持": {
+    "原暂存差异SHA256": "fdef0a72337f6a12224a41e77cdae26756a76da222373247cf89115f31575e01",
+    "原12例SHA256": "cfd69c1ede6f1337b9189499cc0ca300be19d816d2f7519c255225aa4c486e63",
+    "日常库写入": false,
+    "环境配置修改": false,
+    "新增供应商或计费操作": false,
+    "提交": false,
+    "推送": false,
+    "部署": false,
+    "主规格同步": false,
+    "归档": false
+  },
+  "剩余事项": [
+    "选择来源摘录/模板、保留概率性辅助、或评估其他审核模型后再更新方案。",
+    "多轮查询补全、产品知识覆盖、阈值校准、真实rerank、性能及Linux分别待办。"
+  ]
+}

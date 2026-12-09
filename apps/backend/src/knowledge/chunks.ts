@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { chunkingVersion } from './embedding-profile.js';
 import { manifestHash, parseManifest } from './manifest.js';
-import { splitKnowledgeText } from './text-segments.js';
+import { splitKnowledgeSections } from './text-segments.js';
 
 export type KnowledgeChunk = ReturnType<typeof prepareKnowledgeChunks>[number];
 
@@ -10,8 +10,8 @@ export function prepareKnowledgeChunks(input: unknown) {
   const sourceHash = manifestHash(manifest);
   const textField =
     manifest.chineseText === null ? 'originalText' : 'chineseText';
-  const texts = splitKnowledgeText(manifest[textField]!);
-  return texts.map((text, ordinal) => {
+  const sections = splitKnowledgeSections(manifest[textField]!);
+  return sections.map(({ text, headingPath }, ordinal) => {
     const textHash = createHash('sha256').update(text).digest('hex');
     const id = createHash('sha256')
       .update(
@@ -36,6 +36,7 @@ export function prepareKnowledgeChunks(input: unknown) {
       ordinal,
       textHash,
       text,
+      headingPath,
       title: manifest.title,
       url: manifest.url,
       locator: manifest.locator,

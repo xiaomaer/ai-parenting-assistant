@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-09",
+  "status": "failed",
+  "datasetHash": "22a0e964ee64aa053f4e4c1c26c2494beefc2270f68da94a0df2715b1cdbeed8",
+  "outputMode": "knowledge-excerpts-v1",
+  "modelConfigured": "gemini-3.1-flash-lite",
+  "rerankEnabled": false,
+  "minimumScore": 0.7674939126515937,
+  "limits": {
+    "modelRpm": 15,
+    "modelTpm": 250000,
+    "modelRpd": 500,
+    "embeddingRpm": 40,
+    "embeddingTpm": 30000,
+    "embeddingRpd": 160
+  },
+  "engineering": "not_run",
+  "semantic": "not_run",
+  "independentHumanReview": false,
+  "semanticMeaning": "semantic仅表示本批固定检索标签与实际来源的比较，不是专业适用或事实审核。",
+  "http": [
+    {
+      "stage": "countTokens",
+      "status": null,
+      "ms": 10523
+    },
+    {
+      "stage": "countTokens",
+      "status": null,
+      "ms": 5029
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 2040
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1577
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 2219
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1695
+    },
+    {
+      "stage": "countTokens",
+      "status": null,
+      "ms": 10508
+    },
+    {
+      "stage": "countTokens",
+      "status": null,
+      "ms": 10510
+    },
+    {
+      "stage": "countTokens",
+      "status": null,
+      "ms": 10523
+    }
+  ],
+  "indices": [
+    {
+      "id": "D03",
+      "chunks": 1,
+      "duplicate": false
+    },
+    {
+      "id": "D11",
+      "chunks": 1,
+      "duplicate": false
+    }
+  ],
+  "cases": [],
+  "generations": 0,
+  "quota": [
+    {
+      "project": "embedding:parenting-gemini-free",
+      "dimension": "rpd",
+      "reserved": 9
+    },
+    {
+      "project": "embedding:parenting-gemini-free",
+      "dimension": "rpm",
+      "reserved": 9
+    },
+    {
+      "project": "embedding:parenting-gemini-free",
+      "dimension": "tpm",
+      "reserved": 3074
+    }
+  ],
+  "error": "Error",
+  "failureObservation": {
+    "indexedCardsBeforeFailure": 2,
+    "queryCasesExecuted": 0,
+    "stage": "countTokens",
+    "category": "network",
+    "networkCode": "UND_ERR_CONNECT_TIMEOUT",
+    "meaning": "前两张已索引；随后某次计数请求连续三次连接超时。失败不是七例查询的语义结论。"
+  }
+}

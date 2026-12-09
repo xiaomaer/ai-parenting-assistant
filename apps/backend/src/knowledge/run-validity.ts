@@ -1,33 +1,53 @@
-import { and, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
 import type { Database } from '../db/client.js';
 import { conversations, runKnowledge, runs } from '../db/schema.js';
 import type { KnowledgeChunk } from './chunks.js';
-import { resolveKnowledgeCitations } from './citations.js';
+import { validateKnowledgeCitations } from './vector-repository.js';
+import {
+  requiredKnowledgePurposes,
+  knowledgePurposeSchema,
+} from './usage-policy.js';
+import { z } from 'zod';
 import { KnowledgeError } from './errors.js';
-import { parseManifest } from './manifest.js';
-import type { readActiveKnowledge } from './repository.js';
 import { lockKnowledgeMutation } from './vector-cleanup.js';
 
 export type RunKnowledgeSnapshot = {
-  purpose: 'localRetrieval';
+  version: 'knowledge-v1';
+  purposes: readonly string[];
   ageMonths: number | null;
   chunks: Pick<KnowledgeChunk, 'id' | 'sourceId' | 'version' | 'sourceHash'>[];
 };
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0];
 
-export async function hasRunKnowledge(db: Pick<Database, 'execute'>) {
-  const result = await db.execute(
-    sql`SELECT to_regclass('public.run_knowledge') IS NOT NULL AS present`,
-  );
-  return result.rows[0]?.present === true;
-}
+export const snapshotSchema = z
+  .object({
+    version: z.literal('knowledge-v1'),
+    purposes: z
+      .array(knowledgePurposeSchema)
+      .refine((value) =>
+        [false, true].some(
+          (enabled) =>
+            value.join(',') === requiredKnowledgePurposes(enabled).join(','),
+        ),
+      ),
+    ageMonths: z.number().int().min(0).max(83).nullable(),
+    chunks: z
+      .array(
+        z
+          .object({
+            id: z.string().regex(/^[a-f0-9]{64}$/),
+            sourceId: z.string(),
+            version: z.string(),
+            sourceHash: z.string().regex(/^[a-f0-9]{64}$/),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(5),
+  })
+  .strict();
 
-// 内部取得知识维护锁；loader 在确认表存在且有绑定后才读来源。
-export async function reconcileRunKnowledge(
-  tx: Transaction,
-  load: () => ReturnType<typeof readActiveKnowledge>,
-) {
-  if (!(await hasRunKnowledge(tx))) return false;
+export async function reconcileRunKnowledge(tx: Transaction) {
   await lockKnowledgeMutation(tx);
   const bound = await tx
     .select({
@@ -45,49 +65,41 @@ export async function reconcileRunKnowledge(
       and(isNull(runKnowledge.invalidatedAt), isNotNull(runKnowledge.snapshot)),
     );
   if (!bound.length) return true;
-  const result = await tx.execute(sql`SELECT current_database() AS name`);
-  if (!/^parenting_t05_[a-f0-9]{32}_test$/.test(String(result.rows[0]?.name)))
-    throw new KnowledgeError(
-      'FIXTURE_DATABASE_REQUIRED',
-      '依据维护仅允许随机T05隔离测试库',
-    );
-  const manifests = (await load()).map((row) =>
-    parseManifest({
-      ...row.metadata,
-      originalText: row.originalText,
-      chineseText: row.chineseText,
-    }),
-  );
-  const invalid = bound.filter(({ snapshot }) => {
-    if (
-      !snapshot ||
-      snapshot.purpose !== 'localRetrieval' ||
-      !snapshot.chunks.length
-    )
-      return true;
+  const invalid: typeof bound = [];
+  for (const item of bound) {
+    const parsed = snapshotSchema.safeParse(item.snapshot);
+    if (!parsed.success) {
+      invalid.push(item);
+      continue;
+    }
+    const snapshot = parsed.data;
     try {
       const ids = snapshot.chunks.map((chunk) => chunk.id);
-      const current = resolveKnowledgeCitations(
+      const current = await validateKnowledgeCitations(
+        tx,
         ids,
         ids,
-        manifests,
         snapshot.ageMonths,
+        snapshot.purposes,
       );
-      return snapshot.chunks.some(
-        (chunk) =>
-          !current.some(
-            (item) =>
-              item.id === chunk.id &&
-              item.sourceId === chunk.sourceId &&
-              item.version === chunk.version &&
-              item.sourceHash === chunk.sourceHash,
-          ),
-      );
+      if (
+        snapshot.chunks.some(
+          (chunk) =>
+            !current.some(
+              (candidate) =>
+                candidate.id === chunk.id &&
+                candidate.sourceId === chunk.sourceId &&
+                candidate.version === chunk.version &&
+                candidate.sourceHash === chunk.sourceHash,
+            ),
+        )
+      )
+        invalid.push(item);
     } catch (error) {
-      if (error instanceof KnowledgeError) return true;
-      throw error;
+      if (!(error instanceof KnowledgeError)) throw error;
+      invalid.push(item);
     }
-  });
+  }
   if (!invalid.length) return true;
   const now = new Date();
   await tx

@@ -1,0 +1,95 @@
+{
+  "日期": "2026-12-09",
+  "任务": "修正归档后两项OpenSpec校验问题",
+  "结果": "completed",
+  "修改": [
+    {
+      "项": "track-answer-source-validity",
+      "动作": "以当前主规格对齐answer-streaming的MODIFIED块，现有三个场景逐字保留，并保留来源失效限制和场景；同步补充提案、设计、任务的日期说明。",
+      "主规格场景": [
+        "历史恢复及上下文边界",
+        "摘录后的简短追问",
+        "独立新话题及旧分支"
+      ],
+      "增量场景": [
+        "历史恢复及上下文边界",
+        "摘录后的简短追问",
+        "独立新话题及旧分支",
+        "来源失效后继续追问"
+      ],
+      "现行主规格": "未修改",
+      "原任务": "12/12保持，未新增功能验收"
+    },
+    {
+      "项": "improve-chat-context-budget",
+      "核对": "三级目录，无文件、元数据、提案、规格、设计、任务和Git跟踪文件。",
+      "动作": "仅用rmdir由内向外清理三级空目录；不创建skip_specs、不归档空变更、不编造未来需求。",
+      "限制": "清理空壳不代表上下文预算功能完成，未来相关工作须另行明确需求。"
+    }
+  ],
+  "验证": {
+    "修正前": {
+      "通过": 15,
+      "失败": [
+        {
+          "id": "improve-chat-context-budget",
+          "type": "change",
+          "valid": false,
+          "issues": [
+            {
+              "level": "ERROR",
+              "path": "file",
+              "message": "Change must have at least one delta. No deltas found. Ensure your change has a specs/ directory with capability folders (e.g. specs/http-server/spec.md) containing .md files that use delta headers (## ADDED/MODIFIED/REMOVED/RENAMED Requirements) and that each requirement includes at least one \"#### Scenario:\" block. If this change intentionally modifies no specs (pure refactor, tooling, docs), set \"skip_specs: true\" in the change's .openspec.yaml instead. Tip: run \"openspec change show <change-id> --json --deltas-only\" to inspect parsed deltas."
+            }
+          ],
+          "durationMs": 71
+        },
+        {
+          "id": "track-answer-source-validity",
+          "type": "change",
+          "valid": false,
+          "issues": [
+            {
+              "level": "ERROR",
+              "path": "answer-streaming/spec.md",
+              "message": "MODIFIED \"有界且隔离的多轮上下文\" omits scenario(s) the current spec still has: \"摘录后的简短追问\", \"独立新话题及旧分支\". The modified block has 2 scenarios; the current spec has 3 scenarios. It adds 1 scenario not in the current spec: \"来源失效后继续追问\". Copy the omitted scenarios into the MODIFIED block (a MODIFIED requirement replaces the whole block, so archive refuses to drop them)."
+            }
+          ],
+          "durationMs": 30
+        }
+      ]
+    },
+    "修正后全量": {
+      "命令": "openspec validate --all --strict --json",
+      "通过": 16,
+      "失败": 0
+    },
+    "归档任务": {
+      "命令": "openspec validate --archived --strict --json",
+      "通过": 24,
+      "失败": 0
+    },
+    "来源上下文场景": "主规格三个场景逐字保留，旧来源失效场景按现行摘录路径对齐；其余能力增量未动",
+    "相关链接": {
+      "检查": 97,
+      "失效": 0
+    },
+    "格式与差异": "pnpm format:check与git diff --check通过"
+  },
+  "保护": {
+    "逐文件哈希核对": 392,
+    "范围": "运行代码、测试、语料、旧JSON验收、主规格、已归档变更与旧复核文件",
+    "结果": "与本轮开始前一致",
+    "暂存指纹": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "暂存保持": true,
+    "未执行": [
+      "提交",
+      "推送",
+      "部署",
+      "数据库或真实API调用",
+      "重新执行功能测试",
+      "来源有效性主规格同步或归档"
+    ]
+  },
+  "说明": "本次校验通过只说明规格结构与合并兼容性，不改变原功能验收与专业适用边界。旧归档JSON保留当时两项失败结果，不能改写成当时已通过。"
+}

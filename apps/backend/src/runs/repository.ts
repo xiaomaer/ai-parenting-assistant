@@ -24,7 +24,9 @@ import {
   type ChatTurn,
   type DemoScenario,
   type Pagination,
-  type PrototypeAnswer,
+  type RunResult,
+  isPrototypeAnswer,
+  isRunResult,
   type RunCreate,
   type RunReason,
   type RunView,
@@ -42,7 +44,7 @@ import {
 import type { ModelConfig } from '../models/config.js';
 import type { ChatModelInput, ModelUsage } from '../models/models.js';
 import { reconcileRunKnowledge } from '../knowledge/run-validity.js';
-import { readActiveKnowledge } from '../knowledge/repository.js';
+import { readRunReferences } from '../knowledge/run-references.js';
 import { KnowledgeError } from '../knowledge/errors.js';
 
 export class RunError extends Error {
@@ -85,7 +87,11 @@ export function quotaWindows(now: Date) {
   };
 }
 
-export function runRepository(db: Database, config: ModelConfig) {
+export function runRepository(
+  db: Database,
+  config: ModelConfig,
+  knowledgeEnabled = false,
+) {
   const find = async (
     ownerId: string,
     id: string,
@@ -113,8 +119,7 @@ export function runRepository(db: Database, config: ModelConfig) {
     tx: RunTransaction,
     ownerId: string,
     id: string,
-    change?:
-      { status: 'streaming' | 'validating' } | { result: PrototypeAnswer },
+    change?: { status: 'streaming' | 'validating' } | { result: RunResult },
   ) {
     const initial = await find(ownerId, id, tx);
     if (!initial) throw notFound();
@@ -202,42 +207,55 @@ export function runRepository(db: Database, config: ModelConfig) {
   async function check(
     ownerId: string,
     id: string,
-    change?:
-      { status: 'streaming' | 'validating' } | { result: PrototypeAnswer },
+    change?: { status: 'streaming' | 'validating' } | { result: RunResult },
   ) {
     return db.transaction((tx) => checkInTransaction(tx, ownerId, id, change));
   }
 
   const refreshKnowledge = () =>
-    db.transaction(
-      (tx) => reconcileRunKnowledge(tx, () => readActiveKnowledge(tx)),
-      { isolationLevel: 'read committed' },
-    );
+    db.transaction((tx) => reconcileRunKnowledge(tx), {
+      isolationLevel: 'read committed',
+    });
 
   async function view(row: RunRow): Promise<RunView> {
     const result = runView(row);
     if (row.status !== 'completed') return result;
     try {
-      const present = await refreshKnowledge();
-      const [binding] = present
-        ? await db
-            .select()
-            .from(runKnowledge)
-            .where(eq(runKnowledge.runId, row.id))
-        : [];
-      return {
-        ...result,
-        result: binding?.invalidatedAt ? null : result.result,
-        knowledge: {
-          state: binding?.invalidatedAt
-            ? 'invalidated'
-            : binding?.snapshot
-              ? 'verified'
-              : 'untracked',
-          reason: binding?.reason ?? null,
-          checkedAt: new Date().toISOString(),
-        },
-      };
+      return await db.transaction(async (tx) => {
+        await reconcileRunKnowledge(tx);
+        if (!isRunResult(row.result)) throw new Error('结果格式无效');
+        const [binding] = await tx
+          .select()
+          .from(runKnowledge)
+          .where(eq(runKnowledge.runId, row.id));
+        return {
+          ...result,
+          result:
+            binding?.invalidatedAt ||
+            (row.result?.answerType === 'knowledge-excerpts' &&
+              !binding?.snapshot)
+              ? null
+              : result.result,
+          ...(binding?.snapshot && !binding.invalidatedAt
+            ? {
+                references: await readRunReferences(
+                  tx,
+                  binding.snapshot,
+                  row.result,
+                ),
+              }
+            : {}),
+          knowledge: {
+            state: binding?.invalidatedAt
+              ? 'invalidated'
+              : binding?.snapshot
+                ? 'verified'
+                : 'untracked',
+            reason: binding?.reason ?? null,
+            checkedAt: new Date().toISOString(),
+          },
+        };
+      });
     } catch {
       return {
         ...result,
@@ -489,7 +507,8 @@ export function runRepository(db: Database, config: ModelConfig) {
             'RATE_LIMITED',
             '模型正在处理其他请求，请稍后再试',
           );
-        await reserveQuota(tx, now);
+        if (!knowledgeEnabled || inputText === null)
+          await reserveQuota(tx, now);
         const [child] = conversation.childId
           ? await tx
               .select()
@@ -590,15 +609,13 @@ export function runRepository(db: Database, config: ModelConfig) {
       ownerId: string,
       id: string,
       knowledgeRequired = false,
+      signal?: AbortSignal,
     ): Promise<DemoScenario | ChatModelInput> {
       // 先校验归属，再复查；复查可能推进会话版本，之后必须重新检查。
       await check(ownerId, id);
-      const present = await refreshKnowledge();
-      if (knowledgeRequired && !present)
-        throw new KnowledgeError(
-          'KNOWLEDGE_HISTORY_REQUIRED',
-          '知识依据迁移尚未应用',
-        );
+      signal?.throwIfAborted();
+      await refreshKnowledge();
+      signal?.throwIfAborted();
       const row = await check(ownerId, id);
       if (row.inputText === null) return row.scenario as DemoScenario;
       const [conversation] = await db
@@ -638,7 +655,11 @@ export function runRepository(db: Database, config: ModelConfig) {
       const pairs: ChatModelMessage[][] = [];
       let size = 0;
       for (const turn of prior) {
-        if (!turn.result || getChatInputError(turn.inputText!)) continue;
+        if (
+          !isPrototypeAnswer(turn.result) ||
+          getChatInputError(turn.inputText!)
+        )
+          continue;
         const pair: ChatModelMessage[] = [
           { role: 'user', content: turn.inputText! },
           { role: 'assistant', content: answerText(turn.result) },

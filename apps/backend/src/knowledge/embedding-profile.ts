@@ -2,20 +2,31 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { KnowledgeError } from './errors.js';
 
-export const chunkingVersion = 'paragraph-v1';
+export const chunkingVersion = 'structure-v1';
 
 export const embeddingProfileSchema = z
   .object({
-    provider: z.enum(['fixture', 'google']),
-    model: z.string().trim().min(1).max(200),
-    dimensions: z.number().int().min(1).max(4096),
+    provider: z.literal('google'),
+    model: z.literal('gemini-embedding-001'),
+    dimensions: z.literal(768),
     documentTask: z.literal('RETRIEVAL_DOCUMENT'),
     queryTask: z.literal('RETRIEVAL_QUERY'),
     chunkingVersion: z.literal(chunkingVersion),
+    inputVersion: z.literal('title-path-text-v1'),
   })
   .strict();
 
 export type EmbeddingProfile = z.infer<typeof embeddingProfileSchema>;
+
+export const knowledgeEmbeddingProfile: EmbeddingProfile = {
+  provider: 'google',
+  model: 'gemini-embedding-001',
+  dimensions: 768,
+  documentTask: 'RETRIEVAL_DOCUMENT',
+  queryTask: 'RETRIEVAL_QUERY',
+  chunkingVersion,
+  inputVersion: 'title-path-text-v1',
+};
 
 export function parseEmbeddingProfile(input: unknown): EmbeddingProfile {
   const result = embeddingProfileSchema.safeParse(input);
@@ -28,11 +39,6 @@ export function embeddingProfileKey(input: unknown) {
   return createHash('sha256')
     .update(JSON.stringify(parseEmbeddingProfile(input)))
     .digest('hex');
-}
-
-export function assertMatchingProfiles(document: unknown, query: unknown) {
-  if (embeddingProfileKey(document) !== embeddingProfileKey(query))
-    throw new KnowledgeError('PROFILE_MISMATCH', '文档与查询的向量配置不一致');
 }
 
 export function parseEmbeddingVector(input: unknown, profile: unknown) {
@@ -49,4 +55,13 @@ export function parseEmbeddingVector(input: unknown, profile: unknown) {
   )
     throw new KnowledgeError('INVALID_EMBEDDING_VECTOR', '向量维度或数值无效');
   return vector;
+}
+
+export function normalizeEmbedding(input: unknown) {
+  const vector = parseEmbeddingVector(input, knowledgeEmbeddingProfile);
+  const norm = Math.hypot(...vector);
+  return parseEmbeddingVector(
+    vector.map((value) => value / norm),
+    knowledgeEmbeddingProfile,
+  );
 }

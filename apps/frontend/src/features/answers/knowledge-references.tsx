@@ -1,3 +1,4 @@
+import { excerptsHeading, excerptsDescription } from '@/lib/knowledge-excerpts';
 import { ChevronDown } from 'lucide-react';
 import type { KnowledgeReference } from '@parenting/contracts';
 import { Badge } from '@/components/ui/badge';
@@ -17,9 +18,32 @@ import {
 
 export function KnowledgeReferences({
   references,
+  excerpts,
 }: {
   references: readonly KnowledgeReference[];
+  excerpts?: { cards: { id: string; title: string; text: string }[] } | null;
 }) {
+  if (excerpts)
+    return (
+      <section aria-label={excerptsHeading} className="mt-4 grid min-w-0 gap-3">
+        <div className="grid gap-1">
+          <p className="text-sm font-medium">{excerptsHeading}</p>
+          <p className="text-sm text-muted-foreground">{excerptsDescription}</p>
+        </div>
+        {excerpts.cards.map((card) => (
+          <Card key={card.id} className="min-w-0">
+            <CardHeader>
+              <CardTitle>{card.title}</CardTitle>
+            </CardHeader>
+            <CardContent className="min-w-0">
+              <p className="whitespace-pre-wrap text-sm break-words">
+                {card.text}
+              </p>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+    );
   if (!references.length) return null;
   return (
     <section aria-label="参考资料" className="mt-4 grid min-w-0 gap-3">

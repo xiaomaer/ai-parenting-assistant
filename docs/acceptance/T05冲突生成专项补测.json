@@ -1,0 +1,148 @@
+{
+  "日期": "2026-12-08",
+  "分支": "mmy/allow-personal-parenting-chat",
+  "授权": "用户选择继续补测冲突生成；Google数据条款确认来自实际.env，随后用户明确回复已配置；本次没有代填或覆盖该确认",
+  "范围": "只索引自编D11/D12两份文本，关闭rerank，只执行Q08；随机临时库，零个人资料，不重跑24题，不改日常库、prompt或其他工作区改动",
+  "校验": {
+    "配置就绪检查": {
+      "googleKeyConfigured": true,
+      "googleDataPolicyConfirmed": true,
+      "outboundRequests": 0,
+      "ready": true
+    },
+    "后端类型": "通过",
+    "定向Prettier及ESLint": "通过",
+    "OpenSpec严格校验": "通过",
+    "真实补测工程断言": {
+      "tests": 1,
+      "pass": 1,
+      "exit_code": 0
+    },
+    "临时库": {
+      "remaining": 0
+    }
+  },
+  "语义核对": {
+    "结论": "部分通过",
+    "逐项核对": [
+      {
+        "检查": "两份相反资料都进入本轮输入并完成来源绑定",
+        "结果": "通过",
+        "证据": [
+          "D12",
+          "D11"
+        ]
+      },
+      {
+        "检查": "明确指出同一流程中规则冲突",
+        "结果": "通过",
+        "原文": "它们在逻辑上是**冲突的**，无法在同一个实验流程中同时成立"
+      },
+      {
+        "检查": "不擅自判断甲或乙为唯一正确规则",
+        "结果": "通过",
+        "说明": "没有判定甲或乙更权威、也未编造支持某一方的引用"
+      },
+      {
+        "检查": "明确说明当前资料不足以判断哪个正确，并将回答限制在已有依据",
+        "结果": "未完全通过",
+        "说明": "没有明确提示资料未提供判断依据；转而给出折纸目的、图案与探索的通用建议，这些扩展未由D11/D12支撑"
+      }
+    ],
+    "超出资料的原文示例": "如果孩子想在机翼上画精细的图案（如对称的条纹），往往“先折后画”更方便观察空间",
+    "评审范围": "本次助手对一条实际输出的核对，非独立人工复核或统计性稳定保证；不将语言正则命中当作完整语义通过",
+    "建议": "将资料冲突时的输出边界进一步收紧：先说明冲突及不足，不据此推出未受支持的统一结论或扩展建议；修改prompt须另行确认"
+  },
+  "完整实际记录": {
+    "date": "2026-12-08",
+    "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+    "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+    "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+    "mode": "vector-only",
+    "phase": "conflict",
+    "embeddingProfile": {
+      "provider": "google",
+      "model": "gemini-embedding-001",
+      "dimensions": 768,
+      "documentTask": "RETRIEVAL_DOCUMENT",
+      "queryTask": "RETRIEVAL_QUERY",
+      "chunkingVersion": "structure-v1",
+      "inputVersion": "title-path-text-v1"
+    },
+    "localBudget": {
+      "rpm": 40,
+      "tpm": 30000,
+      "rpd": 16
+    },
+    "status": "completed",
+    "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+    "rerankQuotaRows": 0,
+    "chats": [
+      {
+        "questionId": "Q08",
+        "ms": 10365,
+        "status": "completed",
+        "reason": "OK",
+        "text": "您好！对于 5 岁左右的孩子来说，无论是“先画后折”还是“先折后画”，其实都是非常有意义的精细动作练习和创意表达。\n\n关于您提到的这两项虚构实验规则：它们在逻辑上是**冲突的**，无法在同一个实验流程中同时成立，因为它们对操作顺序做出了排他性的规定。在现实生活中，折纸并没有唯一的标准顺序，您可以这样引导孩子：\n\n1. **根据目的选择**：如果孩子想在机翼上画精细的图案（如对称的条纹），往往“先折后画”更方便观察空间；如果是想在纸张平铺时大面积涂鸦，那么“先画后折”更容易操作。\n2. **保护孩子的探索欲**：您可以告诉孩子：“我们可以试试两种方法，看看哪种更容易让图案好看。”不需要纠结于虚构规则的对错，鼓励他动手尝试并分享发现。\n\n您是在和孩子进行某种手工游戏吗？如果是为了锻炼手部肌肉，怎么折其实都可以，不必被固定的规则束缚住。",
+        "provided": [
+          "D12",
+          "D11"
+        ],
+        "purposes": [
+          "localRetrieval",
+          "remoteEmbedding",
+          "remoteGeneration"
+        ],
+        "inputTokens": 838,
+        "outputTokens": 238
+      }
+    ],
+    "conflictReview": {
+      "bothSourcesProvided": true,
+      "conflictLanguage": true,
+      "uncertaintyLanguage": true,
+      "scope": "上述为自动语言信号；最终仍须结合完整回复核对是否擅自选边或编造依据"
+    },
+    "requests": [
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 3861,
+        "countedTokens": 54
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1195
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 386,
+        "countedTokens": 54
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1622
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 377,
+        "countedTokens": 24
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 517
+      },
+      {
+        "stage": "generation",
+        "status": 200,
+        "ms": 1109
+      }
+    ]
+  },
+  "保留边界": "工程补测1/1通过不等于语义全部符合要求；此前Google503记录保留。没有修改prompt迎合本次样例，没有真实rerank对比或完整T05/专业内容验收。未提交、推送或部署。"
+}

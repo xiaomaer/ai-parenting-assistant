@@ -8,6 +8,7 @@ import {
   type ToolSet,
 } from 'ai';
 import { z } from 'zod';
+import { knowledgePrompt } from '../knowledge/pipeline.js';
 import {
   demoScenarios,
   demoSystemPrompt,
@@ -139,7 +140,9 @@ function generationOptions(input: DemoScenario | ChatModelInput) {
       output: Output.array({ element }),
     };
   return {
-    system: chatSystemPrompt(input.ageMonths),
+    system:
+      chatSystemPrompt(input.ageMonths) +
+      knowledgePrompt(input.knowledge ?? []),
     messages: input.messages,
     providerOptions: {
       google: { thinkingConfig: { includeThoughts: true } },

@@ -1,5 +1,8 @@
 # Design
 
+> 2026-12-08：当前基础 RAG 已替代本批的 fixture 专用路径、旧检索格式及缺表兼容要求；本文件任务状态记录当时批次，继续适用的来源 / 事务 / 失效行为由统一实现承接。当前状态见[基础 RAG 实现](../../../docs/implementation/T05基础RAG实现.md)，真实服务与语义效果仍待验证。
+
+
 ## Context
 
 动机与范围见 [proposal](./proposal.md)。现有 `manifest.ts` 用 Zod 校验公开清单，`repository.active()` 已过滤当前版本及完整来源依赖，但返回时不含独立 hash；未来适配器可用 `metadata + originalText + chineseText` 重建清单并计算现有规范化哈希。首批规划时尚无 chunk / embedding 表或引用 HTTP 实现；后续批次增加测试范围的向量表、仓储及 fixture 内部注入的真实 run / SSE 联调，无新 HTTP 接口或请求开关。

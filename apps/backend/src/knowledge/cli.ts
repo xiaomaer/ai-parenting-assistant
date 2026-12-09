@@ -26,11 +26,11 @@ async function main() {
   const command = args.shift();
   if (
     !command ||
-    !['validate', 'import', 'status', 'withdraw'].includes(command)
+    !['validate', 'import', 'status', 'withdraw', 'index'].includes(command)
   ) {
     throw new KnowledgeError(
       'INVALID_ARGUMENTS',
-      '操作必须为 validate、import、status 或 withdraw',
+      '操作必须为 validate、import、status、withdraw 或 index',
     );
   }
   const allowed =
@@ -38,9 +38,11 @@ async function main() {
       ? ['file']
       : command === 'import'
         ? ['file', 'expected-revision']
-        : command === 'status'
-          ? ['source']
-          : ['source', 'expected-revision', 'reason'];
+        : command === 'index'
+          ? ['source', 'expected-hash']
+          : command === 'status'
+            ? ['source']
+            : ['source', 'expected-revision', 'reason'];
   let values: Record<string, string | boolean | undefined>;
   try {
     ({ values } = parseArgs({
@@ -73,23 +75,44 @@ async function main() {
   const reason = string('reason');
   if (
     !sourceId ||
-    (command !== 'status' && (!revision || !/^\d+$/.test(revision))) ||
+    (['import', 'withdraw'].includes(command) &&
+      (!revision || !/^\d+$/.test(revision))) ||
+    (command === 'index' &&
+      !/^[a-f0-9]{64}$/.test(string('expected-hash') ?? '')) ||
     (command === 'withdraw' && !reason)
   ) {
     throw new KnowledgeError(
       'INVALID_ARGUMENTS',
-      '缺少来源、状态版本或撤下原因',
+      '缺少来源、状态版本、索引哈希或撤下原因',
     );
   }
   // 只读清单校验在以上返回，不加载数据库模块或认证 / 模型配置。
   const { createKnowledgeRepository, checkRevision, checkSource } =
     await import('./repository.js');
   checkSource(sourceId);
-  if (command !== 'status') checkRevision(Number(revision));
+  if (['import', 'withdraw'].includes(command)) checkRevision(Number(revision));
   const { readDatabaseUrl } = await import('../config.js');
   const { createDatabase } = await import('../db/client.js');
   const { db, pool } = createDatabase(readDatabaseUrl());
   try {
+    if (command === 'index') {
+      const { readKnowledgeConfig } = await import('./config.js');
+      const { createKnowledgeServices } = await import('./services.js');
+      const { indexKnowledge } = await import('./pipeline.js');
+      const config = readKnowledgeConfig();
+      if (!config)
+        throw new KnowledgeError(
+          'KNOWLEDGE_DISABLED',
+          '请显式启用并配置知识服务',
+        );
+      return await indexKnowledge(
+        db,
+        createKnowledgeServices(db, config),
+        sourceId,
+        string('expected-hash')!,
+        AbortSignal.timeout(90000),
+      );
+    }
     const repository = createKnowledgeRepository(db);
     if (command === 'status') return await repository.status(sourceId);
     if (command === 'import')

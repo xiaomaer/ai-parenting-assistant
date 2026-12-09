@@ -144,6 +144,15 @@ export type PrototypeAnswer = {
   prototype: true;
   saveAllowed: false;
 };
+export type KnowledgeExcerptsAnswer = {
+  messageId: string;
+  answerType: 'knowledge-excerpts';
+  templateVersion: 'knowledge-excerpts-v1';
+  referenceIds: string[];
+  prototype: true;
+  saveAllowed: false;
+};
+export type RunResult = PrototypeAnswer | KnowledgeExcerptsAnswer;
 export type KnowledgeValidity = {
   state: 'verified' | 'invalidated' | 'untracked' | 'unavailable';
   reason: 'SOURCE_UNAVAILABLE' | 'CONTEXT_RESET' | null;
@@ -162,7 +171,7 @@ export type RunView = {
   status: RunStatus;
   reason: RunReason | null;
   deadline: string;
-  result: PrototypeAnswer | null;
+  result: RunResult | null;
 };
 export type KnowledgeReference = {
   id: string;
@@ -184,7 +193,10 @@ type Envelope = {
 export type StreamEvent = Envelope &
   (
     | { type: 'run.started'; operationId: string; mode: 'fixture' | 'google' }
-    | { type: 'run.progress'; phase: 'generating' | 'validating' }
+    | {
+        type: 'run.progress';
+        phase: 'generating' | 'retrieving' | 'validating';
+      }
     | { type: 'reasoning.delta'; answerVersion: 1; delta: string }
     | { type: 'answer.delta'; answerVersion: 1; delta: string }
     | { type: 'answer.block'; answerVersion: 1; block: AnswerBlock }
@@ -194,7 +206,7 @@ export type StreamEvent = Envelope &
         blockIds: string[];
         reason: RunReason;
       }
-    | { type: 'answer.final'; answerVersion: 1; result: PrototypeAnswer }
+    | { type: 'answer.final'; answerVersion: 1; result: RunResult }
     | {
         type: 'run.ended';
         status: TerminalRunStatus;
@@ -227,7 +239,7 @@ const blockSchema = {
     appliesTo: { const: 'general', type: 'string' },
   },
 } as const;
-const resultSchema = {
+const prototypeResultSchema = {
   type: 'object',
   additionalProperties: false,
   required: ['messageId', 'blocks', 'answerType', 'prototype', 'saveAllowed'],
@@ -245,6 +257,37 @@ const resultSchema = {
     prototype: { type: 'boolean', const: true },
     saveAllowed: { type: 'boolean', const: false },
   },
+} as const;
+const resultSchema = {
+  oneOf: [
+    prototypeResultSchema,
+    {
+      type: 'object',
+      additionalProperties: false,
+      required: [
+        'messageId',
+        'answerType',
+        'templateVersion',
+        'referenceIds',
+        'prototype',
+        'saveAllowed',
+      ],
+      properties: {
+        messageId: uuidSchema,
+        answerType: { const: 'knowledge-excerpts', type: 'string' },
+        templateVersion: { const: 'knowledge-excerpts-v1', type: 'string' },
+        referenceIds: {
+          type: 'array',
+          minItems: 1,
+          maxItems: 5,
+          uniqueItems: true,
+          items: { type: 'string', pattern: '^[a-f0-9]{64}$' },
+        },
+        prototype: { const: true, type: 'boolean' },
+        saveAllowed: { const: false, type: 'boolean' },
+      },
+    },
+  ],
 } as const;
 const envelopeSchema = {
   protocolVersion: { type: 'integer', const: 1 },
@@ -281,7 +324,10 @@ export const streamEventSchema = {
       mode: { type: 'string', enum: ['fixture', 'google'] },
     }),
     eventSchema('run.progress', {
-      phase: { type: 'string', enum: ['generating', 'validating'] },
+      phase: {
+        type: 'string',
+        enum: ['generating', 'retrieving', 'validating'],
+      },
     }),
     eventSchema('reasoning.delta', {
       answerVersion: { type: 'integer', const: 1 },
@@ -394,6 +440,37 @@ export function isPrototypeAnswer(value: unknown): value is PrototypeAnswer {
   );
 }
 
+export function isKnowledgeExcerptsAnswer(
+  value: unknown,
+): value is KnowledgeExcerptsAnswer {
+  return (
+    object(value) &&
+    identifier(value.messageId) &&
+    value.answerType === 'knowledge-excerpts' &&
+    value.templateVersion === 'knowledge-excerpts-v1' &&
+    value.prototype === true &&
+    value.saveAllowed === false &&
+    keys(value, [
+      'messageId',
+      'answerType',
+      'templateVersion',
+      'referenceIds',
+      'prototype',
+      'saveAllowed',
+    ]) &&
+    Array.isArray(value.referenceIds) &&
+    value.referenceIds.length > 0 &&
+    value.referenceIds.length <= 5 &&
+    value.referenceIds.every(
+      (id) => typeof id === 'string' && /^[a-f0-9]{64}$/.test(id),
+    ) &&
+    new Set(value.referenceIds).size === value.referenceIds.length
+  );
+}
+
+export const isRunResult = (value: unknown): value is RunResult =>
+  isPrototypeAnswer(value) || isKnowledgeExcerptsAnswer(value);
+
 export function isStreamEvent(value: unknown): value is StreamEvent {
   if (
     !object(value) ||
@@ -426,7 +503,7 @@ export function isStreamEvent(value: unknown): value is StreamEvent {
     case 'run.progress':
       return (
         exact('phase') &&
-        ['generating', 'validating'].includes(String(value.phase))
+        ['generating', 'retrieving', 'validating'].includes(String(value.phase))
       );
     case 'reasoning.delta':
     case 'answer.delta':
@@ -456,7 +533,7 @@ export function isStreamEvent(value: unknown): value is StreamEvent {
       return (
         exact('answerVersion', 'result') &&
         value.answerVersion === 1 &&
-        isPrototypeAnswer(value.result)
+        isRunResult(value.result)
       );
     case 'run.ended':
       return (
@@ -478,5 +555,7 @@ export function encodeStreamEvent(event: StreamEvent) {
   return `id: ${event.runId}:${event.seq}\nevent: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`;
 }
 
-export const answerText = (result: PrototypeAnswer | null) =>
-  result?.text ?? result?.blocks.map((block) => block.text).join('\n\n') ?? '';
+export const answerText = (result: RunResult | null) =>
+  result?.answerType === 'prototype'
+    ? (result.text ?? result.blocks.map((block) => block.text).join('\n\n'))
+    : '';
