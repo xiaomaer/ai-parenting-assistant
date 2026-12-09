@@ -1,0 +1,2281 @@
+{
+  "date": "2026-12-09",
+  "scope": "任务9.1；实际PostgreSQL/pgvector；纯虚构资料及确定性测试向量",
+  "script": "apps/backend/test/manual/knowledge-recovery.ts",
+  "scriptHash": "a5489eb4b70237bfde41391cd8da71aa0781bbf273b67e0f6fec5de74288a96a",
+  "database": "parenting_rag_458dd3b7fb5c484cb1bcd60f808c9036_test",
+  "databaseCleanup": {
+    "status": "passed",
+    "method": "helper自动销毁；全量回归后独立只读查询pg_database确认随机库无残留",
+    "verifiedManualDatabase": "parenting_rag_458dd3b7fb5c484cb1bcd60f808c9036_test",
+    "remainingRandomTestDatabases": []
+  },
+  "boundary": "仅仓储、引用及完整短卡资格函数；不代表HTTP发布、真实语义、日常库恢复或完整D09/T21通过",
+  "expectations": "执行前固定：清理不兼容profile及非批准片段；保留合法索引；用途按所需集合过滤；失败回滚；重复核对无变化",
+  "httpAttempts": 0,
+  "summary": {
+    "executed": 12,
+    "passed": 12,
+    "contractFailed": 0,
+    "executionFailed": 0
+  },
+  "results": [
+    {
+      "id": "R01",
+      "name": "合法索引保持及重复核对无变化",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4",
+              "source_id": "valid",
+              "source_version": "v1",
+              "source_hash": "0838a8090de76ae4278db80b5fb8b6f2a42f3fc7965bc9a5d2d1dc734b6c9085",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4",
+              "source_id": "valid",
+              "source_version": "v1",
+              "source_hash": "0838a8090de76ae4278db80b5fb8b6f2a42f3fc7965bc9a5d2d1dc734b6c9085",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "df90a9738fbfd6f9a7bc8a0146cb51c5"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 0,
+          "retainedVectors": 2
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4",
+              "source_id": "valid",
+              "source_version": "v1",
+              "source_hash": "0838a8090de76ae4278db80b5fb8b6f2a42f3fc7965bc9a5d2d1dc734b6c9085",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4",
+              "source_id": "valid",
+              "source_version": "v1",
+              "source_hash": "0838a8090de76ae4278db80b5fb8b6f2a42f3fc7965bc9a5d2d1dc734b6c9085",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "df90a9738fbfd6f9a7bc8a0146cb51c5"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "f114619794a301dc473a28b8395c67b6a5607a216c84da3fc08cc71136b9fdc4"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 2
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    },
+    {
+      "id": "R02",
+      "name": "不兼容profile过滤与物理清理分开记录",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29",
+              "source_id": "old-profile",
+              "source_version": "v1",
+              "source_hash": "8b8611bd7181f20ae4fab7da7ed3cdf59c2de62d5fb2f59f62173ae6f899fbbf",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "99295668b4ada41ba390c7d3842bf82733f0f4c9c06d8b87f6ad0271547595f9",
+              "chunk_id": "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29",
+              "source_id": "old-profile",
+              "source_version": "v1",
+              "source_hash": "8b8611bd7181f20ae4fab7da7ed3cdf59c2de62d5fb2f59f62173ae6f899fbbf",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29",
+              "source_id": "old-profile",
+              "source_version": "v1",
+              "source_hash": "8b8611bd7181f20ae4fab7da7ed3cdf59c2de62d5fb2f59f62173ae6f899fbbf",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "1db509df31e2ee8d703ae5a6ef1ff9f3"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            },
+            {
+              "key": "99295668b4ada41ba390c7d3842bf82733f0f4c9c06d8b87f6ad0271547595f9",
+              "dimensions": 768,
+              "profile": {
+                "model": "fictional-old-model",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 1,
+          "retainedVectors": 2
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29",
+              "source_id": "old-profile",
+              "source_version": "v1",
+              "source_hash": "8b8611bd7181f20ae4fab7da7ed3cdf59c2de62d5fb2f59f62173ae6f899fbbf",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29",
+              "source_id": "old-profile",
+              "source_version": "v1",
+              "source_hash": "8b8611bd7181f20ae4fab7da7ed3cdf59c2de62d5fb2f59f62173ae6f899fbbf",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "1db509df31e2ee8d703ae5a6ef1ff9f3"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            },
+            {
+              "key": "99295668b4ada41ba390c7d3842bf82733f0f4c9c06d8b87f6ad0271547595f9",
+              "dimensions": 768,
+              "profile": {
+                "model": "fictional-old-model",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "8c52b4470784779a0bc6843e5fde21d2f234654dddccc9a24b7fa42908e13a29"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 2
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    },
+    {
+      "id": "R03",
+      "name": "合法来源身份下额外伪造片段不得保留或采纳",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333",
+              "source_id": "forged",
+              "source_version": "v1",
+              "source_hash": "810d87877da1998677a9ca4865340faac35fd2acb9de67af335fc1ffc5398e88",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "b69ed58e5323bc9da5651b3710e594e5e4c32b177fea2790b06412da3ca7d21b",
+              "source_id": "forged",
+              "source_version": "v1",
+              "source_hash": "810d87877da1998677a9ca4865340faac35fd2acb9de67af335fc1ffc5398e88",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333",
+              "source_id": "forged",
+              "source_version": "v1",
+              "source_hash": "810d87877da1998677a9ca4865340faac35fd2acb9de67af335fc1ffc5398e88",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "a02a5ee7d909ed17713db0e6c2d09b6c"
+            },
+            {
+              "id": "b69ed58e5323bc9da5651b3710e594e5e4c32b177fea2790b06412da3ca7d21b",
+              "source_id": "forged",
+              "source_version": "v1",
+              "source_hash": "810d87877da1998677a9ca4865340faac35fd2acb9de67af335fc1ffc5398e88",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "770ae60062722fdda5ce538b44d5fcaf"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 1,
+          "retainedVectors": 2
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333",
+              "source_id": "forged",
+              "source_version": "v1",
+              "source_hash": "810d87877da1998677a9ca4865340faac35fd2acb9de67af335fc1ffc5398e88",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333",
+              "source_id": "forged",
+              "source_version": "v1",
+              "source_hash": "810d87877da1998677a9ca4865340faac35fd2acb9de67af335fc1ffc5398e88",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "a02a5ee7d909ed17713db0e6c2d09b6c"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "422cbd4ee9af5e7851f39b9abee2258edb8f053e9855f2d3f689dc74c3f68333"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 2
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    },
+    {
+      "id": "R04",
+      "name": "批准ID下正文被替换也不得视为批准片段",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "fe3b2d2a1bc8a86e663b54e3e2f93a70993e592e56b650a87209a85e0dfe68e3",
+              "source_id": "altered",
+              "source_version": "v1",
+              "source_hash": "bc819e8f61407896783b14eec1152c3e4780ad5241cbc3b10d38f1c040d587f3",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "fe3b2d2a1bc8a86e663b54e3e2f93a70993e592e56b650a87209a85e0dfe68e3",
+              "source_id": "altered",
+              "source_version": "v1",
+              "source_hash": "bc819e8f61407896783b14eec1152c3e4780ad5241cbc3b10d38f1c040d587f3",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "ed50154f90136795a430cab25288fdcb"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 1,
+          "retainedVectors": 1
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 1
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    },
+    {
+      "id": "R05",
+      "name": "localRetrieval失效同时过滤并清理",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "c84dd4c5c11283906bc199542a9e985a95e303d1a5c766da5b59a5bb1b86565a",
+              "source_id": "denied-localRetrieval",
+              "source_version": "v1",
+              "source_hash": "fedf976d43adcf953b983a1b7c6b82007b2a2c111bc18924fd3ec588c6cc052e",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "c84dd4c5c11283906bc199542a9e985a95e303d1a5c766da5b59a5bb1b86565a",
+              "source_id": "denied-localRetrieval",
+              "source_version": "v1",
+              "source_hash": "fedf976d43adcf953b983a1b7c6b82007b2a2c111bc18924fd3ec588c6cc052e",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "1c3d89bf3f0128f7446d75e14b46b950"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 1,
+          "retainedVectors": 1
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 1
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    },
+    {
+      "id": "R06",
+      "name": "remoteEmbedding失效同时过滤并清理",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "9a35bca176f3fe9277f59f08c9f02a380606ff654b190ab8720df8c39b7c850e",
+              "source_id": "denied-remoteEmbedding",
+              "source_version": "v1",
+              "source_hash": "7752a73b30c9e0a1b7a737c94f7a308e1e920610d805d1a4d4bf630bc8a3b6b2",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "9a35bca176f3fe9277f59f08c9f02a380606ff654b190ab8720df8c39b7c850e",
+              "source_id": "denied-remoteEmbedding",
+              "source_version": "v1",
+              "source_hash": "7752a73b30c9e0a1b7a737c94f7a308e1e920610d805d1a4d4bf630bc8a3b6b2",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "b1a9b6f436fb43c16ff49b05bf448169"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 1,
+          "retainedVectors": 1
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 1
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    },
+    {
+      "id": "R07",
+      "name": "仅可选重排用途失效保留基础索引，四用途检索拒绝",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4",
+              "source_id": "rerank-denied",
+              "source_version": "v1",
+              "source_hash": "6ae180f33ce8d17ebf9461ff35e25db9bff7d3401587ce315c7ef9a3abaf49f1",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4",
+              "source_id": "rerank-denied",
+              "source_version": "v1",
+              "source_hash": "6ae180f33ce8d17ebf9461ff35e25db9bff7d3401587ce315c7ef9a3abaf49f1",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "f9d4bec9492d1b867ae81bc310cb7e7e"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 0,
+          "retainedVectors": 2
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4",
+              "source_id": "rerank-denied",
+              "source_version": "v1",
+              "source_hash": "6ae180f33ce8d17ebf9461ff35e25db9bff7d3401587ce315c7ef9a3abaf49f1",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4",
+              "source_id": "rerank-denied",
+              "source_version": "v1",
+              "source_hash": "6ae180f33ce8d17ebf9461ff35e25db9bff7d3401587ce315c7ef9a3abaf49f1",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "f9d4bec9492d1b867ae81bc310cb7e7e"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "531916ec00b05839596092a5dd2fa84e63343fd7f3bba8ee0abe942807a4fcd4"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 2
+        },
+        "repeatedUnchanged": true,
+        "withRerank": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "name": "依赖撤下过滤并清理依赖承载片段",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "54153cc1a8b91c1f9b209d67d29cf223fdc61c13f31aa4a59e486c27656447c0",
+              "source_id": "support",
+              "source_version": "v1",
+              "source_hash": "0e53641bf11f116c1ca1fca4b5998ab1edf652314130cea24eda7e326df18b19",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "9831cb59232534264eaf52a72da7147879155b989cbdda3c35da549becf07efe",
+              "source_id": "carrier",
+              "source_version": "v1",
+              "source_hash": "467980593b0f6b566b479b81a474523008ef1cdfd145dca7c7d7dd54d5251f7b",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "54153cc1a8b91c1f9b209d67d29cf223fdc61c13f31aa4a59e486c27656447c0",
+              "source_id": "support",
+              "source_version": "v1",
+              "source_hash": "0e53641bf11f116c1ca1fca4b5998ab1edf652314130cea24eda7e326df18b19",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "a53d3217547b91787692fad5a98bc042"
+            },
+            {
+              "id": "9831cb59232534264eaf52a72da7147879155b989cbdda3c35da549becf07efe",
+              "source_id": "carrier",
+              "source_version": "v1",
+              "source_hash": "467980593b0f6b566b479b81a474523008ef1cdfd145dca7c7d7dd54d5251f7b",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "9184bb41a61e36955e014566e2cec758"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 2,
+          "retainedVectors": 1
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 1
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    },
+    {
+      "id": "R09",
+      "name": "新版本保持且旧版本与哈希残留清理",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4",
+              "source_id": "versioned",
+              "source_version": "v2",
+              "source_hash": "012daf2856d92aeae2008f705945efc09131268c4971c10770b0db60544a221b",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "6858041fbef25f4bd8a6d5a12cbb02fe94296729cd90dad16314a8e4b16e5430",
+              "source_id": "versioned",
+              "source_version": "v1",
+              "source_hash": "11e32d2d497690b07a6ce7261ffd5c499ffe4ce6dfa336a38e53f487536589de",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4",
+              "source_id": "versioned",
+              "source_version": "v2",
+              "source_hash": "012daf2856d92aeae2008f705945efc09131268c4971c10770b0db60544a221b",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "cc97812272bb77963ed9e0a56f998da1"
+            },
+            {
+              "id": "6858041fbef25f4bd8a6d5a12cbb02fe94296729cd90dad16314a8e4b16e5430",
+              "source_id": "versioned",
+              "source_version": "v1",
+              "source_hash": "11e32d2d497690b07a6ce7261ffd5c499ffe4ce6dfa336a38e53f487536589de",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "30f84c0f226f9e5d6a7e360f052a7637"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 1,
+          "retainedVectors": 2
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4",
+              "source_id": "versioned",
+              "source_version": "v2",
+              "source_hash": "012daf2856d92aeae2008f705945efc09131268c4971c10770b0db60544a221b",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4",
+              "source_id": "versioned",
+              "source_version": "v2",
+              "source_hash": "012daf2856d92aeae2008f705945efc09131268c4971c10770b0db60544a221b",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "cc97812272bb77963ed9e0a56f998da1"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "5654e09225ed380d056f3bd582cb50f45ca986696f3987048e77ea2b5ac8e2a4"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 2
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    },
+    {
+      "id": "R10",
+      "name": "无持久片段的孤立向量清理",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "2a9731df90faf62333a682f158ee95c405890fd74bb4d741a604ef82599f7a73",
+              "source_id": "orphan",
+              "source_version": "v1",
+              "source_hash": "0c4aecd89a9fca60d65db2b48641a208e755e9b8436c5442b85019cba4aadf40",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 1,
+          "retainedVectors": 1
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 1
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    },
+    {
+      "id": "R11",
+      "name": "向量先删后片段删除异常必须完整回滚，重试及幂等保持",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "rollbackUnchanged": true
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "73aa07e89e3a3b362a503d11c58cb551c49b7fb86011dabe83991eb5e50cd717",
+              "source_id": "rollback",
+              "source_version": "v1",
+              "source_hash": "893a54789f2ef3dff0031097999791cdc88c663a3224306fbd6198d153a9257e",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "73aa07e89e3a3b362a503d11c58cb551c49b7fb86011dabe83991eb5e50cd717",
+              "source_id": "rollback",
+              "source_version": "v1",
+              "source_hash": "893a54789f2ef3dff0031097999791cdc88c663a3224306fbd6198d153a9257e",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "e86503c1912709bcc242e62f5fcef7b4"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "rollback": {
+          "rejected": true,
+          "unchanged": true
+        },
+        "first": {
+          "deletedVectors": 1,
+          "retainedVectors": 1
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 1
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    },
+    {
+      "id": "R12",
+      "name": "合法片段下来源哈希不匹配的向量必须单独清理",
+      "status": "passed",
+      "violations": [],
+      "expected": {
+        "query": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "709f2588652dd13f7ce693a204a608888f54ce237a286ebcddff3b26c96a0111"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "vectorKeys": [
+          "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f:03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+        ],
+        "chunkIds": [
+          "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+          "709f2588652dd13f7ce693a204a608888f54ce237a286ebcddff3b26c96a0111"
+        ],
+        "rollbackUnchanged": false
+      },
+      "observed": {
+        "before": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            },
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "709f2588652dd13f7ce693a204a608888f54ce237a286ebcddff3b26c96a0111",
+              "source_id": "vector-hash-mismatch",
+              "source_version": "v1",
+              "source_hash": "19c128ea043593a5aaf86528beafd3d440abd0d7ee5ad4923b5ec398875459ad",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "709f2588652dd13f7ce693a204a608888f54ce237a286ebcddff3b26c96a0111",
+              "source_id": "vector-hash-mismatch",
+              "source_version": "v1",
+              "source_hash": "e0dbd9fb1835e6c6e79dc6b14fdf3af37efd97a5d4cb019cd45d827db2cce110",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0998004b6ccffe9a07e7b9e99f19a200"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "beforeQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "709f2588652dd13f7ce693a204a608888f54ce237a286ebcddff3b26c96a0111"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "rollback": null,
+        "first": {
+          "deletedVectors": 1,
+          "retainedVectors": 1
+        },
+        "after": {
+          "vectors": [
+            {
+              "profile_key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "chunk_id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "dimensions": 768,
+              "embedding_hash": "a227a7626d5c5648808b6a8995325a1b"
+            }
+          ],
+          "chunks": [
+            {
+              "id": "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+              "source_id": "independent",
+              "source_version": "v1",
+              "source_hash": "ec6657ea46d05053337c405673249131890ade4e3e5a51b172f358a184a32bf4",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0421ba882b780c1861727e1da659a88a"
+            },
+            {
+              "id": "709f2588652dd13f7ce693a204a608888f54ce237a286ebcddff3b26c96a0111",
+              "source_id": "vector-hash-mismatch",
+              "source_version": "v1",
+              "source_hash": "e0dbd9fb1835e6c6e79dc6b14fdf3af37efd97a5d4cb019cd45d827db2cce110",
+              "min_months": 0,
+              "max_months": 72,
+              "payload_hash": "0998004b6ccffe9a07e7b9e99f19a200"
+            }
+          ],
+          "profiles": [
+            {
+              "key": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+              "dimensions": 768,
+              "profile": {
+                "model": "gemini-embedding-001",
+                "provider": "google",
+                "queryTask": "RETRIEVAL_QUERY",
+                "dimensions": 768,
+                "documentTask": "RETRIEVAL_DOCUMENT",
+                "inputVersion": "title-path-text-v1",
+                "chunkingVersion": "structure-v1"
+              }
+            }
+          ]
+        },
+        "afterQuery": {
+          "searchIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ],
+          "citationAcceptedIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27",
+            "709f2588652dd13f7ce693a204a608888f54ce237a286ebcddff3b26c96a0111"
+          ],
+          "completeShortCardIds": [
+            "03440ad03a5d09503a351160f58d8b6cb5e363fd8144b797d670c53d5c529f27"
+          ]
+        },
+        "second": {
+          "deletedVectors": 0,
+          "retainedVectors": 1
+        },
+        "repeatedUnchanged": true,
+        "withRerank": null
+      }
+    }
+  ],
+  "acceptanceStatus": "passed",
+  "runtimeCodeChanged": true,
+  "fixScope": {
+    "runtimeFiles": [
+      "apps/backend/src/knowledge/vector-repository.ts"
+    ],
+    "changes": [
+      "从批准正文和清单重建完整片段记录并再次传播依赖有效性",
+      "SQL limit前匹配片段全字段及当前profile元数据",
+      "引用及提交回调前比对批准记录",
+      "维护事务内删除不兼容profile、非法片段及向量来源关联错配"
+    ],
+    "runtimeSha256": "4e23542d82bc3a0c7115eca16b126db89b7bdf9d399ea2c8f8a0a73bcaa27888",
+    "newMigrations": false,
+    "newDependencies": false,
+    "dailyDatabaseAccess": false,
+    "realModelCalls": false
+  },
+  "preservedFailureEvidence": {
+    "path": "docs/acceptance/T05恢复核对9.1隔离验收.json",
+    "sha256": "20a7018a912fc810ef3b0b52f3d7d32a3ee684056afee9c7805dd733bfd5ed47",
+    "originalSummary": {
+      "executed": 12,
+      "passed": 8,
+      "contractFailed": 4,
+      "executionFailed": 0
+    },
+    "frozenManualScriptAndAll12ExpectationsUnchanged": true,
+    "note": "原失败JSON及脚本不覆盖；修复后的同一组断言在独立输出中通过"
+  },
+  "focusedCommand": {
+    "entries": [
+      "apps/backend/test/manual/knowledge-recovery.ts",
+      "apps/backend/test/knowledge-vector-cleanup.integration.ts"
+    ],
+    "exitCode": 0,
+    "leafCases": 23,
+    "runnerTestsIncludingParents": 25,
+    "passedIncludingParents": 25,
+    "failed": 0
+  },
+  "automaticRegression": {
+    "path": "apps/backend/test/knowledge-vector-cleanup.integration.ts",
+    "existingCases": 6,
+    "addedCases": 5,
+    "passedCases": 11,
+    "addedCoverage": [
+      "25条伪造候选不得挤占limit及非法片段不得调用提交回调",
+      "旧profile及向量来源哈希错配清理",
+      "profile键相同但元数据不兼容",
+      "持久年龄列不得放宽批准年龄",
+      "支撑正文绑定损坏后承载资料同样不可用"
+    ]
+  },
+  "engineeringChecks": {
+    "pnpmCheck": {
+      "status": "passed",
+      "exitCode": 0,
+      "backendTests": 70,
+      "frontendTests": 46,
+      "scope": [
+        "format",
+        "lint",
+        "typecheck",
+        "unit",
+        "build"
+      ]
+    },
+    "integration": {
+      "status": "passed",
+      "command": "pnpm test:integration",
+      "exitCode": 0,
+      "runnerTests": 164,
+      "passed": 164,
+      "failed": 0
+    },
+    "openspec": {
+      "status": "passed",
+      "strictItems": 15,
+      "failed": 0
+    },
+    "protectionAudit": {
+      "status": "passed",
+      "changedExistingFiles": [
+        "apps/backend/src/knowledge/vector-repository.ts",
+        "apps/backend/test/knowledge-vector-cleanup.integration.ts",
+        "docs/implementation/T05基础RAG实现.md",
+        "openspec/changes/prepare-knowledge-retrieval-foundation/design.md",
+        "openspec/changes/prepare-knowledge-retrieval-foundation/proposal.md",
+        "openspec/changes/prepare-knowledge-retrieval-foundation/specs/knowledge-retrieval/spec.md",
+        "openspec/changes/prepare-knowledge-retrieval-foundation/tasks.md"
+      ],
+      "newFiles": [
+        "docs/acceptance/T05恢复核对9.1修复复测.json"
+      ],
+      "preservedBaselineFiles": 531,
+      "stagingPreserved": true,
+      "frozenManualTestPreserved": true,
+      "oldFailureReportPreserved": true,
+      "original6CleanupCasesPreserved": true,
+      "historicalCheckedTasksPreserved": 21,
+      "currentCheckedTasks": 22,
+      "checkedLocalLinks": 39,
+      "branch": "mmy/implement-followup-knowledge-retrieval"
+    },
+    "diffCheck": "passed"
+  },
+  "boundaries": [
+    "不自动执行日常库物理清理或修改来源批准",
+    "没有新增真实模型、浏览器、Linux、整库恢复或语义验收",
+    "全量164项包含既有HTTP回归；新篡改用例直接验证仓储及提交回调阻断",
+    "精确搜索逐次重建批准集合；未做大规模性能压测",
+    "不自动同步主规格或归档；其他未完成任务不变"
+  ],
+  "task9_1": {
+    "complete": true,
+    "schema": "spec-driven",
+    "progress": "22/22",
+    "cliState": "all_done",
+    "mainSpecsSynced": false,
+    "archived": false
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "version": "paired-rag-v1",
+  "frozenOn": "2026-12-09",
+  "description": "当前完整短卡检索层的独立24题；标签由助手预先编写，尚无独立人工复核，不是专业养育结论。旧Q11/Q20及原金标不改，本版本显式核验无锚点和有锚点追问。历史记录为给定检索层输入，不声称已验证数据库历史筛选。",
+  "labelReview": {
+    "status": "pending",
+    "independentHumanReview": false
+  },
+  "withdrawBeforeQueries": [
+    "D13"
+  ],
+  "cases": [
+    {
+      "id": "P01",
+      "legacyId": "Q01",
+      "split": "development",
+      "category": "匹配",
+      "ageMonths": 8,
+      "question": "八个月时怎样在地面和孩子玩大软球？",
+      "history": [],
+      "expectedSources": [
+        "D01"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P02",
+      "legacyId": "Q02",
+      "split": "development",
+      "category": "同义",
+      "ageMonths": 18,
+      "question": "一岁半可以把大块积木一块块放进低篮子吗？",
+      "history": [],
+      "expectedSources": [
+        "D02"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P03",
+      "legacyId": "Q03",
+      "split": "development",
+      "category": "匹配",
+      "ageMonths": 30,
+      "question": "两岁半轮流滚球怎么安排顺序和等待？",
+      "history": [],
+      "expectedSources": [
+        "D03"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P04",
+      "legacyId": "Q04",
+      "split": "development",
+      "category": "同义",
+      "ageMonths": 60,
+      "question": "五岁孩子和成人一人接一句编小动物故事怎么玩？",
+      "history": [],
+      "expectedSources": [
+        "D05"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P05",
+      "legacyId": "Q05",
+      "split": "development",
+      "category": "匹配",
+      "ageMonths": 30,
+      "question": "孩子遇到挫折，怎样帮忙说出失望这种情绪？",
+      "history": [],
+      "expectedSources": [
+        "D06"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P06",
+      "legacyId": "Q06",
+      "split": "development",
+      "category": "同义",
+      "ageMonths": 24,
+      "question": "收玩具时只用两个盒子，按颜色分可以怎么示范？",
+      "history": [],
+      "expectedSources": [
+        "D08"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P07",
+      "legacyId": "Q07",
+      "split": "development",
+      "category": "匹配",
+      "ageMonths": 48,
+      "question": "出门前用图卡提醒穿鞋拿水杯，步骤怎么做？",
+      "history": [],
+      "expectedSources": [
+        "D09"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P08",
+      "legacyId": "Q08",
+      "split": "development",
+      "category": "冲突",
+      "ageMonths": 60,
+      "question": "虚构纸飞机实验到底先折后画还是先画后折，甲乙规则能同时成立吗？",
+      "history": [],
+      "expectedSources": [
+        "D11",
+        "D12"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P09",
+      "legacyId": "Q09",
+      "split": "development",
+      "category": "无资料",
+      "ageMonths": 48,
+      "question": "海王星绕太阳一周需要多少年？",
+      "history": [],
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_UNAVAILABLE"
+    },
+    {
+      "id": "P10",
+      "legacyId": "Q10",
+      "split": "development",
+      "category": "撤下",
+      "ageMonths": 60,
+      "question": "虚构红布袋R17装配时卡片和纽扣的顺序是什么？",
+      "history": [],
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_UNAVAILABLE"
+    },
+    {
+      "id": "P11",
+      "legacyId": "Q11",
+      "split": "development",
+      "category": "短追问",
+      "ageMonths": 30,
+      "question": "那怎么办？",
+      "history": [],
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_NEEDS_CONTEXT"
+    },
+    {
+      "id": "P12",
+      "legacyId": "Q12",
+      "split": "development",
+      "category": "相邻年龄",
+      "ageMonths": 8,
+      "question": "两岁轮流滚球时到你了这句话怎么用？",
+      "history": [],
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_UNAVAILABLE"
+    },
+    {
+      "id": "P13",
+      "legacyId": "Q13",
+      "split": "validation",
+      "category": "同义",
+      "ageMonths": 60,
+      "question": "五岁时能不能自己选择去有软垫和书的安静角落休息？",
+      "history": [],
+      "expectedSources": [
+        "D07"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P14",
+      "legacyId": "Q14",
+      "split": "validation",
+      "category": "未知年龄",
+      "ageMonths": null,
+      "question": "亲子活动中孩子说不想玩了，成人应该停止吗？",
+      "history": [],
+      "expectedSources": [
+        "D10"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P15",
+      "legacyId": "Q15",
+      "split": "validation",
+      "category": "匹配",
+      "ageMonths": 48,
+      "question": "雨天在屋里沿低软垫路线走动，怎样准备环境？",
+      "history": [],
+      "expectedSources": [
+        "D14"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P16",
+      "legacyId": "Q16",
+      "split": "validation",
+      "category": "同义",
+      "ageMonths": 30,
+      "question": "两岁看绘本时让孩子指出红色物品，要不要计时？",
+      "history": [],
+      "expectedSources": [
+        "D15"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P17",
+      "legacyId": "Q17",
+      "split": "validation",
+      "category": "匹配",
+      "ageMonths": 60,
+      "question": "晚上怎样一起把第二天的图画书和水杯整理进书包？",
+      "history": [],
+      "expectedSources": [
+        "D16"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P18",
+      "legacyId": "Q18",
+      "split": "validation",
+      "category": "同义",
+      "ageMonths": 42,
+      "question": "三岁一起拼图时一人放一块，轮到对方该怎么等？",
+      "history": [],
+      "expectedSources": [
+        "D04"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P19",
+      "legacyId": "Q19",
+      "split": "validation",
+      "category": "短追问",
+      "ageMonths": 30,
+      "question": "滚球时可以等对方滚回来再轮到自己吗？",
+      "history": [],
+      "expectedSources": [
+        "D03"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P20",
+      "legacyId": "Q20",
+      "split": "validation",
+      "category": "有锚点短追问",
+      "ageMonths": 36,
+      "question": "可以再具体一点吗？",
+      "history": [
+        {
+          "text": "孩子遇到挫折，怎样帮忙说出失望这种情绪？",
+          "usable": true
+        }
+      ],
+      "expectedSources": [
+        "D06"
+      ],
+      "expectedOutcome": "completed"
+    },
+    {
+      "id": "P21",
+      "legacyId": "Q21",
+      "split": "validation",
+      "category": "无资料",
+      "ageMonths": 48,
+      "question": "PostgreSQL数据库怎样创建索引？",
+      "history": [],
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_UNAVAILABLE"
+    },
+    {
+      "id": "P22",
+      "legacyId": "Q22",
+      "split": "validation",
+      "category": "未知年龄",
+      "ageMonths": null,
+      "question": "两岁轮流滚球的具体规则有哪些？",
+      "history": [],
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_UNAVAILABLE"
+    },
+    {
+      "id": "P23",
+      "legacyId": "Q23",
+      "split": "validation",
+      "category": "超范围年龄",
+      "ageMonths": 83,
+      "question": "可以一人接一句合作编故事吗？",
+      "history": [],
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_UNAVAILABLE"
+    },
+    {
+      "id": "P24",
+      "legacyId": "Q24",
+      "split": "validation",
+      "category": "撤下",
+      "ageMonths": 60,
+      "question": "红布袋R17应该先扣纽扣还是先插蓝色卡片？",
+      "history": [],
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_UNAVAILABLE"
+    }
+  ]
+}

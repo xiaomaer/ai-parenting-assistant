@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
+import { prepareKnowledgeChunks } from '../src/knowledge/chunks.js';
 import { createKnowledgeRepository } from '../src/knowledge/repository.js';
 import { createVectorRepository } from '../src/knowledge/vector-repository.js';
-import { knowledgeEmbeddingProfile as profile } from '../src/knowledge/embedding-profile.js';
+import {
+  embeddingProfileKey,
+  knowledgeEmbeddingProfile as profile,
+} from '../src/knowledge/embedding-profile.js';
 import { manifestHash } from '../src/knowledge/manifest.js';
 import { lockKnowledgeMutation } from '../src/knowledge/vector-cleanup.js';
 import {
@@ -163,5 +168,200 @@ test('当前持久片段与向量：撤下清理、回滚、恢复核对及锁�
       );
     }
     assert.equal((await sources.status('schema')).status, 'active');
+  });
+  await t.test('旧profile与来源哈希错配向量清理，合法片段保持', async () => {
+    const valid = prepareKnowledgeChunks(await seed('valid'))[0]!;
+    const mismatch = prepareKnowledgeChunks(await seed('mismatch'))[0]!;
+    const oldProfile = { ...profile, model: 'fictional-old-model' };
+    const oldKey = createHash('sha256')
+      .update(JSON.stringify(oldProfile))
+      .digest('hex');
+    await pool.query(
+      'INSERT INTO knowledge_vector_profiles(key,dimensions,profile) VALUES($1,768,$2)',
+      [oldKey, oldProfile],
+    );
+    await pool.query(
+      'INSERT INTO knowledge_chunk_vectors SELECT $1,chunk_id,source_id,source_version,source_hash,dimensions,embedding FROM knowledge_chunk_vectors WHERE chunk_id=$2',
+      [oldKey, valid.id],
+    );
+    await pool.query(
+      'UPDATE knowledge_chunk_vectors SET source_hash=$1 WHERE chunk_id=$2',
+      ['0'.repeat(64), mismatch.id],
+    );
+    assert.deepEqual(
+      (await vectors.search(profile, testVector(), 6)).map(
+        (row) => row.chunk.id,
+      ),
+      [valid.id],
+    );
+    assert.deepEqual(await vectors.reconcile(), {
+      deletedVectors: 2,
+      retainedVectors: 1,
+    });
+    assert.equal(
+      (await vectors.citations([mismatch.id], [mismatch.id], 6)).length,
+      1,
+    );
+    assert.deepEqual(await vectors.reconcile(), {
+      deletedVectors: 0,
+      retainedVectors: 1,
+    });
+  });
+  await t.test(
+    '伪造候选不能挤占limit，批准ID下替换正文拒绝并清理',
+    async () => {
+      const target = prepareKnowledgeChunks(await seed('target'))[0]!;
+      const independent = prepareKnowledgeChunks(await seed('independent'))[0]!;
+      await pool.query(
+        'UPDATE knowledge_chunk_vectors SET embedding=$1::vector',
+        [JSON.stringify(testVector(0, 1))],
+      );
+      const fakeIds: string[] = [];
+      for (let ordinal = 1; ordinal <= 25; ordinal++) {
+        const fake = {
+          ...target,
+          ordinal,
+          id: createHash('sha256').update(`fictional-${ordinal}`).digest('hex'),
+          text: `自编未批准片段${ordinal}`,
+        };
+        fakeIds.push(fake.id);
+        await pool.query(
+          'INSERT INTO knowledge_chunks SELECT $1,source_id,source_version,source_hash,min_months,max_months,$2 FROM knowledge_chunks WHERE id=$3',
+          [fake.id, fake, target.id],
+        );
+        await pool.query(
+          'INSERT INTO knowledge_chunk_vectors SELECT profile_key,$1,source_id,source_version,source_hash,dimensions,$2::vector FROM knowledge_chunk_vectors WHERE chunk_id=$3',
+          [fake.id, JSON.stringify(testVector()), target.id],
+        );
+      }
+      const first = await vectors.search(profile, testVector(), 6, 1);
+      assert.equal(first.length, 1);
+      assert.equal(first[0]!.chunk.id, [target.id, independent.id].sort()[0]);
+      await assert.rejects(vectors.citations([fakeIds[0]], [fakeIds[0]], 6), {
+        code: 'CITATION_UNAVAILABLE',
+      });
+      await pool.query('UPDATE knowledge_chunks SET chunk=$1 WHERE id=$2', [
+        { ...target, text: '自编未批准的替换正文' },
+        target.id,
+      ]);
+      let committed = false;
+      await assert.rejects(
+        vectors.commitWithCitations([target.id], [target.id], 6, async () => {
+          committed = true;
+        }),
+        { code: 'CITATION_UNAVAILABLE' },
+      );
+      assert.equal(committed, false);
+      assert.deepEqual(
+        (await vectors.search(profile, testVector(), 6, 1)).map(
+          (row) => row.chunk.id,
+        ),
+        [independent.id],
+      );
+      assert.deepEqual(await vectors.reconcile(), {
+        deletedVectors: 26,
+        retainedVectors: 1,
+      });
+      assert.deepEqual(await vectors.reconcile(), {
+        deletedVectors: 0,
+        retainedVectors: 1,
+      });
+    },
+  );
+  await t.test('profile键相同但存储元数据不兼容时过滤并清理向量', async () => {
+    const chunk = prepareKnowledgeChunks(await seed('profile-metadata'))[0]!;
+    await pool.query(
+      'UPDATE knowledge_vector_profiles SET profile=$1 WHERE key=$2',
+      [
+        { ...profile, model: 'fictional-wrong-model' },
+        embeddingProfileKey(profile),
+      ],
+    );
+    assert.deepEqual(await vectors.search(profile, testVector(), 6), []);
+    assert.deepEqual(await vectors.reconcile(), {
+      deletedVectors: 1,
+      retainedVectors: 0,
+    });
+    assert.equal(
+      (await vectors.citations([chunk.id], [chunk.id], 6)).length,
+      1,
+    );
+    assert.equal(
+      (
+        await pool.query(
+          'SELECT count(*)::int AS n FROM knowledge_vector_profiles',
+        )
+      ).rows[0].n,
+      1,
+    );
+    assert.deepEqual(await vectors.reconcile(), {
+      deletedVectors: 0,
+      retainedVectors: 0,
+    });
+  });
+  await t.test('年龄列放宽不得绕过批准片段年龄', async () => {
+    const independent = prepareKnowledgeChunks(await seed('independent'))[0]!;
+    const manifest = approvedKnowledge('narrow', undefined, {
+      minMonths: 24,
+      maxMonths: 36,
+    });
+    await sources.import(manifest, 0);
+    await vectors.index(manifest.sourceId, manifestHash(manifest), profile, [
+      testVector(),
+    ]);
+    const chunk = prepareKnowledgeChunks(manifest)[0]!;
+    await pool.query(
+      'UPDATE knowledge_chunks SET min_months=0,max_months=72 WHERE id=$1',
+      [chunk.id],
+    );
+    assert.deepEqual(
+      (await vectors.search(profile, testVector(), 6)).map(
+        (row) => row.chunk.id,
+      ),
+      [independent.id],
+    );
+    await assert.rejects(vectors.citations([chunk.id], [chunk.id], 6), {
+      code: 'CITATION_UNAVAILABLE',
+    });
+    assert.deepEqual(await vectors.reconcile(), {
+      deletedVectors: 1,
+      retainedVectors: 1,
+    });
+  });
+  await t.test('支撑正文批准绑定损坏时，其承载资料也失效', async () => {
+    const support = await seed('support');
+    const carrier = {
+      ...approvedKnowledge('carrier'),
+      dependencies: [
+        {
+          sourceId: support.sourceId,
+          version: support.version,
+          hash: manifestHash(support),
+        },
+      ],
+    };
+    await sources.import(carrier, 0);
+    await vectors.index(carrier.sourceId, manifestHash(carrier), profile, [
+      testVector(),
+    ]);
+    const independent = prepareKnowledgeChunks(await seed('independent'))[0]!;
+    await pool.query(
+      'UPDATE knowledge_document_versions SET original_text=$1 WHERE source_id=$2',
+      ['自编未重新批准的替换支撑正文', support.sourceId],
+    );
+    assert.deepEqual(
+      (await vectors.search(profile, testVector(), 6)).map(
+        (row) => row.chunk.id,
+      ),
+      [independent.id],
+    );
+    const chunk = prepareKnowledgeChunks(carrier)[0]!;
+    await assert.rejects(vectors.citations([chunk.id], [chunk.id], 6), {
+      code: 'CITATION_UNAVAILABLE',
+    });
+    assert.deepEqual(await vectors.reconcile(), {
+      deletedVectors: 2,
+      retainedVectors: 1,
+    });
   });
 });

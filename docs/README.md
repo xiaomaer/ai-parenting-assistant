@@ -1,7 +1,12 @@
 # 文档导航
 
+2026-12-09 [Google无重排真实验证](./implementation/T05当前短卡成对评测.md)：用户批准继续后，现有7题正式短卡工程通过、旧标签匹配6/7（E04按现行规则澄清，旧金标不改）；8组有限追问全部匹配。67次HTTP尝试含1次连接超时后原有限重试恢复，重排 / 生成 / 独立复核均0，随机测试库残留0；节流最小6499ms，严格6500ms间隔检查未通过，详见[独立汇总证据](./acceptance/T05Google无重排真实验证汇总.json)。24题金标和预算已确认，冻结文件保持；rerank及成对比较按用户要求暂缓。`knowledge:eval:paired`默认仍只查看计划，6.1 / 6.2保持未完成，基础RAG为20/22。
+
+2026-12-09 检索基础已完成规格同步与归档：`prepare-knowledge-retrieval-foundation` 22/22，新增[knowledge-retrieval主规格](../openspec/specs/knowledge-retrieval/spec.md)，[归档任务](../openspec/changes/archive/2026-12-09-prepare-knowledge-retrieval-foundation/tasks.md)及[同步核对记录](./acceptance/T05检索基础规格同步归档.json)可追溯。恢复核对原12组及新增回归通过，首次失败记录保留；基础RAG20/22、旧复核13/14、准入15/17和完整D09 / T21等待办不随本次归档完成。
+
 2026-12-09 T07 有限追问：[实现与验收记录](./implementation/T07有限追问检索.md)。十句式、六条检查 / 一条用户原问外发及固定主题澄清已经接入；12/12完成，工程、两端界面与规范化真实八组出口均通过。配套[提案](../openspec/changes/archive/2026-12-09-contextualize-knowledge-followups/proposal.md)、[设计](../openspec/changes/archive/2026-12-09-contextualize-knowledge-followups/design.md)及[任务进度](../openspec/changes/archive/2026-12-09-contextualize-knowledge-followups/tasks.md)；不代表完整 T07 或专业适用完成。两批已验证变更已于2026-12-09按依赖同步主规格并归档，见[归档记录](./acceptance/T07T08知识规格同步归档.json)。
 
+2026-12-09 真实养育输入变更已对齐现行有限重试，三个要求确认与主规格一致，6/6已归档。见[归档核对](./acceptance/T06真实养育输入规格对齐归档.json)；来源有效性与检索基础的历史条款仍需分别修订，不随本次归档完成。
 2026-12-09 后续校验清理：来源有效性旧增量已对齐当前主规格，无文件的上下文预算空目录已清理；全量OpenSpec16/16与归档任务24/24通过。见[校验修复记录](./acceptance/OpenSpec遗留校验修复.json)，原归档失败记录继续保留。
 2026-12-09 当前T08：[完整短卡原文展示](./implementation/T08完整短卡原文展示.md)已按用户批准实施，任务19/19。check（前端44 / 后端68）、数据库 / HTTP129项、两端开发代理及构建预览20项、真实检索7个固定用例通过。知识路径只展示完整原文与固定模板，取消聊天生成 / 独立复核及模型逐字输出；原文一致不证明事实、相关性或个体适用。首次真实失败及复测重试保留，完整知识问答、专业审核和Linux仍未完成。
 

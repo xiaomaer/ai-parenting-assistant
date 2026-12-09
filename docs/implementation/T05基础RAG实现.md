@@ -93,3 +93,11 @@ pnpm knowledge index --source <来源ID> --expected-hash <批准版本的64位ha
 当前变更完成 14/16 项，6.1 / 6.2 按用户指令保留待办。三个相关变更的严格校验通过；历史变更的替代说明保留在 proposal / design / tasks，原规格保持，不同步归档。
 
 Linux、部署、整库备份恢复、逐句引用和正式保存未执行。全局 T04 / T05 / T07 / T08 / T09、D09 / T21 不因本轮局部实现批量标为完成；历史 SQL、清单、原验收文件保持。
+
+## 7. 恢复核对完整性修复（2026-12-09）
+
+用户在9.1隔离验证发现三类缺口后批准修复：统一仓储现在从批准清单及正文重建片段集合，搜索在limit前验证完整记录和profile，引用及完成回调前复查；reconcile在原维护事务中删除不兼容profile、非批准片段和来源身份错配向量，保留合法片段 / 索引及共享profile。没有新增迁移、缓存、外部调用或日常库操作。
+
+原12组固定用例不改断言复测12/12，清理回归新增5组后11/11，全量数据库 / HTTP164/164，`pnpm check`（后端70 / 前端46及构建）通过；随机测试库全部删除。原8通过 / 4失败的[首次证据](../acceptance/T05恢复核对9.1隔离验收.json)保留，新结果见[修复复测](../acceptance/T05恢复核对9.1修复复测.json)，实现细节见[变更设计](../../openspec/changes/archive/2026-12-09-prepare-knowledge-retrieval-foundation/design.md)。
+
+检索基础变更`prepare-knowledge-retrieval-foundation`现为22/22，已于2026-12-09同步[knowledge-retrieval主规格](../../openspec/specs/knowledge-retrieval/spec.md)并归档，见[同步归档核对](../acceptance/T05检索基础规格同步归档.json)；这不改变基础RAG20/22、旧复核13/14、准入15/17及完整D09 / T21、真实语义、专业适用或Linux待办。原手动测试只验证仓储 / 完整短卡资格，新篡改回归另外验证提交回调阻断，未新增真实模型或浏览器验收。精确搜索当前逐次重建批准集合，未做大规模性能压测。

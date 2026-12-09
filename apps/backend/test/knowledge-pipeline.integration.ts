@@ -344,12 +344,17 @@ test('正式服务传输：配额、429、超时、完整响应并发及脱敏',
             !error.message.includes('private'),
         );
         assert.equal(calls, 1);
+        let entered!: () => void;
+        const inTransport = new Promise<void>((resolve) => {
+          entered = resolve;
+        });
         const timed = createKnowledgeServices(
           db,
           config,
           async (_url, init) =>
             new Promise((_resolve, reject) => {
               calls++;
+              entered();
               init?.signal?.addEventListener(
                 'abort',
                 () => reject(init.signal!.reason),
@@ -362,12 +367,10 @@ test('正式服务传输：配额、429、超时、完整响应并发及脱敏',
           service === 'embed'
             ? timed.embed('虚构', 'RETRIEVAL_QUERY', controller.signal)
             : timed.rerank!('虚构', ['正文'], controller.signal);
-        const timer = setTimeout(
-          () => controller.abort(new DOMException('timeout', 'TimeoutError')),
-          100,
-        );
-        await assert.rejects(pending, { name: 'TimeoutError' });
-        clearTimeout(timer);
+        await Promise.race([inTransport, pending]);
+        const rejected = assert.rejects(pending, { name: 'TimeoutError' });
+        controller.abort(new DOMException('timeout', 'TimeoutError'));
+        await rejected;
         assert.equal(calls, 2);
       }
       const rows = (

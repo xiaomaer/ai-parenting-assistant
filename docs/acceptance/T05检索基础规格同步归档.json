@@ -1,0 +1,410 @@
+{
+  "日期": "2026-12-09",
+  "状态": "已同步并归档",
+  "变更": "prepare-knowledge-retrieval-foundation",
+  "schema": "spec-driven",
+  "任务": "22/22",
+  "主规格": "openspec/specs/knowledge-retrieval/spec.md",
+  "归档目录": "openspec/changes/archive/2026-12-09-prepare-knowledge-retrieval-foundation",
+  "同步范围": {
+    "新增主规格": 1,
+    "要求": 15,
+    "场景": 32,
+    "Purpose及条款逐字一致": true,
+    "增量只有ADDED": true,
+    "已有10份主规格": "已按基线指纹确认逐字节保持",
+    "完整短卡与有限追问": "沿用已同步契约；本轮不修改",
+    "未完成基础RAG同名能力": "不作为同步来源，不改20/22；未来同步前须按当前短卡及有限重试契约复核旧增量"
+  },
+  "归档文件": [
+    ".openspec.yaml",
+    "design.md",
+    "proposal.md",
+    "specs/knowledge-retrieval/spec.md",
+    "tasks.md"
+  ],
+  "归档配置保留": true,
+  "原22项勾选逐字保持": true,
+  "已有功能证据": {
+    "修复复测": "docs/acceptance/T05恢复核对9.1修复复测.json",
+    "专项固定用例": "12/12",
+    "清理回归": "11/11",
+    "全量数据库_HTTP": "164/164",
+    "工程检查": "后端70 / 前端46、格式 / lint / 类型及构建通过",
+    "说明": "上述为前轮真实结果，本轮仅规格同步归档，不重复执行功能测试"
+  },
+  "旧证据保留": {
+    "首次失败": "docs/acceptance/T05恢复核对9.1隔离验收.json",
+    "修复复测": "docs/acceptance/T05恢复核对9.1修复复测.json",
+    "说明": "旧JSON内的旧路径、未归档字段及失败标签属于当时快照，保持原样；当前归档状态以本记录为准"
+  },
+  "路径修正": {
+    "归档文件出站链接": [
+      {
+        "file": "tasks.md",
+        "from": "../../../docs/implementation/T05基础RAG实现.md",
+        "to": "../../../../docs/implementation/T05基础RAG实现.md"
+      },
+      {
+        "file": "tasks.md",
+        "from": "../../../apps/backend/test/manual/knowledge-recovery.ts",
+        "to": "../../../../apps/backend/test/manual/knowledge-recovery.ts"
+      },
+      {
+        "file": "tasks.md",
+        "from": "../../../docs/acceptance/T05恢复核对9.1隔离验收.json",
+        "to": "../../../../docs/acceptance/T05恢复核对9.1隔离验收.json"
+      },
+      {
+        "file": "tasks.md",
+        "from": "../../../apps/backend/test/manual/knowledge-recovery.ts",
+        "to": "../../../../apps/backend/test/manual/knowledge-recovery.ts"
+      },
+      {
+        "file": "tasks.md",
+        "from": "../../../docs/acceptance/T05恢复核对9.1隔离验收.json",
+        "to": "../../../../docs/acceptance/T05恢复核对9.1隔离验收.json"
+      },
+      {
+        "file": "tasks.md",
+        "from": "../../../docs/acceptance/T05恢复核对9.1修复复测.json",
+        "to": "../../../../docs/acceptance/T05恢复核对9.1修复复测.json"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/src/knowledge/embedding-profile.ts",
+        "to": "../../../../apps/backend/src/knowledge/embedding-profile.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/src/knowledge/chunks.ts",
+        "to": "../../../../apps/backend/src/knowledge/chunks.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/src/knowledge/text-segments.ts",
+        "to": "../../../../apps/backend/src/knowledge/text-segments.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/test/knowledge-retrieval.test.ts",
+        "to": "../../../../apps/backend/test/knowledge-retrieval.test.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/src/knowledge/usage-policy.ts",
+        "to": "../../../../apps/backend/src/knowledge/usage-policy.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/src/knowledge/vector-repository.ts",
+        "to": "../../../../apps/backend/src/knowledge/vector-repository.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../docs/acceptance/T05基础RAG本地验收.json",
+        "to": "../../../../docs/acceptance/T05基础RAG本地验收.json"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/src/knowledge/vector-cleanup.ts",
+        "to": "../../../../apps/backend/src/knowledge/vector-cleanup.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/src/knowledge/run-validity.ts",
+        "to": "../../../../apps/backend/src/knowledge/run-validity.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/test/knowledge-vector-cleanup.integration.ts",
+        "to": "../../../../apps/backend/test/knowledge-vector-cleanup.integration.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/src/runs/knowledge.ts",
+        "to": "../../../../apps/backend/src/runs/knowledge.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/src/runs/runner.ts",
+        "to": "../../../../apps/backend/src/runs/runner.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../docs/acceptance/T08完整短卡本地验收.json",
+        "to": "../../../../docs/acceptance/T08完整短卡本地验收.json"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../docs/acceptance/T07追问真实检索规范化复测.json",
+        "to": "../../../../docs/acceptance/T07追问真实检索规范化复测.json"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/src/knowledge/vector-repository.ts",
+        "to": "../../../../apps/backend/src/knowledge/vector-repository.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/test/knowledge-vector-cleanup.integration.ts",
+        "to": "../../../../apps/backend/test/knowledge-vector-cleanup.integration.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../docs/acceptance/T05恢复核对9.1隔离验收.json",
+        "to": "../../../../docs/acceptance/T05恢复核对9.1隔离验收.json"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../docs/acceptance/T05恢复核对9.1修复复测.json",
+        "to": "../../../../docs/acceptance/T05恢复核对9.1修复复测.json"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../apps/backend/test/manual/knowledge-recovery.ts",
+        "to": "../../../../apps/backend/test/manual/knowledge-recovery.ts"
+      },
+      {
+        "file": "design.md",
+        "from": "../../../docs/acceptance/T05恢复核对9.1隔离验收.json",
+        "to": "../../../../docs/acceptance/T05恢复核对9.1隔离验收.json"
+      },
+      {
+        "file": "proposal.md",
+        "from": "../../../docs/implementation/T05基础RAG实现.md",
+        "to": "../../../../docs/implementation/T05基础RAG实现.md"
+      },
+      {
+        "file": "proposal.md",
+        "from": "../../../docs/implementation/T08完整短卡原文展示.md",
+        "to": "../../../../docs/implementation/T08完整短卡原文展示.md"
+      },
+      {
+        "file": "proposal.md",
+        "from": "../../../docs/implementation/T07有限追问检索.md",
+        "to": "../../../../docs/implementation/T07有限追问检索.md"
+      },
+      {
+        "file": "proposal.md",
+        "from": "../../../docs/acceptance/T05向量撤下清理与恢复边界验收.json",
+        "to": "../../../../docs/acceptance/T05向量撤下清理与恢复边界验收.json"
+      },
+      {
+        "file": "proposal.md",
+        "from": "../../../docs/acceptance/T05恢复核对9.1隔离验收.json",
+        "to": "../../../../docs/acceptance/T05恢复核对9.1隔离验收.json"
+      },
+      {
+        "file": "proposal.md",
+        "from": "../../../docs/acceptance/T05恢复核对9.1修复复测.json",
+        "to": "../../../../docs/acceptance/T05恢复核对9.1修复复测.json"
+      }
+    ],
+    "文档入站链接": [
+      {
+        "path": "docs/implementation/README.md",
+        "links": 1
+      },
+      {
+        "path": "docs/implementation/T05受控生成来源复查与撤回.md",
+        "links": 1
+      },
+      {
+        "path": "docs/implementation/T05向量撤下清理与恢复边界.md",
+        "links": 1
+      },
+      {
+        "path": "docs/implementation/T05基础RAG实现.md",
+        "links": 1
+      },
+      {
+        "path": "docs/implementation/T05检索本地基础.md",
+        "links": 1
+      },
+      {
+        "path": "docs/implementation/T05用途门控与片段年龄.md",
+        "links": 1
+      },
+      {
+        "path": "docs/implementation/T05隔离库向量检索.md",
+        "links": 1
+      }
+    ]
+  },
+  "未完成项保持": {
+    "implement-basic-rag": "20/22",
+    "guard-knowledge-answer-publication": "13/14",
+    "prepare-knowledge-admission": "15/17",
+    "track-answer-source-validity": "12/12，仍活动，不属于本次归档",
+    "其他": [
+      "完整D09/T21",
+      "真实语义及重排对比",
+      "专业适用",
+      "Linux",
+      "大规模性能"
+    ]
+  },
+  "本轮边界": {
+    "运行代码修改": false,
+    "数据库操作": false,
+    "外部服务调用": false,
+    "功能测试重跑": false,
+    "提交推送部署": false
+  },
+  "最终验证": {
+    "全量OpenSpec严格校验": "15/15，通过",
+    "主规格严格校验": "11/11，通过",
+    "pnpm_format_check": "通过，未修改文件",
+    "git_diff_check": "通过",
+    "新增或改写断链": 0,
+    "有效本地链接": 282,
+    "基线保护": {
+      "status": "passed",
+      "changedDocuments": [
+        "docs/README.md",
+        "docs/implementation/README.md",
+        "docs/implementation/T05受控生成来源复查与撤回.md",
+        "docs/implementation/T05向量撤下清理与恢复边界.md",
+        "docs/implementation/T05基础RAG实现.md",
+        "docs/implementation/T05检索本地基础.md",
+        "docs/implementation/T05用途门控与片段年龄.md",
+        "docs/implementation/T05隔离库向量检索.md"
+      ],
+      "movedOriginalFiles": 5,
+      "newFiles": [
+        "docs/acceptance/T05检索基础规格同步归档.json",
+        "openspec/changes/archive/2026-12-09-prepare-knowledge-retrieval-foundation/.openspec.yaml",
+        "openspec/changes/archive/2026-12-09-prepare-knowledge-retrieval-foundation/design.md",
+        "openspec/changes/archive/2026-12-09-prepare-knowledge-retrieval-foundation/proposal.md",
+        "openspec/changes/archive/2026-12-09-prepare-knowledge-retrieval-foundation/specs/knowledge-retrieval/spec.md",
+        "openspec/changes/archive/2026-12-09-prepare-knowledge-retrieval-foundation/tasks.md",
+        "openspec/specs/knowledge-retrieval/spec.md"
+      ],
+      "preservedBaselineFiles": 526,
+      "existing10MainSpecsPreserved": true,
+      "runtimeTestsFixturesMigrationsEvidencePreserved": true,
+      "stagingPreserved": true,
+      "all22CheckboxesPreserved": true,
+      "validLocalLinks": 282,
+      "preexistingBrokenLinks": [
+        {
+          "file": "docs/implementation/T05受控生成来源复查与撤回.md",
+          "target": "../../apps/backend/src/runs/fixture-knowledge.ts",
+          "baselineVerified": true
+        },
+        {
+          "file": "docs/implementation/T05受控生成来源复查与撤回.md",
+          "target": "../../apps/backend/src/knowledge/fixture-vector-repository.ts",
+          "baselineVerified": true
+        },
+        {
+          "file": "docs/implementation/T05向量撤下清理与恢复边界.md",
+          "target": "../../apps/backend/src/knowledge/fixture-vector-repository.ts",
+          "baselineVerified": true
+        },
+        {
+          "file": "docs/implementation/T05检索本地基础.md",
+          "target": "../../apps/backend/src/knowledge/citations.ts",
+          "baselineVerified": true
+        },
+        {
+          "file": "docs/implementation/T05用途门控与片段年龄.md",
+          "target": "../../apps/backend/src/knowledge/citations.ts",
+          "baselineVerified": true
+        },
+        {
+          "file": "docs/implementation/T05用途门控与片段年龄.md",
+          "target": "../../apps/backend/src/knowledge/fixture-vector-repository.ts",
+          "baselineVerified": true
+        },
+        {
+          "file": "docs/implementation/T05隔离库向量检索.md",
+          "target": "../../apps/backend/src/knowledge/fixture-vector-repository.ts",
+          "baselineVerified": true
+        }
+      ],
+      "newBrokenLinks": 0,
+      "remainingChangeProgress": {
+        "track-answer-source-validity": [
+          12,
+          12
+        ],
+        "guard-knowledge-answer-publication": [
+          13,
+          14
+        ],
+        "implement-basic-rag": [
+          20,
+          22
+        ],
+        "prepare-knowledge-admission": [
+          15,
+          17
+        ]
+      },
+      "activeSourceRemoved": true,
+      "auditCorrection": "首轮脚本误将.gitkeep计入主规格数量而断言失败；仅修正统计为spec.md后通过，.gitkeep及全部10份原主规格指纹始终保持，未改项目内容求通过"
+    },
+    "归档来源目录": "已从活动变更移除",
+    "原22项任务勾选": "逐字保持",
+    "主规格结构": "新增knowledge-retrieval，Purpose及15条要求/32场景与增量逐字等价，使用Requirements而非ADDED结构"
+  },
+  "主规格SHA256": "b669593b8c7c20ad33ad0ed27549bdb8aa46620bbab89637ead89f6b03899ac5",
+  "归档文件SHA256": {
+    ".openspec.yaml": "c9658ff01ea200222055d94243e573d3c74ea9e8b35ad3ebedd3d4b8bf61e7b5",
+    "design.md": "7d7914ddf5889d427512c0dc7828a7cf46df939b6e32bebd2e2b10f6905a514c",
+    "proposal.md": "a40d48d7a54cb95b38a8748f80f4550da82cc1205aa5db72006be39279a38d22",
+    "specs/knowledge-retrieval/spec.md": "cc99fee0a7df1931a1ac879fe92219372a4feceaa0bf778962336e09dc4d2c5f",
+    "tasks.md": "8f0fd59cd1072615d21cd85579142eb55f23737637724fdd19ca8e85879a38b5"
+  },
+  "受保护证据SHA256": {
+    "docs/acceptance/T05恢复核对9.1隔离验收.json": "20a7018a912fc810ef3b0b52f3d7d32a3ee684056afee9c7805dd733bfd5ed47",
+    "docs/acceptance/T05恢复核对9.1修复复测.json": "34cfeaff7b583529a2d55b9f20ca896c014510722ea051662694e04ee2491b73"
+  },
+  "既有历史链接问题": {
+    "数量": 7,
+    "说明": "均早于本轮，已通过仅逆转归档链接修正即可还原基线文件的指纹证明；指向已移除的fixture源码，本轮不改写这些历史正文，单独保留后续修订项",
+    "明细": [
+      {
+        "file": "docs/implementation/T05受控生成来源复查与撤回.md",
+        "target": "../../apps/backend/src/runs/fixture-knowledge.ts",
+        "baselineVerified": true
+      },
+      {
+        "file": "docs/implementation/T05受控生成来源复查与撤回.md",
+        "target": "../../apps/backend/src/knowledge/fixture-vector-repository.ts",
+        "baselineVerified": true
+      },
+      {
+        "file": "docs/implementation/T05向量撤下清理与恢复边界.md",
+        "target": "../../apps/backend/src/knowledge/fixture-vector-repository.ts",
+        "baselineVerified": true
+      },
+      {
+        "file": "docs/implementation/T05检索本地基础.md",
+        "target": "../../apps/backend/src/knowledge/citations.ts",
+        "baselineVerified": true
+      },
+      {
+        "file": "docs/implementation/T05用途门控与片段年龄.md",
+        "target": "../../apps/backend/src/knowledge/citations.ts",
+        "baselineVerified": true
+      },
+      {
+        "file": "docs/implementation/T05用途门控与片段年龄.md",
+        "target": "../../apps/backend/src/knowledge/fixture-vector-repository.ts",
+        "baselineVerified": true
+      },
+      {
+        "file": "docs/implementation/T05隔离库向量检索.md",
+        "target": "../../apps/backend/src/knowledge/fixture-vector-repository.ts",
+        "baselineVerified": true
+      }
+    ]
+  },
+  "验证过程说明": [
+    "首次保护脚本把.gitkeep计入主规格数量而断言失败；修正统计口径为spec.md后确认既有10份规格及占位文件均未改动",
+    "随后完整链接扫描发现7处基线已有断链；保留断链明细，仅将与基线一致且本轮未改写的历史链接单独分类；新增和归档改写链接零断链，未修改项目内容来消除断言"
+  ]
+}

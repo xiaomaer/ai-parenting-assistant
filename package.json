@@ -28,7 +28,8 @@
     "knowledge": "node --env-file-if-exists=.env --import tsx apps/backend/src/knowledge/cli.ts",
     "test:integration": "pnpm --filter @parenting/contracts build && pnpm --filter @parenting/backend test:integration",
     "knowledge:eval:followups": "pnpm --filter @parenting/contracts build && node --env-file-if-exists=.env --import tsx --test apps/backend/test/manual/knowledge-followups.ts",
-    "knowledge:eval": "pnpm --filter @parenting/contracts build && node --env-file-if-exists=.env --import tsx --test apps/backend/test/manual/knowledge-semantic.ts"
+    "knowledge:eval": "pnpm --filter @parenting/contracts build && node --env-file-if-exists=.env --import tsx --test apps/backend/test/manual/knowledge-semantic.ts",
+    "knowledge:eval:paired": "pnpm --filter @parenting/contracts build && node --env-file-if-exists=.env --import tsx --test apps/backend/test/manual/knowledge-paired.ts"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "6.0.2",

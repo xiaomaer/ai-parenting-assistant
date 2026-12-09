@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { and, eq, gte, inArray, lte, not, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../db/client.js';
@@ -17,31 +18,99 @@ import {
 import { KnowledgeError } from './errors.js';
 import { manifestHash, parseManifest } from './manifest.js';
 import { readKnowledgeState } from './source-state.js';
-import { generationPurposes, type KnowledgePurpose } from './usage-policy.js';
+import {
+  filterKnowledgeSources,
+  generationPurposes,
+  type KnowledgePurpose,
+} from './usage-policy.js';
 import { lockKnowledgeMutation } from './vector-cleanup.js';
 
 type Store = Pick<Database, 'select'>;
 const idsSchema = z.array(z.string().regex(/^[a-f0-9]{64}$/)).max(20);
 const ageSchema = z.number().int().min(0).max(83).nullable();
 
+async function approvedChunkRows(
+  store: Store,
+  purposes: readonly KnowledgePurpose[],
+  sourceIds?: readonly string[],
+) {
+  const sources = await readKnowledgeState(store, purposes, sourceIds);
+  const approved = new Map<string, typeof chunks.$inferSelect>();
+  if (!sources.length) return approved;
+  const rows = await store
+    .select()
+    .from(versions)
+    .where(
+      or(
+        ...sources.map((source) =>
+          and(
+            eq(versions.sourceId, source.sourceId),
+            eq(versions.version, source.version),
+            eq(versions.hash, source.hash),
+          ),
+        ),
+      ),
+    );
+  const validated = rows.flatMap((row) => {
+    try {
+      const manifest = parseManifest({
+        ...row.metadata,
+        originalText: row.originalText,
+        chineseText: row.chineseText,
+      });
+      if (
+        manifest.sourceId !== row.sourceId ||
+        manifest.version !== row.version ||
+        manifestHash(manifest) !== row.hash
+      )
+        return [];
+      return [{ ...row, manifest }];
+    } catch (error) {
+      if (error instanceof KnowledgeError && error.code === 'INVALID_MANIFEST')
+        return [];
+      throw error;
+    }
+  });
+  // 正文或批准绑定损坏的支撑来源同样不能继续授权其承载资料。
+  for (const source of filterKnowledgeSources(validated, purposes)) {
+    for (const chunk of prepareKnowledgeChunks(source.manifest)) {
+      if (chunk.age)
+        approved.set(chunk.id, {
+          id: chunk.id,
+          sourceId: chunk.sourceId,
+          sourceVersion: chunk.version,
+          sourceHash: chunk.sourceHash,
+          minMonths: chunk.age.minMonths,
+          maxMonths: chunk.age.maxMonths,
+          chunk,
+        });
+    }
+  }
+  return approved;
+}
+
+function approvedChunkCondition(
+  approved: Map<string, typeof chunks.$inferSelect>,
+) {
+  // 单个JSON参数同时比较表字段与完整payload；缺失ID必须明确为false。
+  return sql`COALESCE(
+    (${JSON.stringify(Object.fromEntries(approved))}::jsonb -> ${chunks.id}) =
+    jsonb_build_object(
+      'id', ${chunks.id}, 'sourceId', ${chunks.sourceId},
+      'sourceVersion', ${chunks.sourceVersion}, 'sourceHash', ${chunks.sourceHash},
+      'minMonths', ${chunks.minMonths}, 'maxMonths', ${chunks.maxMonths},
+      'chunk', ${chunks.chunk}
+    ), false
+  )`;
+}
+
 async function available(
   store: Store,
   age: number | null,
   purposes: readonly KnowledgePurpose[],
 ) {
-  const sources = await readKnowledgeState(store, purposes);
   return and(
-    sources.length
-      ? or(
-          ...sources.map((source) =>
-            and(
-              eq(chunks.sourceId, source.sourceId),
-              eq(chunks.sourceVersion, source.version),
-              eq(chunks.sourceHash, source.hash),
-            ),
-          ),
-        )
-      : sql`false`,
+    approvedChunkCondition(await approvedChunkRows(store, purposes)),
     age === null
       ? and(eq(chunks.minMonths, 0), eq(chunks.maxMonths, 72))
       : and(lte(chunks.minMonths, age), gte(chunks.maxMonths, age)),
@@ -64,17 +133,13 @@ export async function validateKnowledgeCitations(
   if (!ids.length || ids.some((id) => !input.data.offered.includes(id)))
     throw new KnowledgeError('CITATION_UNAVAILABLE', '缺少本轮提供的有效依据');
   const candidates = await store
-    .select({
-      chunk: chunks.chunk,
-      minMonths: chunks.minMonths,
-      maxMonths: chunks.maxMonths,
-    })
+    .select()
     .from(chunks)
     .where(inArray(chunks.id, ids));
-  const sources = await readKnowledgeState(
+  const approved = await approvedChunkRows(
     store,
     purposes,
-    candidates.map((row) => row.chunk.sourceId),
+    candidates.map((row) => row.sourceId),
   );
   const rows = candidates.filter((row) => {
     const age = input.data.age;
@@ -82,12 +147,7 @@ export async function validateKnowledgeCitations(
       (age === null
         ? row.minMonths === 0 && row.maxMonths === 72
         : row.minMonths <= age && row.maxMonths >= age) &&
-      sources.some(
-        (source) =>
-          source.sourceId === row.chunk.sourceId &&
-          source.version === row.chunk.version &&
-          source.hash === row.chunk.sourceHash,
-      )
+      isDeepStrictEqual(approved.get(row.id), row)
     );
   });
   const byId = new Map(rows.map((row) => [row.chunk.id, row.chunk]));
@@ -98,6 +158,11 @@ export async function validateKnowledgeCitations(
 
 export function createVectorRepository(db: Database) {
   const key = embeddingProfileKey(knowledgeEmbeddingProfile);
+  const compatibleProfile = sql`EXISTS (
+    SELECT 1 FROM ${profiles} WHERE ${profiles.key} = ${key}
+    AND ${profiles.dimensions} = ${knowledgeEmbeddingProfile.dimensions}
+    AND ${profiles.profile} = ${JSON.stringify(knowledgeEmbeddingProfile)}::jsonb
+  )`;
   return {
     async source(sourceId: string, expectedHash: string) {
       return db.transaction(
@@ -300,7 +365,13 @@ export function createVectorRepository(db: Database) {
                 eq(vectors.profileKey, key),
               ),
             )
-            .where(await available(tx, options.data.age, purposes))
+            .where(
+              and(
+                compatibleProfile,
+                eq(vectors.dimensions, profile.dimensions),
+                await available(tx, options.data.age, purposes),
+              ),
+            )
             .orderBy(distance, chunks.id)
             .limit(options.data.limit);
           return matches;
@@ -348,46 +419,30 @@ export function createVectorRepository(db: Database) {
       return db.transaction(
         async (tx) => {
           await lockKnowledgeMutation(tx);
-          const sources = await readKnowledgeState(tx, [
-            'localRetrieval',
-            'remoteEmbedding',
-          ]);
-          const valid = sources.length
-            ? or(
-                ...sources.map((source) =>
-                  and(
-                    eq(chunks.sourceId, source.sourceId),
-                    eq(chunks.sourceVersion, source.version),
-                    eq(chunks.sourceHash, source.hash),
-                  ),
-                ),
-              )
-            : sql`false`;
-          const invalid = await tx
-            .select({ id: chunks.id })
-            .from(chunks)
-            .where(not(valid!));
+          const valid = approvedChunkCondition(
+            await approvedChunkRows(tx, ['localRetrieval', 'remoteEmbedding']),
+          );
           const removed = await tx
             .delete(vectors)
             .where(
-              or(
-                invalid.length
-                  ? inArray(
-                      vectors.chunkId,
-                      invalid.map((row) => row.id),
-                    )
-                  : sql`false`,
-                sql`NOT EXISTS (SELECT 1 FROM ${chunks} WHERE ${chunks.id} = ${vectors.chunkId})`,
+              not(
+                and(
+                  eq(vectors.profileKey, key),
+                  eq(vectors.dimensions, knowledgeEmbeddingProfile.dimensions),
+                  compatibleProfile,
+                  sql`EXISTS (
+                    SELECT 1 FROM ${chunks}
+                    WHERE ${chunks.id} = ${vectors.chunkId}
+                    AND ${chunks.sourceId} = ${vectors.sourceId}
+                    AND ${chunks.sourceVersion} = ${vectors.sourceVersion}
+                    AND ${chunks.sourceHash} = ${vectors.sourceHash}
+                    AND ${valid}
+                  )`,
+                )!,
               ),
             )
             .returning({ id: vectors.chunkId });
-          if (invalid.length)
-            await tx.delete(chunks).where(
-              inArray(
-                chunks.id,
-                invalid.map((row) => row.id),
-              ),
-            );
+          await tx.delete(chunks).where(not(valid));
           const [remaining] = await tx
             .select({ count: sql<number>`count(*)::int` })
             .from(vectors);
