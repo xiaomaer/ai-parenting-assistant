@@ -32,7 +32,6 @@ export function useChat(conversationId: string, version: number) {
   const [currentVersion, setCurrentVersion] = useState(version);
   const [reviewing, setReviewing] = useState(true);
   const [reviewError, setReviewError] = useState('');
-  const needsReview = useRef(false);
   const refresh = useCallback(() => {
     setReviewing(true);
     setReviewError('');
@@ -182,29 +181,6 @@ export function useChat(conversationId: string, version: number) {
       });
     return () => controller.abort();
   }, [conversationId, history.data, history.loading, history.error]);
-  useEffect(() => {
-    const review = () => {
-      if (document.visibilityState === 'hidden') return;
-      if (pending || stopping) {
-        needsReview.current = true;
-        return;
-      }
-      refresh();
-    };
-
-    window.addEventListener('focus', review);
-    document.addEventListener('visibilitychange', review);
-    return () => {
-      window.removeEventListener('focus', review);
-      document.removeEventListener('visibilitychange', review);
-    };
-  }, [pending, stopping, refresh]);
-  useEffect(() => {
-    if (!pending && !stopping && needsReview.current) {
-      needsReview.current = false;
-      refresh();
-    }
-  }, [pending, stopping, refresh]);
 
   async function send(
     text: string,
@@ -279,7 +255,6 @@ export function useChat(conversationId: string, version: number) {
       return accepted && !failure.current;
     } finally {
       busy.current = false;
-      needsReview.current = false;
       if (live.current) refresh();
     }
   }

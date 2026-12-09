@@ -151,6 +151,7 @@ export type KnowledgeValidity = {
 };
 export type RunView = {
   knowledge?: KnowledgeValidity;
+  references?: KnowledgeReference[];
 
   id: string;
   conversationId: string;
@@ -162,6 +163,16 @@ export type RunView = {
   reason: RunReason | null;
   deadline: string;
   result: PrototypeAnswer | null;
+};
+export type KnowledgeReference = {
+  id: string;
+  sourceId: string;
+  title: string;
+  organization: string;
+  excerpt: string;
+  age: { minMonths: number; maxMonths: number };
+  limitations: string;
+  testMaterial: boolean;
 };
 type Envelope = {
   protocolVersion: 1;
