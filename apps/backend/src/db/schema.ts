@@ -346,3 +346,36 @@ export const knowledgeChunkVectors = pgTable(
     ),
   ],
 );
+
+export const knowledgeChunks = pgTable(
+  'knowledge_chunks',
+  {
+    id: text('id').primaryKey(),
+    sourceId: text('source_id').notNull(),
+    sourceVersion: text('source_version').notNull(),
+    sourceHash: text('source_hash').notNull(),
+    minMonths: integer('min_months').notNull(),
+    maxMonths: integer('max_months').notNull(),
+    chunk: jsonb('chunk')
+      .$type<import('../knowledge/chunks.js').KnowledgeChunk>()
+      .notNull(),
+  },
+  (table) => [
+    foreignKey({
+      columns: [table.sourceId, table.sourceVersion],
+      foreignColumns: [
+        knowledgeDocumentVersions.sourceId,
+        knowledgeDocumentVersions.version,
+      ],
+    }).onDelete('cascade'),
+    index('knowledge_chunks_source_idx').on(
+      table.sourceId,
+      table.sourceVersion,
+      table.sourceHash,
+    ),
+    check(
+      'knowledge_chunks_age',
+      sql`${table.minMonths} >= 0 AND ${table.maxMonths} <= 72 AND ${table.minMonths} <= ${table.maxMonths}`,
+    ),
+  ],
+);

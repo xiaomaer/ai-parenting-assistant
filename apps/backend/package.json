@@ -11,7 +11,7 @@
     "start": "node --env-file-if-exists=../../.env dist/server.js",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=../../.env src/db/migrate.ts",
-    "test:integration": "node --env-file-if-exists=../../.env --import tsx --test test/*.integration.ts"
+    "test:integration": "MODEL_MODE=disabled KNOWLEDGE_ENABLED=false node --env-file-if-exists=../../.env --import tsx --test test/*.integration.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "4.0.132",
