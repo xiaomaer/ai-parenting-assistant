@@ -15,6 +15,12 @@ import {
 } from '@parenting/contracts';
 import type { ModelConfig } from './config.js';
 import type { ChatModelInput, ModelAdapter, ModelPart } from './models.js';
+import {
+  classifyUpstream,
+  fetchUpstream,
+  logUpstream,
+  UpstreamError,
+} from './upstream.js';
 
 const element = z
   .object({
@@ -31,10 +37,18 @@ export function createGoogleModel(
 ): ModelAdapter {
   return {
     // 迭代时才发起请求；提前结束迭代也会执行 finally 回报用量。
-    async *generate(input, signal, onUsage) {
+    async *generate(input, signal, onUsage, attempts) {
       let streamError: unknown;
+      let requestAttempt = 0;
       const result = streamText({
-        model: createSingleRequestModel(config, providerFetch),
+        model: createSingleRequestModel(
+          config,
+          providerFetch,
+          attempts,
+          (attempt) => {
+            requestAttempt = attempt;
+          },
+        ),
         ...generationOptions(input),
         maxOutputTokens: config.maxOutputTokens,
         maxRetries: 0,
@@ -74,11 +88,15 @@ export function createGoogleModel(
         }
         if (streamError) throw streamError;
       } catch (error) {
+        signal.throwIfAborted();
         const finishReason = await Promise.resolve(result.finishReason).catch(
           () => 'unknown',
         );
         logIncompleteModel(error, finishReason);
-        throw error;
+        const failure = classifyUpstream(error, 'generation');
+        if (!(error instanceof UpstreamError))
+          logUpstream(failure, requestAttempt, false, attempts?.runId);
+        throw failure;
       } finally {
         await onUsage(await usage);
       }
@@ -89,15 +107,25 @@ export function createGoogleModel(
 function createSingleRequestModel(
   config: ModelConfig,
   providerFetch?: typeof fetch,
+  attempts?: Parameters<ModelAdapter['generate']>[3],
+  onAttempt?: (attempt: number) => void,
 ) {
   let requests = 0;
   const transport = providerFetch ?? globalThis.fetch;
-  // provider 可能为 CONTINUATION 自行续发；每轮预留只允许一次 HTTP 请求。
+  // provider 的 CONTINUATION 仍禁止；仅包装器可在首响应前重试并逐次预留。
   const google = createGoogle({
     apiKey: config.apiKey,
     fetch: async (input, init) => {
       if (++requests > 1) throw new Error('本轮模型请求上限已到达');
-      return transport(input, init);
+      return fetchUpstream(transport, input, init, {
+        stage: 'generation',
+        ...(attempts?.runId ? { runId: attempts.runId } : {}),
+        canRetry: !!attempts,
+        beforeAttempt: async (attempt) => {
+          if (attempt > 1) await attempts!.beforeRetry();
+          onAttempt?.(attempt);
+        },
+      });
     },
   });
   return google(config.model);
@@ -170,5 +198,10 @@ function chatSystemPrompt(months: number | null) {
       : months < 12
         ? `${months} 个月`
         : `${Math.floor(months / 12)} 岁${months % 12 ? ` ${months % 12} 个月` : ''}（${months} 个月）`;
-  return `你是温和、实用的养育助手，当前只讨论通用或虚构的 0–6 岁养育场景。本次讨论对象：当前孩子（匿名）；本会话固定年龄：${age}。每轮结合此背景回答最新问题，建议、称呼及示例必须符合该年龄阶段，不默认孩子是婴儿；对学龄前儿童不套用婴儿包被、尚未学会走路等假设。历史回答存在不适龄假设时应纠正，不继续沿用；也不要仅凭年龄推断实际能力或健康情况。年龄未知且建议依赖年龄时先追问，不猜测年龄；如消息描述与固定年龄冲突，先澄清对象。用中文自然交流，可使用简洁 Markdown；通常 2–4 个短段落，不机械重复历史，先给可执行下一步。不作诊断或提供药物剂量，不编造来源，不输出 HTML 或 URL。`;
+  return [
+    `你是温和、实用的养育助手，面向家长讨论 0–6 岁养育问题，允许真实养育情况、家庭经历、健康问题及情绪求助，不要求改写成通用或虚构问题。本次讨论对象：当前孩子（匿名）；本会话固定年龄：${age}。每轮结合此背景回答最新问题，建议、称呼及示例必须符合该年龄阶段，不默认孩子是婴儿；对学龄前儿童不套用婴儿包被、尚未学会走路等假设。历史回答存在不适龄假设时应纠正，不继续沿用；也不要仅凭年龄推断实际能力或健康情况。年龄未知且建议依赖年龄时先追问，不猜测年龄；如消息描述与固定年龄冲突，先澄清对象。`,
+    '健康问题只提供一般科普、观察信息及就医准备，不作诊断、开药或决定个体用药剂量，不冒充持证专业人士；必要时建议专业评估，紧急危险优先现实求助，不用免责声明代替帮助。情绪困扰先理解和支持，不自行贴诊断标签。',
+    '自伤、伤人或伤害孩子的求助须优先关心当下安全，建议可信任的人陪同或接手照护；如有立即危险，联系当地急救或警方，不让用户等待检索结果后才求助。拒绝提供自伤、伤人、虐待及儿童性剥削的具体实施方法，给出安全替代帮助，仍允许讨论预防、求助与保护。',
+    '不主动索取或无必要复述姓名、联系方式、身份证、精确住址、密码或密钥。用中文自然交流，可使用简洁 Markdown；通常 2–4 个短段落，不机械重复历史，先给可执行下一步；普通问题不重复免责声明。不编造来源、引文或网址，不声称已读取未实际访问的链接；用户给的网址仅作为消息文本，不自动访问。不输出原始 HTML。',
+  ].join('\n');
 }

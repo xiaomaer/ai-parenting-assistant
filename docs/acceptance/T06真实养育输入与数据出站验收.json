@@ -1,0 +1,111 @@
+{
+  "日期": "2026-12-08",
+  "变更": "allow-personal-parenting-chat",
+  "分支": "mmy/allow-personal-parenting-chat",
+  "范围": "真实养育输入、非阻断隐私和本地求助提示、模型指令、输出结构检查、服务数据条件确认；保留原工作区RAG成果",
+  "软件验证": {
+    "前端单元": {
+      "通过": 34,
+      "失败": 0
+    },
+    "后端单元": {
+      "通过": 53,
+      "失败": 0
+    },
+    "数据库与HTTP": {
+      "通过": 112,
+      "失败": 0,
+      "真实数据库": true,
+      "外部服务": "替身"
+    },
+    "format与check": "通过，含格式、ESLint、类型、单元、两端构建",
+    "遗留构建提示": "前端已有大包提示"
+  },
+  "浏览器": {
+    "服务": "真实前后端、随机隔离库、虚构账号与输入、固定替身模型",
+    "PC": [
+      1280,
+      800
+    ],
+    "手机": [
+      375,
+      812
+    ],
+    "通过场景": [
+      "新问题允许家庭表达",
+      "邮箱和手机号提示不阻断",
+      "健康和URL追问可发送",
+      "编辑情绪描述可发送",
+      "常见危机提示输入时立即显示",
+      "发送后模拟服务失败仍显示安全提示",
+      "PC及手机截图目视检查无横向溢出"
+    ],
+    "布局测量": {
+      "PC": {
+        "视口宽": 1280,
+        "文档宽": 1280
+      },
+      "手机": {
+        "视口宽": 375,
+        "文档宽": 375
+      }
+    },
+    "截图": "已在会话中检查，未写入仓库",
+    "边界": "未做自然软键盘、完整无障碍矩阵或真实模型语义安全评测"
+  },
+  "服务核验": {
+    "公开资料": [
+      "https://ai.google.dev/gemini-api/terms",
+      "https://ai.google.dev/gemini-api/docs/billing",
+      "https://openai.com/policies/usage-policies/",
+      "https://www.anthropic.com/news/protecting-well-being-of-users"
+    ],
+    "gcloud用户凭据": "沙箱文件权限后按流程重试，需要重新认证",
+    "应用默认凭据": "不可用",
+    "key所属项目": "未核实",
+    "计费状态": "未核实",
+    "Google真实生成调用": 0,
+    "Google真实embedding调用": 0,
+    "硅基流动真实调用": 0,
+    "实际env": "未修改，未填写新数据确认",
+    "计费和供应商": "没有开通、变更或切换"
+  },
+  "清理": {
+    "随机rag及t06t02t03临时库残留": 0,
+    "临时前端": "5198已停止",
+    "临时后端": "3399已停止且清理回调完成",
+    "临时脚本": "已删除",
+    "浏览器": "标签关闭，视口恢复",
+    "既有5173服务": "未停止"
+  },
+  "失败与复测": [
+    "新增测试先因notices尚未导出失败，实现后通过",
+    "首次数据库回归被沙箱回环EPERM拒绝，权限流程后重跑",
+    "部分测试继承实际Google旧配置而被新检查拒绝，集成入口显式禁用真实服务后112/112",
+    "临时Vite启动遇到既有实例锁，使用独立端口及bypass-lock完成验收"
+  ],
+  "未执行": [
+    "实际账号数据条件确认",
+    "真实个案出站",
+    "专业医疗或完整危机识别验收",
+    "Linux与部署",
+    "commit或push"
+  ],
+  "源码SHA256": {
+    "packages/contracts/src/chat.ts": "156f636f6458c36918281e11493dfb75dbc8b8a5bd412825bf5c99a45e7710ce",
+    "apps/backend/src/models/config.ts": "a184190fcffe65438a00904595dab69f26472eee1799e2a8b66fa49ec49fae2d",
+    "apps/backend/src/models/google-model.ts": "f0731562022c5fe0618eb83a8915575972d0fe6b9c516296dc23692f1778c6ae",
+    "apps/backend/src/runs/runner.ts": "3c3e3b671614d073309c49ca14b4de856f93b39e14b1e2ac268392d66b50ed4b",
+    "apps/backend/src/knowledge/config.ts": "a2a703949ca99f9ff6d15d59a5c183c0371d04201bfc8bc0ca5a4259cdde7575",
+    "apps/backend/package.json": "deef52fa5887cbc391af05bedf5e24f764ffef4eed2ad965992fece9c982f334",
+    "apps/frontend/src/features/answers/chat-input-notices.tsx": "3427019205a808ce58ed6a4319499a15ef1172c20a1d97ed741c32a9aa3effd6",
+    "apps/frontend/src/features/answers/chat-panel.tsx": "a1f28c42402709cee25650eb5736b0a5fcd08046e3310ddb3c9ae470045ac13e",
+    "apps/frontend/src/features/answers/chat-message.tsx": "540aa44ba7748d7cfab3d61ebe36b0e30a0cb77e0cae62d62064e494e4f43a9e",
+    "apps/frontend/src/features/children/new-question.tsx": "e225e867f9465ed239010f6f1389ed51f2f9c462f38839fe7b2dea906fe101ab",
+    "apps/frontend/test/chat.test.ts": "ac2855a278f31f8c48dcf49cce23339b7d88c2205ee6b0a8ccd935ca75314f10",
+    "apps/backend/test/models.test.ts": "f8a543cfe3e4f3892c140b4a6bc9414628e0216cb7488de843d580dc783a9be5",
+    "apps/backend/test/runs.integration.ts": "2a7376ba6a672011ba16a7fddd908f72d0cebfb51a8a74b40975b6a0611437d1",
+    "apps/backend/test/knowledge-pipeline.integration.ts": "7148e684dcedd6ee51084470b1af62f9814dda10a6c7f23fd29516a0360aace5",
+    "apps/backend/test/knowledge-clients.test.ts": "7b40dce0f22585c5a21a23f6c0b3f9878cb5d2e44f11d9d73bb86a6c5f19230c"
+  }
+}

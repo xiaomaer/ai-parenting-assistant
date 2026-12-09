@@ -1,4 +1,7 @@
 import {
+  readSafetyNotice,
+  safetyNoticeHeader,
+  type SafetyNoticeCode,
   answerText,
   isStreamEvent,
   type AnswerBlock,
@@ -203,6 +206,7 @@ export async function startAnswer(
   input: RunCreate,
   signal: AbortSignal,
   receive: (event: StreamEvent) => void,
+  onNotice?: (code: SafetyNoticeCode) => void,
 ): Promise<RunView | null> {
   const response = await fetch(`/api/conversations/${id}/runs`, {
     method: 'POST',
@@ -216,6 +220,9 @@ export async function startAnswer(
     },
     body: JSON.stringify(input),
   });
+  signal.throwIfAborted();
+  const notice = readSafetyNotice(response.headers.get(safetyNoticeHeader));
+  if (notice) onNotice?.(notice.code);
   if (response.status === 401)
     window.dispatchEvent(new Event('parenting:unauthorized'));
   if (!response.ok) {
@@ -225,6 +232,7 @@ export async function startAnswer(
     throw new ContextRequestError(
       response.status,
       error.message ?? '生成未成功，请稍后重试',
+      notice?.code,
     );
   }
   if (response.headers.get('content-type')?.includes('application/json'))

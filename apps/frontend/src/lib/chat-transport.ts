@@ -4,6 +4,7 @@ import {
   type ChatTurn,
   type RunCreate,
   type RunView,
+  type SafetyNoticeCode,
 } from '@parenting/contracts';
 import {
   applyAnswerEvent,
@@ -41,7 +42,7 @@ export function turnMessages(turn: ChatTurn): ChatMessage[] {
       id: turn.id,
       role: 'assistant',
       parts: [
-        ...(result?.reasoning
+        ...(result?.answerType === 'prototype' && result.reasoning
           ? [{ type: 'reasoning' as const, text: result.reasoning }]
           : []),
         { type: 'text', text: answerText(result) },
@@ -56,6 +57,7 @@ export function createChatTransport(
   conversationId: string,
   version: number,
   observe: (state: AnswerState) => void,
+  onNotice?: (code: SafetyNoticeCode) => void,
 ): ChatTransport<ChatMessage> {
   return {
     reconnectToStream: async () => null,
@@ -169,16 +171,20 @@ export function createChatTransport(
                   });
                 }
               },
+              onNotice,
             );
             if (existing) {
               state = restoredAnswer(existing);
               observe(state);
               begin(existing);
-              if (existing.result?.reasoning) {
+              if (
+                existing.result?.answerType === 'prototype' &&
+                existing.result.reasoning
+              ) {
                 reasoningDelta(existing.result.reasoning);
                 endReasoning();
               }
-              if (existing.result)
+              if (existing.result?.answerType === 'prototype')
                 emit({
                   type: 'text-delta',
                   id: 'answer',

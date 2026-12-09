@@ -3,11 +3,13 @@ import { useChat as useSDKChat } from '@ai-sdk/react';
 import {
   activeRunStatuses,
   getChatInputError,
+  getChatInputNotices,
   normalizeChatInput,
   type ChatTurn,
   type ConversationDetail,
   type ModelInfo,
   type RunView,
+  type SafetyNoticeCode,
 } from '@parenting/contracts';
 import {
   ContextRequestError,
@@ -17,6 +19,7 @@ import {
 import { restoredAnswer, type AnswerState } from '@/lib/answer-stream';
 import {
   createChatTransport,
+  messageText,
   turnMessages,
   type ChatMessage,
 } from '@/lib/chat-transport';
@@ -39,6 +42,9 @@ export function useChat(conversationId: string, version: number) {
   const [current, setCurrent] = useState<AnswerState | null>(null);
   const [stopping, setStopping] = useState(false);
   const [error, setError] = useState('');
+  const [safetyNotice, setSafetyNotice] = useState<SafetyNoticeCode | null>(
+    null,
+  );
   const currentRef = useRef(current);
   const syncedHistory = useRef<{
     data: typeof history.data;
@@ -50,20 +56,27 @@ export function useChat(conversationId: string, version: number) {
   const failure = useRef(false);
   const transport = useMemo(
     () =>
-      createChatTransport(conversationId, currentVersion, (value) => {
-        if (
-          live.current &&
-          !(
-            currentRef.current?.runId === value.runId &&
-            !(activeRunStatuses as readonly string[]).includes(
-              currentRef.current.status,
+      createChatTransport(
+        conversationId,
+        currentVersion,
+        (value) => {
+          if (
+            live.current &&
+            !(
+              currentRef.current?.runId === value.runId &&
+              !(activeRunStatuses as readonly string[]).includes(
+                currentRef.current.status,
+              )
             )
-          )
-        ) {
-          currentRef.current = value;
-          setCurrent(value);
-        }
-      }),
+          ) {
+            currentRef.current = value;
+            setCurrent(value);
+          }
+        },
+        (code) => {
+          if (live.current) setSafetyNotice(code);
+        },
+      ),
     [conversationId, currentVersion],
   );
   const sdk = useSDKChat<ChatMessage>({
@@ -244,6 +257,7 @@ export function useChat(conversationId: string, version: number) {
     currentRef.current = null;
     setCurrent(null);
     setError('');
+    setSafetyNotice(null);
     sdk.clearError();
     try {
       await sdk.sendMessage(
@@ -298,6 +312,15 @@ export function useChat(conversationId: string, version: number) {
     }
   }
 
+  const lastUser = [...sdk.messages]
+    .reverse()
+    .find((message) => message.role === 'user');
+  const localSafetyNotice =
+    lastUser &&
+    getChatInputNotices(messageText(lastUser)).some(
+      (notice) => notice.kind === 'safety',
+    );
+
   return {
     history,
     info,
@@ -306,6 +329,7 @@ export function useChat(conversationId: string, version: number) {
     generating,
     stopping,
     error: error || reviewError,
+    safetyNotice: localSafetyNotice ? null : safetyNotice,
     reviewing: reviewing || !!history.error || !!reviewError,
     send,
     stop,

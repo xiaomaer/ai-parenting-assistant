@@ -6,6 +6,7 @@ import {
   paginationSchema,
   type Pagination,
   runCreateSchema,
+  safetyNoticeHeader,
   type RunCreate,
 } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
@@ -105,6 +106,17 @@ export function registerRunRoutes(
       '/api/conversations/:id/runs',
       { schema: { params: objectIdSchema, body: runCreateSchema } },
       async (request, reply) => {
+        if (request.body.message !== undefined) {
+          const notice = await repository.safetyNotice(
+            request.accountId,
+            request.params.id,
+            request.body.message,
+          );
+          if (notice)
+            reply
+              .header(safetyNoticeHeader, notice)
+              .header('Cache-Control', 'no-store');
+        }
         const { row, created } = await repository.create(
           request.accountId,
           request.loginSessionId,

@@ -1,0 +1,168 @@
+import { setTimeout as delay } from 'node:timers/promises';
+import { APICallError } from 'ai';
+import type { RunReason } from '@parenting/contracts';
+
+export type UpstreamStage =
+  'countTokens' | 'embedding' | 'rerank' | 'generation' | 'review';
+type Category = 'busy' | 'limited' | 'network' | 'configuration' | 'response';
+const transientStatuses = new Set([408, 500, 502, 503, 504]);
+const transientNetworkCodes = new Set([
+  'EAI_AGAIN',
+  'ECONNRESET',
+  'ECONNREFUSED',
+  'ETIMEDOUT',
+  'UND_ERR_CONNECT_TIMEOUT',
+  'UND_ERR_HEADERS_TIMEOUT',
+  'UND_ERR_SOCKET',
+]);
+const networkCodes = new Set([
+  ...transientNetworkCodes,
+  'ENOTFOUND',
+  'ENETUNREACH',
+  'EHOSTUNREACH',
+  'UND_ERR_BODY_TIMEOUT',
+  'CERT_HAS_EXPIRED',
+  'DEPTH_ZERO_SELF_SIGNED_CERT',
+  'UNABLE_TO_VERIFY_LEAF_SIGNATURE',
+]);
+
+export class UpstreamError extends Error {
+  constructor(
+    public readonly stage: UpstreamStage,
+    public readonly category: Category,
+    public readonly statusCode?: number,
+    public readonly networkCode?: string,
+  ) {
+    super('外部服务调用未完成');
+  }
+}
+
+export function classifyUpstream(
+  error: unknown,
+  stage: UpstreamStage,
+): UpstreamError {
+  let current = error;
+  for (let depth = 0; depth < 5 && current; depth++) {
+    if (current instanceof UpstreamError) return current;
+    if (APICallError.isInstance(current) && current.statusCode)
+      return current.statusCode >= 200 && current.statusCode < 300
+        ? new UpstreamError(stage, 'response', current.statusCode)
+        : httpError(stage, current.statusCode);
+    if (typeof current !== 'object') break;
+    if (
+      'code' in current &&
+      typeof current.code === 'string' &&
+      networkCodes.has(current.code)
+    )
+      return new UpstreamError(stage, 'network', undefined, current.code);
+    current = 'cause' in current ? current.cause : undefined;
+  }
+  return new UpstreamError(stage, 'response');
+}
+
+function httpError(stage: UpstreamStage, status: number) {
+  return new UpstreamError(
+    stage,
+    status === 429
+      ? 'limited'
+      : status >= 500
+        ? 'busy'
+        : status === 408
+          ? 'network'
+          : 'configuration',
+    status,
+  );
+}
+
+export function upstreamReason(error: UpstreamError): RunReason {
+  if (error.category === 'limited') return 'UPSTREAM_LIMITED';
+  if (error.stage === 'review') return 'ANSWER_REVIEW_UNAVAILABLE';
+  if (error.stage !== 'generation') return 'KNOWLEDGE_SERVICE_ERROR';
+  return {
+    busy: 'UPSTREAM_BUSY',
+    network: 'UPSTREAM_NETWORK',
+    configuration: 'UPSTREAM_CONFIGURATION',
+    response: 'UPSTREAM_RESPONSE_ERROR',
+  }[error.category] as RunReason;
+}
+
+export function logUpstream(
+  error: UpstreamError,
+  attempt: number,
+  retry: boolean,
+  runId?: string,
+) {
+  console.warn(
+    JSON.stringify({
+      event: 'upstream.failure',
+      stage: error.stage,
+      category: error.category,
+      attempt,
+      retry,
+      ...(error.statusCode ? { statusCode: error.statusCode } : {}),
+      ...(error.networkCode && networkCodes.has(error.networkCode)
+        ? { networkCode: error.networkCode }
+        : {}),
+      ...(runId && /^[\da-f-]{36}$/i.test(runId) ? { runId } : {}),
+    }),
+  );
+}
+
+function retryAfter(response: Response | undefined) {
+  const value = response?.headers.get('retry-after');
+  if (!value) return 0;
+  const milliseconds = /^\d+(\.\d+)?$/.test(value)
+    ? Number(value) * 1000
+    : Date.parse(value) - Date.now();
+  return Number.isFinite(milliseconds) ? Math.max(0, milliseconds) : 0;
+}
+
+export async function fetchUpstream(
+  transport: typeof fetch,
+  input: Parameters<typeof fetch>[0],
+  init: Parameters<typeof fetch>[1],
+  options: {
+    stage: UpstreamStage;
+    beforeAttempt?: (attempt: number) => Promise<void>;
+    runId?: string;
+    canRetry?: boolean;
+  },
+) {
+  const signal = init?.signal ?? undefined;
+  for (let attempt = 1; ; attempt++) {
+    signal?.throwIfAborted();
+    await options.beforeAttempt?.(attempt);
+    signal?.throwIfAborted();
+    let response: Response | undefined;
+    try {
+      response = await transport(input, { ...init, redirect: 'error' });
+      signal?.throwIfAborted();
+      if (!response.ok) throw httpError(options.stage, response.status);
+      return response;
+    } catch (error) {
+      signal?.throwIfAborted();
+      const failure = classifyUpstream(error, options.stage);
+      const wait = Math.max(
+        1000 * 2 ** (attempt - 1) + Math.floor(Math.random() * 251),
+        retryAfter(response),
+      );
+      const retry =
+        options.canRetry !== false &&
+        attempt < 3 &&
+        wait <= 10000 &&
+        (transientStatuses.has(failure.statusCode ?? 0) ||
+          (!!failure.networkCode &&
+            transientNetworkCodes.has(failure.networkCode)));
+      logUpstream(failure, attempt, retry, options.runId);
+      // 错误响应不读取或记录正文，释放连接后再等待。
+      await response?.body?.cancel().catch(() => {});
+      if (!retry) throw failure;
+      try {
+        await delay(wait, undefined, { signal });
+      } catch (error) {
+        signal?.throwIfAborted();
+        throw error;
+      }
+    }
+  }
+}

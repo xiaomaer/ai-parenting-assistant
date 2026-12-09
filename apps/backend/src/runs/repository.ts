@@ -16,6 +16,7 @@ import {
   ageInMonths,
   answerText,
   getChatInputError,
+  getChatInputNotices,
   normalizeChatInput,
   todayInShanghai,
   type ApiError,
@@ -250,10 +251,90 @@ export function runRepository(db: Database, config: ModelConfig) {
     }
   }
 
+  async function reserveQuota(tx: RunTransaction, now: Date) {
+    const windows = quotaWindows(now);
+    const reservations = [
+      {
+        dimension: 'rpm',
+        window: windows.minute,
+        amount: 1,
+        limit: config.rpm,
+      },
+      {
+        dimension: 'tpm',
+        window: windows.minute,
+        amount: config.inputTokenReserve + config.maxOutputTokens,
+        limit: config.tpm,
+      },
+      {
+        dimension: 'rpd',
+        window: windows.day,
+        amount: 1,
+        limit: config.rpd,
+      },
+    ];
+    for (const bucket of reservations) {
+      const id = createHash('sha256')
+        .update(
+          JSON.stringify([
+            config.project,
+            config.model,
+            bucket.dimension,
+            bucket.window,
+          ]),
+        )
+        .digest('hex');
+      const [prior] = await tx
+        .select()
+        .from(modelQuotaBuckets)
+        .where(eq(modelQuotaBuckets.id, id));
+      if ((prior?.reserved ?? 0) + bucket.amount > bucket.limit)
+        throw new RunError(
+          429,
+          'RATE_LIMITED',
+          '当前模型预留额度不足，请等待额度窗口重置',
+        );
+      await tx
+        .insert(modelQuotaBuckets)
+        .values({
+          id,
+          project: config.project,
+          model: config.model,
+          dimension: bucket.dimension,
+          window: bucket.window,
+          reserved: bucket.amount,
+        })
+        .onConflictDoUpdate({
+          target: modelQuotaBuckets.id,
+          set: {
+            reserved: sql`${modelQuotaBuckets.reserved} + ${bucket.amount}`,
+          },
+        });
+    }
+  }
+
   return {
     check,
     checkInTransaction,
     view,
+    async safetyNotice(ownerId: string, conversationId: string, text: string) {
+      if (getChatInputError(text)) return null;
+      const notice = getChatInputNotices(text).find(
+        (item) => item.kind === 'safety',
+      );
+      if (!notice) return null;
+      const [conversation] = await db
+        .select({ id: conversations.id })
+        .from(conversations)
+        .where(
+          and(
+            eq(conversations.id, conversationId),
+            eq(conversations.ownerId, ownerId),
+          ),
+        );
+      if (!conversation) throw notFound();
+      return 'urgent-support' as const;
+    },
     async create(
       ownerId: string,
       originSessionId: string,
@@ -408,65 +489,7 @@ export function runRepository(db: Database, config: ModelConfig) {
             'RATE_LIMITED',
             '模型正在处理其他请求，请稍后再试',
           );
-        const windows = quotaWindows(now);
-        const reservations = [
-          {
-            dimension: 'rpm',
-            window: windows.minute,
-            amount: 1,
-            limit: config.rpm,
-          },
-          {
-            dimension: 'tpm',
-            window: windows.minute,
-            amount: config.inputTokenReserve + config.maxOutputTokens,
-            limit: config.tpm,
-          },
-          {
-            dimension: 'rpd',
-            window: windows.day,
-            amount: 1,
-            limit: config.rpd,
-          },
-        ];
-        for (const bucket of reservations) {
-          const id = createHash('sha256')
-            .update(
-              JSON.stringify([
-                config.project,
-                config.model,
-                bucket.dimension,
-                bucket.window,
-              ]),
-            )
-            .digest('hex');
-          const [prior] = await tx
-            .select()
-            .from(modelQuotaBuckets)
-            .where(eq(modelQuotaBuckets.id, id));
-          if ((prior?.reserved ?? 0) + bucket.amount > bucket.limit)
-            throw new RunError(
-              429,
-              'RATE_LIMITED',
-              '当前模型预留额度不足，请等待额度窗口重置',
-            );
-          await tx
-            .insert(modelQuotaBuckets)
-            .values({
-              id,
-              project: config.project,
-              model: config.model,
-              dimension: bucket.dimension,
-              window: bucket.window,
-              reserved: bucket.amount,
-            })
-            .onConflictDoUpdate({
-              target: modelQuotaBuckets.id,
-              set: {
-                reserved: sql`${modelQuotaBuckets.reserved} + ${bucket.amount}`,
-              },
-            });
-        }
+        await reserveQuota(tx, now);
         const [child] = conversation.childId
           ? await tx
               .select()
@@ -678,6 +701,14 @@ export function runRepository(db: Database, config: ModelConfig) {
       const row = await find(ownerId, id);
       if (!row) throw notFound();
       return view(row);
+    },
+    async reserveRetry(ownerId: string, id: string) {
+      await db.transaction(async (tx) => {
+        const row = await checkInTransaction(tx, ownerId, id);
+        if (!active(row))
+          throw new RunError(409, 'CONFLICT', '本轮已结束，不能重试');
+        await reserveQuota(tx, new Date());
+      });
     },
     async usage(ownerId: string, id: string, usage: ModelUsage) {
       await db

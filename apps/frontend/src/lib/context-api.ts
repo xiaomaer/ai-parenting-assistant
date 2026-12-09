@@ -1,3 +1,4 @@
+import { readSafetyNotice, safetyNoticeHeader } from '@parenting/contracts';
 import type {
   Child,
   ChildCreate,
@@ -7,12 +8,14 @@ import type {
   ConversationDetail,
   ConversationUpdate,
   Page,
+  SafetyNoticeCode,
 } from '@parenting/contracts';
 
 export class ContextRequestError extends Error {
   constructor(
     public status: number,
     message: string,
+    public safetyNotice?: SafetyNoticeCode,
   ) {
     super(message);
   }
@@ -55,7 +58,11 @@ export async function contextRequest<T>(
       typeof error.message === 'string'
         ? error.message
         : '操作未成功，请稍后重试';
-    throw new ContextRequestError(response.status, message);
+    throw new ContextRequestError(
+      response.status,
+      message,
+      readSafetyNotice(response.headers.get(safetyNoticeHeader))?.code,
+    );
   }
   return response.json() as Promise<T>;
 }

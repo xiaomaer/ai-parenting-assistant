@@ -42,6 +42,7 @@ test('即使接口误带旧正文/摘要，失效与不可核验历史也不进�
       inputText: '虚构用户提问',
       knowledge: state ? validity(state) : undefined,
       result: {
+        answerType: 'prototype',
         text: '不应闪回的旧正文',
         reasoning: '不应闪回的旧摘要',
         blocks: [],

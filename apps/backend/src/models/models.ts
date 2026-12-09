@@ -25,6 +25,7 @@ export type ModelAdapter = {
     input: DemoScenario | ChatModelInput,
     signal: AbortSignal,
     onUsage: (usage: ModelUsage) => Promise<void>,
+    attempts?: { beforeRetry: () => Promise<void>; runId?: string },
   ) => AsyncIterable<ModelPart>;
 };
 export const modelSystemPrompt = demoSystemPrompt;

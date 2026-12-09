@@ -10,8 +10,9 @@ import {
   type StreamEvent,
   type TerminalRunStatus,
 } from '@parenting/contracts';
-import type { ModelAdapter } from '../models/models.js';
-import type { RunRepository } from './repository.js';
+import type { ModelAdapter, ModelUsage } from '../models/models.js';
+import { RunError, type RunRepository } from './repository.js';
+import { UpstreamError, upstreamReason } from '../models/upstream.js';
 import type { runs } from '../db/schema.js';
 
 type RunRow = typeof runs.$inferSelect;
@@ -42,22 +43,17 @@ export function checkBlock(value: unknown) {
     Object.keys(value).every((key) =>
       ['type', 'text', 'citationIds', 'appliesTo'].includes(key),
     ) &&
-    !/<\/?[a-z][^>]*>|https?:\/\/|\bwww\.|\d+\s*(?:mg|毫克)|(?:应该|可以|必须)(?:打骂|体罚)|保证治愈/i.test(
-      value.text,
-    )
+    checkText(value.text)
   );
 }
 
 export const checkText = (text: string) =>
-  text.length <= 10000 &&
-  !/<\/?[a-z][^>]*>|https?:\/\/|\bwww\.|\d+\s*(?:mg|毫克)|(?:应该|可以|必须)(?:打骂|体罚)|保证治愈/i.test(
-    text,
-  );
+  text.length <= 10000 && !/<\/?[a-z][^>]*>/i.test(text);
 
-function nextWithAbort<T>(
-  iterator: AsyncIterator<T>,
+function waitWithAbort<T>(
+  operation: () => Promise<T>,
   signal: AbortSignal,
-): Promise<IteratorResult<T>> {
+): Promise<T> {
   signal.throwIfAborted();
   return new Promise((resolve, reject) => {
     const aborted = () => {
@@ -68,16 +64,21 @@ function nextWithAbort<T>(
     const cleanup = () => signal.removeEventListener('abort', aborted);
 
     signal.addEventListener('abort', aborted, { once: true });
-    iterator.next().then(
-      (value) => {
-        cleanup();
-        resolve(value);
-      },
-      (error) => {
-        cleanup();
-        reject(error);
-      },
-    );
+    Promise.resolve()
+      .then(() => {
+        signal.throwIfAborted();
+        return operation();
+      })
+      .then(
+        (value) => {
+          cleanup();
+          resolve(value);
+        },
+        (error) => {
+          cleanup();
+          reject(error);
+        },
+      );
   });
 }
 
@@ -160,6 +161,10 @@ export function createRunner(repository: RunRepository, model: ModelAdapter) {
       let reasoning = '';
       let hasDeltas = false;
       let iterator: AsyncIterator<unknown> | undefined;
+
+      const recordUsage = (usage: ModelUsage) =>
+        repository.usage(ownerId, id, usage);
+
       try {
         yield event({
           type: 'run.started',
@@ -168,15 +173,36 @@ export function createRunner(repository: RunRepository, model: ModelAdapter) {
         });
         await guard();
         yield event({ type: 'run.progress', phase: 'generating' });
-        const context = await repository.context(ownerId, id);
+        const context = await waitWithAbort(
+          () => repository.context(ownerId, id),
+          signal,
+        );
         await guard();
         iterator = model
-          .generate(context, signal, (usage) =>
-            repository.usage(ownerId, id, usage),
-          )
+          .generate(context, signal, recordUsage, {
+            runId: id,
+            beforeRetry: async () => {
+              await guard();
+              try {
+                await repository.reserveRetry(ownerId, id);
+              } catch (error) {
+                const stopped = new RunStopped(
+                  error instanceof RunError && error.statusCode === 429
+                    ? 'UPSTREAM_LIMITED'
+                    : 'INTERRUPTED',
+                  error instanceof RunError && error.statusCode === 429
+                    ? 'limited'
+                    : 'failed',
+                );
+                controller.abort(stopped);
+                throw stopped;
+              }
+              await guard();
+            },
+          })
           [Symbol.asyncIterator]();
         for (;;) {
-          const item = await nextWithAbort(iterator, signal);
+          const item = await waitWithAbort(() => iterator!.next(), signal);
           if (item.done) break;
           if (
             item.value &&
@@ -291,9 +317,14 @@ export function createRunner(repository: RunRepository, model: ModelAdapter) {
         const stopped =
           cause instanceof RunStopped
             ? cause
-            : APICallError.isInstance(cause) && cause.statusCode === 429
-              ? new RunStopped('UPSTREAM_LIMITED', 'limited')
-              : new RunStopped('UPSTREAM_ERROR', 'failed');
+            : cause instanceof UpstreamError
+              ? new RunStopped(
+                  upstreamReason(cause),
+                  cause.category === 'limited' ? 'limited' : 'failed',
+                )
+              : APICallError.isInstance(cause) && cause.statusCode === 429
+                ? new RunStopped('UPSTREAM_LIMITED', 'limited')
+                : new RunStopped('UPSTREAM_ERROR', 'failed');
         controller.abort(stopped);
         // 存储中断时不把含 SQL / 参数的原始异常交给流框架记录。
         const terminal = await repository

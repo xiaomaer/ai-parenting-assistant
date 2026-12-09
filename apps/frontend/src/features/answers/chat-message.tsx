@@ -23,6 +23,7 @@ import {
 } from '@/lib/chat-transport';
 import type { AnswerState } from '@/lib/answer-stream';
 import { ChatActivity, ChatReasoning } from './chat-activity';
+import { ChatInputNotices } from './chat-input-notices';
 
 import { knowledgeNotice } from '@/lib/knowledge-notice';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
@@ -164,6 +165,7 @@ export function ChatMessageRow({
               </BubbleContent>
             </Bubble>
           ) : null)}
+        {user && text ? <ChatInputNotices text={text} safetyOnly /> : null}
         {active && !reasoning.trim() && !text ? (
           <ChatActivity
             label={status === 'validating' ? '正在检查回答' : '正在思考'}

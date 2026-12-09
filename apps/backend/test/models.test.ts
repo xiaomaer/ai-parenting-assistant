@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { randomUUID } from 'node:crypto';
-import { APICallError } from 'ai';
+import { UpstreamError } from '../src/models/upstream.js';
 import Fastify from 'fastify';
 import {
   demoScenarios,
@@ -19,11 +19,10 @@ import {
   type ModelUsage,
 } from '../src/models/models.js';
 import { quotaWindows } from '../src/runs/repository.js';
-import { checkBlock } from '../src/runs/runner.js';
+import { checkBlock, checkText } from '../src/runs/runner.js';
 
 const googleEnv = {
   MODEL_MODE: 'google',
-  MODEL_FREE_TIER_CONFIRMED: 'true',
   GOOGLE_GENERATIVE_AI_API_KEY: 'fictional-test-key',
   GOOGLE_MODEL_ID: 'gemini-3.5-flash-lite',
   MODEL_PROJECT_ALIAS: 'fictional-project',
@@ -225,14 +224,13 @@ test('最终摘要可选且有界，旧结果兼容，非法摘要在 JSON Schem
     );
   }
 });
-test('模型默认关闭；真实模式缺少免费资格、Key、明确型号与额度时拒绝且不暴露值', () => {
+test('模型默认关闭；测试阶段无需条款确认，仍要求Key、型号与额度', () => {
   assert.equal(readModelConfig({}).mode, 'disabled');
   assert.equal(
     readModelConfig({ MODEL_MODE: 'fixture' }).project,
     'local-fixture',
   );
   for (const field of [
-    'MODEL_FREE_TIER_CONFIRMED',
     'GOOGLE_GENERATIVE_AI_API_KEY',
     'GOOGLE_MODEL_ID',
     'MODEL_PROJECT_ALIAS',
@@ -249,6 +247,14 @@ test('模型默认关闭；真实模式缺少免费资格、Key、明确型号�
   for (const value of ['0', '-1', '1.5', 'Infinity', ''])
     assert.throws(() => readModelConfig({ ...googleEnv, MODEL_RPM: value }));
   assert.throws(() => readModelConfig({ MODEL_MODE: 'other' }));
+  assert.equal(
+    readModelConfig({
+      ...googleEnv,
+      GOOGLE_DATA_POLICY_CONFIRMED: 'false',
+      MODEL_FREE_TIER_CONFIRMED: 'false',
+    }).mode,
+    'google',
+  );
   assert.throws(() =>
     readModelConfig({ MODEL_MODE: 'fixture', MODEL_TIMEOUT_MS: '90001' }),
   );
@@ -271,7 +277,7 @@ test('额度日窗口使用太平洋时区并覆盖夏令时，不使用本地�
     '2026-07-04',
   );
 });
-test('块级检查拒绝空白、伪造引用、HTML、链接、用药剂量与额外字段', () => {
+test('输出结构检查允许网址和安全科普，仍拒绝空白、伪造引用、HTML及超限', () => {
   const block = {
     type: 'context',
     text: '固定虚构演示。',
@@ -279,18 +285,21 @@ test('块级检查拒绝空白、伪造引用、HTML、链接、用药剂量与�
     appliesTo: 'general',
   };
   assert.equal(checkBlock(block), true);
-  for (const text of [
-    '',
-    '   ',
-    '<script>alert(1)</script>',
-    '参考 https://example.test',
-    '服用 10 mg',
-    '必须体罚',
-    'a'.repeat(2001),
-  ])
+  for (const text of ['', '   ', '<script>alert(1)</script>', 'a'.repeat(2001)])
     assert.equal(checkBlock({ ...block, text }), false);
   assert.equal(checkBlock({ ...block, citationIds: ['invented'] }), false);
   assert.equal(checkBlock({ ...block, secret: 'extra' }), false);
+  for (const text of [
+    '你提供的网址是 https://example.test，我尚未读取。',
+    '不能自行决定 10 mg 用药剂量，请向医生核实。',
+    '“必须体罚”不是合适的养育建议。',
+    '没有办法保证治愈。',
+  ]) {
+    assert.equal(checkBlock({ ...block, text }), true);
+    assert.equal(checkText(text), true);
+  }
+  assert.equal(checkText('<script>不允许原始 HTML</script>'), false);
+  assert.equal(checkText('字'.repeat(10001)), false);
 });
 test('Google 显式直连：受控 HTTP 完整元素流、固定出站、单次请求与真实用量字段', async () => {
   let calls = 0;
@@ -337,12 +346,22 @@ test('Google 显式直连：受控 HTTP 完整元素流、固定出站、单次�
 });
 test('聊天通过 Google messages 保留 user / assistant / user 顺序，不退回固定场景', async () => {
   const messages = [
-    { role: 'user' as const, content: '通用问题：室内轮流游戏。' },
+    { role: 'user' as const, content: '我女儿4岁，室内可以玩什么轮流游戏？' },
     { role: 'assistant' as const, content: '可以尝试轮流放置纸团。' },
     { role: 'user' as const, content: '换成毛巾可以吗？' },
   ];
   const model = createModels(readModelConfig(googleEnv), async (_url, init) => {
     const body = JSON.parse(String(init?.body));
+    const system = body.systemInstruction.parts
+      .map((part: { text: string }) => part.text)
+      .join('\n');
+    assert.match(system, /允许真实养育情况/);
+    assert.match(system, /不作诊断、开药或决定个体用药剂量/);
+    assert.match(system, /自伤、伤人或伤害孩子的求助/);
+    assert.match(system, /拒绝提供自伤、伤人、虐待及儿童性剥削/);
+    assert.match(system, /不主动索取或无必要复述/);
+    assert.match(system, /不声称已读取未实际访问的链接/);
+    assert.match(system, /普通问题不重复免责声明/);
     assert.deepEqual(
       body.contents.map((message: { role: string }) => message.role),
       ['user', 'model', 'user'],
@@ -460,7 +479,7 @@ test('Google 429 不自动重试，不调用其他供应商；替身可停止且
       )) {
       }
     },
-    (error) => APICallError.isInstance(error) && error.statusCode === 429,
+    (error) => error instanceof UpstreamError && error.statusCode === 429,
   );
   assert.equal(calls, 2, '两次显式调用各一次 HTTP，文字流保留真实 429 分类');
   const controller = new AbortController();
@@ -564,16 +583,19 @@ test('聊天已输出正文但达到 token 上限时仍失败，且仅回报一�
   const model = createModels(readModelConfig(googleEnv), async () =>
     googleStreamResponse([{ text: '未完' }], 'MAX_TOKENS'),
   );
-  await assert.rejects(async () => {
-    for await (const part of model.generate(
-      { ageMonths: null, messages: [{ role: 'user', content: '通用游戏' }] },
-      new AbortController().signal,
-      async (usage) => {
-        usages.push(usage);
-      },
-    ))
-      parts.push(part);
-  }, /模型回答未完整结束/);
+  await assert.rejects(
+    async () => {
+      for await (const part of model.generate(
+        { ageMonths: null, messages: [{ role: 'user', content: '通用游戏' }] },
+        new AbortController().signal,
+        async (usage) => {
+          usages.push(usage);
+        },
+      ))
+        parts.push(part);
+    },
+    (error) => error instanceof UpstreamError && error.category === 'response',
+  );
   assert.equal(
     parts.map((part) => ('delta' in part ? part.delta : '')).join(''),
     '未完',

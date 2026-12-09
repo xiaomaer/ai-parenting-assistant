@@ -32,6 +32,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { ChatMessageRow } from './chat-message';
 import { ChatActivity } from './chat-activity';
+import { ChatInputNotices } from './chat-input-notices';
 import { useChat } from './use-chat';
 import 'streamdown/styles.css';
 
@@ -127,6 +128,7 @@ export function ChatPanel({
       <Label htmlFor="edit-message" className="sr-only">
         编辑消息内容
       </Label>
+      <ChatInputNotices text={editing.text} />
       <InputGroup>
         <InputGroupTextarea
           id="edit-message"
@@ -263,6 +265,10 @@ export function ChatPanel({
               </AlertDescription>
             </Alert>
           ) : null}
+          <ChatInputNotices
+            text={draft}
+            notice={editing ? null : chat.safetyNotice}
+          />
           <form
             onSubmit={(event) => {
               void submit(event);
@@ -340,7 +346,7 @@ export function ChatPanel({
             </InputGroup>
           </form>
           <p className="mt-2 text-center text-[11px] leading-5 text-muted-foreground">
-            AI 回答仅供参考，尚未接入知识来源
+            AI 回答仅供参考，当前原型暂不支持保存
           </p>
           {chat.error ? (
             <div className="mt-2 text-center">

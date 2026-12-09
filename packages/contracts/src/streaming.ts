@@ -89,12 +89,25 @@ export const runReasons = [
   'TIMEOUT',
   'SERVER_SHUTDOWN',
   'UPSTREAM_ERROR',
+  'UPSTREAM_BUSY',
+  'UPSTREAM_NETWORK',
+  'UPSTREAM_CONFIGURATION',
+  'UPSTREAM_RESPONSE_ERROR',
+  'KNOWLEDGE_SERVICE_ERROR',
   'UPSTREAM_LIMITED',
   'CHECK_FAILED',
+  'KNOWLEDGE_UNAVAILABLE',
+  'KNOWLEDGE_NEEDS_CONTEXT',
+  'ANSWER_UNSUPPORTED',
+  'ANSWER_REVIEW_UNAVAILABLE',
   'INTERRUPTED',
 ] as const;
 export type RunReason = (typeof runReasons)[number];
 export const runReasonMessages: Record<RunReason, string> = {
+  KNOWLEDGE_NEEDS_CONTEXT: '请补充你想继续讨论的问题主题，再试一次。',
+  ANSWER_UNSUPPORTED:
+    '回答存在依据不足或冲突处理问题，已撤回；请补充必要信息后重新提问。',
+  ANSWER_REVIEW_UNAVAILABLE: '回答复核未完成，本次结果已撤回，请稍后重试。',
   OK: '演示完成；尚无知识依据闭环，不能保存为正式建议。',
   USER_CANCELLED: '已停止，本次结果未完成。',
   DISCONNECTED: '连接已断开，本次生成已停止。',
@@ -103,8 +116,16 @@ export const runReasonMessages: Record<RunReason, string> = {
   TIMEOUT: '生成超时，已停止。',
   SERVER_SHUTDOWN: '服务已停止，本次结果未完成。',
   UPSTREAM_ERROR: '模型暂时不可用，本次结果未完成。',
-  UPSTREAM_LIMITED: '模型额度受限，已停止，请稍后再试。',
+  UPSTREAM_BUSY: '回答生成服务繁忙，本次未完成，请稍后再试。',
+  UPSTREAM_NETWORK: '连接回答生成服务失败，本次未完成，请稍后再试。',
+  UPSTREAM_CONFIGURATION: '回答生成服务配置或访问权限异常，请检查后端配置。',
+  UPSTREAM_RESPONSE_ERROR: '回答生成服务返回异常或未完整结束，本次结果未完成。',
+  KNOWLEDGE_SERVICE_ERROR:
+    '知识检索服务调用失败，本次未完成，请稍后重试或检查后端错误记录。',
+  UPSTREAM_LIMITED: '服务额度受限，已停止，请等待额度恢复后再试。',
   CHECK_FAILED: '内容检查未通过，已撤回本次结果。',
+  KNOWLEDGE_UNAVAILABLE:
+    '当前没有足够、有效且适龄的知识依据，请补充一般性问题或稍后重试。',
   INTERRUPTED: '上次运行已中断，不会自动重新生成。',
 };
 export type BlockContent = {
