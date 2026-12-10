@@ -215,5 +215,172 @@
     },
     "modelRequestsDuringEnablement": 0,
     "autostartConfigured": false
+  },
+  "navigationUpdate": {
+    "date": "2026-12-10",
+    "scope": "用户要求个人菜单按权限显示、新页签打开、独立后台及顶部导航",
+    "implementation": {
+      "files": [
+        "apps/frontend/src/app.tsx",
+        "apps/frontend/src/features/auth/account-menu.tsx",
+        "apps/frontend/src/features/navigation/app-sidebar.tsx",
+        "apps/frontend/src/features/navigation/layouts.tsx",
+        "apps/frontend/src/features/knowledge-admin/layout.tsx"
+      ],
+      "backendChanged": false,
+      "databaseMigration": false,
+      "newDependencies": false,
+      "dailyKnowledgeChanged": false
+    },
+    "engineering": {
+      "pnpmFormat": true,
+      "pnpmCheck": true,
+      "frontendUnit": {
+        "passed": 48,
+        "failed": 0
+      },
+      "backendUnit": {
+        "passed": 78,
+        "failed": 0
+      },
+      "typecheck": true,
+      "build": true,
+      "existingWarning": "主包仍超过500KB，未将既有体积提示改写为新增错误"
+    },
+    "browser": {
+      "environment": "真实React构建预览 + Fastify + 随机隔离数据库；虚构管理员/普通账号、合成资料及替身向量",
+      "passed": 18,
+      "failed": 0,
+      "cases": [
+        {
+          "id": "desktop-menu",
+          "result": "passed",
+          "observation": "管理员个人菜单显示管理项，聊天侧栏不再有独立入口"
+        },
+        {
+          "id": "safe-link",
+          "result": "passed",
+          "observation": "原生链接target=_blank，rel包含noopener与noreferrer"
+        },
+        {
+          "id": "desktop-new-tab",
+          "result": "passed",
+          "observation": "PC点击实际打开新页签，原页签地址及虚构草稿保持"
+        },
+        {
+          "id": "mobile-menu",
+          "result": "passed",
+          "observation": "手机会话侧栏中的个人菜单显示管理项"
+        },
+        {
+          "id": "mobile-new-tab",
+          "result": "passed",
+          "observation": "手机点击实际打开新页签，原页签虚构草稿保持"
+        },
+        {
+          "id": "ordinary-hidden",
+          "result": "passed",
+          "observation": "普通账号个人菜单没有管理项"
+        },
+        {
+          "id": "ordinary-direct-denied",
+          "result": "passed",
+          "observation": "普通账号直达管理页显示无权限，不挂载管理正文"
+        },
+        {
+          "id": "access-pending",
+          "result": "passed",
+          "observation": "权限请求悬挂时默认隐藏管理项"
+        },
+        {
+          "id": "access-error",
+          "result": "passed",
+          "observation": "权限请求503时默认隐藏管理项"
+        },
+        {
+          "id": "access-retry",
+          "result": "passed",
+          "observation": "后台权限请求失败不挂载测试表单，重新加载后恢复"
+        },
+        {
+          "id": "login-return",
+          "result": "passed",
+          "observation": "未登录直达操作记录，登录后恢复原管理深链接"
+        },
+        {
+          "id": "standalone",
+          "result": "passed",
+          "observation": "后台无桌面aside或手机聊天侧栏入口"
+        },
+        {
+          "id": "no-history-fetch",
+          "result": "passed",
+          "observation": "首次后台深链接和栏目切换/资料详情期间会话列表请求为0"
+        },
+        {
+          "id": "top-navigation",
+          "result": "passed",
+          "observation": "资料库、导入、操作记录和检索测试均可切换"
+        },
+        {
+          "id": "detail-selection",
+          "result": "passed",
+          "observation": "资料详情顶部资料库栏目保持选中，标题与主标题焦点正确"
+        },
+        {
+          "id": "mobile-375",
+          "result": "passed",
+          "observation": "375x812下页面scrollWidth=375，顶部四个入口可见"
+        },
+        {
+          "id": "mobile-320",
+          "result": "passed",
+          "observation": "320像素下页面scrollWidth=320，并可切换检索测试"
+        },
+        {
+          "id": "child-dialog-regression",
+          "result": "passed",
+          "observation": "主提问页打开添加孩子弹窗后取消，原虚构草稿保持"
+        }
+      ],
+      "screenshots": [
+        "docs/screenshots/knowledge-admin-layout-desktop.jpg",
+        "docs/screenshots/knowledge-admin-layout-mobile.jpg",
+        "docs/screenshots/knowledge-admin-layout-account-menu.jpg"
+      ],
+      "dailyAuthenticatedBrowser": false
+    },
+    "requestMetrics": {
+      "beforeFirstReturnToAsk": {
+        "accessRequests": 1,
+        "historyRequests": 0
+      },
+      "endOfAllScenarios": {
+        "accessRequests": 14,
+        "historyRequests": 8
+      },
+      "note": "后续转回主提问页及登录切换产生正常会话请求，不将最终总数当作后台独立访问请求数"
+    },
+    "actualSetupIssue": "第二个Vite预览默认因同项目5180预览锁拒绝启动，按CLI提示加多预览参数后在4179启动；没有停止日常服务。",
+    "modelRequests": 0,
+    "realProviderRetested": false,
+    "linuxExecuted": false,
+    "committed": false,
+    "pushed": false,
+    "temporaryCleanup": {
+      "backend3107Stopped": true,
+      "preview4179Stopped": true,
+      "randomTestDatabaseRemovedAndAbsenceAsserted": true,
+      "fixtureServiceTestPassed": true,
+      "dailyServicesPreserved": [
+        3108,
+        5180
+      ]
+    },
+    "dailyServices": {
+      "frontend": 5180,
+      "backend": 3108,
+      "health": 200
+    }
   }
 }

@@ -313,3 +313,8 @@ React + Vite / Fastify、AI SDK 与 PostgreSQL / pgvector 的架构路线已确�
 ## T04/T05 扩展：个人知识库管理后台
 
 用户已确认轻量方案 A，并授权独立 worktree 实施。子任务与逐项验证见 [add-knowledge-admin/tasks.md](../openspec/changes/add-knowledge-admin/tasks.md)，配置、接口和维护边界见[实施说明](./implementation/T04T05个人知识库管理后台.md)。本批子任务不重编号全局任务，也不将原内容批准和 Linux 待办标记完成。
+
+
+## 2026-12-10 T04/T05 确认资料检索接入
+
+用户选择原两批 14 条已确认普通内容，五张测试卡已撤下。正式导入、真实 Google 索引、重复索引零新增请求、20/20 检索及过滤检查通过；管理列表有 14 条具备问答资格。原九份聚合研究清单保持，后续四卡、专业内容及完整 T04/T05 不提前完成。详见[实际操作与范围](./implementation/T05确认资料替换测试卡.md)和[验收证据](./acceptance/T05确认资料替换测试卡.json)。

@@ -154,17 +154,12 @@ function SidebarContents({
             className="ml-auto size-4 shrink-0 text-muted-foreground"
           />
         </NavLink>
-        {canManage ? (
-          <NavLink
-            to="/admin/knowledge"
-            onClick={onNavigate}
-            className="text-sm text-primary"
-          >
-            知识库管理
-          </NavLink>
-        ) : null}
         <Separator />
-        <AccountMenu accountInitial={accountInitial} side={menuSide} />
+        <AccountMenu
+          accountInitial={accountInitial}
+          side={menuSide}
+          canManageKnowledge={canManage}
+        />
       </div>
     </div>
   );
@@ -191,7 +186,9 @@ export function AppSidebar({ accountInitial }: { accountInitial: string }) {
   const contents = (menuSide: 'right' | 'top') => (
     <SidebarContents
       history={history}
-      canManage={access.data?.allowed ?? false}
+      canManage={
+        !access.loading && !access.error && access.data?.allowed === true
+      }
       accountInitial={accountInitial}
       menuSide={menuSide}
       onNavigate={() => setOpen(false)}

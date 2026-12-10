@@ -125,4 +125,5 @@ T05 历史有效性后端：[独立验收 JSON](./acceptance/T05历史来源绑�
 ## 个人知识库管理后台
 
 - [T04/T05 个人知识库管理后台：配置、维护与验证](./implementation/T04T05个人知识库管理后台.md)
+- [已确认资料替换测试卡：14 条导入、索引与检索记录](./implementation/T05确认资料替换测试卡.md)
 - [个人后台 OpenSpec 变更](../openspec/changes/add-knowledge-admin/proposal.md)

@@ -6,7 +6,11 @@ import {
   useLocation,
 } from 'react-router';
 import { AuthProvider } from '@/features/auth/auth-context';
-import { AuthLayout, ProtectedLayout } from '@/features/navigation/layouts';
+import {
+  AccountLayout,
+  AuthLayout,
+  ProtectedLayout,
+} from '@/features/navigation/layouts';
 import { AuthPanel } from '@/features/auth/auth-panel';
 import { AskPage } from '@/features/children/ask-page';
 import { ChildrenPage } from '@/features/children/children-pages';
@@ -51,21 +55,23 @@ function AppRoutes() {
             element={<AuthPanel key="register" mode="register" />}
           />
         </Route>
-        <Route element={<ProtectedLayout />}>
-          <Route index element={<Navigate to="/ask" replace />} />
-          <Route path="/ask" element={<AskPage />} />
-          <Route path="/children" element={<ChildrenPage />} />
-          <Route
-            path="/children/new"
-            element={<ChildDialogPage mode="create" />}
-          />
-          <Route
-            path="/children/:id/edit"
-            element={<ChildDialogPage mode="edit" />}
-          />
-          <Route path="/conversations" element={<HistoryPage />} />
-          <Route path="/conversations/:id" element={<ConversationPage />} />
-          <Route path="/account" element={<AccountPage />} />
+        <Route element={<AccountLayout />}>
+          <Route element={<ProtectedLayout />}>
+            <Route index element={<Navigate to="/ask" replace />} />
+            <Route path="/ask" element={<AskPage />} />
+            <Route path="/children" element={<ChildrenPage />} />
+            <Route
+              path="/children/new"
+              element={<ChildDialogPage mode="create" />}
+            />
+            <Route
+              path="/children/:id/edit"
+              element={<ChildDialogPage mode="edit" />}
+            />
+            <Route path="/conversations" element={<HistoryPage />} />
+            <Route path="/conversations/:id" element={<ConversationPage />} />
+            <Route path="/account" element={<AccountPage />} />
+          </Route>
           <Route
             path="/admin/knowledge/*"
             element={

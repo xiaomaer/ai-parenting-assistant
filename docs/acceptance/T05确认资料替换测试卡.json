@@ -1,0 +1,823 @@
+{
+  "date": "2026-12-10",
+  "scope": "用户要求移除自编测试卡，并启用截图所指已确认资料供检索",
+  "status": "已完成：5张测试卡撤下，原两批14条确认短卡已导入并具备正式检索资格",
+  "backup": {
+    "format": "PostgreSQL custom",
+    "bytes": 117330,
+    "mode": "600",
+    "fullRestoreVerified": true,
+    "temporaryRestoreDatabaseRemoved": true,
+    "privateBackupCommitted": false
+  },
+  "withdrawal": {
+    "date": "2026-12-10",
+    "backupVerified": true,
+    "results": [
+      {
+        "sourceId": "LOCALTEST-20261208-D02",
+        "status": "withdrawn",
+        "revision": 2,
+        "deletedVectors": 1
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D03",
+        "status": "withdrawn",
+        "revision": 2,
+        "deletedVectors": 1
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D04",
+        "status": "withdrawn",
+        "revision": 2,
+        "deletedVectors": 1
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D05",
+        "status": "withdrawn",
+        "revision": 2,
+        "deletedVectors": 1
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D10",
+        "status": "withdrawn",
+        "revision": 2,
+        "deletedVectors": 1
+      }
+    ],
+    "originalNineVersionsUnchanged": true,
+    "remainingTestBodies": 0,
+    "remainingTestChunks": 0,
+    "remainingTestVectors": 0,
+    "newInvalidatedHistoricalRuns": 16,
+    "modelRequests": 0
+  },
+  "offlinePreparation": {
+    "candidates": 14,
+    "approvedBaseVersions": 5,
+    "baseManifestHashesMatchDatabase": true,
+    "originalChineseLinesPreserved": true,
+    "perCardAgeChecked": true,
+    "completeShortCards": 14,
+    "embeddingPermission": "unknown",
+    "imported": 0,
+    "indexed": 0,
+    "modelRequests": 0
+  },
+  "pending": [],
+  "notExecuted": [
+    "后续四张场景卡及两条支撑内容的检索接入",
+    "新一轮阈值校准、大规模语义评测或专业内容复核",
+    "本轮日常真实账号登录后的浏览器页面验收",
+    "Linux部署、提交和推送"
+  ],
+  "authorization": {
+    "date": "2026-12-10",
+    "selectedOption": 1,
+    "content": "仅原两批14条普通内容；后续四张场景卡及两条支撑内容不纳入本批",
+    "purposes": [
+      "localRetrieval",
+      "remoteEmbedding:google",
+      "remoteGeneration:google"
+    ],
+    "remoteRerank": "denied",
+    "generationRequestsThisOperation": 0,
+    "note": "记录真实用户选择及本机研究范围，不冒充来源机构授权或开放许可；旧文件及原版本用途不原地修改"
+  },
+  "activation": {
+    "newIndependentShortCardSources": 14,
+    "preservedOriginalChineseTextAndAge": true,
+    "provenance": "各短卡保留原机构、出处URL、定位及原聚合来源版本/哈希；原9份聚合研究清单保留",
+    "formalPreflightValid": 14,
+    "formalPreflightPurposesAllowed": 14,
+    "imports": 14,
+    "duplicateImportsVerified": 14,
+    "originalSourcesAndFilesUnchanged": true,
+    "indexJobsCompleted": 14,
+    "indexJobErrors": 0,
+    "duplicateIndexes": 14,
+    "duplicateIndexHttpRequests": 0,
+    "vectorInfo": {
+      "n": 14,
+      "minimum_dimensions": 768,
+      "maximum_dimensions": 768,
+      "maximum_norm_error": 1.0230075786488158e-08
+    },
+    "minimumScore": 0.7674939126515937,
+    "thresholdChanged": false,
+    "rerankEnabled": false,
+    "sources": [
+      {
+        "sourceId": "SRC09-D09-01",
+        "title": "新生儿轻声交流",
+        "age": {
+          "minMonths": 0,
+          "maxMonths": 1
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "dcbea077e7503d360f78bbec5f95ec183c859d5fe2d8b48b300f44f315fa01e0",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC09-D09-02",
+        "title": "也关注照护者自己",
+        "age": {
+          "minMonths": 0,
+          "maxMonths": 36
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "aa90bcc377e94ce0959c7a1eeb0d0be3f6d8783caee066c21b14044132997fd0",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC10-D10-01",
+        "title": "声音回应",
+        "age": {
+          "minMonths": 1,
+          "maxMonths": 6
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "1a86443967438b98b66e9a0430a42ae6769ce14a021b080d7acdcfe3742008ba",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC10-D10-02",
+        "title": "语言和手势交流",
+        "age": {
+          "minMonths": 6,
+          "maxMonths": 12
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "d5b1dd4b49915f38d71dc48be9aca609243fbf0608fbc5bbaa5d29f0a54fad96",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC10-D10-03",
+        "title": "图画书交流",
+        "age": {
+          "minMonths": 12,
+          "maxMonths": 36
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "01632aa59a570604c1b68150dc91e38924d3c72a7508cdf652495ba62721db34",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC10-D10-04",
+        "title": "藏起大人的脸",
+        "age": {
+          "minMonths": 4,
+          "maxMonths": 6
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "3b02f6ce62e47e98db6c1f1951a06484254c90b824c6a0102c2f865265ee473e",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC10-D10-05",
+        "title": "假装吹蜡烛",
+        "age": {
+          "minMonths": 25,
+          "maxMonths": 27
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "3bbde5c4e2a0c27c6c8293c3c1efa4a3376dc92518e1bbba9ef78be5667767dc",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC11-D11-01",
+        "title": "先听孩子表达",
+        "age": {
+          "minMonths": 36,
+          "maxMonths": 72
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "6f73fb5e7a18874113babdddba61b4b17a8871d78f918b017ea274d78e6b1f80",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC11-D11-02",
+        "title": "围绕画面讨论故事",
+        "age": {
+          "minMonths": 36,
+          "maxMonths": 72
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "6d3c7b7224e7c6044052689a3b148c249aa9b2cee080393b17522a5dd8b7ff79",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC11-D11-03",
+        "title": "同伴冲突中的协商",
+        "age": {
+          "minMonths": 36,
+          "maxMonths": 72
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "3fd74925146c78c6d3d3bd377824f6e47c8a8804db1c712f494c4c47abafb9dc",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC15-D15-01",
+        "title": "规则配合鼓励",
+        "age": {
+          "minMonths": 0,
+          "maxMonths": 36
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "1662c4c6a9dd8ae515b79eb69696e32bb755aa9f67643adb76c59fea28bee8ab",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC15-D15-02",
+        "title": "家庭成员共同参与",
+        "age": {
+          "minMonths": 0,
+          "maxMonths": 36
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "44ddaac032faac2388abd09d068e2e328963160593859f401fa23d882a978565",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC15-D15-03",
+        "title": "从实际情境理解他人",
+        "age": {
+          "minMonths": 36,
+          "maxMonths": 72
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "36c93a882c23585ff951c3b9f4913fbe526303c40fd4c4a86406162e6d371769",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      },
+      {
+        "sourceId": "SRC17-D17-01",
+        "title": "自由画与收拾",
+        "age": {
+          "minMonths": 24,
+          "maxMonths": 72
+        },
+        "version": "confirmed-2026-12-10-v1",
+        "hash": "f6aa8e6358d32c67ba61dd581aa6405c4353e0c5fe6d22707b3b15ad6aaa60c4",
+        "status": "active",
+        "revision": 1,
+        "ready": true
+      }
+    ]
+  },
+  "verification": {
+    "scope": "正式仓储、常驻后台真实Google索引、正式检索函数及管理列表；非浏览器登录页面验收",
+    "summary": {
+      "cases": 20,
+      "passed": 20,
+      "failed": 0,
+      "httpRequests": 36,
+      "countTokens": 18,
+      "embedding": 18,
+      "allHttp200": true
+    },
+    "cases": [
+      {
+        "name": "D09-01完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 0,
+        "expected": "SRC09-D09-01",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC09-D09-01",
+            "title": "新生儿轻声交流",
+            "age": {
+              "maxMonths": 1,
+              "minMonths": 0
+            },
+            "score": 0.9330579320507729
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D09-02完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 0,
+        "expected": "SRC09-D09-02",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC09-D09-02",
+            "title": "也关注照护者自己",
+            "age": {
+              "maxMonths": 36,
+              "minMonths": 0
+            },
+            "score": 0.9353508872212037
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D10-01完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 1,
+        "expected": "SRC10-D10-01",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC10-D10-01",
+            "title": "声音回应",
+            "age": {
+              "maxMonths": 6,
+              "minMonths": 1
+            },
+            "score": 0.9336211204014354
+          },
+          {
+            "sourceId": "SRC09-D09-01",
+            "title": "新生儿轻声交流",
+            "age": {
+              "maxMonths": 1,
+              "minMonths": 0
+            },
+            "score": 0.8065865760970067
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D10-02完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 6,
+        "expected": "SRC10-D10-02",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC10-D10-02",
+            "title": "语言和手势交流",
+            "age": {
+              "maxMonths": 12,
+              "minMonths": 6
+            },
+            "score": 0.9263257428213659
+          },
+          {
+            "sourceId": "SRC10-D10-01",
+            "title": "声音回应",
+            "age": {
+              "maxMonths": 6,
+              "minMonths": 1
+            },
+            "score": 0.7969225887152673
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D10-03完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 12,
+        "expected": "SRC10-D10-03",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC10-D10-03",
+            "title": "图画书交流",
+            "age": {
+              "maxMonths": 36,
+              "minMonths": 12
+            },
+            "score": 0.9368289188350603
+          },
+          {
+            "sourceId": "SRC10-D10-02",
+            "title": "语言和手势交流",
+            "age": {
+              "maxMonths": 12,
+              "minMonths": 6
+            },
+            "score": 0.771927503117626
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D10-04完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 4,
+        "expected": "SRC10-D10-04",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC10-D10-04",
+            "title": "藏起大人的脸",
+            "age": {
+              "maxMonths": 6,
+              "minMonths": 4
+            },
+            "score": 0.9408203924191249
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D10-05完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 25,
+        "expected": "SRC10-D10-05",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC10-D10-05",
+            "title": "假装吹蜡烛",
+            "age": {
+              "maxMonths": 27,
+              "minMonths": 25
+            },
+            "score": 0.9444207019304459
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D11-01完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 36,
+        "expected": "SRC11-D11-01",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC11-D11-01",
+            "title": "先听孩子表达",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 36
+            },
+            "score": 0.925796389579773
+          },
+          {
+            "sourceId": "SRC15-D15-03",
+            "title": "从实际情境理解他人",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 36
+            },
+            "score": 0.7788228060218383
+          },
+          {
+            "sourceId": "SRC11-D11-02",
+            "title": "围绕画面讨论故事",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 36
+            },
+            "score": 0.7776983976364136
+          },
+          {
+            "sourceId": "SRC11-D11-03",
+            "title": "同伴冲突中的协商",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 36
+            },
+            "score": 0.7699110049062382
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D11-02完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 36,
+        "expected": "SRC11-D11-02",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC11-D11-02",
+            "title": "围绕画面讨论故事",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 36
+            },
+            "score": 0.9344965497999359
+          },
+          {
+            "sourceId": "SRC10-D10-03",
+            "title": "图画书交流",
+            "age": {
+              "maxMonths": 36,
+              "minMonths": 12
+            },
+            "score": 0.8354020563898725
+          },
+          {
+            "sourceId": "SRC15-D15-03",
+            "title": "从实际情境理解他人",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 36
+            },
+            "score": 0.772882869283905
+          },
+          {
+            "sourceId": "SRC11-D11-01",
+            "title": "先听孩子表达",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 36
+            },
+            "score": 0.7692576876061469
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D11-03完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 36,
+        "expected": "SRC11-D11-03",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC11-D11-03",
+            "title": "同伴冲突中的协商",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 36
+            },
+            "score": 0.9225353277485273
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D15-01完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 0,
+        "expected": "SRC15-D15-01",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC15-D15-01",
+            "title": "规则配合鼓励",
+            "age": {
+              "maxMonths": 36,
+              "minMonths": 0
+            },
+            "score": 0.9209465431602886
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D15-02完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 0,
+        "expected": "SRC15-D15-02",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC15-D15-02",
+            "title": "家庭成员共同参与",
+            "age": {
+              "maxMonths": 36,
+              "minMonths": 0
+            },
+            "score": 0.9252081789138374
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D15-03完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 36,
+        "expected": "SRC15-D15-03",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC15-D15-03",
+            "title": "从实际情境理解他人",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 36
+            },
+            "score": 0.9267081109633379
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "D17-01完整短卡直接检索",
+        "type": "identity-retrieval",
+        "age": 24,
+        "expected": "SRC17-D17-01",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC17-D17-01",
+            "title": "自由画与收拾",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 24
+            },
+            "score": 0.9348674261253962
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "声音回应自然提问",
+        "type": "semantic-retrieval",
+        "age": 4,
+        "expected": "SRC10-D10-01",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC10-D10-01",
+            "title": "声音回应",
+            "age": {
+              "maxMonths": 6,
+              "minMonths": 1
+            },
+            "score": 0.8242729129140643
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "假装吹蜡烛自然提问",
+        "type": "semantic-retrieval",
+        "age": 26,
+        "expected": "SRC10-D10-05",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC10-D10-05",
+            "title": "假装吹蜡烛",
+            "age": {
+              "maxMonths": 27,
+              "minMonths": 25
+            },
+            "score": 0.867444888657947
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "同伴协商自然提问",
+        "type": "semantic-retrieval",
+        "age": 48,
+        "expected": "SRC11-D11-03",
+        "excluded": null,
+        "expectNone": false,
+        "code": null,
+        "passed": true,
+        "cards": [
+          {
+            "sourceId": "SRC11-D11-03",
+            "title": "同伴冲突中的协商",
+            "age": {
+              "maxMonths": 72,
+              "minMonths": 36
+            },
+            "score": 0.8107275479598329
+          }
+        ],
+        "newHttpRequests": 2
+      },
+      {
+        "name": "24月龄不能命中25至27月龄吹蜡烛卡",
+        "type": "age-exclusion-real-query-vector-reused",
+        "age": 24,
+        "expected": null,
+        "excluded": "SRC10-D10-05",
+        "expectNone": false,
+        "code": "NO_KNOWLEDGE",
+        "passed": true,
+        "cards": [],
+        "newHttpRequests": 0
+      },
+      {
+        "name": "未知年龄不使用有具体年龄的卡",
+        "type": "unknown-age-real-query-vector-reused",
+        "age": null,
+        "expected": null,
+        "excluded": null,
+        "expectNone": true,
+        "code": "NO_KNOWLEDGE",
+        "passed": true,
+        "cards": [],
+        "newHttpRequests": 0
+      },
+      {
+        "name": "数据库索引问题无知识依据",
+        "type": "unrelated-query",
+        "age": 48,
+        "expected": null,
+        "excluded": null,
+        "expectNone": true,
+        "code": "NO_KNOWLEDGE",
+        "passed": true,
+        "cards": [],
+        "newHttpRequests": 2
+      }
+    ],
+    "ageAndUnknownChecks": "两个反例复用相同问题的真实Google查询向量以隔离月龄变量，没有注入替身向量",
+    "chatGenerationRequests": 0,
+    "rerankRequests": 0,
+    "library": {
+      "readyFilterItems": 14,
+      "hasMore": false,
+      "containsTestCards": false,
+      "backendHealth": 200,
+      "frontendStatus": 200,
+      "browserAuthenticatedPageObserved": false
+    },
+    "qualityBoundary": "14项完整正文直接查找、3项接近正文的自然提问及3项过滤检查，不代表大规模语义质量或专业内容验收"
+  },
+  "finalCounts": {
+    "sources": "28",
+    "versions": "33",
+    "chunks": "14",
+    "vectors": "14",
+    "active": "23",
+    "withdrawn": "5"
+  },
+  "executionNotes": [
+    "预检和导入时无模型请求；真实查询验收36次HTTP请求全部200，其中18次countTokens、18次embedding。索引阶段由常驻后台完成，HTTP次数未单独采集，不与验收阶段混计。",
+    "一次只读配额查询因保留字段window缺少引号而失败，随后修正并核对；原服务端配额保护持续生效。没有因该查询失败重放已完成任务或扩大配额。"
+  ]
+}
