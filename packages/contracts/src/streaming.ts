@@ -98,12 +98,17 @@ export const runReasons = [
   'CHECK_FAILED',
   'KNOWLEDGE_UNAVAILABLE',
   'KNOWLEDGE_NEEDS_CONTEXT',
+  'CONTEXT_SUMMARY_UNAVAILABLE',
+  'CONTEXT_NEEDS_INPUT',
   'ANSWER_UNSUPPORTED',
   'ANSWER_REVIEW_UNAVAILABLE',
   'INTERRUPTED',
 ] as const;
 export type RunReason = (typeof runReasons)[number];
 export const runReasonMessages: Record<RunReason, string> = {
+  CONTEXT_SUMMARY_UNAVAILABLE:
+    '较早对话整理未完成，本次未生成回答。请稍后重新发送，或新建对话并补充关键信息。',
+  CONTEXT_NEEDS_INPUT: '较早对话超出本次整理范围，请新建对话并补充关键信息。',
   KNOWLEDGE_NEEDS_CONTEXT: '请补充你想继续讨论的问题主题，再试一次。',
   ANSWER_UNSUPPORTED:
     '回答存在依据不足或冲突处理问题，已撤回；请补充必要信息后重新提问。',
@@ -195,7 +200,7 @@ export type StreamEvent = Envelope &
     | { type: 'run.started'; operationId: string; mode: 'fixture' | 'google' }
     | {
         type: 'run.progress';
-        phase: 'generating' | 'retrieving' | 'validating';
+        phase: 'generating' | 'retrieving' | 'validating' | 'summarizing';
       }
     | { type: 'reasoning.delta'; answerVersion: 1; delta: string }
     | { type: 'answer.delta'; answerVersion: 1; delta: string }
@@ -326,7 +331,7 @@ export const streamEventSchema = {
     eventSchema('run.progress', {
       phase: {
         type: 'string',
-        enum: ['generating', 'retrieving', 'validating'],
+        enum: ['generating', 'retrieving', 'validating', 'summarizing'],
       },
     }),
     eventSchema('reasoning.delta', {
@@ -503,7 +508,9 @@ export function isStreamEvent(value: unknown): value is StreamEvent {
     case 'run.progress':
       return (
         exact('phase') &&
-        ['generating', 'retrieving', 'validating'].includes(String(value.phase))
+        ['generating', 'retrieving', 'validating', 'summarizing'].includes(
+          String(value.phase),
+        )
       );
     case 'reasoning.delta':
     case 'answer.delta':

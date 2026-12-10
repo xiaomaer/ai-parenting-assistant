@@ -71,6 +71,13 @@
       "when": 1796877032518,
       "tag": "0009_fast_selene",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796882294551,
+      "tag": "0010_conversation_summary",
+      "breakpoints": true
     }
   ]
 }

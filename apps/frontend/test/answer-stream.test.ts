@@ -194,6 +194,56 @@ test('非法协议、字段、ID、缺失终态、截断与过大事件不能当
   ])
     await assert.rejects(() => consumeAnswerStream(body(text, 1024), () => {}));
 });
+test('会话整理只更新实际阶段，失败与历史恢复不产生正文或思考摘要', async () => {
+  const progress: StreamEvent = {
+    ...common,
+    seq: 2,
+    type: 'run.progress',
+    phase: 'summarizing',
+  };
+  const terminal: StreamEvent = {
+    ...common,
+    seq: 3,
+    type: 'run.ended',
+    status: 'failed',
+    reason: 'CONTEXT_SUMMARY_UNAVAILABLE',
+    recovery: 'new_operation',
+  };
+  const received: StreamEvent[] = [];
+  await consumeAnswerStream(
+    body([events[0]!, progress, terminal].map(encodeStreamEvent).join('')),
+    (event) => received.push(event),
+  );
+  let state = applyAnswerEvent(null, events[0]!, operationId, 1);
+  state = applyAnswerEvent(state, progress, operationId, 1);
+  assert.equal(state?.phase, 'summarizing');
+  assert.equal(state?.text, '');
+  assert.equal(state?.reasoning, '');
+  state = applyAnswerEvent(state, terminal, operationId, 1);
+  assert.equal(state?.reason, 'CONTEXT_SUMMARY_UNAVAILABLE');
+  assert.equal(state?.final, null);
+  assert.equal(state?.status, 'failed');
+  assert.equal(
+    applyAnswerEvent(state, { ...progress, seq: 4 }, operationId, 1),
+    state,
+  );
+  const restored = restoredAnswer({
+    id: runId,
+    conversationId: randomUUID(),
+    operationId,
+    conversationVersion: 1,
+    contextVersion: '1:0',
+    mode: 'google',
+    deadline: new Date().toISOString(),
+    result: null,
+    status: 'rejected',
+    reason: 'CONTEXT_NEEDS_INPUT',
+  });
+  assert.equal(restored.phase, undefined);
+  assert.equal(restored.text, '');
+  assert.equal(restored.reasoning, '');
+});
+
 test('状态按 run / 版本 / 序号隔离，重复去重，终态后忽略迟到结果', () => {
   let state = applyAnswerEvent(null, events[0]!, operationId, 1);
   assert.equal(applyAnswerEvent(null, events[0]!, randomUUID(), 1), null);

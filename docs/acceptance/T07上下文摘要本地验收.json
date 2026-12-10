@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-10",
+  "change": "extend-conversation-context",
+  "branch": "mmy/extend-conversation-context",
+  "state": "bounded_batch_passed",
+  "taskProgress": {
+    "completed": 16,
+    "total": 16,
+    "remaining": []
+  },
+  "engineering": {
+    "pnpmFormat": "passed",
+    "pnpmCheck": "passed",
+    "frontendUnitTests": 47,
+    "backendUnitTests": 100,
+    "typecheck": "passed",
+    "build": "passed",
+    "finalFormatLintTypecheck": "passed",
+    "openspecAllStrict": {
+      "passed": 20,
+      "failed": 0
+    },
+    "note": "构建保留既有大chunk提示，未扩大本轮范围修改打包。"
+  },
+  "databaseHttp": {
+    "command": "pnpm test:integration",
+    "total": 197,
+    "passed": 196,
+    "failed": 0,
+    "skipped": 1,
+    "skippedCase": "WEATHER_REAL_SMOKE 未开启的真实天气烟雾入口",
+    "isolatedContextSuite": {
+      "total": 20,
+      "passed": 20
+    },
+    "migrations": [
+      "隔离空库完整迁移",
+      "含虚构已有会话的旧库升级、重复迁移及summary_revision初值",
+      "迁移不回填摘要或调用模型"
+    ],
+    "coverage": [
+      "完整原文与来源绑定",
+      "跨账号/对象/模式/失败/未来/分支隔离",
+      "六轮/8000字节窗口及4000/16000字节限额",
+      "首轮/追加/复用/新repository持久恢复",
+      "一摘要加最多三回答及未知用量",
+      "429/503/格式错误不继续生成",
+      "取消/HTTP断线/登出/超时/关闭/版本竞争",
+      "编辑及既有重置事务物理清理",
+      "幂等和历史读取不自动调用",
+      "知识与天气开启摘要开关时保持隔离"
+    ]
+  },
+  "browser": {
+    "evidence": "./T07上下文摘要界面验收.json",
+    "finalMatrices": 4,
+    "checksPerMatrix": 8,
+    "totalChecks": 32,
+    "viewports": [
+      "1440x900",
+      "375x812"
+    ],
+    "entries": [
+      "开发代理PC",
+      "开发代理手机",
+      "构建预览PC",
+      "构建预览手机"
+    ],
+    "visualInspection": "已检查四张实际可见整理状态截图；未改变通用组件样式",
+    "authFixture": "最终四组复用真实认证接口签发的虚构会话，不改认证/限流；原浏览器登录429记录保留"
+  },
+  "realApi": {
+    "evidence": "./T07上下文摘要真实联调.json",
+    "attemptedHttp": 9,
+    "budget": 9,
+    "latestPassedCases": 4,
+    "historicalFailedAttempts": 1,
+    "notExecutedCases": 0,
+    "status": "四组上下文行为检查通过，保留原超时及内容质量局限",
+    "semanticReview": "由Codex逐组阅读原文，非用户或专业人员复核"
+  },
+  "failureHistory": [
+    {
+      "stage": "首次类型检查",
+      "result": "failed_then_fixed",
+      "detail": "精确可选属性及提取readRecent时ownerId作用域错误，后续类型检查通过"
+    },
+    {
+      "stage": "首次摘要数据库用例",
+      "result": "14/17断言报告通过，含父测试在内3失败",
+      "detail": "两个子场景失败：长回答样例正文/分块不一致；重置在run创建前正确返回409。修正样例后与旧运行回归38/38通过，未放宽业务契约"
+    },
+    {
+      "stage": "扩展超时测试",
+      "result": "interrupted_then_fixed",
+      "detail": "100ms可能在模型请求前耗尽，等待started回调无界；改为1秒并给测试进程60秒硬截止，最终20/20通过。中断库已单独核验清理"
+    },
+    {
+      "stage": "浏览器首次/复测",
+      "result": "failed_then_fixed",
+      "detail": "第四次登录触发429，失败后密码被正常清空，早期脚本未重新填写；另有新启动5173用户进程触发Vite CLI项目锁，未结束用户服务。最终用Vite测试API和真实虚构会话完成4组，前次记录保留"
+    },
+    {
+      "stage": "真实第二组",
+      "result": "incomplete",
+      "detail": "摘要请求15秒截止，无可用HTTP响应，未重试或继续后两组"
+    },
+    {
+      "stage": "真实续验",
+      "result": "passed",
+      "detail": "用户批准保持15秒、总预算9次；不确定性显式重测及另两组共6次HTTP200，原1次超时不删除"
+    },
+    {
+      "stage": "规格同步兼容",
+      "result": "failed_then_fixed",
+      "detail": "主规格14/14通过，首次全量19/20：旧来源失效增量缺新场景；保留旧规则并补齐兼容后20/20"
+    }
+  ],
+  "cleanup": {
+    "normalTestDatabases": "测试helper结束后DROP并核对不存在",
+    "interruptedOwnedDatabasesRemaining": 0,
+    "browserServicesClosed": true,
+    "unrelatedActiveTestDatabasesUntouched": true,
+    "user5173ServiceUntouched": true,
+    "dailyDatabaseMigrated": false,
+    "dailyEnvModified": false,
+    "commit": false,
+    "push": false,
+    "deploy": false,
+    "mainSpecsSynced": true,
+    "archive": false
+  }
+}

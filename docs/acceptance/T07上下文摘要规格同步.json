@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-10",
+  "change": "extend-conversation-context",
+  "operation": "sync-specs",
+  "records": [
+    {
+      "capability": "answer-streaming",
+      "newSpec": false,
+      "requirementsBefore": 13,
+      "requirementsAfter": 14,
+      "added": [
+        "会话摘要实际进度与失败终态"
+      ],
+      "modified": [
+        "有界且隔离的多轮上下文"
+      ],
+      "allExistingScenariosPreserved": true,
+      "idempotenceCheck": "passed"
+    },
+    {
+      "capability": "conversation-context",
+      "newSpec": true,
+      "requirementsBefore": 0,
+      "requirementsAfter": 6,
+      "added": [
+        "显式开启且按需更新",
+        "有来源且不改写的用户摘要",
+        "当前问题优先且摘要只是历史信息",
+        "单次有限整理及容量不足澄清",
+        "同轮预算与失败显式结束",
+        "分支历史隔离及原子成功提交"
+      ],
+      "modified": [],
+      "allExistingScenariosPreserved": true,
+      "idempotenceCheck": "passed"
+    },
+    {
+      "capability": "upstream-reliability",
+      "newSpec": false,
+      "requirementsBefore": 3,
+      "requirementsAfter": 3,
+      "added": [],
+      "modified": [
+        "失败分类与脱敏诊断"
+      ],
+      "allExistingScenariosPreserved": true,
+      "idempotenceCheck": "passed"
+    }
+  ],
+  "runtimeEvidence": {
+    "engineering": "T07上下文摘要本地验收.json",
+    "browser": "T07上下文摘要界面验收.json",
+    "realApi": "T07上下文摘要真实联调.json"
+  },
+  "realAcceptance": {
+    "latestPassedCases": 4,
+    "totalHttpAttempts": 9,
+    "oldTimeoutPreserved": true
+  },
+  "validation": {
+    "mainSpecs": {
+      "passed": 14,
+      "failed": 0
+    },
+    "allSpecsAndChanges": {
+      "passed": 20,
+      "failed": 0
+    }
+  },
+  "archive": false,
+  "commit": false,
+  "push": false,
+  "compatibilityRepair": {
+    "path": "openspec/changes/track-answer-source-validity/specs/answer-streaming/spec.md",
+    "reason": "主规格新增长对话场景后，旧MODIFIED增量缺少该场景，未来归档会覆盖新能力",
+    "preservedSourceValidityParagraph": true,
+    "preservedAllOldScenarios": true,
+    "addedScenario": "长对话保留用户约束",
+    "alignedCurrentContextText": true,
+    "runtimeChanges": false
+  },
+  "validationHistory": [
+    {
+      "mainSpecs": "14/14通过",
+      "allSpecsAndChanges": "19/20，旧来源失效增量遗漏新场景，随后补齐兼容"
+    },
+    {
+      "afterCompatibilityRepair": "20/20通过"
+    }
+  ]
+}

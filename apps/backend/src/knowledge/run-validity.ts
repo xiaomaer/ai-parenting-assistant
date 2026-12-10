@@ -1,6 +1,11 @@
-import { and, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 import type { Database } from '../db/client.js';
-import { conversations, runKnowledge, runs } from '../db/schema.js';
+import {
+  conversations,
+  conversationSummaries,
+  runKnowledge,
+  runs,
+} from '../db/schema.js';
 import type { KnowledgeChunk } from './chunks.js';
 import { validateKnowledgeCitations } from './vector-repository.js';
 import {
@@ -125,10 +130,17 @@ export async function reconcileRunKnowledge(tx: Transaction) {
   )) {
     const updated = await tx
       .update(conversations)
-      .set({ version: version + 1, historyStartAt: now })
+      .set({
+        version: version + 1,
+        historyStartAt: now,
+        summaryRevision: sql`${conversations.summaryRevision} + 1`,
+      })
       .where(and(eq(conversations.id, id), eq(conversations.version, version)))
       .returning({ id: conversations.id });
     if (!updated.length) continue;
+    await tx
+      .delete(conversationSummaries)
+      .where(eq(conversationSummaries.conversationId, id));
     const old = await tx
       .select({ runId: runs.id })
       .from(runs)

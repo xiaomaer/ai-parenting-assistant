@@ -23,7 +23,7 @@ export type AnswerState = {
   reasoning: string;
   blocks: AnswerBlock[];
   final: RunResult | null;
-  phase?: 'generating' | 'retrieving' | 'validating';
+  phase?: 'generating' | 'retrieving' | 'validating' | 'summarizing';
   extractive?: boolean;
   status: RunView['status'];
   reason: RunView['reason'];

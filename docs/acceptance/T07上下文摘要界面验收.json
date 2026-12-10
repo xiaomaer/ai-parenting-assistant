@@ -1,0 +1,250 @@
+{
+  "date": "2026-12-10",
+  "realApi": false,
+  "entries": [
+    {
+      "label": "dev-pc",
+      "stage": "phase-visibility",
+      "rect": {
+        "x": 532,
+        "y": 675.5,
+        "width": 112,
+        "height": 20
+      }
+    },
+    {
+      "label": "dev-pc",
+      "viewport": "1440x900",
+      "checks": [
+        "实际整理进度",
+        "停止按钮可用",
+        "无横向溢出",
+        "完成与持久摘要",
+        "刷新不重发",
+        "失败文案与恢复",
+        "取消及迟到隔离",
+        "积压超量零模型调用"
+      ],
+      "screenshot": "docs/screenshots/T07-summary-dev-pc.png",
+      "result": "passed"
+    },
+    {
+      "label": "dev-phone",
+      "stage": "phase-visibility",
+      "rect": {
+        "x": 64,
+        "y": 587.5,
+        "width": 112,
+        "height": 20
+      }
+    },
+    {
+      "label": "dev-phone",
+      "viewport": "375x812",
+      "checks": [
+        "实际整理进度",
+        "停止按钮可用",
+        "无横向溢出",
+        "完成与持久摘要",
+        "刷新不重发",
+        "失败文案与恢复",
+        "取消及迟到隔离",
+        "积压超量零模型调用"
+      ],
+      "screenshot": "docs/screenshots/T07-summary-dev-phone.png",
+      "result": "passed"
+    },
+    {
+      "label": "preview-pc",
+      "stage": "phase-visibility",
+      "rect": {
+        "x": 532,
+        "y": 675.5,
+        "width": 112,
+        "height": 20
+      }
+    },
+    {
+      "label": "preview-pc",
+      "viewport": "1440x900",
+      "checks": [
+        "实际整理进度",
+        "停止按钮可用",
+        "无横向溢出",
+        "完成与持久摘要",
+        "刷新不重发",
+        "失败文案与恢复",
+        "取消及迟到隔离",
+        "积压超量零模型调用"
+      ],
+      "screenshot": "docs/screenshots/T07-summary-preview-pc.png",
+      "result": "passed"
+    },
+    {
+      "label": "preview-phone",
+      "stage": "phase-visibility",
+      "rect": {
+        "x": 64,
+        "y": 587.5,
+        "width": 112,
+        "height": 20
+      }
+    },
+    {
+      "label": "preview-phone",
+      "viewport": "375x812",
+      "checks": [
+        "实际整理进度",
+        "停止按钮可用",
+        "无横向溢出",
+        "完成与持久摘要",
+        "刷新不重发",
+        "失败文案与恢复",
+        "取消及迟到隔离",
+        "积压超量零模型调用"
+      ],
+      "screenshot": "docs/screenshots/T07-summary-preview-phone.png",
+      "result": "passed"
+    }
+  ],
+  "errors": [],
+  "cleanup": true,
+  "previousRuns": [
+    {
+      "date": "2026-12-10",
+      "realApi": false,
+      "entries": [
+        {
+          "label": "dev-pc",
+          "viewport": "1440x900",
+          "checks": [
+            "实际整理进度",
+            "停止按钮可用",
+            "无横向溢出",
+            "完成与持久摘要",
+            "刷新不重发",
+            "失败文案与恢复",
+            "取消及迟到隔离",
+            "积压超量零模型调用"
+          ],
+          "screenshot": "docs/screenshots/T07-summary-dev-pc.png",
+          "result": "passed"
+        },
+        {
+          "label": "dev-phone",
+          "viewport": "375x812",
+          "checks": [
+            "实际整理进度",
+            "停止按钮可用",
+            "无横向溢出",
+            "完成与持久摘要",
+            "刷新不重发",
+            "失败文案与恢复",
+            "取消及迟到隔离",
+            "积压超量零模型调用"
+          ],
+          "screenshot": "docs/screenshots/T07-summary-dev-phone.png",
+          "result": "passed"
+        },
+        {
+          "label": "preview-pc",
+          "viewport": "1440x900",
+          "checks": [
+            "实际整理进度",
+            "停止按钮可用",
+            "无横向溢出",
+            "完成与持久摘要",
+            "刷新不重发",
+            "失败文案与恢复",
+            "取消及迟到隔离",
+            "积压超量零模型调用"
+          ],
+          "screenshot": "docs/screenshots/T07-summary-preview-pc.png",
+          "result": "passed"
+        }
+      ],
+      "errors": [
+        {
+          "label": "preview-phone",
+          "stage": "login",
+          "status": 429,
+          "retriedAfterSeconds": 60
+        }
+      ],
+      "cleanup": true,
+      "previousRuns": [
+        {
+          "date": "2026-12-10",
+          "realApi": false,
+          "entries": [
+            {
+              "label": "dev-pc",
+              "viewport": "1440x900",
+              "checks": [
+                "实际整理进度",
+                "停止按钮可用",
+                "无横向溢出",
+                "完成与持久摘要",
+                "刷新不重发",
+                "失败文案与恢复",
+                "取消及迟到隔离",
+                "积压超量零模型调用"
+              ],
+              "screenshot": "docs/screenshots/T07-summary-dev-pc.png",
+              "result": "passed"
+            },
+            {
+              "label": "dev-phone",
+              "viewport": "375x812",
+              "checks": [
+                "实际整理进度",
+                "停止按钮可用",
+                "无横向溢出",
+                "完成与持久摘要",
+                "刷新不重发",
+                "失败文案与恢复",
+                "取消及迟到隔离",
+                "积压超量零模型调用"
+              ],
+              "screenshot": "docs/screenshots/T07-summary-dev-phone.png",
+              "result": "passed"
+            },
+            {
+              "label": "preview-pc",
+              "viewport": "1440x900",
+              "checks": [
+                "实际整理进度",
+                "停止按钮可用",
+                "无横向溢出",
+                "完成与持久摘要",
+                "刷新不重发",
+                "失败文案与恢复",
+                "取消及迟到隔离",
+                "积压超量零模型调用"
+              ],
+              "screenshot": "docs/screenshots/T07-summary-preview-pc.png",
+              "result": "passed"
+            }
+          ],
+          "errors": [],
+          "cleanup": true,
+          "failure": "page.waitForURL: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/ask\" until \"load\"\n============================================================",
+          "modelCalls": {
+            "summaries": 9,
+            "answers": 3
+          }
+        }
+      ],
+      "failure": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "modelCalls": {
+        "summaries": 9,
+        "answers": 3
+      }
+    }
+  ],
+  "authFixture": "真实认证接口创建的虚构账号会话；不改认证或限流，四组只验证摘要流程",
+  "modelCalls": {
+    "summaries": 12,
+    "answers": 4
+  }
+}

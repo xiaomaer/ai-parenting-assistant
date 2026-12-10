@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { APICallError } from 'ai';
 import {
   activeRunStatuses,
+  getChatInputNotices,
   encodeStreamEvent,
   isBlockContent,
   type AnswerBlock,
@@ -15,6 +16,13 @@ import type { ModelAdapter, ModelUsage } from '../models/models.js';
 import { RunError, type RunRepository } from './repository.js';
 import { UpstreamError, upstreamReason } from '../models/upstream.js';
 import type { runs } from '../db/schema.js';
+import { needsWeather } from '../agent/weather-loop.js';
+import {
+  SummaryError,
+  buildSummaryRequest,
+  rebuildSummary,
+  type SummaryState,
+} from '../context/summary.js';
 
 type RunRow = typeof runs.$inferSelect;
 type Payload = StreamEvent extends infer E
@@ -87,6 +95,7 @@ export function createRunner(
   repository: RunRepository,
   model: ModelAdapter,
   knowledgeEnabled = false,
+  options = { contextSummaryEnabled: false, weatherEnabled: false },
 ) {
   const controllers = new Map<
     string,
@@ -122,9 +131,7 @@ export function createRunner(
       );
       let checking = false;
 
-      const guard = async (
-        change?: { status: 'streaming' | 'validating' } | { result: RunResult },
-      ) => {
+      const guard = async (change?: Parameters<RunRepository['check']>[2]) => {
         signal.throwIfAborted();
         const row = await repository.check(ownerId, id, change);
         if (
@@ -165,9 +172,41 @@ export function createRunner(
       let reasoning = '';
       let hasDeltas = false;
       let iterator: AsyncIterator<unknown> | undefined;
+      let summary: SummaryState | undefined;
+      let requests = 1;
+      let requestLimit = 3;
+      const totalUsage: ModelUsage = { inputTokens: 0, outputTokens: 0 };
 
-      const recordUsage = (usage: ModelUsage) =>
-        repository.usage(ownerId, id, usage);
+      const recordUsage = async (usage: ModelUsage) => {
+        for (const key of ['inputTokens', 'outputTokens'] as const)
+          totalUsage[key] =
+            totalUsage[key] === null || usage[key] === null
+              ? null
+              : totalUsage[key] + usage[key];
+        await repository.usage(ownerId, id, totalUsage);
+      };
+
+      const reserveAdditional = async () => {
+        await guard();
+        if (requests >= requestLimit)
+          throw new RunStopped('UPSTREAM_LIMITED', 'limited');
+        try {
+          await repository.reserveRetry(ownerId, id);
+          requests++;
+        } catch (error) {
+          const stopped = new RunStopped(
+            error instanceof RunError && error.statusCode === 429
+              ? 'UPSTREAM_LIMITED'
+              : 'INTERRUPTED',
+            error instanceof RunError && error.statusCode === 429
+              ? 'limited'
+              : 'failed',
+          );
+          controller.abort(stopped);
+          throw stopped;
+        }
+        await guard();
+      };
 
       try {
         yield event({
@@ -229,28 +268,81 @@ export function createRunner(
           });
           return;
         }
+        const weather =
+          typeof context !== 'string' &&
+          options.weatherEnabled &&
+          needsWeather(context);
+        if (weather) requestLimit = 4;
+        if (
+          options.contextSummaryEnabled &&
+          !weather &&
+          typeof context !== 'string' &&
+          !getChatInputNotices(initial.inputText ?? '').some(
+            (notice) => notice.kind === 'safety',
+          )
+        ) {
+          const prepared = await waitWithAbort(
+            () => repository.summaryContext(ownerId, id),
+            signal,
+          );
+          await guard();
+          if (prepared.state) {
+            summary = prepared.state;
+            if (summary.write) {
+              const request = buildSummaryRequest(
+                summary.sources,
+                initial.inputText!,
+              );
+              if (!model.summarize) throw new SummaryError();
+              requestLimit = 4;
+              const summarySignal = AbortSignal.any([
+                signal,
+                AbortSignal.timeout(15000),
+              ]);
+              yield event({ type: 'run.progress', phase: 'summarizing' });
+              try {
+                await guard();
+                const selected = await waitWithAbort(
+                  () =>
+                    model.summarize!(
+                      request,
+                      summarySignal,
+                      recordUsage,
+                      id,
+                      guard,
+                    ),
+                  summarySignal,
+                );
+                await guard();
+                summary.items = rebuildSummary(selected, summary.sources);
+              } catch (error) {
+                signal.throwIfAborted();
+                if (
+                  error instanceof RunStopped ||
+                  (error instanceof UpstreamError &&
+                    error.category === 'limited')
+                )
+                  throw error;
+                throw new SummaryError();
+              }
+              await reserveAdditional();
+              yield event({ type: 'run.progress', phase: 'generating' });
+            }
+            const excerpts = summary.items.filter(
+              (item) => !prepared.recentIds.includes(item.sourceRunId),
+            );
+            if (excerpts.length)
+              context.contextSummary = excerpts.map(({ kind, text }) => ({
+                kind,
+                text,
+              }));
+          }
+        }
         iterator = model
           .generate(context, signal, recordUsage, {
             runId: id,
             guard,
-            beforeRetry: async () => {
-              await guard();
-              try {
-                await repository.reserveRetry(ownerId, id);
-              } catch (error) {
-                const stopped = new RunStopped(
-                  error instanceof RunError && error.statusCode === 429
-                    ? 'UPSTREAM_LIMITED'
-                    : 'INTERRUPTED',
-                  error instanceof RunError && error.statusCode === 429
-                    ? 'limited'
-                    : 'failed',
-                );
-                controller.abort(stopped);
-                throw stopped;
-              }
-              await guard();
-            },
+            beforeRetry: reserveAdditional,
           })
           [Symbol.asyncIterator]();
         for (;;) {
@@ -350,7 +442,10 @@ export function createRunner(
           prototype: true,
           saveAllowed: false,
         };
-        const completed = await guard({ result });
+        const completed = await guard({
+          result,
+          ...(summary ? { summary } : {}),
+        });
         if (completed.status !== 'completed' || !completed.result)
           throw new RunStopped('INTERRUPTED', 'failed');
         yield event({
@@ -369,14 +464,21 @@ export function createRunner(
         const stopped =
           cause instanceof RunStopped
             ? cause
-            : cause instanceof UpstreamError
+            : cause instanceof SummaryError
               ? new RunStopped(
-                  upstreamReason(cause),
-                  cause.category === 'limited' ? 'limited' : 'failed',
+                  cause.reason,
+                  cause.reason === 'CONTEXT_NEEDS_INPUT'
+                    ? 'rejected'
+                    : 'failed',
                 )
-              : APICallError.isInstance(cause) && cause.statusCode === 429
-                ? new RunStopped('UPSTREAM_LIMITED', 'limited')
-                : new RunStopped('UPSTREAM_ERROR', 'failed');
+              : cause instanceof UpstreamError
+                ? new RunStopped(
+                    upstreamReason(cause),
+                    cause.category === 'limited' ? 'limited' : 'failed',
+                  )
+                : APICallError.isInstance(cause) && cause.statusCode === 429
+                  ? new RunStopped('UPSTREAM_LIMITED', 'limited')
+                  : new RunStopped('UPSTREAM_ERROR', 'failed');
         controller.abort(stopped);
         // 存储中断时不把含 SQL / 参数的原始异常交给流框架记录。
         const terminal = await repository
