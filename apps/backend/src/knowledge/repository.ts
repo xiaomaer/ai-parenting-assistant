@@ -23,7 +23,11 @@ export function checkSource(value: string) {
 
 export function createKnowledgeRepository(db: Database) {
   return {
-    async import(input: unknown, expectedRevision: number) {
+    async import(
+      input: unknown,
+      expectedRevision: number,
+      audit?: (tx: Pick<Database, 'insert'>, revision: number) => Promise<void>,
+    ) {
       const manifest = parseManifest(input);
       checkRevision(expectedRevision);
       const hash = manifestHash(manifest);
@@ -62,6 +66,7 @@ export function createKnowledgeRepository(db: Database) {
                 '同一内容版本已存在不同内容或批准记录',
               );
             await reconcileRunKnowledge(tx);
+            await audit?.(tx, document!.revision);
             return {
               ...document!,
               importedVersion: manifest.version,
@@ -93,6 +98,7 @@ export function createKnowledgeRepository(db: Database) {
             .where(eq(documents.sourceId, manifest.sourceId))
             .returning();
           await reconcileRunKnowledge(tx);
+          await audit?.(tx, updated!.revision);
           return {
             ...updated!,
             importedVersion: manifest.version,
@@ -137,7 +143,12 @@ export function createKnowledgeRepository(db: Database) {
         })),
       };
     },
-    async withdraw(sourceId: string, expectedRevision: number, reason: string) {
+    async withdraw(
+      sourceId: string,
+      expectedRevision: number,
+      reason: string,
+      audit?: (tx: Pick<Database, 'insert'>, revision: number) => Promise<void>,
+    ) {
       checkSource(sourceId);
       checkRevision(expectedRevision);
       if (!reason.trim() || reason.length > 500)
@@ -161,6 +172,7 @@ export function createKnowledgeRepository(db: Database) {
           ) {
             const deletedVectors = await purgeSourceVectors(tx, sourceId);
             await reconcileRunKnowledge(tx);
+            await audit?.(tx, document.revision);
             return { ...document, duplicate: true, deletedVectors };
           }
           if (document.revision !== expectedRevision)
@@ -171,6 +183,7 @@ export function createKnowledgeRepository(db: Database) {
           if (document.status === 'withdrawn') {
             const deletedVectors = await purgeSourceVectors(tx, sourceId);
             await reconcileRunKnowledge(tx);
+            await audit?.(tx, document.revision);
             return { ...document, duplicate: true, deletedVectors };
           }
           const now = new Date();
@@ -196,6 +209,7 @@ export function createKnowledgeRepository(db: Database) {
             .where(eq(documents.sourceId, sourceId))
             .returning();
           await reconcileRunKnowledge(tx);
+          await audit?.(tx, updated!.revision);
           return {
             ...updated!,
             duplicate: false,

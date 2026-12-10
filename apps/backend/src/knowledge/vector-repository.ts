@@ -216,11 +216,15 @@ export function createVectorRepository(db: Database) {
       expectedHash: string,
       input: unknown,
       embeddings: unknown,
+      guard?: (
+        tx: Pick<Database, 'select' | 'insert' | 'update'>,
+      ) => Promise<void>,
     ) {
       const profile = parseEmbeddingProfile(input);
       return db.transaction(
         async (tx) => {
           await lockKnowledgeMutation(tx);
+          await guard?.(tx);
           const source = (
             await readKnowledgeState(
               tx,

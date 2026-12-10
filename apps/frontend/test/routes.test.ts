@@ -5,6 +5,11 @@ import { safeReturnTo } from '../src/lib/routes.js';
 test('登录恢复仅接受已知站内业务页面', () => {
   for (const path of [
     '/account',
+    '/admin/knowledge',
+    '/admin/knowledge/import?source=SELF-1',
+    '/admin/knowledge/jobs',
+    '/admin/knowledge/test',
+    '/admin/knowledge/sources/SELF-1',
     '/children',
     '/children/new',
     '/children/fixture/edit',

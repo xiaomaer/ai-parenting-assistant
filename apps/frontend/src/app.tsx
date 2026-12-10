@@ -21,6 +21,9 @@ import {
 import { AccountPage } from '@/features/auth/account-page';
 import { NotFoundPage } from '@/features/navigation/page';
 import { childDialogBackground } from '@/lib/child-dialog-routes';
+import { lazy, Suspense } from 'react';
+
+const AdminPages = lazy(() => import('@/features/knowledge-admin/routes'));
 
 export function App() {
   return (
@@ -63,6 +66,14 @@ function AppRoutes() {
           <Route path="/conversations" element={<HistoryPage />} />
           <Route path="/conversations/:id" element={<ConversationPage />} />
           <Route path="/account" element={<AccountPage />} />
+          <Route
+            path="/admin/knowledge/*"
+            element={
+              <Suspense fallback={<p role="status">正在加载管理页面…</p>}>
+                <AdminPages />
+              </Suspense>
+            }
+          />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-10",
+  "change": "add-knowledge-admin",
+  "branch": "mmy/knowledge-admin",
+  "base": {
+    "ref": "main",
+    "commit": "33bf0acd28e7ca74ada40ae27748c2a8361b1542",
+    "remoteRefreshed": true
+  },
+  "scope": "方案 A：个人知识库管理后台，保留导入立即切换版本及现有知识规则",
+  "checks": {
+    "pnpm check": {
+      "result": "passed",
+      "frontendUnitTests": 48,
+      "backendUnitTests": 78,
+      "build": "passed",
+      "knownWarning": "保留既有主包大于 500 kB 的提示，新增后台单独懒加载"
+    },
+    "pnpm test:integration": {
+      "result": "passed",
+      "tests": 180,
+      "failed": 0,
+      "database": "随机隔离测试库",
+      "upstream": "受控替身"
+    },
+    "realApi": {
+      "result": "passed",
+      "command": "KNOWLEDGE_ADMIN_REAL_EVAL=true node --env-file-if-exists=.env --import tsx --test apps/backend/test/manual/knowledge-admin-real.ts",
+      "indexedSources": 1,
+      "retrievedCards": 1,
+      "source": "项目自编合成软件测试短卡，无第三方正文及个人信息",
+      "rerankEnabled": false,
+      "chatGenerationRequests": 0,
+      "claimLimit": "仅最小真实连通与检索，不代表大规模语义质量、专业内容或重排验收"
+    },
+    "openspec validate --all --strict": {
+      "result": "passed",
+      "items": 16,
+      "failed": 0
+    }
+  },
+  "browser": {
+    "application": "真实 React 页面 + Fastify HTTP + 随机 PostgreSQL 测试库",
+    "upstream": "明确虚构的受控向量替身，不冒充真实模型页面联调",
+    "viewports": [
+      "默认桌面 1280×720",
+      "手机 375×812"
+    ],
+    "mobileLayout": {
+      "clientWidth": 375,
+      "scrollWidth": 375
+    },
+    "cases": [
+      {
+        "case": "管理员登录后显示管理入口",
+        "result": "passed"
+      },
+      {
+        "case": "普通账号无管理入口且直接管理页被拒绝",
+        "result": "passed"
+      },
+      {
+        "case": "管理深链接在登录后恢复",
+        "result": "passed"
+      },
+      {
+        "case": "来源列表区分未索引与长文不合格",
+        "result": "passed"
+      },
+      {
+        "case": "可用情况筛选在真实接口生效",
+        "result": "passed"
+      },
+      {
+        "case": "资料详情及版本查看",
+        "result": "passed"
+      },
+      {
+        "case": "以现有内容创建新版本",
+        "result": "passed"
+      },
+      {
+        "case": "三步表单导航",
+        "result": "passed"
+      },
+      {
+        "case": "正式预检和差异仅显示 version",
+        "result": "passed"
+      },
+      {
+        "case": "导入切换当前版本确认",
+        "result": "passed"
+      },
+      {
+        "case": "实际导入后新版本待索引",
+        "result": "passed"
+      },
+      {
+        "case": "创建持久索引任务并观察完成",
+        "result": "passed"
+      },
+      {
+        "case": "正式检索显示完整卡及实际相似度",
+        "result": "passed"
+      },
+      {
+        "case": "未知月龄不选用不适龄资料",
+        "result": "passed"
+      },
+      {
+        "case": "手机读取 JSON、预检与导入确认",
+        "result": "passed"
+      },
+      {
+        "case": "JSON 编辑区域限制为 384px 可滚动",
+        "result": "passed"
+      },
+      {
+        "case": "JSON/表单切换保留已编辑内容",
+        "result": "passed"
+      },
+      {
+        "case": "PC 筛选栏无挤压重叠",
+        "result": "passed"
+      },
+      {
+        "case": "375px 手机列表与向导无横向溢出",
+        "result": "passed"
+      },
+      {
+        "case": "浏览器控制台未发现错误",
+        "result": "passed"
+      }
+    ]
+  },
+  "regressionsFixed": [
+    "预检版本差异比较不再受 JSONB 字段顺序影响",
+    "JSON 与表单切换保留输入、长 JSON 受限滚动",
+    "后台登录深链接恢复",
+    "桌面筛选栏采用栅格避免挤压",
+    "表单请求期间整体禁用，防止校验快照与输入变化交错"
+  ],
+  "cleanup": {
+    "temporaryBrowserServersStopped": true,
+    "temporaryDatabaseRemoval": "隔离测试 helper 在删除各自临时库后核对该库不存在",
+    "dailyDatabaseModified": false,
+    "dailyKnowledgeModified": false,
+    "originalWorktreeModifiedByThisTask": false,
+    "commit": false,
+    "push": false,
+    "deployment": false,
+    "scope": "最初软件实现与隔离验收时点；后续本机启用见 localEnablement"
+  },
+  "notExecuted": [
+    "Linux 部署与验收",
+    "真实 rerank 对比",
+    "完整知识内容准入与专业复核"
+  ],
+  "notification": "当前未发现 Notify MCP，未伪造通知",
+  "openSpecTasks": {
+    "complete": 6,
+    "total": 6,
+    "archived": false
+  },
+  "workspace": {
+    "worktree": "/Users/mia/.codex/worktrees/knowledge-admin/ai-parenting-assistant",
+    "siblingEntry": "/Users/mia/mine/ideas/ai-parenting-assistant-knowledge-admin",
+    "siblingEntryType": "symbolic-link",
+    "reason": "实际 worktree 按当前环境要求存于 Codex worktrees，另提供项目同级访问入口"
+  },
+  "localEnablement": {
+    "date": "2026-12-10",
+    "authorization": "用户明确选择继续启用本机日常环境",
+    "backup": {
+      "bytes": 112790,
+      "fileMode": "600",
+      "fullRestoreVerified": true,
+      "temporaryRestoreDatabaseRemoved": true,
+      "privateFilesCommitted": false
+    },
+    "migration": {
+      "before": 9,
+      "after": 10,
+      "knowledgeFingerprintsUnchanged": true,
+      "knowledgeCounts": {
+        "sources": "14",
+        "versions": "19",
+        "chunks": "5",
+        "vectors": "5"
+      },
+      "newAdminTableCounts": {
+        "jobs": "0",
+        "operations": "0"
+      }
+    },
+    "configuration": {
+      "administrator": "仅现有唯一非测试日常账号，具体 ID 仅存服务端忽略配置",
+      "frontendUrl": "http://127.0.0.1:5180/admin/knowledge",
+      "backendPort": 3108,
+      "originalApplicationPorts": [
+        5173,
+        3000
+      ],
+      "originalApplicationPreserved": true,
+      "providerAndThresholdChanged": false
+    },
+    "verification": {
+      "newBackendHealth": 200,
+      "newFrontend": 200,
+      "unauthenticatedAdminRequest": 401,
+      "originalBackendHealth": 200,
+      "originalFrontend": 200,
+      "loginPageObserved": true,
+      "authenticatedDailyBrowser": "未完成，用户在浏览器核验期间改为要求提交"
+    },
+    "modelRequestsDuringEnablement": 0,
+    "autostartConfigured": false
+  }
+}

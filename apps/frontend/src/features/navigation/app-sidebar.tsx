@@ -13,7 +13,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { AccountMenu } from '@/features/auth/account-menu';
-import { usePageList } from '@/features/children/use-page-data';
+import { usePageData, usePageList } from '@/features/children/use-page-data';
 import { cn } from '@/lib/utils';
 
 function SidebarContents({
@@ -21,9 +21,11 @@ function SidebarContents({
   accountInitial,
   menuSide,
   onNavigate,
+  canManage,
 }: {
   history: ReturnType<typeof usePageList<Conversation>>;
   accountInitial: string;
+  canManage: boolean;
   menuSide: 'right' | 'top';
   onNavigate: () => void;
 }) {
@@ -152,6 +154,15 @@ function SidebarContents({
             className="ml-auto size-4 shrink-0 text-muted-foreground"
           />
         </NavLink>
+        {canManage ? (
+          <NavLink
+            to="/admin/knowledge"
+            onClick={onNavigate}
+            className="text-sm text-primary"
+          >
+            知识库管理
+          </NavLink>
+        ) : null}
         <Separator />
         <AccountMenu accountInitial={accountInitial} side={menuSide} />
       </div>
@@ -161,6 +172,7 @@ function SidebarContents({
 
 export function AppSidebar({ accountInitial }: { accountInitial: string }) {
   const [open, setOpen] = useState(false);
+  const access = usePageData<{ allowed: boolean }>('/admin/knowledge/access');
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 64rem)');
 
@@ -179,6 +191,7 @@ export function AppSidebar({ accountInitial }: { accountInitial: string }) {
   const contents = (menuSide: 'right' | 'top') => (
     <SidebarContents
       history={history}
+      canManage={access.data?.allowed ?? false}
       accountInitial={accountInitial}
       menuSide={menuSide}
       onNavigate={() => setOpen(false)}

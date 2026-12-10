@@ -55,13 +55,26 @@ export async function indexKnowledge(
   sourceId: string,
   expectedHash: string,
   signal: AbortSignal,
+  options: {
+    progress?: (
+      completed: number,
+      total: number,
+      stage: string,
+    ) => Promise<void>;
+    guard?: (
+      tx: Pick<Database, 'select' | 'insert' | 'update'>,
+    ) => Promise<void>;
+  } = {},
 ) {
   const repository = createVectorRepository(db);
   signal.throwIfAborted();
   const source = await repository.source(sourceId, expectedHash);
   const chunks = prepareKnowledgeChunks(source);
-  if (await repository.indexed(chunks.map((chunk) => chunk.id)))
+  await options.progress?.(0, chunks.length, 'checking');
+  if (await repository.indexed(chunks.map((chunk) => chunk.id))) {
+    await options.progress?.(chunks.length, chunks.length, 'reused');
     return { duplicate: true, chunkIds: chunks.map((chunk) => chunk.id) };
+  }
   const vectors: number[][] = [];
   for (const chunk of chunks) {
     signal.throwIfAborted();
@@ -74,8 +87,10 @@ export async function indexKnowledge(
         ),
       ),
     );
+    await options.progress?.(vectors.length, chunks.length, 'embedding');
   }
   signal.throwIfAborted();
+  await options.progress?.(vectors.length, chunks.length, 'committing');
   return {
     duplicate: false,
     ...(await repository.index(
@@ -83,6 +98,7 @@ export async function indexKnowledge(
       expectedHash,
       knowledgeEmbeddingProfile,
       vectors,
+      options.guard,
     )),
   };
 }
@@ -94,6 +110,7 @@ export async function retrieveKnowledge(
   age: number | null,
   signal: AbortSignal,
   check: () => Promise<unknown>,
+  onSelected?: (scores: { id: string; score: number }[]) => void,
 ) {
   const query = validateRetrievalQuery(
     typeof input === 'string' ? { message: input, text: input } : input,
@@ -176,5 +193,12 @@ export async function retrieveKnowledge(
     purposes,
   );
   await guard();
+  onSelected?.(
+    selected.map((chunk) => ({
+      id: chunk.id,
+      score: ranks.find((rank) => hits[rank.index]!.chunk.id === chunk.id)!
+        .score,
+    })),
+  );
   return selected;
 }
