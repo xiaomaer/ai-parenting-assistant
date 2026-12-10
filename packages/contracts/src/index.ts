@@ -55,3 +55,4 @@ export * from './auth-validation.js';
 export * from './children.js';
 export * from './streaming.js';
 export * from './chat.js';
+export * from './knowledge-admin.js';

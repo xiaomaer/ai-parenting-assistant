@@ -121,3 +121,9 @@ T05 历史有效性后端：[独立验收 JSON](./acceptance/T05历史来源绑�
 冲突生成专项：[实际回复与逐项核对](./acceptance/T05冲突生成专项补测.json)，工程通过、语义部分通过；未直接调整prompt。
 
 冲突约束收紧：[修改后真实复测与五批记录](./acceptance/T05冲突约束收紧复测.json)。已明确表达依据不足，仍附资料外尝试建议，语义继续部分通过；旧专项保留。
+
+## 个人知识库管理后台
+
+- [T04/T05 个人知识库管理后台：配置、维护与验证](./implementation/T04T05个人知识库管理后台.md)
+- [已确认资料替换测试卡：14 条导入、索引与检索记录](./implementation/T05确认资料替换测试卡.md)
+- [个人后台 OpenSpec 变更](../openspec/changes/add-knowledge-admin/proposal.md)

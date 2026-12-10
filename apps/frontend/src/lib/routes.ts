@@ -1,5 +1,5 @@
 const privatePage =
-  /^\/(?:ask|account|children(?:\/new|\/[^/]+\/edit)?|conversations(?:\/[^/]+)?)$/;
+  /^\/(?:ask|account|admin\/knowledge(?:\/(?:import|jobs|test|sources\/[A-Za-z0-9_-]+))?|children(?:\/new|\/[^/]+\/edit)?|conversations(?:\/[^/]+)?)$/;
 
 export function safeReturnTo(value: unknown): string {
   if (

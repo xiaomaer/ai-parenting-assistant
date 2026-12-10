@@ -26,6 +26,54 @@ import type {
   RunStatus,
 } from '@parenting/contracts';
 
+export const knowledgeJobs = pgTable(
+  'knowledge_jobs',
+  {
+    id: text('id').primaryKey(),
+    sourceId: text('source_id').notNull(),
+    sourceHash: text('source_hash').notNull(),
+    profileKey: text('profile_key').notNull(),
+    accountId: text('account_id').notNull(),
+    status: text('status').notNull().default('queued'),
+    stage: text('stage').notNull().default('queued'),
+    completed: integer('completed').notNull().default(0),
+    total: integer('total').notNull().default(0),
+    token: text('token'),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    errorCode: text('error_code'),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('knowledge_jobs_pending_identity')
+      .on(table.sourceId, table.sourceHash, table.profileKey)
+      .where(sql`${table.status} IN ('queued','running')`),
+    index('knowledge_jobs_queue').on(table.status, table.createdAt),
+    check(
+      'knowledge_jobs_status',
+      sql`${table.status} IN ('queued','running','completed','failed','cancelled','interrupted')`,
+    ),
+  ],
+);
+
+export const knowledgeOperations = pgTable('knowledge_operations', {
+  id: text('id').primaryKey(),
+  accountId: text('account_id').notNull(),
+  sourceId: text('source_id').notNull(),
+  action: text('action').notNull(),
+  reason: text('reason'),
+  requestId: text('request_id').notNull(),
+  beforeRevision: integer('before_revision'),
+  afterRevision: integer('after_revision'),
+  createdAt: timestamp('created_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),

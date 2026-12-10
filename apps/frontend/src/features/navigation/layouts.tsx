@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { Link, Navigate, Outlet, useLocation } from 'react-router';
 import { Brand } from '@/components/brand';
@@ -45,7 +45,7 @@ function RouteFocus() {
   return null;
 }
 
-export function ProtectedLayout() {
+export function AccountLayout() {
   const auth = useAccount();
   const location = useLocation();
   if (auth.loading || auth.unavailable) return <AccountGate />;
@@ -57,14 +57,26 @@ export function ProtectedLayout() {
         state={{ from: `${location.pathname}${location.search}` }}
       />
     );
+  return (
+    <Fragment key={auth.user.id}>
+      <Outlet />
+      <RouteFocus />
+    </Fragment>
+  );
+}
+
+export function ProtectedLayout() {
+  const auth = useAccount();
+  const location = useLocation();
   const asking = location.pathname === '/ask';
   const chatting = /^\/conversations\/[^/]+$/.test(location.pathname);
   return (
     <div
-      key={auth.user.id}
       className={`aurora-app lg:grid lg:grid-cols-[280px_minmax(0,1fr)] ${chatting ? 'h-dvh overflow-hidden' : 'min-h-svh'}`}
     >
-      <AppSidebar accountInitial={auth.user.email.charAt(0).toUpperCase()} />
+      <AppSidebar
+        accountInitial={auth.user?.email.charAt(0).toUpperCase() ?? ''}
+      />
       <div
         className={`flex min-w-0 flex-col ${chatting ? 'h-[calc(100dvh-69px)] min-h-0 lg:h-dvh' : 'min-h-[calc(100svh-69px)] lg:min-h-svh'}`}
       >
@@ -84,7 +96,6 @@ export function ProtectedLayout() {
           </footer>
         ) : null}
       </div>
-      <RouteFocus />
     </div>
   );
 }

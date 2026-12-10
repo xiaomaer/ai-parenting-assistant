@@ -2,11 +2,16 @@ import { buildApp } from './app.js';
 import { readAuthConfig, readDatabaseUrl, readServerConfig } from './config.js';
 import { createDatabase } from './db/client.js';
 import { createAuth } from './auth/auth.js';
+import { knowledgeAdminAccounts } from './knowledge/admin/config.js';
+import { readKnowledgeConfig } from './knowledge/config.js';
+import { createKnowledgeServices } from './knowledge/services.js';
 
 async function start() {
   const config = readServerConfig();
   const authConfig = readAuthConfig();
   const { db, pool } = createDatabase(readDatabaseUrl());
+  const accounts = knowledgeAdminAccounts();
+  const knowledgeConfig = accounts.size ? readKnowledgeConfig() : null;
   const app = buildApp(
     {
       logger: {
@@ -17,7 +22,17 @@ async function start() {
         ],
       },
     },
-    { db, auth: createAuth(db, authConfig), config: authConfig },
+    {
+      db,
+      auth: createAuth(db, authConfig),
+      config: authConfig,
+      knowledgeAdmin: {
+        accounts,
+        knowledge: knowledgeConfig
+          ? createKnowledgeServices(db, knowledgeConfig)
+          : null,
+      },
+    },
   );
   app.addHook('onClose', async () => {
     await pool.end();
@@ -25,6 +40,8 @@ async function start() {
   try {
     await pool.query('SELECT id FROM knowledge_chunks LIMIT 0');
     await pool.query('SELECT snapshot FROM run_knowledge LIMIT 0');
+    if (accounts.size)
+      await pool.query('SELECT id FROM knowledge_jobs LIMIT 0');
     await app.listen(config);
   } catch {
     await app.close();

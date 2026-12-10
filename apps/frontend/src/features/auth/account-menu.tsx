@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { ChevronRight, Monitor, MonitorX } from 'lucide-react';
+import {
+  BookOpen,
+  ChevronRight,
+  ExternalLink,
+  Monitor,
+  MonitorX,
+} from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { FeedbackAlert } from '@/components/feedback-alert';
 import {
@@ -7,6 +13,7 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAccount } from './auth-context';
@@ -14,9 +21,11 @@ import { useAccount } from './auth-context';
 export function AccountMenu({
   accountInitial,
   side = 'right',
+  canManageKnowledge = false,
 }: {
   accountInitial: string;
   side?: 'right' | 'top';
+  canManageKnowledge?: boolean;
 }) {
   const auth = useAccount();
   const navigate = useNavigate();
@@ -64,6 +73,25 @@ export function AccountMenu({
         className="w-56 max-w-[calc(100vw-1rem)]"
         aria-busy={auth.pending}
       >
+        {canManageKnowledge ? (
+          <>
+            <DropdownMenuGroup>
+              <DropdownMenuItem asChild disabled={auth.pending}>
+                <a
+                  href="/admin/knowledge"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <BookOpen aria-hidden="true" />
+                  知识库管理
+                  <ExternalLink aria-hidden="true" className="ml-auto" />
+                  <span className="sr-only">（在新页签中打开）</span>
+                </a>
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+          </>
+        ) : null}
         <DropdownMenuGroup>
           <DropdownMenuItem
             disabled={auth.pending}

@@ -23,7 +23,12 @@ export class ContextRequestError extends Error {
 
 export async function contextRequest<T>(
   path: string,
-  options: { method?: string; body?: object; signal?: AbortSignal } = {},
+  options: {
+    method?: string;
+    body?: object;
+    signal?: AbortSignal;
+    timeoutMs?: number;
+  } = {},
 ): Promise<T> {
   let response: Response;
   try {
@@ -32,8 +37,11 @@ export async function contextRequest<T>(
       credentials: 'same-origin',
       cache: 'no-store',
       signal: options.signal
-        ? AbortSignal.any([options.signal, AbortSignal.timeout(10000)])
-        : AbortSignal.timeout(10000),
+        ? AbortSignal.any([
+            options.signal,
+            AbortSignal.timeout(options.timeoutMs ?? 10000),
+          ])
+        : AbortSignal.timeout(options.timeoutMs ?? 10000),
       ...(options.body
         ? {
             headers: {
