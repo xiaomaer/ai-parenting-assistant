@@ -1,0 +1,10 @@
+{
+  "说明": "2026-12-10 Open-Meteo 城市搜索实际公共响应的必要字段；城市来源 GeoNames / CC BY 4.0。",
+  "来源": "https://geocoding-api.open-meteo.com/v1/search?name=成都&countryCode=CN&count=10&language=zh",
+  "results": [
+    { "id": 1815286, "name": "成都", "feature_code": "PPLA", "admin1": "四川", "admin2": "成都市", "country_code": "CN", "country": "中国", "latitude": 30.66667, "longitude": 104.06667, "timezone": "Asia/Shanghai" },
+    { "id": 9614220, "name": "成都", "feature_code": "PPL", "admin1": "江西", "admin2": "吉安市", "country_code": "CN", "country": "中国", "latitude": 26.983, "longitude": 114.207, "timezone": "Asia/Shanghai" },
+    { "id": 10154883, "name": "成都", "feature_code": "PPL", "admin1": "四川", "admin2": "达州市", "country_code": "CN", "country": "中国", "latitude": 31.11537, "longitude": 107.44296, "timezone": "Asia/Shanghai" },
+    { "id": 10198468, "name": "成都", "feature_code": "PPL", "admin1": "四川", "admin2": "阿坝藏族羌族自治州", "country_code": "CN", "country": "中国", "latitude": 30.7673, "longitude": 102.121, "timezone": "Asia/Shanghai" }
+  ]
+}

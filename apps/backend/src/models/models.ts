@@ -6,8 +6,10 @@ import {
 } from '@parenting/contracts';
 import type { ModelConfig } from './config.js';
 import { generateFixture } from './fixture-model.js';
-import { createGoogleModel } from './google-model.js';
+import { createGoogleModel, createGooglePlanner } from './google-model.js';
 import type { KnowledgeChunk } from '../knowledge/chunks.js';
+import { createWeatherAgent } from '../agent/weather-loop.js';
+import { createWeatherService } from '../weather/service.js';
 
 export type ModelUsage = {
   inputTokens: number | null;
@@ -19,13 +21,18 @@ export type ChatModelInput = {
   ageMonths: number | null;
   messages: ChatModelMessage[];
   knowledge?: readonly KnowledgeChunk[];
+  weatherContext?: string;
 };
 export type ModelAdapter = {
   generate: (
     input: DemoScenario | ChatModelInput,
     signal: AbortSignal,
     onUsage: (usage: ModelUsage) => Promise<void>,
-    attempts?: { beforeRetry: () => Promise<void>; runId?: string },
+    attempts?: {
+      beforeRetry: () => Promise<void>;
+      guard?: () => Promise<unknown>;
+      runId?: string;
+    },
   ) => AsyncIterable<ModelPart>;
 };
 export const modelSystemPrompt = demoSystemPrompt;
@@ -33,9 +40,19 @@ export const modelSystemPrompt = demoSystemPrompt;
 export function createModels(
   config: ModelConfig,
   providerFetch?: typeof fetch,
+  weatherFetch?: typeof fetch,
 ): ModelAdapter {
   if (config.mode === 'fixture') return { generate: generateFixture };
-  if (config.mode === 'google') return createGoogleModel(config, providerFetch);
+  if (config.mode === 'google') {
+    const direct = createGoogleModel(config, providerFetch);
+    return config.weatherEnabled
+      ? createWeatherAgent(
+          direct,
+          createGooglePlanner(config, providerFetch),
+          createWeatherService(weatherFetch),
+        )
+      : direct;
+  }
   return {
     async *generate() {
       throw new Error('模型未开启');

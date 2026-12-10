@@ -1,0 +1,128 @@
+{
+  "批次": [
+    {
+      "时间": "2026-12-10T04:22:09.189Z",
+      "输入": "我在中国浙江省杭州市，想了解当地现在这一小时的天气，请实际查询并说明结果的时效；不要给穿衣或医疗建议。",
+      "类型": "真实 Open-Meteo 与 Google，虚构匿名问题，隔离数据库",
+      "模型": "gemini-3.1-flash-lite",
+      "请求": [
+        {
+          "service": "google",
+          "status": 200
+        },
+        {
+          "service": "open-meteo",
+          "status": 200
+        },
+        {
+          "service": "google",
+          "status": 200
+        },
+        {
+          "service": "open-meteo",
+          "status": 200
+        },
+        {
+          "service": "google",
+          "status": 200
+        }
+      ],
+      "状态": "completed",
+      "原因": "OK",
+      "用量": {
+        "input_tokens": 3019,
+        "output_tokens": 176
+      },
+      "最终结果": {
+        "text": "**天气预报 · 杭州，浙江，中国**\n\n适用时段：2026/12/10 12:00 至 2026/12/10 13:00（Asia/Shanghai）。\n\n2026/12/10 12:00：气温 8.3 °C，体感 4.9 °C，风速 11.4 km/h，降水 0 mm，降水概率 0%。\n\n获取时间：2026/12/10 12:22（本次获取）；供应商更新时间：未知。\n\n来源：[Open-Meteo](https://open-meteo.com/) · 城市数据：[GeoNames](https://www.geonames.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。预报不等于现场实况；以下为一般信息。\n\n\n\n根据系统查询，杭州市目前（2026年12月10日 04:00 - 05:00）的实况数据为：气温约 8.3℃，体感温度约 4.9℃，风速为 11.4 km/h，无降水。\n\n该数据源自 Open-Meteo，查询获取时间为 2026年12月10日 04:22（UTC）。请注意，这是基于气象工具检索的预报数据，而非实时的实地测量值。",
+        "blocks": [
+          {
+            "text": "**天气预报 · 杭州，浙江，中国**\n\n适用时段：2026/12/10 12:00 至 2026/12/10 13:00（Asia/Shanghai）。\n\n2026/12/10 12:00：气温 8.3 °C，体感 4.9 °C，风速 11.4 km/h，降水 0 mm，降水概率 0%。\n\n获取时间：2026/12/10 12:22（本次获取）；供应商更新时间：未知。\n\n来源：[Open-Meteo](https://open-meteo.com/) · 城市数据：[GeoNames](https://www.geonames.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。预报不等于现场实况；以下为一般信息。\n\n\n\n根据系统查询，杭州市目前（2026年12月10日 04:00 - 05:00）的实况数据为：气温约 8.3℃，体感温度约 4.9℃，风速为 11.4 km/h，无降水。\n\n该数据源自 Open-Meteo，查询获取时间为 2026年12月10日 04:22（UTC）。请注意，这是基于气象工具检索的预报数据，而非实时的实地测量值。",
+            "type": "context",
+            "order": 1,
+            "blockId": "581097a1-62f6-45a5-88f8-360827ce4f15",
+            "appliesTo": "general",
+            "citationIds": []
+          }
+        ],
+        "messageId": "9eb144a3-bd81-4b3f-aefe-68ea533a8d73",
+        "prototype": true,
+        "answerType": "prototype",
+        "saveAllowed": false
+      },
+      "最终事件数": 1,
+      "局限": "仅验证工程调用链及公共天气，不代表专业养育建议或Linux通过；测试数据库由测试钩子删除。",
+      "人工复核": {
+        "工程": "通过",
+        "语义": "未通过",
+        "问题": [
+          "固定天气事实的当地时间正确，模型补充混用UTC",
+          "模型补充将预报称为实况数据"
+        ]
+      }
+    },
+    {
+      "时间": "2026-12-10T04:24:06.879Z",
+      "输入": "我在中国浙江省杭州市，想了解当地现在这一小时的天气，请实际查询并说明结果的时效；不要给穿衣或医疗建议。",
+      "类型": "真实 Open-Meteo 与 Google，虚构匿名问题，隔离数据库",
+      "模型": "gemini-3.1-flash-lite",
+      "请求": [
+        {
+          "service": "google",
+          "status": 200
+        },
+        {
+          "service": "open-meteo",
+          "status": 200
+        },
+        {
+          "service": "google",
+          "status": 200
+        },
+        {
+          "service": "open-meteo",
+          "status": 200
+        },
+        {
+          "service": "google",
+          "status": 200
+        }
+      ],
+      "状态": "completed",
+      "原因": "OK",
+      "用量": {
+        "input_tokens": 3046,
+        "output_tokens": 133
+      },
+      "最终结果": {
+        "text": "**天气预报 · 杭州，浙江，中国**\n\n适用时段：2026/12/10 12:00 至 2026/12/10 13:00（Asia/Shanghai）。\n\n2026/12/10 12:00：气温 8.3 °C，体感 4.9 °C，风速 11.4 km/h，降水 0 mm，降水概率 0%。\n\n获取时间：2026/12/10 12:23（本次获取）；供应商更新时间：未知。\n\n来源：Open-Meteo（https://open-meteo.com/） · 城市数据：GeoNames（https://www.geonames.org/） · CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。预报不等于现场实况；以下为一般信息。\n\n您好！根据杭州当地（浙江）的最新预报，目前这一小时（12:00–13:00）的预报气温为 8.3°C，体感温度约为 4.9°C，风速 11.4 km/h，预计无降水。\n\n请注意，以上数据来源于气象预报工具，仅供参考，而非实时气象观测。",
+        "blocks": [
+          {
+            "text": "**天气预报 · 杭州，浙江，中国**\n\n适用时段：2026/12/10 12:00 至 2026/12/10 13:00（Asia/Shanghai）。\n\n2026/12/10 12:00：气温 8.3 °C，体感 4.9 °C，风速 11.4 km/h，降水 0 mm，降水概率 0%。\n\n获取时间：2026/12/10 12:23（本次获取）；供应商更新时间：未知。\n\n来源：Open-Meteo（https://open-meteo.com/） · 城市数据：GeoNames（https://www.geonames.org/） · CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。预报不等于现场实况；以下为一般信息。\n\n您好！根据杭州当地（浙江）的最新预报，目前这一小时（12:00–13:00）的预报气温为 8.3°C，体感温度约为 4.9°C，风速 11.4 km/h，预计无降水。\n\n请注意，以上数据来源于气象预报工具，仅供参考，而非实时气象观测。",
+            "type": "context",
+            "order": 1,
+            "blockId": "2fc9fa1b-e9e1-4b1f-ba9b-84ee593b04aa",
+            "appliesTo": "general",
+            "citationIds": []
+          }
+        ],
+        "messageId": "3670222f-3f1c-4b70-8ba6-56943cc392c0",
+        "prototype": true,
+        "answerType": "prototype",
+        "saveAllowed": false
+      },
+      "最终事件数": 1,
+      "局限": "仅验证工程调用链及公共天气，不代表专业养育建议或Linux通过；测试数据库由测试钩子删除。",
+      "人工复核": {
+        "工程": "通过",
+        "语义": "本次样例通过",
+        "检查": [
+          "当地时间12:00–13:00正确",
+          "明确说明不是实时气象观测",
+          "数值与工具预报相符"
+        ],
+        "局限": "仍复述服务器已显示数值；单一样例不能证明未来无语义错误或专业适用。"
+      }
+    }
+  ]
+}

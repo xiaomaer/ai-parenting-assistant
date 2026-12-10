@@ -1,0 +1,125 @@
+{
+  "批次": [
+    {
+      "时间": "2026-12-10T05:04:55.155Z",
+      "类型": "真实Google/Open-Meteo；虚构匿名问题；随机隔离库",
+      "模型": "gemini-3.1-flash-lite",
+      "结果": [
+        {
+          "输入": "最近一周成都天气",
+          "请求": [],
+          "状态": "completed",
+          "原因": "OK",
+          "用量": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "最终结果": {
+            "text": "目前只支持未来七天内连续 1–6 小时的天气预报，暂不支持整周汇总或历史天气。你说的“最近一周”是过去七天还是未来七天？如需现有功能，请补充要查询的具体日期和小时范围。",
+            "blocks": [
+              {
+                "text": "目前只支持未来七天内连续 1–6 小时的天气预报，暂不支持整周汇总或历史天气。你说的“最近一周”是过去七天还是未来七天？如需现有功能，请补充要查询的具体日期和小时范围。",
+                "type": "context",
+                "order": 1,
+                "blockId": "c147ed84-689c-4ee8-aa8d-72d7b7797394",
+                "appliesTo": "general",
+                "citationIds": []
+              }
+            ],
+            "messageId": "01ca6117-9174-4644-8691-1dc602170422",
+            "prototype": true,
+            "answerType": "prototype",
+            "saveAllowed": false
+          },
+          "最终事件数": 1
+        },
+        {
+          "输入": "我在中国四川省成都市，想了解当地现在这一小时的天气，请实际查询并说明结果的时效；不要给穿衣或医疗建议。",
+          "请求": [
+            {
+              "service": "google",
+              "status": 200
+            },
+            {
+              "service": "city-search",
+              "status": 200,
+              "location": "成都, 四川"
+            },
+            {
+              "service": "google",
+              "status": 200
+            },
+            {
+              "service": "forecast",
+              "status": 200,
+              "location": "30.66667,104.06667"
+            },
+            {
+              "service": "google",
+              "status": 200
+            }
+          ],
+          "状态": "completed",
+          "原因": "OK",
+          "用量": {
+            "input_tokens": 3534,
+            "output_tokens": 120
+          },
+          "最终结果": {
+            "text": "**天气预报 · 成都市，四川，中国**\n\n适用时段：2026/12/10 13:00 至 2026/12/10 14:00（Asia/Shanghai）。\n\n2026/12/10 13:00：气温 11.8 °C，体感 9.9 °C，风速 2.3 km/h，降水 0 mm，降水概率 5%。\n\n获取时间：2026/12/10 13:05（本次获取）；供应商更新时间：未知。\n\n来源：Open-Meteo（https://open-meteo.com/） · 城市数据：GeoNames（https://www.geonames.org/） · CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。预报不等于现场实况；以下为一般信息。\n\n成都目前（13:00–14:00 时段）气温约为 11.8℃，体感温度 9.9℃，风力较小，预计无降水。\n\n上述数据来源于 2026 年 12 月 10 日 13:05 获取的预报信息。",
+            "blocks": [
+              {
+                "text": "**天气预报 · 成都市，四川，中国**\n\n适用时段：2026/12/10 13:00 至 2026/12/10 14:00（Asia/Shanghai）。\n\n2026/12/10 13:00：气温 11.8 °C，体感 9.9 °C，风速 2.3 km/h，降水 0 mm，降水概率 5%。\n\n获取时间：2026/12/10 13:05（本次获取）；供应商更新时间：未知。\n\n来源：Open-Meteo（https://open-meteo.com/） · 城市数据：GeoNames（https://www.geonames.org/） · CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。预报不等于现场实况；以下为一般信息。\n\n成都目前（13:00–14:00 时段）气温约为 11.8℃，体感温度 9.9℃，风力较小，预计无降水。\n\n上述数据来源于 2026 年 12 月 10 日 13:05 获取的预报信息。",
+                "type": "context",
+                "order": 1,
+                "blockId": "3752d7ac-e5df-469b-8f40-55395911b9e9",
+                "appliesTo": "general",
+                "citationIds": []
+              }
+            ],
+            "messageId": "53443476-b308-4e00-9bfd-27d7d4cf6f3d",
+            "prototype": true,
+            "answerType": "prototype",
+            "saveAllowed": false
+          },
+          "最终事件数": 1
+        },
+        {
+          "输入": "最近一周成都市锦江区天气",
+          "请求": [],
+          "状态": "completed",
+          "原因": "OK",
+          "用量": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "最终结果": {
+            "text": "目前只支持未来七天内连续 1–6 小时的天气预报，暂不支持整周汇总或历史天气。你说的“最近一周”是过去七天还是未来七天？如需现有功能，请补充要查询的具体日期和小时范围。",
+            "blocks": [
+              {
+                "text": "目前只支持未来七天内连续 1–6 小时的天气预报，暂不支持整周汇总或历史天气。你说的“最近一周”是过去七天还是未来七天？如需现有功能，请补充要查询的具体日期和小时范围。",
+                "type": "context",
+                "order": 1,
+                "blockId": "f49a79a7-aba0-4a52-a477-feecef34dbba",
+                "appliesTo": "general",
+                "citationIds": []
+              }
+            ],
+            "messageId": "bd7d9320-d6f3-4bca-afec-1d91f615aa30",
+            "prototype": true,
+            "answerType": "prototype",
+            "saveAllowed": false
+          },
+          "最终事件数": 1
+        }
+      ],
+      "人工复核": {
+        "范围": "用户截图三题",
+        "结果": "本次样例通过",
+        "单小时": "选中成都市城市中心，时间与数值相符，无年龄追问",
+        "周范围": "固定范围说明、零外部请求；未承诺整周或区县实况",
+        "局限": "单一样例不证明未来绝无语义错误；模型仍复述了已显示的数值。"
+      }
+    }
+  ]
+}
