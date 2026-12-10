@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-09",
+  "scope": "真实Vite开发代理，隔离回环上游，无日常后端或模型",
+  "header": true,
+  "firstChunkBeforeUpstreamEnd": true,
+  "body": true
+}

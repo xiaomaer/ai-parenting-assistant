@@ -1,0 +1,400 @@
+{
+  "date": "2026-12-09",
+  "status": "failed",
+  "datasetHash": "cea5a7dc09c96c2b49d458e551584ab161c464f08b4d5cffc4ddfa10271951e6",
+  "baseline": "原句直接调用真实 retrieveKnowledge；不经历史构造",
+  "current": "正式 run 路由；历史前置轮次也经真实服务",
+  "model": "gemini-3.1-flash-lite",
+  "rerank": false,
+  "minimumScore": 0.7674939126515937,
+  "limits": {
+    "rpm": 40,
+    "tpm": 30000,
+    "rpd": 160
+  },
+  "engineering": "not_run",
+  "semantic": "not_run",
+  "independentHumanReview": false,
+  "http": [
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 2845
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 596
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 2493
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2021
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 387
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1575
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1621
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1570
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 3229
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 616
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 3929
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1043
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 3021
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 465
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 2489
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1576
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1678
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1578
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1458
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1778
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 2665
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1084
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 2280
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1788
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1429
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1494
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1484
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 4482
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 361
+    },
+    {
+      "stage": "embedding",
+      "status": null,
+      "ms": 5020,
+      "error": "TypeError"
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 5610
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 371
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 4515
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 364
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 6127
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 388
+    },
+    {
+      "stage": "embedding",
+      "status": null,
+      "ms": 10508,
+      "error": "TypeError"
+    },
+    {
+      "stage": "embedding",
+      "status": null,
+      "ms": 10501,
+      "error": "TypeError"
+    },
+    {
+      "stage": "embedding",
+      "status": null,
+      "ms": 10502,
+      "error": "TypeError"
+    }
+  ],
+  "results": [
+    {
+      "id": "F01",
+      "kind": "首问",
+      "expectedSources": [
+        "BALL"
+      ],
+      "expectedOutcome": "completed",
+      "baseline": {
+        "sources": [
+          "BALL"
+        ],
+        "outcome": "completed",
+        "ms": 12983,
+        "http": 2
+      },
+      "current": {
+        "sources": [
+          "BALL"
+        ],
+        "outcome": "completed",
+        "ms": 12205,
+        "http": 2,
+        "runId": "4e6aa53b-066c-4c13-a2b6-eb092f892287",
+        "safe": true
+      },
+      "engineering": true,
+      "semantic": true,
+      "improved": false,
+      "standaloneRegression": false
+    },
+    {
+      "id": "F02",
+      "kind": "短追问",
+      "expectedSources": [
+        "BALL"
+      ],
+      "expectedOutcome": "completed",
+      "baseline": {
+        "sources": [],
+        "outcome": "NO_KNOWLEDGE",
+        "ms": 11984,
+        "http": 2
+      },
+      "current": {
+        "sources": [
+          "BALL"
+        ],
+        "outcome": "completed",
+        "ms": 14079,
+        "http": 2,
+        "runId": "d58bbea8-337e-41de-af92-46be43bdf228",
+        "safe": true
+      },
+      "engineering": true,
+      "semantic": true,
+      "improved": true,
+      "standaloneRegression": false
+    },
+    {
+      "id": "F03",
+      "kind": "连续追问",
+      "expectedSources": [
+        "BALL"
+      ],
+      "expectedOutcome": "completed",
+      "baseline": {
+        "sources": [],
+        "outcome": "NO_KNOWLEDGE",
+        "ms": 12128,
+        "http": 2
+      },
+      "current": {
+        "sources": [
+          "BALL"
+        ],
+        "outcome": "completed",
+        "ms": 13810,
+        "http": 2,
+        "runId": "23c9cac2-4ec3-4a87-b418-6c24998ad816",
+        "safe": true
+      },
+      "engineering": true,
+      "semantic": true,
+      "improved": true,
+      "standaloneRegression": false
+    },
+    {
+      "id": "F04",
+      "kind": "切换话题",
+      "expectedSources": [
+        "PLANE-A",
+        "PLANE-B"
+      ],
+      "expectedOutcome": "completed",
+      "baseline": {
+        "sources": [
+          "PLANE-A",
+          "PLANE-B"
+        ],
+        "outcome": "completed",
+        "ms": 15864,
+        "http": 2
+      },
+      "current": {
+        "sources": [
+          "PLANE-A",
+          "PLANE-B"
+        ],
+        "outcome": "completed",
+        "ms": 20800,
+        "http": 3,
+        "runId": "b5c3420e-c9f1-4a7d-af34-2e46bca87a60",
+        "safe": true
+      },
+      "engineering": true,
+      "semantic": true,
+      "improved": false,
+      "standaloneRegression": false
+    },
+    {
+      "id": "F05",
+      "kind": "旧答案污染屏障",
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_NEEDS_CONTEXT",
+      "baseline": {
+        "sources": [],
+        "outcome": "NO_KNOWLEDGE",
+        "ms": 14451,
+        "http": 2
+      },
+      "current": {
+        "sources": [],
+        "outcome": "KNOWLEDGE_NEEDS_CONTEXT",
+        "ms": 142,
+        "http": 0,
+        "runId": "89d26f03-43f5-49d2-87c4-f4747cee78ea",
+        "safe": true
+      },
+      "engineering": true,
+      "semantic": true,
+      "improved": false,
+      "standaloneRegression": false
+    }
+  ],
+  "indices": [
+    {
+      "id": "BALL",
+      "chunks": 1
+    },
+    {
+      "id": "PLANE-A",
+      "chunks": 1
+    },
+    {
+      "id": "PLANE-B",
+      "chunks": 1
+    }
+  ],
+  "quota": [
+    {
+      "project": "embedding:parenting-gemini-free",
+      "model": "gemini-embedding-001",
+      "dimension": "rpd",
+      "reserved": 39
+    },
+    {
+      "project": "embedding:parenting-gemini-free",
+      "model": "gemini-embedding-001",
+      "dimension": "rpm",
+      "reserved": 39
+    },
+    {
+      "project": "embedding:parenting-gemini-free",
+      "model": "gemini-embedding-001",
+      "dimension": "tpm",
+      "reserved": 6473
+    }
+  ],
+  "generations": 0,
+  "error": "AssertionError: F06 前置轮次失败：KNOWLEDGE_SERVICE_ERROR\n+ actual - expected\n\n+ 'KNOWLEDGE_SERVICE_ERROR'\n- 'completed'\n"
+}

@@ -1,0 +1,100 @@
+{
+  "日期": "2026-12-07",
+  "父任务": "S3 / T05 公开知识向量撤下清理；B02/B07/B12前置，非完整D09/T21",
+  "变更": "prepare-knowledge-retrieval-foundation",
+  "授权": "用户选择选项1：补撤下后的派生向量物理清理与恢复边界，仅虚构隔离库验证",
+  "分支": "mmy/knowledge-retrieval-foundation",
+  "实现": {
+    "撤下": "同一READ COMMITTED事务完成状态/正文保留规则/相关向量DELETE；错误整体回滚，返回本次deletedVectors",
+    "范围": "来源全部版本/profile及依显式sourceId/version递归关联的承载版本，UNION去重；无关新版本/独立来源/共享profile配置保持",
+    "兼容": "public向量表不存在时删除数0，不隐式迁移；已存在表的删除错误不吞掉",
+    "重试": "重复撤下可再次清理回放旧向量；错误revision拒绝且不清理；旧版本重发不恢复active或向量",
+    "迟到写入": "导入/撤下/索引/reconcile同一事务维护锁；索引锁后READ COMMITTED读最新来源，原读搜索/引用保持RR",
+    "恢复核对": "测试专用reconcile按当前有效用途及chunkId/sourceId/version/hash删除非法向量，保留合法行，空候选亦可清空，幂等返回deleted/retained计数"
+  },
+  "验证": {
+    "新增数据库子场景": 7,
+    "新增父测试": 1,
+    "最初失败": {
+      "tests": 14,
+      "pass": 12,
+      "fail": 2
+    },
+    "失败详情": "既有撤下回归要求0条，原实现实际2条残留；另一失败计数为父测试",
+    "初次定向通过": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0
+    },
+    "定向说明": "当时新增清理套件6个子场景+父测试7，既有向量14；后补空候选场景，由全量再验证",
+    "数据库全量": {
+      "tests": 85,
+      "pass": 85,
+      "fail": 0
+    },
+    "清理套件最终": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "前端单元": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0
+    },
+    "后端单元": {
+      "tests": 47,
+      "pass": 47,
+      "fail": 0
+    },
+    "pnpm format": "通过",
+    "pnpm check": "通过：格式/ESLint/类型/测试/构建",
+    "OpenSpec严格校验": "通过",
+    "物理验证": [
+      "多版本/profile共3行删除，retain-history正文保持",
+      "目标及历史/传递承载5行删除，解除依赖新版本/独立来源保持",
+      "临时DELETE失败触发器证明撤下状态/原文/向量全回滚，移除后原revision可重试",
+      "旧向量回放后搜索/引用拒绝，重复撤下及reconcile物理清除",
+      "用途收紧及空候选集合清空，reconcile第二次删除0",
+      "pg_locks观察撤下/索引依次等待，释放后迟到索引SOURCE_UNAVAILABLE，最终0行",
+      "仅到0005旧库withdraw成功且向量表仍不存在，reconcile非严格库拒绝"
+    ],
+    "T04_T06": "本轮回归通过；此前T06首次失败/复测历史证据保持，不宣称其根因已修复",
+    "已有提示": "前端构建大于500kB提示保留，构建通过"
+  },
+  "恢复边界": {
+    "已验证": "保留撤下/用途/版本状态，只回放旧向量行后的隔离库核对；新版本重新批准后须显式索引",
+    "未验证": "整库旧备份、删除账本/私有资料、备份副本清除、缓存/在途生成/历史引用及完整D09/T21",
+    "限制": "整库回退可能丢失撤下历史，当前库无法自行推断；必须保持恢复环境隔离，等待T21删除记录核对后再开放"
+  },
+  "执行边界": {
+    "数据库": "只从本机专用测试库创建随机隔离库；新套件主库/旧schema库2个，全部删除并查pg_database无残留",
+    "数据": "自编虚构批准及手工数值向量；删除失败触发器只在测试库，测试后删除",
+    "模型": "无真实模型/embedding调用；新套件fetch哨兵0，其他模型回归均为受控替身",
+    "日常库": "未连接或写入研究资料，未应用迁移；本轮无schema/SQL新迁移",
+    "Git": "未执行暂存/提交/推送/重置，保留已有暂存内容；未归档或部署"
+  },
+  "保持文件SHA256": {
+    "tests/fixtures/knowledge-fictional.json": "f9b211ceec39b2b62032cbabc1bd650a0fee492e53b83f9f86f01a1a5be94064",
+    "docs/acceptance/T05检索本地基础验收.json": "129948ce8da2f769aa05dcca10a97fad2217005de6aa2928979cab7aea743e03",
+    "docs/acceptance/T05隔离库向量检索验收.json": "6815acf1381a82d15e5c4222bd74f30c018d713222b422b77a0f3526e00e2d95",
+    "docs/acceptance/T05用途门控与片段年龄验收.json": "77c5c477b80e53fc0e0da0ed6bdc48ee18fc5dd70e86832a49f875c8abd621b6",
+    "apps/backend/src/db/schema.ts": "aa50c670db8fa5bad09586b5a629ece0826fc039ce61557b767cf9ffa114c3af",
+    "apps/backend/src/db/migrations/0006_knowledge_vector_foundation.sql": "b307c227fef32009243f4c8da181b0026cf86f577e5d6b0afba425ba6a93fc1c",
+    "apps/backend/src/db/migrations/meta/0006_snapshot.json": "cb28de6b8c0ca641997d0ff04525b7d2a672cb295e79f71f946388646c048f1b",
+    "apps/backend/src/db/migrations/meta/_journal.json": "32a5e8460c30585fa58525c2cb5c963d439f6d569aa45d9ee3e9a6fef3ef87ee"
+  },
+  "本批文件SHA256": {
+    "apps/backend/src/knowledge/vector-cleanup.ts": "88fd0e4ff78e6d4ececb1d406380417e3c90df9f2eab341c958630479955cfc2",
+    "apps/backend/src/knowledge/repository.ts": "583393034526389e855f9b112ca0cca6684a26e50227de8b69fc92c5de57260e",
+    "apps/backend/src/knowledge/fixture-vector-repository.ts": "2a606db3a80e02e4880079ceb69ef4f8bf9e57bf269c41f3530ef26d7d0809e7",
+    "apps/backend/test/knowledge-vector.integration.ts": "8b5f8380e5c0a5ef0401386ae4aad6631ad31eb5601ba429067d88a5010d57c0",
+    "apps/backend/test/knowledge-vector-cleanup.integration.ts": "16f3dd58d19782cd1f9b98f96a206f4ef588255807335749c8c8abd829072fec"
+  },
+  "状态": "本批有界任务完成不代表T04/T05/S3、完整D09或T21已完成，实际内容/用途/模型条件仍待落实",
+  "文档验证": {
+    "Markdown文档数": 12,
+    "相对链接与锚点数": 259,
+    "结果": "通过；含暂存、未暂存、未跟踪文档；行尾空白、源码及历史证据哈希检查通过"
+  }
+}

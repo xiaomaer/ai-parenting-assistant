@@ -1,0 +1,78 @@
+{
+  "日期": "2026-12-07",
+  "父任务": "S3 / T05 虚构隔离库 pgvector 基础；非全项完成",
+  "变更": "prepare-knowledge-retrieval-foundation",
+  "授权": "用户选择选项1：继续隔离库pgvector基础，虚构资料验证存储、精确搜索、版本过滤和引用映射",
+  "分支": "mmy/knowledge-retrieval-foundation",
+  "基线提交": "e528fcb6786b08e438933fcb73593f9475316d63",
+  "实现": {
+    "迁移": "0006_knowledge_vector_foundation：profile与片段向量两表；无正文副本和近似索引",
+    "索引": "规范化profile与来源版本/hash绑定，整批验证、事务写入、同向量幂等、异向量冲突和失败回滚",
+    "检索": "T04有效来源完整依赖过滤 + REPEATABLE READ；年龄/版本/hash/片段候选限定后pgvector精确余弦距离排序，平局按chunkId，limit 1–20",
+    "引用": "新事务重读有效快照，重建清单后复用原引用纯函数，撤下/换版旧片段不可返回",
+    "T04兼容": "active等价提取为事务可复用读取；旧库夹具固定前T04迁移截断点；T04回归通过"
+  },
+  "边界": {
+    "数据库名": "严格parenting_t05_<32位十六进制>_test，所有新仓储入口检查",
+    "profile": "provider只能fixture，Google标签拒绝",
+    "来源": "sourceId以T05-FIXTURE-开头，URL主机example.invalid",
+    "数据": "既有虚构fixture派生、手工数值向量、embedding denied保持；非真实语义召回",
+    "外部模型调用": 0,
+    "新增测试fetch哨兵": 0,
+    "测试库": "定向及全量中每次新测试创建2个随机隔离库，清理后查询pg_database断言0残留；失败轮也执行清理",
+    "日常库": "未连接/未应用0006/未写入日常资料",
+    "原纯函数及fixture哈希": "与上一批JSON一致，上一批证据未覆盖"
+  },
+  "验证": {
+    "最初沙箱": "连接127.0.0.1 PostgreSQL出现EPERM；获准命令后真实执行，未伪造通过",
+    "真实迁移首次失败": "外键引用复合键时唯一索引尚未创建，42830；改为建表唯一约束并重新生成本批新迁移后通过",
+    "定向数据库": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0
+    },
+    "全量数据库首次": {
+      "tests": 74,
+      "pass": 72,
+      "fail": 2
+    },
+    "首次失败": "T06过期run查询子用例预期failed实际cancelled；另一失败计数为父测试，T04/T05通过",
+    "T06单独复测": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0
+    },
+    "全量数据库同命令复测": {
+      "tests": 74,
+      "pass": 74,
+      "fail": 0
+    },
+    "T06处理": "未修改其实现或断言，根因未确定；保留首次失败，不能用复测成功宣称已经修复",
+    "pnpm format": "通过",
+    "pnpm check": "通过；前端30/30、后端41/41，格式/ESLint/类型/构建通过",
+    "OpenSpec严格校验": "通过",
+    "已有提示": "前端构建chunk大于500kB提示保留，构建成功"
+  },
+  "剩余": [
+    "T04 15/17，T05全项未完成",
+    "真实资料用途/模型资格/出站/配额及实际embedding未放行",
+    "逐片段年龄、用途机器门控、物理派生清理、缓存、在途生成/历史引用待实现",
+    "快照后的并发撤下不在本批线性化保证内；完整D09与T08未验收",
+    "浏览器/Linux/部署/提交/推送/归档未执行"
+  ],
+  "文件SHA256": {
+    "apps/backend/src/db/schema.ts": "aa50c670db8fa5bad09586b5a629ece0826fc039ce61557b767cf9ffa114c3af",
+    "apps/backend/src/db/migrations/0006_knowledge_vector_foundation.sql": "b307c227fef32009243f4c8da181b0026cf86f577e5d6b0afba425ba6a93fc1c",
+    "apps/backend/src/db/migrations/meta/0006_snapshot.json": "cb28de6b8c0ca641997d0ff04525b7d2a672cb295e79f71f946388646c048f1b",
+    "apps/backend/src/db/migrations/meta/_journal.json": "32a5e8460c30585fa58525c2cb5c963d439f6d569aa45d9ee3e9a6fef3ef87ee",
+    "apps/backend/src/knowledge/repository.ts": "b283c2c71a0b28813b4808a502b9270189eb4db1986424828e71a31f8733f693",
+    "apps/backend/src/knowledge/fixture-vector-repository.ts": "f191785d19e7bd7a36fbeda6a0bb44863d93b364e8700b49f6f577f59cd85049",
+    "apps/backend/test/knowledge.integration.ts": "e59c0c3dbe7754ed69b34c7ae3facf7e6a324e33b101d72a52b1f91d3f834c38",
+    "apps/backend/test/knowledge-vector.integration.ts": "40ad1021688cabac85193834e4298397fc1f3d039a891cad21925da1d265f8b2"
+  },
+  "文档验证": {
+    "Markdown文档数": 10,
+    "相对链接与锚点数": 224,
+    "结果": "通过，包含未跟踪文件；源码/文档行尾空白与最终源码哈希检查通过"
+  }
+}

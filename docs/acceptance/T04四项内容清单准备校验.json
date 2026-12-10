@@ -1,0 +1,274 @@
+{
+  "日期": "2026-12-07",
+  "时区": "Asia/Shanghai",
+  "变更": "prepare-knowledge-admission",
+  "批次": "N03/N08/N11/N14四项内容确认与本机限定清单准备",
+  "人工确认": {
+    "署名": "小马",
+    "日期": "2026-12-07",
+    "依据": "上一条选项1为确认四份内容、继续核对用途并准备本机限定清单；本次用户回复1。",
+    "已确认稿件SHA256": "82d71884e6787d08cf344c401a2151dd32f3f49dbccdd9d4868c7c29e7e7da47",
+    "范围": "四份原样展示正文、年龄、材料替换与AI编排边界；本机限定用途及准备清单，不表示本轮执行导入或专业医疗批准"
+  },
+  "清单": [
+    {
+      "sourceId": "SRC02",
+      "version": "local-study-2026-12-07-v1",
+      "fileSha256": "d956647e4beb7c76dc8f37ddd52271da72b57373d3220709df84364512c9fd23",
+      "entryIds": [
+        "C-N08"
+      ],
+      "newEntries": 1,
+      "preservedEntries": 0,
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 24
+      },
+      "contentHash": "fe63569e32bcb7c76b3eb87e238f4241c3817f4f3edcbbdb5ae1c9ff6c345f84",
+      "validInProcess": true,
+      "validation": {
+        "valid": true,
+        "sourceId": "SRC02",
+        "version": "local-study-2026-12-07-v1",
+        "message": "结构及准入字段通过；不代替人工批准，未写入数据库"
+      },
+      "fileMode": "600",
+      "gitIgnored": true,
+      "文件名": "SRC02-local-study-2026-12-07-v1.json",
+      "按前批记录的预期revision": 0,
+      "校验命令": "pnpm knowledge -- validate --file private-data/knowledge/approved-personal/SRC02-local-study-2026-12-07-v1.json"
+    },
+    {
+      "sourceId": "SRC03",
+      "version": "local-study-2026-12-07-v1",
+      "fileSha256": "81ef72a02b092cd478bd57616977411858c0453a0b06ce22e6ca98ed952f81e2",
+      "entryIds": [
+        "R03-01"
+      ],
+      "newEntries": 1,
+      "preservedEntries": 0,
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 24
+      },
+      "contentHash": "e72dc066ff59c513b76365c7aefa4d0b6f3990b1e25977219dfbfda88ff574bf",
+      "validInProcess": true,
+      "validation": {
+        "valid": true,
+        "sourceId": "SRC03",
+        "version": "local-study-2026-12-07-v1",
+        "message": "结构及准入字段通过；不代替人工批准，未写入数据库"
+      },
+      "fileMode": "600",
+      "gitIgnored": true,
+      "文件名": "SRC03-local-study-2026-12-07-v1.json",
+      "按前批记录的预期revision": 0,
+      "校验命令": "pnpm knowledge -- validate --file private-data/knowledge/approved-personal/SRC03-local-study-2026-12-07-v1.json"
+    },
+    {
+      "sourceId": "SRC11",
+      "version": "local-study-2026-12-07-v2",
+      "fileSha256": "54a0e73626e6ec63f7df1cdb6aae806e665969a4225298073c2883b03b0290f5",
+      "entryIds": [
+        "D11-01",
+        "D11-02",
+        "D11-03",
+        "C-N14"
+      ],
+      "newEntries": 1,
+      "preservedEntries": 3,
+      "age": {
+        "minMonths": 36,
+        "maxMonths": 72
+      },
+      "contentHash": "b31756e4ffdf6c8362632948bfe6846fe5ffe183d2eb9c61be573ba157f62cb9",
+      "validInProcess": true,
+      "validation": {
+        "valid": true,
+        "sourceId": "SRC11",
+        "version": "local-study-2026-12-07-v2",
+        "message": "结构及准入字段通过；不代替人工批准，未写入数据库"
+      },
+      "fileMode": "600",
+      "gitIgnored": true,
+      "文件名": "SRC11-local-study-2026-12-07-v2.json",
+      "按前批记录的预期revision": 1,
+      "校验命令": "pnpm knowledge -- validate --file private-data/knowledge/approved-personal/SRC11-local-study-2026-12-07-v2.json"
+    },
+    {
+      "sourceId": "SRC15",
+      "version": "local-study-2026-12-07-v2",
+      "fileSha256": "357076770783426d35835c1bdb69c468d66f3d76b5b7691673b44aa01bf74c1b",
+      "entryIds": [
+        "D15-01",
+        "D15-02",
+        "D15-03",
+        "R15-01"
+      ],
+      "newEntries": 1,
+      "preservedEntries": 3,
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 72
+      },
+      "contentHash": "a7f1450a41650a1a599fa5a38d9c696bbdfbd317b05a4099bced62a51024103b",
+      "validInProcess": true,
+      "validation": {
+        "valid": true,
+        "sourceId": "SRC15",
+        "version": "local-study-2026-12-07-v2",
+        "message": "结构及准入字段通过；不代替人工批准，未写入数据库"
+      },
+      "fileMode": "600",
+      "gitIgnored": true,
+      "文件名": "SRC15-local-study-2026-12-07-v2.json",
+      "按前批记录的预期revision": 1,
+      "校验命令": "pnpm knowledge -- validate --file private-data/knowledge/approved-personal/SRC15-local-study-2026-12-07-v2.json"
+    },
+    {
+      "sourceId": "SRC19",
+      "version": "local-study-2026-12-07-v1",
+      "fileSha256": "c86aea1f12fa7497ceb57fd95e2aeedd3b08a2fd3af70b39043deb4920144141",
+      "entryIds": [
+        "C-N03"
+      ],
+      "newEntries": 1,
+      "preservedEntries": 0,
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 6
+      },
+      "contentHash": "c762a5bfb19133f713f0528271fff2b5f2d3640b2175ea04b41860db15ce7754",
+      "validInProcess": true,
+      "validation": {
+        "valid": true,
+        "sourceId": "SRC19",
+        "version": "local-study-2026-12-07-v1",
+        "message": "结构及准入字段通过；不代替人工批准，未写入数据库"
+      },
+      "fileMode": "600",
+      "gitIgnored": true,
+      "文件名": "SRC19-local-study-2026-12-07-v1.json",
+      "按前批记录的预期revision": 0,
+      "校验命令": "pnpm knowledge -- validate --file private-data/knowledge/approved-personal/SRC19-local-study-2026-12-07-v1.json"
+    },
+    {
+      "sourceId": "SRC20",
+      "version": "local-study-2026-12-07-v1",
+      "fileSha256": "d4e9a57ec75455cafb6b9a0368cd502250a1303662679458ae397f92f826de9f",
+      "entryIds": [
+        "C-N11"
+      ],
+      "newEntries": 1,
+      "preservedEntries": 0,
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 24
+      },
+      "contentHash": "38bda97ec3b737c508eec1cbbafa187782939d4945c8225cd13eb93eb7bff824",
+      "validInProcess": true,
+      "validation": {
+        "valid": true,
+        "sourceId": "SRC20",
+        "version": "local-study-2026-12-07-v1",
+        "message": "结构及准入字段通过；不代替人工批准，未写入数据库"
+      },
+      "fileMode": "600",
+      "gitIgnored": true,
+      "文件名": "SRC20-local-study-2026-12-07-v1.json",
+      "按前批记录的预期revision": 0,
+      "校验命令": "pnpm knowledge -- validate --file private-data/knowledge/approved-personal/SRC20-local-study-2026-12-07-v1.json"
+    }
+  ],
+  "四卡正文一致性": [
+    {
+      "cardId": "C-N03",
+      "displayTextSha256": "de2521cff35212470c33df28f27fa0f7818099aa1e4d6c2a6a23d08648d1b26e",
+      "primarySource": "SRC19",
+      "bodyUnchanged": true,
+      "allSupportingManifestsPresent": true
+    },
+    {
+      "cardId": "C-N08",
+      "displayTextSha256": "5140dc9d7fbf58935dd8d5b352d8d18e6a1a8b257c050913eeb9bd87b1821248",
+      "primarySource": "SRC02",
+      "bodyUnchanged": true,
+      "allSupportingManifestsPresent": true
+    },
+    {
+      "cardId": "C-N11",
+      "displayTextSha256": "3d2f18578fb8aa1ddc3dfe67d7589788cf55b3d4de6b5df3af2a24d0d015bb54",
+      "primarySource": "SRC20",
+      "bodyUnchanged": true,
+      "allSupportingManifestsPresent": true
+    },
+    {
+      "cardId": "C-N14",
+      "displayTextSha256": "0198ac9841a9917f150eeed0ac40790d65e31e8b7c512eab68bcb11f4e8234d9",
+      "primarySource": "SRC11",
+      "bodyUnchanged": true,
+      "allSupportingManifestsPresent": true
+    }
+  ],
+  "已确认四卡快照": {
+    "文件名": "N03-N08-N11-N14-confirmed-cards-2026-12-07.json",
+    "fileSha256": "b78281b1973dac75e94686b54a214c6a797b73d9b285d9d71607cff22f18b773",
+    "说明": "本机忽略目录内的四卡快照，不是knowledge CLI输入；正文同时在四份主承载来源清单的chineseText中保留"
+  },
+  "数量": {
+    "来源清单": 6,
+    "拟新增来源": 4,
+    "拟更新来源": 2,
+    "新增内容卡": 4,
+    "新增来源关系行": 2,
+    "新增条目": 6,
+    "沿用条目": 6,
+    "清单内条目": 12
+  },
+  "旧清单": {
+    "文件数": 6,
+    "SHA256全部未变": true,
+    "SRC11及SRC15原六条原文及摘要保留": true
+  },
+  "本轮操作": {
+    "数据库连接": false,
+    "数据库迁移": false,
+    "数据库写入": false,
+    "聊天模型调用": 0,
+    "embedding调用": 0,
+    "专业复核通过声明": false,
+    "修改业务源码": false,
+    "全量软件测试": "未重跑；只执行清单和文档检查",
+    "提交推送部署": false
+  },
+  "使用边界": {
+    "存储与中文整理": "仅小马本机个人学习研究的必要短引、已确认AI编排及追溯元数据",
+    "UNICEF": "仅14个英文词的原文及一句原则摘要，按个人用途和极少量片段条件记录；无整篇翻译或机构授权函",
+    "模型出站": "unknown，未批准",
+    "公开跨账号商业": "未批准",
+    "撤下": "purge-on-withdrawal",
+    "机器用途权限门控": "尚未实现；仅allowed不能触发通用RAG或外发"
+  },
+  "后续导入": {
+    "本轮已执行": false,
+    "revision依据": "仅上一批验收记录的预期值，本轮未读库；导入前必须查询当前状态、核对目标、备份及清单哈希",
+    "预计导入全部六份后有效来源": 9,
+    "预计导入全部六份后有效条目": 20,
+    "当前库状态说明": "沿用上批五个有效来源、14条的证据，不声称本轮回读"
+  },
+  "整体验收": {
+    "T04": "进行中",
+    "活动变更": "11/13",
+    "1.3及5.2": "完整产品用途、其余场景和实际维护验收未全部满足，不勾选"
+  },
+  "校验时间": "2026-12-07T09:10:56.487Z",
+  "文档检查": {
+    "文档数": 10,
+    "相对链接及锚点": 169,
+    "失效": 0,
+    "Git差异空白检查": "通过",
+    "OpenSpec严格校验": "通过",
+    "未跟踪文档行尾空白": "通过",
+    "四卡已确认正文与原样快照": "逐字一致"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "日期": "2026-12-08",
+  "变更": "allow-personal-parenting-chat",
+  "补充任务": "5.1 测试阶段取消数据条款与免费资格确认门槛",
+  "用户要求": "现在是测试阶段，先按照不限制做处理",
+  "结果": "已删除Google生成与embedding、可选硅基重排的强制确认检查，无新增绕过开关",
+  "验证": {
+    "pnpm format": "通过",
+    "pnpm check": "通过，含ESLint、类型和两端构建",
+    "前端单元": 34,
+    "后端单元": 53,
+    "严格规格": "当前聊天变更、主规格和基础RAG变更通过",
+    "真实本机配置": "只读加载成功，mode=google，knowledgeEnabled=false",
+    "实际模型请求数": 0
+  },
+  "保留": "非空和长度、有效配置、额度、权限、取消、知识来源用途与年龄校验",
+  "实际环境": "没有修改.env、计费、供应商或知识开关",
+  "边界": "本次没有重跑数据库或浏览器；前批112项集成与两端界面结果仍为历史证据，不覆盖原JSON",
+  "源码SHA256": {
+    "apps/backend/src/models/config.ts": "8707c8634c6c22fa80b17485d577307c0af63a90a21da750db14c31f385a8c4d",
+    "apps/backend/src/knowledge/config.ts": "435c31fc269e2c4c64511ec642a38eee8c085b98e02672b09780dcff67a7572f",
+    "apps/backend/test/models.test.ts": "1bbde91f544d364d890d941f188833f812e80b0ad608ebf567b997451817d448",
+    "apps/backend/test/knowledge-clients.test.ts": "89d81fc1b97b8f39b75854c655f93169065a9c0ebd4f05ca9d2049fe3fd43b87",
+    ".env.example": "92698429268beca2b70e2a1c85c3b64bd7a8f5da985da4f00fe01037ad953fe4"
+  }
+}

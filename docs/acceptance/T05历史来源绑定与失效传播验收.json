@@ -1,0 +1,153 @@
+{
+  "执行日期": "2026-12-08",
+  "授权": "用户要求先commit当前成果，再批准推荐方案：中文OpenSpec及第一批后端闭环；界面另批确认",
+  "已完成基线提交": {
+    "短SHA": "9af6fc0",
+    "SHA": "9af6fc092e33ff041e37587af601c6f6183e11b1",
+    "标题": "feat(knowledge): add retrieval foundation and source revalidation",
+    "文件数": 43,
+    "原分支": "mmy/knowledge-retrieval-foundation",
+    "说明": "本次授权提交的是开工前已有成果；没有再次提交后端新实现"
+  },
+  "本批分支": "mmy/track-answer-source-validity",
+  "变更": "track-answer-source-validity",
+  "父任务": "S3 / T05 / T07 / T08，B02/B07/B12及A04前置；非完整D09/T21",
+  "实现": {
+    "存储": "run_knowledge(run_id外键,snapshot,invalidated_at,reason)；snapshot仅本地用途/固定月龄/全部提供片段id/sourceId/version/sourceHash，无正文",
+    "原子性": "最终来源核验、run完成和绑定INSERT同事务；来源维护/按retention清正文/删向量/历史失效/会话版本与历史起点重置也同事务",
+    "传播": "核对所有未失效绑定；直接SOURCE_UNAVAILABLE；当前版本当前分支受影响时保守整段重置，其他当前轮次CONTEXT_RESET，包括窗口外直接依据的间接影响；旧分支不误重置当前分支",
+    "读取": "get/history/versions/latest/stop/幂等POST统一view；保持completed，invalidated/unavailable不返回result；用户提问/时间保持，账号隔离",
+    "元数据": "RunView.knowledge可选state=verified/invalidated/untracked/unavailable，reason及checkedAt；未完成运行沿用旧字段",
+    "旧数据": "不猜测/回填来源，无绑定原型可历史回看且标untracked；受控知识上下文不复用",
+    "故障": "临时数据库检查失败不返回正文，不泄露SQL，不永久失效/重置；恢复可再查",
+    "恢复": "应用对象重建可读持久绑定；新批准/显式索引只用于新生成，旧失效及历史起点不恢复，不自动生成",
+    "原型": "citationIds仍空，saveAllowed仍false；无新请求字段/用户开关/前端代码"
+  },
+  "验证": {
+    "新增子场景": 8,
+    "首轮新增定向": {
+      "tests": 19,
+      "pass": 8,
+      "fail": 11,
+      "说明": "测试替身将reasoningDelta误写reasoning，导致10个子场景及父测试失败；修正事件字段，无放宽断言"
+    },
+    "前期类型问题": "类型检查捕获片段身份字段为version而非sourceVersion；已修正，未用类型断言绕过；另捕获上述测试摘要字段错误",
+    "定向复测": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "子场景": 18,
+      "父测试": 1
+    },
+    "全量数据库_HTTP": {
+      "tests": 104,
+      "pass": 104,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "前端单元": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0
+    },
+    "后端单元": {
+      "tests": 47,
+      "pass": 47,
+      "fail": 0
+    },
+    "pnpm format": "通过",
+    "pnpm check": "通过：格式/ESLint/类型/单元/构建",
+    "最终pnpm format:check": "通过",
+    "OpenSpec严格校验": "新track-answer-source-validity及原prepare-knowledge-retrieval-foundation均通过",
+    "物理证据": [
+      "随机库模拟0006旧结构后正式迁移器升级/重复迁移，原型结果保留且无猜测绑定",
+      "真实HTTP完成，snapshot不含正文；重建应用对象、取消/幂等/列表/旧版/最新/单条读取均屏蔽失效结果，A/B越权404，不重复调用",
+      "绑定INSERT失败触发器证明完成与绑定全回滚；去除故障后下一轮可成功",
+      "直接依据已退出最近6轮，7个后续回答仍被整段排除；重复撤下只推进版本一次，无关会话保持，固定月龄不变",
+      "会话UPDATE失败触发器证明来源状态/原文/向量/依据/历史起点共同回滚，原revision可重试",
+      "来源表临时改名时历史GET/幂等返回unavailable且无SQL/正文，不永久重置；恢复后verified",
+      "用途收紧/年龄换版/依赖支撑撤下均使已完成绑定失效",
+      "历史失效使在途旧会话版本CONTEXT_CHANGED撤回；已取消终态保持；原来源最终提交锁排队用例继续通过"
+    ],
+    "清理与网络": "仅本机专用TEST_DATABASE_URL管理随机parenting_t05_<32hex>_test；套件结束关闭连接/DROP库/pg_database断言0；fetch仅回环并拒绝redirect，外部尝试断言0",
+    "旧库兼容": "既有真实数据库回归验证无向量表及无新依据表旧库维护，不隐式迁移；新知识生成需要显式新迁移",
+    "保留提示": "既有前端大包构建提示保留；此前T06偶发失败历史保持，本批通过不表示其根因已修复"
+  },
+  "迁移": {
+    "新增": "0007_answer_source_validity",
+    "执行范围": "仅本批随机虚构测试库",
+    "原迁移及快照": "0000-0006保持原字节",
+    "journal": "仅追加0007，原条目逐项保持",
+    "日常库迁移": false
+  },
+  "边界": {
+    "界面": "未修改apps/frontend，新状态文案/焦点刷新/旧标签页草稿及手机PC浏览器另批确认；当前completed+空结果可能无说明",
+    "历史交付": "没有实时推送撤回已打开的完成页面；数据库检查与网络交付不原子",
+    "恢复": "只重建应用对象，不是进程崩溃/断电/整库旧备份恢复验收；原聊天result保留数据库，不等于完成物理删除",
+    "未执行": [
+      "真实模型/embedding调用",
+      "日常资料库连接/迁移/写入",
+      "实际资料用途扩大",
+      "浏览器/Linux验收",
+      "完整引用/可保存建议/事实支持质量",
+      "完整D09/T21",
+      "本批新实现git add/commit/push/部署/OpenSpec同步归档"
+    ],
+    "任务": "T04仍15/17；T05/T07/T08/T09/S3、完整D09/T21未全部完成；原基础变更21/21保持"
+  },
+  "文档核对": {
+    "Markdown文件数": 11,
+    "相对链接及锚点数": 259,
+    "错误数": 0,
+    "尾部空格数": 0,
+    "git diff --check": "通过",
+    "git diff --cached --check": "通过"
+  },
+  "本变更子任务": {
+    "total": 6,
+    "complete": 6,
+    "remaining": 0
+  },
+  "原证据与夹具迁移SHA256": {
+    "apps/backend/src/db/migrations/0000_identity.sql": "536c542b6d9502043b4618073d77fb7b459d5e69b1819ae9f443221efdd1767e",
+    "apps/backend/src/db/migrations/0001_productive_puppet_master.sql": "f4455c7769c7b163e3ac4cf3aefcaac61513b8136aeaa3ba11fdd87de547a92a",
+    "apps/backend/src/db/migrations/0002_jazzy_blob.sql": "854e933e5fdb601912f30ecb6c65e19ea966f91f8718078d913a29d02f250c2a",
+    "apps/backend/src/db/migrations/0003_free_shaman.sql": "581bf84327f99a6a0fbe7dcc42525a1c14d3b075cedecf2c8642b836d558df2f",
+    "apps/backend/src/db/migrations/0004_open_shadowcat.sql": "4bf27f40585024881aca795fb491f43cb5dda08f9ec7c6dc5c42fa260421ea23",
+    "apps/backend/src/db/migrations/0005_marvelous_runaways.sql": "6876f60ae4102addc39496447d4f0246e679039995996a5c044f6be44c04fa0f",
+    "apps/backend/src/db/migrations/0006_knowledge_vector_foundation.sql": "b307c227fef32009243f4c8da181b0026cf86f577e5d6b0afba425ba6a93fc1c",
+    "apps/backend/src/db/migrations/meta/0000_snapshot.json": "0079a35bacaf5725c12567bfacc409f80c7a8d6fe5cc63847a281124984a70f2",
+    "apps/backend/src/db/migrations/meta/0001_snapshot.json": "687b3d5a8e3dc86e7fbede154f0e2fe820f6732cd9dce1bf949bf04296df1d3e",
+    "apps/backend/src/db/migrations/meta/0002_snapshot.json": "6697bbe4a52b5a4cc4eaa82b66823d390dd5e90ebc79316a09e77e950df31d93",
+    "apps/backend/src/db/migrations/meta/0003_snapshot.json": "bd5025a3e9480601fb287beedc712848e5397c2447ea6f6bffa905ea5ad9dffd",
+    "apps/backend/src/db/migrations/meta/0004_snapshot.json": "b4d8d826de2b14ed5b76c43913d41c163fde9af5e86ac12766ccb3ed7e7f975b",
+    "apps/backend/src/db/migrations/meta/0005_snapshot.json": "3e035b7da2f0b7cd7ea27d4d40307efd1031ac8f711abc8c38739773cc88e0a1",
+    "apps/backend/src/db/migrations/meta/0006_snapshot.json": "cb28de6b8c0ca641997d0ff04525b7d2a672cb295e79f71f946388646c048f1b",
+    "tests/fixtures/knowledge-fictional.json": "f9b211ceec39b2b62032cbabc1bd650a0fee492e53b83f9f86f01a1a5be94064"
+  },
+  "本批源码与新迁移SHA256": {
+    "apps/backend/src/db/migrations/0007_answer_source_validity.sql": "fac0d65389afd975897c1eba505efe87eccb9d1b271512cafb814f18c5689fe6",
+    "apps/backend/src/db/migrations/meta/0007_snapshot.json": "75d9fafa8f41af671603b575c65ba8441ed55a2f68733b9a465629d893086000",
+    "apps/backend/src/db/migrations/meta/_journal.json": "317ee51c0bf803339d38f5e988f4adc672e0fbce399d869adf147b4409b6133b",
+    "apps/backend/src/db/schema.ts": "bc3eefd3671d516b550b6513fdaaa3e777d6b683e1ca84f629277094eccf3481",
+    "apps/backend/src/knowledge/repository.ts": "a6350444c0051075fe884446f0d8cfbca1b18a7bb33f1a9da46ac50e0aa9f962",
+    "apps/backend/src/knowledge/run-validity.ts": "3431c4b8afc264e183d9d2e215262a675daa2f8a42935959ffabdb19ac13506f",
+    "apps/backend/src/runs/fixture-knowledge.ts": "4e58bdab7b8c24e65e0bfe3bdb6f071c08b588c5262d5fee355e382077281050",
+    "apps/backend/src/runs/repository.ts": "ee9b2e57be7f46dff917a7ae7b9e9bdce93d49b4c5281cea5b78d05a9b0deba4",
+    "apps/backend/src/runs/routes.ts": "4e5d15b38e953d8dbee2cc62f6256305326b4b517e49e1bc61207e3ed014726e",
+    "apps/backend/test/knowledge-stream.integration.ts": "81ab7df6f647b79c58e1eca6e9395e7ffa89b075e33c654080536af789aeaac9",
+    "packages/contracts/src/streaming.ts": "b5e4a74863dcae2de3ffbf7444441cf056a890ec92fbfe57ae7fda18c91712c6"
+  },
+  "本机日志SHA256": {
+    "parenting-history-targeted-first.log": "047756d22d6a964e693f62991bc563dd6ffb0d219423ffd84769f08dad5f0391",
+    "parenting-history-typecheck-test-first.log": "cb870b74393666d92db387b301bbd505b7728e796a25e3768d9e1f2b51dccebc",
+    "parenting-history-targeted.log": "80a057c9a7e30608223933b4c28308721ab2afdde9f4aebe7816b3628d324f0e",
+    "parenting-history-check.log": "a925f70e4684943b15b0c098f6303b0c95a9b5145a55cd2f76509251e633bf1e",
+    "parenting-history-integration.log": "5528fa4bd226c53f21fd1c2afa97bc147073211c51a12497fb9eca745d297e76",
+    "parenting-history-format.log": "dd4770a3b67133f4541fc79c1ead1743f6d2761dec14241992eb1bd6c7f98bc6",
+    "parenting-history-format-check.log": "3552e69436d260afd9c78a5e0b07f9300cf3f7af0a15b67ad46beab2384b0261",
+    "parenting-history-openspec.log": "85ee1a63fa185a7b3bf9f5947748092c7c1f58d4c966b81ed1bbe9249a152030"
+  },
+  "Git状态": "基线提交已完成，本批新实现未暂存/提交，无推送"
+}

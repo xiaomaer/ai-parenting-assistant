@@ -1,17 +1,25 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useChat as useSDKChat } from '@ai-sdk/react';
 import {
   activeRunStatuses,
   getChatInputError,
+  getChatInputNotices,
   normalizeChatInput,
   type ChatTurn,
+  type ConversationDetail,
   type ModelInfo,
   type RunView,
+  type SafetyNoticeCode,
 } from '@parenting/contracts';
-import { contextRequest, createOperation } from '@/lib/context-api';
+import {
+  ContextRequestError,
+  contextRequest,
+  createOperation,
+} from '@/lib/context-api';
 import { restoredAnswer, type AnswerState } from '@/lib/answer-stream';
 import {
   createChatTransport,
+  messageText,
   turnMessages,
   type ChatMessage,
 } from '@/lib/chat-transport';
@@ -21,10 +29,21 @@ export function useChat(conversationId: string, version: number) {
   const history = usePageList<ChatTurn>(
     `/conversations/${conversationId}/messages`,
   );
+  const [currentVersion, setCurrentVersion] = useState(version);
+  const [reviewing, setReviewing] = useState(true);
+  const [reviewError, setReviewError] = useState('');
+  const refresh = useCallback(() => {
+    setReviewing(true);
+    setReviewError('');
+    history.reload();
+  }, [history.reload]);
   const [info, setInfo] = useState<ModelInfo | null>(null);
   const [current, setCurrent] = useState<AnswerState | null>(null);
   const [stopping, setStopping] = useState(false);
   const [error, setError] = useState('');
+  const [safetyNotice, setSafetyNotice] = useState<SafetyNoticeCode | null>(
+    null,
+  );
   const currentRef = useRef(current);
   const syncedHistory = useRef<{
     data: typeof history.data;
@@ -36,21 +55,28 @@ export function useChat(conversationId: string, version: number) {
   const failure = useRef(false);
   const transport = useMemo(
     () =>
-      createChatTransport(conversationId, version, (value) => {
-        if (
-          live.current &&
-          !(
-            currentRef.current?.runId === value.runId &&
-            !(activeRunStatuses as readonly string[]).includes(
-              currentRef.current.status,
+      createChatTransport(
+        conversationId,
+        currentVersion,
+        (value) => {
+          if (
+            live.current &&
+            !(
+              currentRef.current?.runId === value.runId &&
+              !(activeRunStatuses as readonly string[]).includes(
+                currentRef.current.status,
+              )
             )
-          )
-        ) {
-          currentRef.current = value;
-          setCurrent(value);
-        }
-      }),
-    [conversationId, version],
+          ) {
+            currentRef.current = value;
+            setCurrent(value);
+          }
+        },
+        (code) => {
+          if (live.current) setSafetyNotice(code);
+        },
+      ),
+    [conversationId, currentVersion],
   );
   const sdk = useSDKChat<ChatMessage>({
     id: conversationId,
@@ -58,7 +84,12 @@ export function useChat(conversationId: string, version: number) {
     generateId: () => crypto.randomUUID(),
     onError: (cause) => {
       failure.current = true;
-      if (live.current) setError(cause.message);
+      if (live.current)
+        setError(
+          cause instanceof ContextRequestError && cause.status === 409
+            ? '会话已变化，输入已保留。请核对历史后再次发送。'
+            : cause.message,
+        );
     },
   });
   const pending = sdk.status === 'submitted' || sdk.status === 'streaming';
@@ -116,7 +147,7 @@ export function useChat(conversationId: string, version: number) {
             !abort.signal.aborted &&
             !(activeRunStatuses as readonly string[]).includes(run.status)
           )
-            history.reload();
+            refresh();
         })
         .catch(() => {
           if (!abort.signal.aborted) setError('无法查询运行状态，请稍后重试');
@@ -129,14 +160,42 @@ export function useChat(conversationId: string, version: number) {
       clearInterval(timer);
       abort.abort();
     };
-  }, [savedActive?.id, pending, stopping, history.reload]);
+  }, [savedActive?.id, pending, stopping, refresh]);
+
+  useEffect(() => {
+    if (history.loading || history.error || !history.data) return;
+    const controller = new AbortController();
+    void contextRequest<ConversationDetail>(
+      `/conversations/${conversationId}`,
+      { signal: controller.signal },
+    )
+      .then((detail) => {
+        if (controller.signal.aborted) return;
+        setCurrentVersion(detail.version);
+        setReviewing(false);
+        setReviewError('');
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setReviewError('无法确认会话版本，请重新检查历史；输入会保留。');
+      });
+    return () => controller.abort();
+  }, [conversationId, history.data, history.loading, history.error]);
 
   async function send(
     text: string,
     initialOperationId?: string,
     replacesRunId?: string,
   ) {
-    if (busy.current || generating || history.loading) return false;
+    if (
+      busy.current ||
+      generating ||
+      history.loading ||
+      reviewing ||
+      history.error ||
+      reviewError
+    )
+      return false;
     const inputText = normalizeChatInput(text);
     const validation = getChatInputError(inputText);
     if (validation) {
@@ -147,11 +206,24 @@ export function useChat(conversationId: string, version: number) {
       setError('模型尚未开启，请完成本地模型配置后重试');
       return false;
     }
+    const editedMessage = replacesRunId
+      ? sdk.messages.find(
+          (message) =>
+            message.role === 'user' &&
+            message.metadata?.run?.id === replacesRunId,
+        )
+      : undefined;
+    if (replacesRunId && !editedMessage) {
+      setError(
+        '原消息已不在当前历史中，编辑草稿已保留，可作为新消息继续编辑。',
+      );
+      return false;
+    }
     const expectedHeadId = history.items[0]?.id;
     if (replacesRunId && !expectedHeadId) return false;
     const input = {
       message: inputText,
-      expectedVersion: version,
+      expectedVersion: currentVersion,
       ...(replacesRunId ? { replacesRunId, expectedHeadId } : {}),
     };
     const operationId = initialOperationId ?? operation.current(input);
@@ -161,6 +233,7 @@ export function useChat(conversationId: string, version: number) {
     currentRef.current = null;
     setCurrent(null);
     setError('');
+    setSafetyNotice(null);
     sdk.clearError();
     try {
       await sdk.sendMessage(
@@ -170,11 +243,7 @@ export function useChat(conversationId: string, version: number) {
           parts: [{ type: 'text', text: inputText }],
           ...(replacesRunId
             ? {
-                messageId: previous.find(
-                  (message) =>
-                    message.role === 'user' &&
-                    message.metadata?.run?.id === replacesRunId,
-                )!.id,
+                messageId: editedMessage!.id,
               }
             : {}),
         },
@@ -186,7 +255,7 @@ export function useChat(conversationId: string, version: number) {
       return accepted && !failure.current;
     } finally {
       busy.current = false;
-      if (live.current) history.reload();
+      if (live.current) refresh();
     }
   }
 
@@ -213,10 +282,19 @@ export function useChat(conversationId: string, version: number) {
     } finally {
       if (live.current) {
         setStopping(false);
-        history.reload();
+        refresh();
       }
     }
   }
+
+  const lastUser = [...sdk.messages]
+    .reverse()
+    .find((message) => message.role === 'user');
+  const localSafetyNotice =
+    lastUser &&
+    getChatInputNotices(messageText(lastUser)).some(
+      (notice) => notice.kind === 'safety',
+    );
 
   return {
     history,
@@ -225,12 +303,14 @@ export function useChat(conversationId: string, version: number) {
     current,
     generating,
     stopping,
-    error,
+    error: error || reviewError,
+    safetyNotice: localSafetyNotice ? null : safetyNotice,
+    reviewing: reviewing || !!history.error || !!reviewError,
     send,
     stop,
     reload: () => {
       setError('');
-      history.reload();
+      refresh();
     },
   };
 }

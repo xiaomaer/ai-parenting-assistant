@@ -8,6 +8,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { test } from 'node:test';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { APICallError } from 'ai';
+import { eq } from 'drizzle-orm';
+import { runs } from '../src/db/schema.js';
 import {
   isStreamEvent,
   normalizeChatInput,
@@ -89,7 +91,7 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
           return;
         }
         if (behavior === 'reasoning-invalid') {
-          yield { reasoningDelta: 'https://example.invalid' };
+          yield { reasoningDelta: '<script>invalid</script>' };
           return;
         }
         if (behavior === 'reasoning-too-long') {
@@ -108,7 +110,7 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
         await delay(30, undefined, { signal });
         yield { delta: '玩。🌱' };
         if (behavior === 'delta-invalid')
-          yield { delta: 'https://example.invalid' };
+          yield { delta: '<script>invalid</script>' };
         return;
       }
       yield block;
@@ -626,14 +628,22 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
     const ended = result.at(-1)!;
     assert.ok(ended.type === 'run.ended' && ended.reason === 'TIMEOUT');
     const runId = result[0]!.runId;
-    await pool.query(
-      "UPDATE runs SET status=$1,reason=NULL,deadline=now()-interval '1 minute' WHERE id=$2",
-      ['running', runId],
-    );
-    assert.equal(
-      (await call('GET', `/api/runs/${runId}`)).json().status,
-      'failed',
-    );
+    // 独立构造过期孤立运行，避免复活原run后与原流的迟到断线收尾竞争。
+    const [previous] = await db.select().from(runs).where(eq(runs.id, runId));
+    assert.ok(previous);
+    const expiredId = randomUUID();
+    await db.insert(runs).values({
+      ...previous,
+      id: expiredId,
+      operationId: randomUUID(),
+      status: 'running',
+      reason: null,
+      result: null,
+      deadline: new Date(Date.now() - 60000),
+    });
+    const expired = (await call('GET', `/api/runs/${expiredId}`)).json();
+    assert.equal(expired.status, 'failed');
+    assert.equal(expired.reason, 'TIMEOUT');
     modelConfig.timeoutMs = originalTimeout;
     behavior = 'normal';
     modelConfig.mode = 'disabled';
@@ -738,9 +748,27 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
               message,
             })
           ).statusCode,
+          200,
+        );
+      assert.equal(calls, count + 2);
+      assert.ok(
+        lastChat().messages.some(
+          (message) => message.content === '联系 test@example.invalid',
+        ),
+        '用户显式发送的真实表达可进入后续历史',
+      );
+      for (const message of [' ', '字'.repeat(1001)])
+        assert.equal(
+          (
+            await call('POST', `/api/conversations/${id}/runs`, {
+              ...first,
+              operationId: randomUUID(),
+              message,
+            })
+          ).statusCode,
           400,
         );
-      assert.equal(calls, count);
+      assert.equal(calls, count + 2);
       behavior = 'limited';
       const failedMessage = '这一轮应当失败并排除';
       await call('POST', `/api/conversations/${id}/runs`, {
@@ -851,6 +879,8 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
       );
       const final = result.find((event) => event.type === 'answer.final');
       assert.ok(final?.type === 'answer.final');
+      assert.equal(final.result.answerType, 'prototype');
+      if (final.result.answerType !== 'prototype') assert.fail('预期生成结果');
       assert.equal(final.result.text, '先轮流玩。🌱');
       assert.equal(
         (
@@ -1216,6 +1246,8 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
       );
       const final = stream.find((event) => event.type === 'answer.final');
       assert.ok(final?.type === 'answer.final');
+      assert.equal(final.result.answerType, 'prototype');
+      if (final.result.answerType !== 'prototype') assert.fail('预期生成结果');
       assert.equal(
         final.result.reasoning,
         '受控摘要：考虑轮流、安全与陪同。🌱',

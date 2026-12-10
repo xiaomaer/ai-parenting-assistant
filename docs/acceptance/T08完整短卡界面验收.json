@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-09",
+  "status": "passed",
+  "mode": "真实ChatPanel/useChat/transport，所有业务API为显式虚构替身；实际本机HTTP上游与Vite开发代理/构建预览",
+  "observations": [
+    {
+      "id": "UI01",
+      "mode": "dev",
+      "viewport": "PC 1280×800",
+      "observed": "检索进度在结果前可见，停止入口可用",
+      "passed": true
+    },
+    {
+      "id": "UI02",
+      "mode": "dev",
+      "viewport": "PC 1280×800",
+      "observed": "最终只展示一组完整资料卡，不显示生成正文或思考摘要",
+      "passed": true
+    },
+    {
+      "id": "UI03",
+      "mode": "dev",
+      "viewport": "PC 1280×800",
+      "observed": "标题、来源、适龄、性质、原文和限制均可见",
+      "passed": true
+    },
+    {
+      "id": "UI04",
+      "mode": "dev",
+      "viewport": "PC 1280×800",
+      "observed": "复制回答经浏览器会话剪贴板读取，包含固定说明和完整卡字段",
+      "passed": true
+    },
+    {
+      "id": "UI05",
+      "mode": "dev",
+      "viewport": "PC 1280×800",
+      "observed": "页面无横向溢出",
+      "passed": true
+    },
+    {
+      "id": "UI06",
+      "mode": "dev",
+      "viewport": "PC 1280×800",
+      "observed": "再次发送后立即停止，本轮显示已停止，无迟到新卡",
+      "passed": true
+    },
+    {
+      "id": "UI07",
+      "mode": "dev",
+      "viewport": "手机 375×812",
+      "observed": "整卡可读，段落及换行保留",
+      "passed": true
+    },
+    {
+      "id": "UI08",
+      "mode": "dev",
+      "viewport": "手机 375×812",
+      "observed": "页面无横向溢出",
+      "passed": true
+    },
+    {
+      "id": "UI09",
+      "mode": "dev",
+      "viewport": "手机 375×812",
+      "observed": "已支持的危险表达在发送前显示安全提示",
+      "passed": true
+    },
+    {
+      "id": "UI10",
+      "mode": "dev",
+      "viewport": "手机 375×812",
+      "observed": "无依据结束后安全提示仍可见且只有一份",
+      "passed": true
+    },
+    {
+      "id": "UI11",
+      "mode": "dev",
+      "viewport": "手机 375×812",
+      "observed": "资料刷新503时无资料卡、无复制回答入口",
+      "passed": true
+    },
+    {
+      "id": "UI12",
+      "mode": "dev",
+      "viewport": "手机 375×812",
+      "observed": "显式重新检查后恢复已核验整卡，不重新生成",
+      "passed": true
+    },
+    {
+      "id": "UI13",
+      "mode": "dev",
+      "viewport": "手机 375×812",
+      "observed": "来源失效保留提问与失效说明，不显示原文",
+      "passed": true
+    },
+    {
+      "id": "UI14",
+      "mode": "dev",
+      "viewport": "手机 375×812",
+      "observed": "旧生成回答保留原正文及曾提供给模型的依据说明",
+      "passed": true
+    },
+    {
+      "id": "UI15",
+      "mode": "dev",
+      "viewport": "手机 375×812",
+      "observed": "结果与资料集合不一致时0资料卡、0复制入口",
+      "passed": true
+    },
+    {
+      "id": "UI16",
+      "mode": "preview",
+      "viewport": "PC 1280×800",
+      "observed": "构建产物经实际Vite代理先显示检索进度，未等终态缓冲",
+      "passed": true
+    },
+    {
+      "id": "UI17",
+      "mode": "preview",
+      "viewport": "PC 1280×800",
+      "observed": "构建产物停止后显示未完成，无最终卡片",
+      "passed": true
+    },
+    {
+      "id": "UI18",
+      "mode": "preview",
+      "viewport": "PC 1280×800",
+      "observed": "构建产物完成后展示整卡及固定边界说明",
+      "passed": true
+    },
+    {
+      "id": "UI19",
+      "mode": "preview",
+      "viewport": "手机 375×812",
+      "observed": "浏览器会话剪贴板与开发模式的完整复制文本相同",
+      "passed": true
+    },
+    {
+      "id": "UI20",
+      "mode": "preview",
+      "viewport": "手机 375×812",
+      "observed": "375px无横向溢出，资料区域只有一组",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "首次停止点击时30秒替身已自然完成；重新发送后在同一次交互中立即停止并验证通过。",
+    "一次严格文本定位没有匹配含按钮的Alert；读取新DOM确认错误状态，随后按实际按钮恢复通过。",
+    "截图已通过浏览器工具查看，未保存为本地截图文件；不提供不存在的图片路径。",
+    "浏览器会话剪贴板实际读取了完整复制文本；临时页面中备用DOM复制观察口未被会话剪贴板适配器调用。"
+  ],
+  "serverObservations": [
+    {
+      "stage": "first_progress",
+      "scenario": 2,
+      "ms": 0
+    },
+    {
+      "stage": "ended",
+      "scenario": 2,
+      "ms": 269,
+      "status": "cancelled"
+    },
+    {
+      "stage": "first_progress",
+      "scenario": 1,
+      "ms": 0
+    },
+    {
+      "stage": "ended",
+      "scenario": 1,
+      "ms": 2202,
+      "status": "completed"
+    }
+  ],
+  "cleanup": {
+    "tabsClosed": true,
+    "viewportReset": true,
+    "testServicesStopped": true,
+    "temporaryFrontendHarnessRemoved": true
+  }
+}

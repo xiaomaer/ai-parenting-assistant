@@ -1,0 +1,33 @@
+{
+  "version": "paired-plan-v1",
+  "dataset": "knowledge-paired-v1.json",
+  "datasetSha256": "64c804c3d92465ecda979afc3562ffc883408f640393a7ab860a52b069b9835a",
+  "corpus": "knowledge-semantic.json",
+  "corpusSha256": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+  "expectedDocuments": 16,
+  "expectedCases": 24,
+  "splitCounts": {
+    "development": 12,
+    "validation": 12
+  },
+  "metrics": [
+    "source_recall_at_20",
+    "hit_at_5",
+    "selected_precision",
+    "macro_set_f1",
+    "false_accept",
+    "false_reject",
+    "outcome_accuracy",
+    "per_case_regressions",
+    "stage_latency"
+  ],
+  "calibration": "两种模式分别仅用development最大化macro_set_f1；平局先更少false_accept，再取更高分数阈值。validation只评估；不自动应用阈值。",
+  "budgets": {
+    "maxLogicalEmbeddings": 40,
+    "maxLogicalReranks": 24,
+    "maxHttpAttempts": 120,
+    "maxWallMs": 1200000,
+    "minimumRealSpacingMs": 6500
+  },
+  "acceptance": "计划及fixture只证明工程准备；真实结果仍须独立人工复核，不能据此完成6.1/6.2或自动启用rerank。"
+}

@@ -4,6 +4,7 @@ import {
   type ChatTurn,
   type RunCreate,
   type RunView,
+  type SafetyNoticeCode,
 } from '@parenting/contracts';
 import {
   applyAnswerEvent,
@@ -11,6 +12,8 @@ import {
   startAnswer,
   type AnswerState,
 } from './answer-stream.js';
+
+import { knowledgeNotice } from './knowledge-notice.js';
 
 export type ChatMessage = UIMessage<{ run?: RunView }>;
 
@@ -27,6 +30,7 @@ export const messageReasoning = (message: ChatMessage) =>
     .join('');
 
 export function turnMessages(turn: ChatTurn): ChatMessage[] {
+  const result = knowledgeNotice(turn.knowledge)?.blocked ? null : turn.result;
   return [
     {
       id: `${turn.operationId}:user`,
@@ -38,10 +42,10 @@ export function turnMessages(turn: ChatTurn): ChatMessage[] {
       id: turn.id,
       role: 'assistant',
       parts: [
-        ...(turn.result?.reasoning
-          ? [{ type: 'reasoning' as const, text: turn.result.reasoning }]
+        ...(result?.answerType === 'prototype' && result.reasoning
+          ? [{ type: 'reasoning' as const, text: result.reasoning }]
           : []),
-        { type: 'text', text: answerText(turn.result) },
+        { type: 'text', text: answerText(result) },
       ],
       metadata: { run: turn },
     },
@@ -53,6 +57,7 @@ export function createChatTransport(
   conversationId: string,
   version: number,
   observe: (state: AnswerState) => void,
+  onNotice?: (code: SafetyNoticeCode) => void,
 ): ChatTransport<ChatMessage> {
   return {
     reconnectToStream: async () => null,
@@ -166,16 +171,20 @@ export function createChatTransport(
                   });
                 }
               },
+              onNotice,
             );
             if (existing) {
               state = restoredAnswer(existing);
               observe(state);
               begin(existing);
-              if (existing.result?.reasoning) {
+              if (
+                existing.result?.answerType === 'prototype' &&
+                existing.result.reasoning
+              ) {
                 reasoningDelta(existing.result.reasoning);
                 endReasoning();
               }
-              if (existing.result)
+              if (existing.result?.answerType === 'prototype')
                 emit({
                   type: 'text-delta',
                   id: 'answer',

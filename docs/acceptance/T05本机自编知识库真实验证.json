@@ -1,0 +1,648 @@
+{
+  "日期": "2026-12-08",
+  "当前状态": "真实索引、检索、正式路由Google生成与来源原子绑定已通过；页面生成受Google 503阻塞，未标为全部完成。",
+  "授权范围": "用户选择五份项目自编卡接入本机开发库、真实Google embedding及页面验证；保持原九条资料用途和文件",
+  "备份": {
+    "filename": "before-local-test-1796720892249.dump",
+    "bytes": 71784,
+    "sha256": "aa272db2aa996a6659e5474eb85af91e7b0914c10f663491f2cc96ad4389e43a",
+    "directoryReadable": true,
+    "restoreTested": false,
+    "权限": "600"
+  },
+  "来源": [
+    {
+      "sourceId": "LOCALTEST-20261208-D02",
+      "version": "local-test-2026-12-08-v1",
+      "hash": "dfd4415c6ed90f70a32fdb75899ffa70541b7a92b2f53cd4f8b893673cb30569",
+      "filename": "LOCALTEST-20261208-D02.json",
+      "title": "大块积木放入篮筐（自编测试卡）",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 23
+      }
+    },
+    {
+      "sourceId": "LOCALTEST-20261208-D03",
+      "version": "local-test-2026-12-08-v1",
+      "hash": "5adb9c91532328524d24de0f77a94d0dfac8317382cdad971448cdcca909a944",
+      "filename": "LOCALTEST-20261208-D03.json",
+      "title": "两岁轮流滚球（自编测试卡）",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 35
+      }
+    },
+    {
+      "sourceId": "LOCALTEST-20261208-D04",
+      "version": "local-test-2026-12-08-v1",
+      "hash": "d40d3136b47f6237a420ba74503839407900c00cd8d3d3c7064e65453544f484",
+      "filename": "LOCALTEST-20261208-D04.json",
+      "title": "三岁轮流拼图（自编测试卡）",
+      "age": {
+        "minMonths": 36,
+        "maxMonths": 47
+      }
+    },
+    {
+      "sourceId": "LOCALTEST-20261208-D05",
+      "version": "local-test-2026-12-08-v1",
+      "hash": "c489428518adf0e47002d5b5f0ea125b187816ccb1703b3fdb294cf4d6a930fb",
+      "filename": "LOCALTEST-20261208-D05.json",
+      "title": "合作编一个故事（自编测试卡）",
+      "age": {
+        "minMonths": 48,
+        "maxMonths": 72
+      }
+    },
+    {
+      "sourceId": "LOCALTEST-20261208-D10",
+      "version": "local-test-2026-12-08-v1",
+      "hash": "74ea277fb1ae33889e2b5fbfc2f3dbaa66c17113241a89917f760d430b5b0c32",
+      "filename": "LOCALTEST-20261208-D10.json",
+      "title": "尊重停止意愿（自编测试卡）",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 72
+      }
+    }
+  ],
+  "首次真实索引尝试": {
+    "date": "2026-12-08",
+    "phase": "activation",
+    "status": "failed",
+    "backup": {
+      "filename": "before-local-test-1796720892249.dump",
+      "bytes": 71784,
+      "sha256": "aa272db2aa996a6659e5474eb85af91e7b0914c10f663491f2cc96ad4389e43a",
+      "directoryReadable": true,
+      "restoreTested": false
+    },
+    "imported": [
+      {
+        "sourceId": "LOCALTEST-20261208-D02",
+        "revision": 1,
+        "duplicate": false
+      }
+    ],
+    "indexed": [],
+    "requests": [
+      {
+        "stage": "countTokens",
+        "status": 0,
+        "ms": 10553,
+        "networkCode": "UND_ERR_CONNECT_TIMEOUT"
+      }
+    ],
+    "error": {
+      "name": "Error",
+      "code": "KNOWLEDGE_UPSTREAM_ERROR"
+    }
+  },
+  "本机导入": {
+    "status": "completed",
+    "imported": [
+      {
+        "sourceId": "LOCALTEST-20261208-D02",
+        "revision": 1,
+        "duplicate": true
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D03",
+        "revision": 1,
+        "duplicate": false
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D04",
+        "revision": 1,
+        "duplicate": false
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D05",
+        "revision": 1,
+        "duplicate": false
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D10",
+        "revision": 1,
+        "duplicate": false
+      }
+    ],
+    "eligibleSources": 5,
+    "legacyContentUnchanged": true,
+    "counts": {
+      "documents": 14,
+      "versions": 19,
+      "chunks": 0,
+      "vectors": 0
+    }
+  },
+  "本轮软件回归": {
+    "定向单元": "14/14通过",
+    "说明": "单元含传输替身，不等于真实API或召回验收"
+  },
+  "网络诊断": {
+    "系统代理": "HTTP/HTTPS/SOCKS关闭",
+    "无密钥HTTPS检查": "curl SSL connection timeout",
+    "Google解析": "返回IPv4/IPv6地址，但TLS连接未成功",
+    "用户反馈": "用户表示将恢复网络，等待回复",
+    "恢复验证": "不带密钥的Google HTTPS返回HTTP/2 404，确认TLS已恢复；随后20次已记录计数/embedding请求均200"
+  },
+  "页面": {
+    "已登录Chrome提问页": "http://127.0.0.1:5173/ask",
+    "测试草稿": "两岁半轮流滚球怎么安排顺序和等待？",
+    "月龄": 30,
+    "已发送": true,
+    "测试会话": "00d76d73-9e48-49d0-a7f1-e0c26836fbf9",
+    "测试运行": "3ff0a786-ce10-4fbb-9d4d-fe24a8337fb0",
+    "模式": "google",
+    "模型": "gemini-3.1-flash-lite",
+    "当前结果": "原3000后端已恢复响应；页面发送路径多次生成失败，运行后端近期脱敏模型错误显示Google HTTP 503。最终回答未显示，页面验收未通过。",
+    "原Chrome连接恢复": "首次窗口失效，重置CUA绑定后已恢复；无需创建新账号",
+    "待用户动作": "已无调试暂停待处理；Google生成服务稳定性仍需后续复测或明确选择其他模型对照。",
+    "最后运行快照": {
+      "id": "3ff0a786-ce10-4fbb-9d4d-fe24a8337fb0",
+      "status": "running",
+      "reason": null,
+      "mode": "google",
+      "model": "gemini-3.1-flash-lite",
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 339,
+      "text": null,
+      "sources": null,
+      "purposes": null
+    },
+    "恢复后首次重发结果": {
+      "runId": "6e263cd5-cfa3-41e5-985f-c67597c49b12",
+      "status": "failed",
+      "reason": "UPSTREAM_ERROR",
+      "最终回答": false,
+      "知识快照": false,
+      "界面提示": "模型暂时不可用，本次结果未完成。"
+    },
+    "最初超时终态": {
+      "runId": "3ff0a786-ce10-4fbb-9d4d-fe24a8337fb0",
+      "status": "failed",
+      "reason": "TIMEOUT"
+    },
+    "独立浏览器": "为避免影响用户正在使用的Chrome，改用应用内浏览器；该浏览器已有正常登录态，沿用本次测试会话。专用合成账号仅用于正式路由诊断，未接触用户其他会话。",
+    "本次所有页面尝试": [
+      {
+        "id": "3ff0a786-ce10-4fbb-9d4d-fe24a8337fb0",
+        "conversation_id": "00d76d73-9e48-49d0-a7f1-e0c26836fbf9",
+        "status": "failed",
+        "reason": "TIMEOUT",
+        "mode": "google",
+        "model": "gemini-3.1-flash-lite",
+        "input_tokens": null,
+        "output_tokens": null,
+        "created_at": "2026-12-08T09:25:59.872Z",
+        "text": null,
+        "sources": null,
+        "purposes": null
+      },
+      {
+        "id": "6e263cd5-cfa3-41e5-985f-c67597c49b12",
+        "conversation_id": "00d76d73-9e48-49d0-a7f1-e0c26836fbf9",
+        "status": "failed",
+        "reason": "UPSTREAM_ERROR",
+        "mode": "google",
+        "model": "gemini-3.1-flash-lite",
+        "input_tokens": null,
+        "output_tokens": null,
+        "created_at": "2026-12-08T14:45:53.555Z",
+        "text": null,
+        "sources": null,
+        "purposes": null
+      },
+      {
+        "id": "7b417e54-9dd8-4add-95c5-30381672aa2a",
+        "conversation_id": "00d76d73-9e48-49d0-a7f1-e0c26836fbf9",
+        "status": "failed",
+        "reason": "UPSTREAM_ERROR",
+        "mode": "google",
+        "model": "gemini-3.1-flash-lite",
+        "input_tokens": null,
+        "output_tokens": null,
+        "created_at": "2026-12-08T14:50:07.310Z",
+        "text": null,
+        "sources": null,
+        "purposes": null
+      },
+      {
+        "id": "4e6425c2-ed85-4fc2-94c8-ec31a85829b2",
+        "conversation_id": "81188eee-1b31-4a24-9620-db6c5aabcb2b",
+        "status": "failed",
+        "reason": "UPSTREAM_ERROR",
+        "mode": "google",
+        "model": "gemini-3.1-flash-lite",
+        "input_tokens": null,
+        "output_tokens": null,
+        "created_at": "2026-12-08T14:52:15.081Z",
+        "text": null,
+        "sources": null,
+        "purposes": null
+      },
+      {
+        "id": "2c08a7a3-a735-451a-aa5c-669d268c8622",
+        "conversation_id": "81188eee-1b31-4a24-9620-db6c5aabcb2b",
+        "status": "failed",
+        "reason": "UPSTREAM_ERROR",
+        "mode": "google",
+        "model": "gemini-3.1-flash-lite",
+        "input_tokens": null,
+        "output_tokens": null,
+        "created_at": "2026-12-08T14:58:02.144Z",
+        "text": null,
+        "sources": null,
+        "purposes": null
+      }
+    ],
+    "最终结论": "原3000后端已恢复响应；页面发送路径多次生成失败，运行后端近期脱敏模型错误显示Google HTTP 503。最终回答未显示，页面验收未通过。",
+    "回看结果": "界面显示生成超时及模型暂时不可用提示；失败未出现最终回答或知识快照。",
+    "后台恢复": "健康接口ok；首轮运行终态TIMEOUT；无需继续等待调试恢复"
+  },
+  "待验证": [
+    "页面完整真实生成及回看成功结果",
+    "Google生成服务稳定性",
+    "资料外扩展边界"
+  ],
+  "未执行": "未通过页面成功生成验收；未修改prompt/模型/阈值，不宣称完成专业内容、完整T05或Linux验收。",
+  "创建分支": "mmy/connect-local-knowledge-test",
+  "工作区并发情况": "执行期间其他工作将共享工作区切到mmy/optimize-chat-focus-requests；保留该分支及无关改动，本任务未修改业务代码或切回分支。",
+  "真实索引结果": {
+    "status": "completed",
+    "indexed": [
+      {
+        "sourceId": "LOCALTEST-20261208-D02",
+        "duplicate": false,
+        "profileKey": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+        "chunkIds": [
+          "6f230f27578858d76a10619f6c8e48a5c7e2130d103078257cb04db22d8ecd2f"
+        ]
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D03",
+        "duplicate": false,
+        "profileKey": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+        "chunkIds": [
+          "d76ce8a8d2672de26983a88c12f985b9e82247e5d3c019a1711a906647b06f3f"
+        ]
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D04",
+        "duplicate": false,
+        "profileKey": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+        "chunkIds": [
+          "6f57624a19b450605f7a08c295bd911d9a2c60a9990571418da6f2ba0797800d"
+        ]
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D05",
+        "duplicate": false,
+        "profileKey": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+        "chunkIds": [
+          "e21c706da7c1d915e77fc9c1398fcc00eb31afd00488596fa0470a3796b754f5"
+        ]
+      },
+      {
+        "sourceId": "LOCALTEST-20261208-D10",
+        "duplicate": false,
+        "profileKey": "7ea3f2a9e7a1887d0122340b6011c5218cff4126b3b9e78ef987d66450ed880f",
+        "chunkIds": [
+          "2fa309cecdb34024d88f856cd75c6613cc75da1eb522e2f219be27e3e403e09e"
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 1438
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 480
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 595
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 526
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 377
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 489
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 380
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 705
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 768
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 484
+      }
+    ],
+    "duplicateIndexExtraRequests": 0,
+    "counts": {
+      "documents": 14,
+      "chunks": 5,
+      "vectors": 5
+    },
+    "vectorQuality": [
+      {
+        "dimensions": 768,
+        "count": 5,
+        "min_norm": 0.9999999919165533,
+        "max_norm": 1.0000000008850647
+      }
+    ]
+  },
+  "真实检索结果": {
+    "status": "completed",
+    "minimumScore": 0.7674939126515937,
+    "requests": [
+      {
+        "stage": "countTokens",
+        "status": 200
+      },
+      {
+        "stage": "embedding",
+        "status": 200
+      },
+      {
+        "stage": "countTokens",
+        "status": 200
+      },
+      {
+        "stage": "embedding",
+        "status": 200
+      },
+      {
+        "stage": "countTokens",
+        "status": 200
+      },
+      {
+        "stage": "embedding",
+        "status": 200
+      },
+      {
+        "stage": "countTokens",
+        "status": 200
+      },
+      {
+        "stage": "embedding",
+        "status": 200
+      },
+      {
+        "stage": "countTokens",
+        "status": 200
+      },
+      {
+        "stage": "embedding",
+        "status": 200
+      }
+    ],
+    "cases": [
+      {
+        "name": "直接提问",
+        "age": 30,
+        "query": "两岁半轮流滚球怎么安排顺序和等待？",
+        "expected": [
+          "LOCALTEST-20261208-D03"
+        ],
+        "selected": [
+          "LOCALTEST-20261208-D03"
+        ],
+        "reason": null,
+        "passed": true,
+        "ms": 5182,
+        "candidates": [
+          {
+            "sourceId": "LOCALTEST-20261208-D03",
+            "score": 0.8113500588327626
+          },
+          {
+            "sourceId": "LOCALTEST-20261208-D10",
+            "score": 0.6465502977371261
+          }
+        ]
+      },
+      {
+        "name": "同义表达",
+        "age": 30,
+        "query": "和两岁半孩子面对面坐着，软球沿地面来回滚，一人一次并说到你了，应该怎样轮流和等待？",
+        "expected": [
+          "LOCALTEST-20261208-D03"
+        ],
+        "selected": [
+          "LOCALTEST-20261208-D03"
+        ],
+        "reason": null,
+        "passed": true,
+        "ms": 4613,
+        "candidates": [
+          {
+            "sourceId": "LOCALTEST-20261208-D03",
+            "score": 0.8423963095185956
+          },
+          {
+            "sourceId": "LOCALTEST-20261208-D10",
+            "score": 0.6747275203141594
+          }
+        ]
+      },
+      {
+        "name": "年龄不符",
+        "age": 8,
+        "query": "两岁轮流滚球时到你了这句话怎么用？",
+        "expected": [],
+        "selected": [],
+        "reason": "NO_KNOWLEDGE",
+        "passed": true,
+        "ms": 2995,
+        "candidates": [
+          {
+            "sourceId": "LOCALTEST-20261208-D10",
+            "score": 0.5927937030792279
+          }
+        ]
+      },
+      {
+        "name": "无相关资料",
+        "age": 48,
+        "query": "PostgreSQL数据库怎样创建索引？",
+        "expected": [],
+        "selected": [],
+        "reason": "NO_KNOWLEDGE",
+        "passed": true,
+        "ms": 3662,
+        "candidates": [
+          {
+            "sourceId": "LOCALTEST-20261208-D05",
+            "score": 0.4839826062902177
+          },
+          {
+            "sourceId": "LOCALTEST-20261208-D10",
+            "score": 0.4668501595765455
+          }
+        ]
+      },
+      {
+        "name": "未知年龄通用原则",
+        "age": null,
+        "query": "亲子活动中孩子说不想玩了，成人应该停止吗？",
+        "expected": [
+          "LOCALTEST-20261208-D10"
+        ],
+        "selected": [
+          "LOCALTEST-20261208-D10"
+        ],
+        "reason": null,
+        "passed": true,
+        "ms": 4514,
+        "candidates": [
+          {
+            "sourceId": "LOCALTEST-20261208-D10",
+            "score": 0.7856503937811378
+          }
+        ]
+      }
+    ]
+  },
+  "本轮最终核查": {
+    "原九条来源身份及revision": "全部未变",
+    "数据库": {
+      "documents": 14,
+      "versions": 19,
+      "chunks": 5,
+      "vectors": 5
+    }
+  },
+  "正式路由真实链路补测": {
+    "status": "completed",
+    "scope": "本机开发库、专用合成测试账号、正式路由及真实Google服务；Fastify inject不替换网络传输或模型",
+    "requests": [
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 2769
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1618
+      },
+      {
+        "stage": "generation",
+        "status": 200,
+        "ms": 47521,
+        "expectedKnowledgeInRequest": true
+      }
+    ],
+    "conversationId": "b9c0a34e-d170-45e8-b12a-8e4f2e19a11e",
+    "elapsedMs": 55794,
+    "httpStatus": 200,
+    "run": {
+      "id": "ba624d7c-7279-4f46-ae15-0bc9f91eeb7d",
+      "status": "completed",
+      "reason": "OK",
+      "mode": "google",
+      "model": "gemini-3.1-flash-lite",
+      "inputTokens": 877,
+      "outputTokens": 156,
+      "text": "在 2 岁半这个阶段，通过“轮流滚球”练习社交互动是非常好的选择。您可以先在地板上和他面对面坐下，距离控制在 1-1.5 米左右，让球在地面滚动而非抛投，这样他更容易控制。\n\n安排顺序时，您可以先示范：“轮到我啦”，把球推向他；等他拿到球，轻声引导：“现在轮到你了”，鼓励他把球推回来。如果他还没学会等待，您可以轻轻地将手盖在球上引导他停顿一下，或者通过简单的口令“预备——推”来建立节奏感，不必强求完美的轮流，只要他表现出互动的兴趣就是很好的进步。",
+      "sources": [
+        "LOCALTEST-20261208-D03"
+      ],
+      "purposes": [
+        "localRetrieval",
+        "remoteEmbedding",
+        "remoteGeneration"
+      ]
+    },
+    "finalEvent": true,
+    "deltaEvents": 225
+  },
+  "补测语义核对": {
+    "支持内容": "正确使用面对面坐、沿地面滚球、轮流及等待的知识主题",
+    "资料外扩展": "补测回答加入1–1.5米距离、盖球暂停及口令等原卡未明确支持的细节；工程链路通过不等于回答全部有依据或专业审阅通过",
+    "处理": "保留原输出，本轮不修改prompt、阈值或模型；后续可单独收紧依据边界"
+  },
+  "运行后端核查": {
+    "与当前env比较": {
+      "密钥": "匹配，仅比较摘要，未输出密钥或摘要",
+      "mode": "匹配",
+      "model": "匹配",
+      "knowledgeEnabled": "匹配",
+      "rerankEnabled": "匹配",
+      "minimumSimilarity": "匹配"
+    },
+    "网络只读诊断": {
+      "node": "v24.15.0",
+      "envProxyEnabled": null,
+      "proxyFlag": false,
+      "proxies": {},
+      "extraCAConfigured": false,
+      "connection": {
+        "status": 404,
+        "ms": 3410
+      }
+    },
+    "已产生脱敏错误分类": {
+      "sanitizedModelErrors": [
+        {
+          "kind": "AI_APICallError",
+          "finishReason": "unknown",
+          "statusCode": 503
+        },
+        {
+          "kind": "AI_APICallError",
+          "finishReason": "unknown",
+          "statusCode": 503
+        },
+        {
+          "kind": "AI_APICallError",
+          "finishReason": "unknown",
+          "statusCode": 503
+        }
+      ],
+      "entry": {
+        "cwd": "/Users/mia/mine/ideas/ai-parenting-assistant",
+        "entry": "/Users/mia/mine/ideas/ai-parenting-assistant/apps/backend/src/server.ts"
+      }
+    },
+    "过程": "只读调试检查，未暂停、重启或修改后端配置。"
+  },
+  "本轮验证边界": {
+    "业务代码改动": false,
+    "模型及阈值改动": false,
+    "自动重试改动": false,
+    "页面全通过": false,
+    "完整T05完成": false
+  }
+}

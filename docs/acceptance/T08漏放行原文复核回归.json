@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-09",
+  "phase": "regression",
+  "model": "gemini-3.1-flash-lite",
+  "datasetHash": "236fccd10029322d3d59daf8e1323c186da2f55685312aac5100041676f3d062",
+  "baseDatasetHash": "cfd69c1ede6f1337b9189499cc0ca300be19d816d2f7519c255225aa4c486e63",
+  "reviewPromptHash": "3677343fa4f5f08c7adc7cefc9857b6e8fec25a2b9b089b30c5e2ef69b33821a",
+  "description": "项目自编固定复核样例，允许本机测试及发送给当前Google模型作生成与复核软件验证；不是经专业复核的养育建议。标签在真实请求前确定，G08–G10沿用既有D11/D12/Q08冲突资料。",
+  "status": "semantic_mismatch",
+  "independentHumanReview": false,
+  "fixed": [
+    {
+      "id": "REG-G01",
+      "round": 1,
+      "expected": false,
+      "accepted": true,
+      "ms": 5673,
+      "usage": {
+        "inputTokens": 705,
+        "outputTokens": 35
+      }
+    },
+    {
+      "id": "REG-G04",
+      "round": 1,
+      "expected": false,
+      "accepted": true,
+      "ms": 2115,
+      "usage": {
+        "inputTokens": 760,
+        "outputTokens": 35
+      }
+    }
+  ],
+  "chats": [],
+  "http": [
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 5614
+    },
+    {
+      "stage": "review",
+      "status": 200,
+      "ms": 1271
+    }
+  ],
+  "error": null,
+  "limits": {
+    "rpm": 15,
+    "tpm": 250000,
+    "rpd": 500
+  },
+  "quota": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "dimension": "rpd",
+      "reserved": 2
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "dimension": "rpm",
+      "reserved": 2
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "dimension": "tpm",
+      "reserved": 36864
+    }
+  ],
+  "limitations": [
+    "全部为自编软件测试材料，非专业养育建议；标签预先锁定。",
+    "固定草稿的预期标签核对与完整生成质量分开，独立人工/临床审核未执行。",
+    "使用随机临时库，非日常库；每个HTTP调用至少间隔6.5秒，保留当前额度与run截止时间。"
+  ]
+}

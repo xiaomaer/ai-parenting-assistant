@@ -24,6 +24,7 @@ import { childDialogNavigation } from '@/lib/child-dialog-routes';
 import { AgeFields, emptyAge, readAge } from './age-fields';
 import { QuestionTopics } from './question-topics';
 import { QuestionSubjectMenu } from './question-subject-menu';
+import { ChatInputNotices } from '@/features/answers/chat-input-notices';
 
 export function NewQuestion({
   children,
@@ -233,12 +234,13 @@ export function NewQuestion({
           ) : null}
         </div>
       </form>
+      <ChatInputNotices text={question} />
       <p
         id="new-question-capability"
         className="mt-4 flex items-start justify-center gap-1.5 text-center text-[11px] leading-5 text-muted-foreground"
       >
         <NotebookPen aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
-        发送通用或虚构问题，开始对话；孩子档案不会自动发送给模型。
+        可以描述真实养育情况；无需提供姓名、联系方式或精确住址。
       </p>
       <QuestionTopics
         disabled={pending}

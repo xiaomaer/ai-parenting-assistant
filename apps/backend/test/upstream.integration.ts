@@ -1,0 +1,346 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { test } from 'node:test';
+import type { StreamEvent } from '@parenting/contracts';
+import {
+  createKnowledgeDatabase,
+  testVector,
+} from './helpers/knowledge-database.js';
+import { conversations, session, user } from '../src/db/schema.js';
+import { readModelConfig } from '../src/models/config.js';
+import { createModels } from '../src/models/models.js';
+import { runRepository } from '../src/runs/repository.js';
+import { createRunner } from '../src/runs/runner.js';
+import { withKnowledge } from '../src/runs/knowledge.js';
+import { createKnowledgeServices } from '../src/knowledge/services.js';
+import { UpstreamError } from '../src/models/upstream.js';
+
+test('上游有界重试：真实数据库计额、运行终态与来源隔离（传输为受控替身）', async (t) => {
+  const { db, pool } = await createKnowledgeDatabase(t);
+  const logs: string[] = [];
+  t.mock.method(console, 'warn', (value: string) => {
+    logs.push(value);
+  });
+  t.beforeEach(async () => {
+    logs.length = 0;
+    await pool.query(
+      'TRUNCATE "user", model_quota_buckets, knowledge_documents CASCADE',
+    );
+  });
+  const modelConfig = {
+    ...readModelConfig({ MODEL_MODE: 'fixture' }),
+    mode: 'google' as const,
+    project: 'retry-test',
+    model: 'gemini-3.1-flash-lite',
+    apiKey: 'synthetic',
+  };
+
+  async function setup(rpm = 10) {
+    const ownerId = randomUUID(),
+      sessionId = randomUUID(),
+      conversationId = randomUUID();
+    await db.insert(user).values({
+      id: ownerId,
+      name: '虚构测试',
+      email: `${ownerId}@example.invalid`,
+    });
+    await db.insert(session).values({
+      id: sessionId,
+      token: randomUUID(),
+      userId: ownerId,
+      expiresAt: new Date(Date.now() + 60000),
+    });
+    await db.insert(conversations).values({
+      id: conversationId,
+      ownerId,
+      subjectName: '临时对象',
+      age: null,
+      question: '虚构重试问题',
+      operationId: randomUUID(),
+      requestHash: 'synthetic',
+    });
+    const config = { ...modelConfig, rpm };
+    const repository = runRepository(db, config);
+    const input = {
+      operationId: randomUUID(),
+      expectedVersion: 1,
+      message: '虚构重试问题',
+    };
+    const { row } = await repository.create(
+      ownerId,
+      sessionId,
+      conversationId,
+      input,
+    );
+    return {
+      ownerId,
+      sessionId,
+      conversationId,
+      repository,
+      config,
+      input,
+      row,
+    };
+  }
+
+  async function reservations(project = modelConfig.project) {
+    return (
+      await pool.query(
+        'SELECT dimension, sum(reserved)::int AS n FROM model_quota_buckets WHERE project=$1 GROUP BY dimension ORDER BY dimension',
+        [project],
+      )
+    ).rows;
+  }
+
+  function response() {
+    return new Response(
+      `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: '虚构完成。' }] }, index: 0, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 5 } })}\n\n`,
+      { headers: { 'content-type': 'text/event-stream' } },
+    );
+  }
+
+  async function collect(
+    runner: ReturnType<typeof createRunner>,
+    row: Awaited<ReturnType<typeof setup>>['row'],
+  ) {
+    const events: StreamEvent[] = [];
+    try {
+      for await (const item of runner.stream(row))
+        events.push(JSON.parse(item.split('\ndata: ')[1]!));
+      return events;
+    } finally {
+      await runner.close();
+    }
+  }
+
+  await t.test(
+    '生成503后恢复只建一个run，RPM/RPD/TPM均追加，幂等不再计额',
+    async () => {
+      const s = await setup();
+      let calls = 0;
+      const runner = createRunner(
+        s.repository,
+        createModels(s.config, async () =>
+          ++calls === 1 ? new Response(null, { status: 503 }) : response(),
+        ),
+      );
+      const events = await collect(runner, s.row);
+      assert.equal(calls, 2);
+      assert.equal(
+        events.filter((event) => event.type === 'answer.final').length,
+        1,
+      );
+      assert.equal(
+        (await s.repository.get(s.ownerId, s.row.id)).status,
+        'completed',
+      );
+      const quota = await reservations();
+      assert.deepEqual(quota, [
+        { dimension: 'rpd', n: 2 },
+        { dimension: 'rpm', n: 2 },
+        {
+          dimension: 'tpm',
+          n: 2 * (s.config.inputTokenReserve + s.config.maxOutputTokens),
+        },
+      ]);
+      const duplicate = await s.repository.create(
+        s.ownerId,
+        s.sessionId,
+        s.conversationId,
+        s.input,
+      );
+      assert.equal(duplicate.created, false);
+      assert.equal(duplicate.row.id, s.row.id);
+      assert.deepEqual(await reservations(), quota);
+      assert.equal(
+        (await pool.query('SELECT count(*)::int AS n FROM runs')).rows[0].n,
+        1,
+      );
+      await assert.rejects(
+        s.repository.reserveRetry(randomUUID(), s.row.id),
+        (error: unknown) =>
+          !!error &&
+          typeof error === 'object' &&
+          'statusCode' in error &&
+          error.statusCode === 404,
+      );
+    },
+  );
+
+  await t.test(
+    '重试额度不足以limited结束，仅一次出站且保留首次预留',
+    async () => {
+      const s = await setup(1);
+      let calls = 0;
+      const runner = createRunner(
+        s.repository,
+        createModels(s.config, async () => {
+          calls++;
+          return new Response(null, { status: 503 });
+        }),
+      );
+      const events = await collect(runner, s.row);
+      assert.equal(calls, 1);
+      const last = events.at(-1);
+      assert.deepEqual(
+        last?.type === 'run.ended' ? [last.status, last.reason] : [],
+        ['limited', 'UPSTREAM_LIMITED'],
+      );
+      assert.equal((await reservations())[0].n, 1);
+    },
+  );
+
+  for (const reason of [
+    'USER_CANCELLED',
+    'SESSION_ENDED',
+    'CONTEXT_CHANGED',
+  ] as const) {
+    await t.test(`退避期间${reason}不再出站或成功落库`, async () => {
+      const s = await setup();
+      let calls = 0;
+      let started!: () => void;
+      const ready = new Promise<void>((resolve) => {
+        started = resolve;
+      });
+      const runner = createRunner(
+        s.repository,
+        createModels(s.config, async () => {
+          calls++;
+          started();
+          return new Response(null, { status: 503 });
+        }),
+      );
+      const pending = collect(runner, s.row);
+      await ready;
+      if (reason === 'USER_CANCELLED') {
+        await s.repository.stop(s.ownerId, s.row.id);
+        runner.abort(s.row.id, reason);
+      } else if (reason === 'SESSION_ENDED') {
+        await pool.query(
+          "UPDATE session SET expires_at=now()-interval '1 second' WHERE id=$1",
+          [s.sessionId],
+        );
+      } else {
+        await pool.query(
+          'UPDATE conversations SET version=version+1 WHERE id=$1',
+          [s.conversationId],
+        );
+      }
+      const events = await pending;
+      const last = events.at(-1);
+      assert.ok(last?.type === 'run.ended');
+      assert.equal(last.reason, reason);
+      assert.equal(calls, 1);
+      assert.ok(!events.some((event) => event.type === 'answer.final'));
+      assert.equal((await reservations())[0].n, 1);
+    });
+  }
+
+  const knowledgeConfig = {
+    rerankEnabled: true as const,
+    googleKey: 'synthetic',
+    googleProject: 'google',
+    siliconflowKey: 'synthetic',
+    siliconflowProject: 'siliconflow',
+    embeddingRpm: 20,
+    embeddingTpm: 100000,
+    embeddingRpd: 100,
+    rerankRpm: 20,
+    rerankTpm: 100000,
+    rerankRpd: 100,
+    maxConcurrent: 1,
+    minimumScore: 0,
+  };
+
+  for (const stage of ['countTokens', 'embedding', 'rerank'] as const) {
+    await t.test(`${stage}503恢复，逐HTTP预留且只重试失败阶段`, async () => {
+      const calls: string[] = [];
+      let failed = false;
+      const services = createKnowledgeServices(
+        db,
+        knowledgeConfig,
+        async (url) => {
+          const current = String(url).endsWith(':countTokens')
+            ? 'countTokens'
+            : String(url).endsWith(':embedContent')
+              ? 'embedding'
+              : 'rerank';
+          calls.push(current);
+          if (current === stage && !failed) {
+            failed = true;
+            return new Response(null, { status: 503 });
+          }
+          return Response.json(
+            current === 'countTokens'
+              ? { totalTokens: 5 }
+              : current === 'embedding'
+                ? { embedding: { values: testVector() } }
+                : { results: [{ index: 0, relevance_score: 1 }] },
+          );
+        },
+      );
+      if (stage === 'rerank')
+        await services.rerank!('虚构', ['虚构片段'], AbortSignal.timeout(6000));
+      else
+        await services.embed(
+          '虚构',
+          'RETRIEVAL_QUERY',
+          AbortSignal.timeout(6000),
+        );
+      assert.deepEqual(
+        calls,
+        stage === 'countTokens'
+          ? ['countTokens', 'countTokens', 'embedding']
+          : stage === 'embedding'
+            ? ['countTokens', 'embedding', 'embedding']
+            : ['rerank', 'rerank'],
+      );
+      const quota = await reservations(
+        stage === 'rerank' ? 'rerank:siliconflow' : 'embedding:google',
+      );
+      assert.equal(quota[0].n, calls.length);
+      assert.equal(quota[1].n, calls.length);
+      const failure = logs
+        .map((value) => JSON.parse(value))
+        .find((value) => value.event === 'upstream.failure');
+      assert.equal(failure.stage, stage);
+      assert.equal(failure.statusCode, 503);
+      assert.equal(failure.attempt, 1);
+      assert.equal(failure.retry, true);
+    });
+  }
+
+  await t.test('知识追加额度不足不重发，失败原因区分知识服务', async () => {
+    let calls = 0;
+    const services = createKnowledgeServices(
+      db,
+      { ...knowledgeConfig, embeddingRpm: 1 },
+      async () => {
+        calls++;
+        return new Response(null, { status: 503 });
+      },
+    );
+    await assert.rejects(
+      services.embed('虚构', 'RETRIEVAL_QUERY', AbortSignal.timeout(5000)),
+      (error) =>
+        !!error &&
+        typeof error === 'object' &&
+        'code' in error &&
+        error.code === 'KNOWLEDGE_RATE_LIMITED',
+    );
+    assert.equal(calls, 1);
+    const s = await setup();
+    const repository = withKnowledge(db, s.repository, {
+      minimumScore: 0,
+      embed: async () => {
+        throw new UpstreamError('embedding', 'busy', 503);
+      },
+      rerank: null,
+    });
+    await repository.context(s.ownerId, s.row.id);
+    assert.equal(
+      (await s.repository.get(s.ownerId, s.row.id)).reason,
+      'KNOWLEDGE_SERVICE_ERROR',
+    );
+  });
+});

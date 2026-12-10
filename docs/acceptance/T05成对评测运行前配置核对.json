@@ -1,0 +1,258 @@
+{
+  "任务": "T05成对评测：确认冻结金标与预算，真实运行前配置核对",
+  "日期": "2026-12-09",
+  "结论": "配置核对已完成；硅基重排五项配置缺失，真实运行条件尚未齐备。未执行真实评测。",
+  "确认与本地配置核对": {
+    "date": "2026-12-09",
+    "scope": "真实运行前只读配置核对，不建库、不调用外部服务",
+    "userConfirmation": {
+      "text": "确认 24 题金标与预算，进入真实运行前的配置核对",
+      "caseIds": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P20",
+        "P21",
+        "P22",
+        "P23",
+        "P24"
+      ],
+      "goldLabelsConfirmed": true,
+      "budgetsConfirmed": true,
+      "realExecutionAuthorized": false,
+      "meaning": "用户确认采用冻结金标与预算；本记录不声明另有独立专家审核或真实测量通过。"
+    },
+    "frozenInputs": {
+      "planHash": "cbda96d5144e4d4a158d1364bdbacf25a457090d55126a4b8d57e2cc80d8b39d",
+      "datasetSha256": "64c804c3d92465ecda979afc3562ffc883408f640393a7ab860a52b069b9835a",
+      "corpusSha256": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+      "documents": 16,
+      "cases": 24,
+      "splits": {
+        "development": 12,
+        "validation": 12
+      },
+      "budgets": {
+        "maxLogicalEmbeddings": 40,
+        "maxLogicalReranks": 24,
+        "maxHttpAttempts": 120,
+        "maxWallMs": 1200000,
+        "minimumRealSpacingMs": 6500
+      },
+      "labelReviewAtFreeze": {
+        "status": "pending",
+        "independentHumanReview": false
+      }
+    },
+    "credentials": [
+      {
+        "name": "GOOGLE_GENERATIVE_AI_API_KEY",
+        "present": true,
+        "placeholder": false
+      },
+      {
+        "name": "SILICONFLOW_API_KEY",
+        "present": false,
+        "placeholder": false
+      }
+    ],
+    "aliases": [
+      {
+        "name": "MODEL_PROJECT_ALIAS",
+        "present": true,
+        "valid": true
+      },
+      {
+        "name": "RERANK_PROJECT_ALIAS",
+        "present": false,
+        "valid": false
+      }
+    ],
+    "quotas": [
+      {
+        "name": "EMBEDDING_RPM",
+        "present": true,
+        "valid": true,
+        "value": 40
+      },
+      {
+        "name": "EMBEDDING_TPM",
+        "present": true,
+        "valid": true,
+        "value": 30000
+      },
+      {
+        "name": "EMBEDDING_RPD",
+        "present": true,
+        "valid": true,
+        "value": 160
+      },
+      {
+        "name": "RERANK_RPM",
+        "present": false,
+        "valid": false,
+        "value": null
+      },
+      {
+        "name": "RERANK_TPM",
+        "present": false,
+        "valid": false,
+        "value": null
+      },
+      {
+        "name": "RERANK_RPD",
+        "present": false,
+        "valid": false,
+        "value": null
+      }
+    ],
+    "configurationPassed": false,
+    "testDatabase": {
+      "present": true,
+      "valid": true,
+      "loopback": true,
+      "testSuffix": true,
+      "separateFromDaily": true
+    },
+    "currentSwitches": {
+      "KNOWLEDGE_ENABLED": "true",
+      "KNOWLEDGE_RERANK_ENABLED": "false",
+      "pairModeDefined": false,
+      "realEvalFlagEnabled": false
+    },
+    "models": {
+      "embedding": "gemini-embedding-001",
+      "dimensions": 768,
+      "rerank": "BAAI/bge-reranker-v2-m3"
+    },
+    "remoteCredentialValidity": "not_checked",
+    "providerRemainingQuota": "not_checked",
+    "blockedFetchAttempts": 0,
+    "realHttpAttempts": 0,
+    "databaseCreated": false,
+    "semanticAcceptance": "not_run",
+    "task6_1and6_2": "pending",
+    "progress": "20/22"
+  },
+  "缺失配置": [
+    "SILICONFLOW_API_KEY",
+    "RERANK_PROJECT_ALIAS",
+    "RERANK_RPM",
+    "RERANK_TPM",
+    "RERANK_RPD"
+  ],
+  "数据库只读核对": {
+    "scope": "仅连接本机测试管理库执行只读事务，不创建数据库或迁移",
+    "connection": true,
+    "readOnlyTransaction": true,
+    "canCreateDatabase": true,
+    "pgvectorAvailable": true,
+    "remainingRandomTestDatabases": [],
+    "error": null
+  },
+  "验证": {
+    "plan": {
+      "命令": "KNOWLEDGE_PAIR_EVAL_MODE=plan KNOWLEDGE_REAL_EVAL=false KNOWLEDGE_PAIR_EVAL_OUTPUT=/tmp/parenting-paired-preflight-plan.json pnpm knowledge:eval:paired",
+      "通过": 1,
+      "失败": 0,
+      "报告摘要": {
+        "mode": "plan",
+        "status": "prepared",
+        "planHash": "cbda96d5144e4d4a158d1364bdbacf25a457090d55126a4b8d57e2cc80d8b39d",
+        "independentHumanReview": false,
+        "semanticAcceptance": "not_run",
+        "database": null,
+        "databaseCleanup": "not_created",
+        "http": [],
+        "realHttpAttempts": 0,
+        "error": null
+      }
+    },
+    "paired单测": {
+      "命令": "node --import tsx --test apps/backend/test/knowledge-paired.test.ts",
+      "通过": 6,
+      "失败": 0
+    },
+    "完整工程与数据库回归": "本轮未重跑；上一批76+46、167/167及OpenSpec15/15保留历史含义，不作为本轮重新执行结果。",
+    "沙箱连接限制": "首次本机测试库只读连接被沙箱EPERM阻止；经允许后使用相同连接范围重试只读查询成功，不代表数据库故障。"
+  },
+  "配额解释": "EMBEDDING_RPM=40、TPM=30000、RPD=160只是本地配置；当前TPM按请求体UTF-8字节保守预留，countTokens也计入embedding请求预留。未核实两服务实际账号剩余额度，未提高任何配置。",
+  "未执行": [
+    "真实embedding与rerank",
+    "Key在线有效性或供应商剩余额度查询",
+    "建库、迁移或数据库写入",
+    "日常.env或运行开关修改",
+    "正式HTTP完整短卡与原子来源绑定验收",
+    "阈值应用、规格同步或归档",
+    "commit、push、部署"
+  ],
+  "下一步": "在本机安全补齐硅基Key、非敏感项目别名和实际三项配额，核对两服务实际可用额度，再次预检并确认真实执行；不要在聊天中发送Key。",
+  "通知": "当前可用工具未提供Notify MCP，未发送通知。",
+  "保护与文档验证": {
+    "分支": "mmy/implement-followup-knowledge-retrieval",
+    "修改已有文件": [
+      "docs/README.md",
+      "docs/implementation/README.md",
+      "docs/implementation/T05当前短卡成对评测.md"
+    ],
+    "新增文件": [
+      "docs/acceptance/T05成对评测运行前配置核对.json"
+    ],
+    "其余基线文件保持": 548,
+    "本轮涉及产品代码": false,
+    "冻结文件与旧证据保持": true,
+    "日常env保持": true,
+    "用户暂存保持": true,
+    "本地链接检查数": 213,
+    "待办": "6.1/6.2未勾选，20/22"
+  },
+  "后续范围更新": [
+    {
+      "日期": "2026-12-09",
+      "用户指令": "rerank的先不进行验证",
+      "当前范围": "暂缓rerank配置补齐、真实服务验证及有无rerank成对比较；仅完成Google关闭重排模式的本地配置复核，未执行任何真实测量。",
+      "关闭重排配置校验通过": true,
+      "冻结计划哈希": "cbda96d5144e4d4a158d1364bdbacf25a457090d55126a4b8d57e2cc80d8b39d",
+      "题集哈希": "64c804c3d92465ecda979afc3562ffc883408f640393a7ab860a52b069b9835a",
+      "语料哈希": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+      "重排配置校验": "本轮未执行",
+      "真实HTTP尝试": 0,
+      "数据库写入": 0,
+      "实际账号剩余额度": "未验证",
+      "当前入口限制": "knowledge:eval:paired的real模式仍预检两服务并执行off/on；本轮没有修改、运行该模式，不能仅关闭日常rerank开关就将其作为单模式入口。",
+      "下一步": "如继续真实验证，先核对Google实际可用额度并确认关闭rerank的执行范围；硅基五项配置暂不要求补齐。",
+      "任务状态": "6.1/6.2保持未完成，20/22；rerank为暂缓，不记通过。",
+      "文档检查": {
+        "JSON解析": "通过",
+        "本地链接数": 214,
+        "本轮修改文件": [
+          "docs/README.md",
+          "docs/acceptance/T05成对评测运行前配置核对.json",
+          "docs/implementation/README.md",
+          "docs/implementation/T05当前短卡成对评测.md"
+        ],
+        "其余文件内容保持": 548,
+        "日常env保持": true,
+        "用户暂存保持": true,
+        "产品代码与冻结文件保持": true,
+        "业务测试": "仅文档及本地配置复核，未重跑业务或全量测试"
+      }
+    }
+  ]
+}

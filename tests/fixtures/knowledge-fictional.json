@@ -1,0 +1,27 @@
+{
+  "kind": "public-knowledge",
+  "sourceId": "FIXTURE-ONLY",
+  "version": "v1",
+  "title": "自编虚构软件验收资料",
+  "organization": "虚构测试机构",
+  "url": "https://example.invalid/fictional-knowledge",
+  "publishedAt": "unknown",
+  "checkedAt": "2026-12-07",
+  "locator": "自编测试正文第一段，仅供软件测试",
+  "originalText": "虚构软件验收正文，不构成真实养育建议。",
+  "chineseText": null,
+  "age": { "minMonths": 0, "maxMonths": 72 },
+  "topics": ["软件测试"],
+  "region": "仅隔离测试环境",
+  "limitations": "虚构测试资料，不可作为养育问答依据或有效权威引用。",
+  "permissions": {
+    "storage": { "status": "allowed", "basis": "项目自编虚构测试文本，仅验证软件行为", "url": "https://example.invalid/fictional-permission", "checkedAt": "2026-12-07" },
+    "adaptation": { "status": "unknown", "basis": "测试不提供中文改写内容", "url": "https://example.invalid/fictional-permission", "checkedAt": "2026-12-07" },
+    "embedding": { "status": "denied", "basis": "测试明确禁止外部向量调用", "url": "https://example.invalid/fictional-permission", "checkedAt": "2026-12-07" },
+    "retention": "purge-on-withdrawal"
+  },
+  "maintainer": "虚构测试维护者",
+  "contentReview": { "reviewer": "虚构测试复核者", "reviewedAt": "2026-12-07" },
+  "professionalReview": { "required": false, "reason": "自编软件测试文本，不含养育结论" },
+  "approval": { "status": "approved", "approver": "虚构测试批准者", "approvedAt": "2026-12-07", "scope": "仅隔离测试库的软件验收，不表示真实来源批准" }
+}

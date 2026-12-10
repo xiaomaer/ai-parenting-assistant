@@ -38,18 +38,14 @@ export function readModelConfig(env: NodeJS.ProcessEnv = process.env) {
       rpd: 10000,
       apiKey: '',
     };
-  if (env.MODEL_FREE_TIER_CONFIRMED !== 'true')
-    throw new Error(
-      'Google 模式需要先确认免费资格并设置 MODEL_FREE_TIER_CONFIRMED=true',
-    );
   const apiKey = env.GOOGLE_GENERATIVE_AI_API_KEY?.trim();
   if (!apiKey) throw new Error('Google 模式缺少 GOOGLE_GENERATIVE_AI_API_KEY');
   const project = env.MODEL_PROJECT_ALIAS ?? '';
   if (!/^[a-zA-Z0-9_-]{1,64}$/.test(project) || project === 'local-fixture')
-    throw new Error('MODEL_PROJECT_ALIAS 必须为免费项目的稳定非敏感别名');
+    throw new Error('MODEL_PROJECT_ALIAS 必须为项目的稳定非敏感别名');
   const model = env.GOOGLE_MODEL_ID ?? '';
   if (!/^gemini-[a-z0-9.-]+$/.test(model))
-    throw new Error('GOOGLE_MODEL_ID 必须明确填写已核实的 Gemini 免费型号');
+    throw new Error('GOOGLE_MODEL_ID 必须明确填写已核实的 Gemini 型号');
   return {
     ...common,
     apiKey,

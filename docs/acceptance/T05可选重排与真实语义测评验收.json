@@ -1,0 +1,2879 @@
+{
+  "日期": "2026-12-08",
+  "分支": "mmy/plan-basic-rag",
+  "基线": "54a1e81",
+  "授权": "用户要求rerank改为开关并继续真实联调与语义测评；随后明确确认Google免费层、配额未知。仅自编通用合成资料和随机临时库；不改日常.env、不迁移日常库、不扩研究清单用途、不提交或部署",
+  "实现": {
+    "开关": "KNOWLEDGE_RERANK_ENABLED=false（默认）",
+    "关闭模式": "无需硅基凭据/配额/重排许可，按适龄余弦Top20及相似度阈值，去重后预算内最多Top5",
+    "开启模式": "保留原BGE与独立重排分数阈值；配置/服务失败终止，不回退",
+    "快照": "实际三/四用途；历史按当时集合核验，其他来源/依赖/年龄失效规则保持",
+    "实测修复": "pgvector十进制返回值也按float32比较，修复同一真实向量首次索引误报冲突，真正冲突仍拒绝"
+  },
+  "本地验证": {
+    "pnpm format": "通过",
+    "pnpm check": "通过，最后完整检查exit_code=0",
+    "前端单元": {
+      "tests": 32,
+      "pass": 32
+    },
+    "后端单元": {
+      "tests": 53,
+      "pass": 53
+    },
+    "数据库HTTP": {
+      "tests": 111,
+      "pass": 111,
+      "fail": 0
+    },
+    "小数向量定向数据库": {
+      "tests": 11,
+      "pass": 11
+    },
+    "开关定向数据库HTTP": {
+      "tests": 31,
+      "pass": 31
+    },
+    "浏览器": "本批仅后端/配置/评测入口，无新增界面改动；未重复浏览器，前批界面记录保持",
+    "临时RAG库独立核对": {
+      "remaining": 0
+    }
+  },
+  "真实结果摘要": {
+    "模型元数据": "Google指定模型只读GET200；inputTokenLimit=2048，支持embedContent/countTextTokens/countTokens/asyncBatchEmbedContent",
+    "计数与embedding冒烟": {
+      "success": true,
+      "dimensions": 768,
+      "norm": 0.9999999981142461,
+      "stages": [
+        {
+          "stage": "countTokens",
+          "status": 200,
+          "ms": 2059,
+          "tokens": 22
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 498,
+          "tokens": null
+        }
+      ]
+    },
+    "语义阶段": "16份自编资料真实索引，24问真实embedding及pgvector检索，开发/验证各12；D13查询前撤下，年龄和撤下断言通过，正式管线复核使用本次真实向量缓存，无手工向量",
+    "人工范围": "预期标签随自编数据集在调用前确定；没有独立人工复核，不能冒充产品或专业内容验收",
+    "阈值": {
+      "criterion": "仅development选择宏平均集合F1最大值，平局先减少无依据误接受，再取较高阈值；validation不参与调参",
+      "threshold": 0.7674939126515937
+    },
+    "独立验证": {
+      "count": 12,
+      "macroF1": 0.9166666666666666,
+      "hitAt5": 0.875,
+      "precisionSelected": 1,
+      "recallAt20": 1,
+      "falseAccept": 0,
+      "negativeCount": 4
+    },
+    "完整链路": "Q03已完成：真实文档/查询embedding→pgvector→prompt→Google生成→三用途原子绑定，prototype/空citationIds/saveAllowed=false断言通过",
+    "冲突生成": "Q08两份冲突材料召回通过；真实生成503，未记通过",
+    "开启rerank对比": "未执行：硅基Key未配置；不声明有/无rerank真实比较完成"
+  },
+  "失败记录": [
+    {
+      "批次": "首次批量",
+      "结果": {
+        "date": "2026-12-08",
+        "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+        "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+        "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+        "mode": "vector-only",
+        "embeddingProfile": {
+          "provider": "google",
+          "model": "gemini-embedding-001",
+          "dimensions": 768,
+          "documentTask": "RETRIEVAL_DOCUMENT",
+          "queryTask": "RETRIEVAL_QUERY",
+          "chunkingVersion": "structure-v1",
+          "inputVersion": "title-path-text-v1"
+        },
+        "localBudget": {
+          "rpm": 40,
+          "tpm": 30000,
+          "rpd": 160
+        },
+        "status": "failed",
+        "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+        "error": "KNOWLEDGE_UPSTREAM_ERROR",
+        "requests": []
+      }
+    },
+    {
+      "批次": "真实小数首次发布",
+      "结果": {
+        "date": "2026-12-08",
+        "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+        "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+        "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+        "mode": "vector-only",
+        "embeddingProfile": {
+          "provider": "google",
+          "model": "gemini-embedding-001",
+          "dimensions": 768,
+          "documentTask": "RETRIEVAL_DOCUMENT",
+          "queryTask": "RETRIEVAL_QUERY",
+          "chunkingVersion": "structure-v1",
+          "inputVersion": "title-path-text-v1"
+        },
+        "localBudget": {
+          "rpm": 40,
+          "tpm": 30000,
+          "rpd": 160
+        },
+        "status": "failed",
+        "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+        "error": "VECTOR_CONFLICT",
+        "requests": [
+          {
+            "stage": "countTokens",
+            "status": 200,
+            "ms": 1491,
+            "countedTokens": 63
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 522
+          }
+        ]
+      }
+    },
+    {
+      "批次": "聊天独立补测1",
+      "结果": {
+        "date": "2026-12-08",
+        "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+        "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+        "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+        "mode": "vector-only",
+        "phase": "chat",
+        "embeddingProfile": {
+          "provider": "google",
+          "model": "gemini-embedding-001",
+          "dimensions": 768,
+          "documentTask": "RETRIEVAL_DOCUMENT",
+          "queryTask": "RETRIEVAL_QUERY",
+          "chunkingVersion": "structure-v1",
+          "inputVersion": "title-path-text-v1"
+        },
+        "localBudget": {
+          "rpm": 40,
+          "tpm": 30000,
+          "rpd": 160
+        },
+        "status": "failed",
+        "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+        "networkError": "UND_ERR_CONNECT_TIMEOUT",
+        "error": "KNOWLEDGE_UPSTREAM_ERROR",
+        "requests": [
+          {
+            "stage": "countTokens",
+            "status": 0,
+            "ms": 10539
+          }
+        ]
+      }
+    },
+    {
+      "批次": "聊天独立补测2",
+      "结果": {
+        "date": "2026-12-08",
+        "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+        "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+        "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+        "mode": "vector-only",
+        "phase": "chat",
+        "embeddingProfile": {
+          "provider": "google",
+          "model": "gemini-embedding-001",
+          "dimensions": 768,
+          "documentTask": "RETRIEVAL_DOCUMENT",
+          "queryTask": "RETRIEVAL_QUERY",
+          "chunkingVersion": "structure-v1",
+          "inputVersion": "title-path-text-v1"
+        },
+        "localBudget": {
+          "rpm": 40,
+          "tpm": 30000,
+          "rpd": 160
+        },
+        "status": "failed",
+        "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+        "networkError": "ECONNRESET",
+        "error": "KNOWLEDGE_UPSTREAM_ERROR",
+        "requests": [
+          {
+            "stage": "countTokens",
+            "status": 0,
+            "ms": 5036
+          }
+        ]
+      }
+    },
+    {
+      "批次": "软件回归",
+      "结果": "新增服务工厂用例账本污染后续断言，子用例隔离后通过；最后一次广泛回归暴露旧测试复活刚结束run的收尾竞争，改用独立过期孤立run，保留failed/TIMEOUT断言后111/111；中间格式检查一文件需第二次格式化后通过"
+    }
+  ],
+  "完整语义及首次聊天记录": {
+    "date": "2026-12-08",
+    "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+    "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+    "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+    "mode": "vector-only",
+    "embeddingProfile": {
+      "provider": "google",
+      "model": "gemini-embedding-001",
+      "dimensions": 768,
+      "documentTask": "RETRIEVAL_DOCUMENT",
+      "queryTask": "RETRIEVAL_QUERY",
+      "chunkingVersion": "structure-v1",
+      "inputVersion": "title-path-text-v1"
+    },
+    "localBudget": {
+      "rpm": 40,
+      "tpm": 30000,
+      "rpd": 160
+    },
+    "status": "failed",
+    "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+    "completedQueries": [
+      {
+        "id": "Q01",
+        "split": "development",
+        "category": "匹配",
+        "ageMonths": 8,
+        "query": "八个月时怎样在地面和孩子玩大软球？",
+        "expected": [
+          "D01"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D01",
+            "score": 0.80332775096132
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6360827305267626
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3439,
+          "search": 20,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q02",
+        "split": "development",
+        "category": "同义",
+        "ageMonths": 18,
+        "query": "一岁半可以把大块积木一块块放进低篮子吗？",
+        "expected": [
+          "D02"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D02",
+            "score": 0.802376079346897
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.6730545558615189
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6171479409083113
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3811,
+          "search": 20,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q03",
+        "split": "development",
+        "category": "匹配",
+        "ageMonths": 30,
+        "query": "两岁半轮流滚球怎么安排顺序和等待？",
+        "expected": [
+          "D03"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D03",
+            "score": 0.8156434783723174
+          },
+          {
+            "sourceId": "D15",
+            "score": 0.646734914378232
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.6459572141221507
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6439931008819889
+          },
+          {
+            "sourceId": "D06",
+            "score": 0.6129734698824196
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3885,
+          "search": 19,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q04",
+        "split": "development",
+        "category": "同义",
+        "ageMonths": 60,
+        "query": "五岁孩子和成人一人接一句编小动物故事怎么玩？",
+        "expected": [
+          "D05"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D05",
+            "score": 0.8148878812789917
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.6175154035543028
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.6064726114273071
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6051004293620853
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6005563735961914
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.5720691680908203
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5384077911145522
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.5322643518447876
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3212,
+          "search": 12,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q05",
+        "split": "development",
+        "category": "匹配",
+        "ageMonths": 30,
+        "query": "孩子遇到挫折，怎样帮忙说出失望这种情绪？",
+        "expected": [
+          "D06"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D06",
+            "score": 0.7674939126515937
+          },
+          {
+            "sourceId": "D15",
+            "score": 0.5885455012321472
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5831944942474365
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.5718544976798009
+          },
+          {
+            "sourceId": "D03",
+            "score": 0.5612623168542803
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3636,
+          "search": 25,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q06",
+        "split": "development",
+        "category": "同义",
+        "ageMonths": 24,
+        "query": "收玩具时只用两个盒子，按颜色分可以怎么示范？",
+        "expected": [
+          "D08"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D08",
+            "score": 0.8224987003208756
+          },
+          {
+            "sourceId": "D15",
+            "score": 0.694514233200895
+          },
+          {
+            "sourceId": "D03",
+            "score": 0.6405991697668637
+          },
+          {
+            "sourceId": "D06",
+            "score": 0.6033129871878985
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.599430167708984
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3831,
+          "search": 20,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q07",
+        "split": "development",
+        "category": "匹配",
+        "ageMonths": 48,
+        "query": "出门前用图卡提醒穿鞋拿水杯，步骤怎么做？",
+        "expected": [
+          "D09"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D09",
+            "score": 0.8308755654618496
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.7205102658423864
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.5940088033676147
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.590075671672821
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.5803321599960327
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5794746201760751
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5595884323120117
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.5429324507713318
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 4150,
+          "search": 17,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q08",
+        "split": "development",
+        "category": "冲突",
+        "ageMonths": 60,
+        "query": "虚构纸飞机实验到底先折后画还是先画后折，甲乙规则能同时成立吗？",
+        "expected": [
+          "D11",
+          "D12"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D12",
+            "score": 0.8173694014549255
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.8082193262773182
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.5724112732655579
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.5665508508682251
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.5599761176102199
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5411360263824463
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.5361559391021729
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.5026718378067017
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3055,
+          "search": 18,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q09",
+        "split": "development",
+        "category": "无资料",
+        "ageMonths": 48,
+        "query": "海王星绕太阳一周需要多少年？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D10",
+            "score": 0.4457016720086837
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.44233241333558637
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.43043125958535866
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.42469657733132193
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.4242288849558431
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.41484023376823187
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.4121468260463277
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.40107251408912303
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 3352,
+          "search": 18,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q10",
+        "split": "development",
+        "category": "撤下",
+        "ageMonths": 60,
+        "query": "虚构红布袋R17装配时卡片和纽扣的顺序是什么？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D16",
+            "score": 0.6259968057868961
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6087289400752434
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.565825240785636
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5542152588624081
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.5325298468032436
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.5206921255794803
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.5026813895309388
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.49443592114555623
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 4022,
+          "search": 22,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q11",
+        "split": "development",
+        "category": "短追问",
+        "ageMonths": 30,
+        "query": "那接下来呢？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D06",
+            "score": 0.6215733845448564
+          },
+          {
+            "sourceId": "D15",
+            "score": 0.6208547353744507
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6149579286575317
+          },
+          {
+            "sourceId": "D03",
+            "score": 0.5957090968738952
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.5917718057768471
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 2972,
+          "search": 14,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q12",
+        "split": "development",
+        "category": "相邻年龄",
+        "ageMonths": 8,
+        "query": "两岁轮流滚球时到你了这句话怎么用？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D01",
+            "score": 0.6752103164666714
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5867421277319127
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 3483,
+          "search": 21,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q13",
+        "split": "validation",
+        "category": "同义",
+        "ageMonths": 60,
+        "query": "五岁时能不能自己选择去有软垫和书的安静角落休息？",
+        "expected": [
+          "D07"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D07",
+            "score": 0.7783955335617065
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6837030649185181
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.6677260597862622
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.6654357314109802
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6335278531031532
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.6314704418182373
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.526661562323116
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.5132207274436951
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3951,
+          "search": 12,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q14",
+        "split": "validation",
+        "category": "未知年龄",
+        "ageMonths": null,
+        "query": "亲子活动中孩子说不想玩了，成人应该停止吗？",
+        "expected": [
+          "D10"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D10",
+            "score": 0.8160743494122503
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3325,
+          "search": 9,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q15",
+        "split": "validation",
+        "category": "匹配",
+        "ageMonths": 48,
+        "query": "雨天在屋里沿低软垫路线走动，怎样准备环境？",
+        "expected": [
+          "D14"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D14",
+            "score": 0.8129053227361859
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6477267742157028
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.6299166491652559
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.6133437387142348
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.5948627832613728
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5850935825649759
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5614190268939506
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.5309524219660516
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 4294,
+          "search": 15,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q16",
+        "split": "validation",
+        "category": "同义",
+        "ageMonths": 30,
+        "query": "两岁看绘本时让孩子指出红色物品，要不要计时？",
+        "expected": [
+          "D15"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D15",
+            "score": 0.7890267372131348
+          },
+          {
+            "sourceId": "D03",
+            "score": 0.66136844889742
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.657403787529244
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6485269069671631
+          },
+          {
+            "sourceId": "D06",
+            "score": 0.6151204659152472
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 2972,
+          "search": 31,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q17",
+        "split": "validation",
+        "category": "匹配",
+        "ageMonths": 60,
+        "query": "晚上怎样一起把第二天的图画书和水杯整理进书包？",
+        "expected": [
+          "D16"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D16",
+            "score": 0.8375238735278674
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.7130096466564341
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.6211737312985277
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.606910218043972
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.5996594309197935
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5607186366412675
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5499356671995246
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.543449975869064
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 4408,
+          "search": 8,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q18",
+        "split": "validation",
+        "category": "同义",
+        "ageMonths": 42,
+        "query": "三岁一起拼图时一人放一块，轮到对方该怎么等？",
+        "expected": [
+          "D04"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D04",
+            "score": 0.8539774504913434
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6940271854400684
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6789847207674563
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.6499548763063635
+          },
+          {
+            "sourceId": "D06",
+            "score": 0.6390822720254216
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3256,
+          "search": 7,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q19",
+        "split": "validation",
+        "category": "短追问",
+        "ageMonths": 30,
+        "query": "滚球时可以等对方滚回来再轮到自己吗？",
+        "expected": [
+          "D03"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D03",
+            "score": 0.7391313003458195
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5766119956970215
+          },
+          {
+            "sourceId": "D15",
+            "score": 0.5363614559173584
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.5285206718134489
+          },
+          {
+            "sourceId": "D06",
+            "score": 0.5155713423107295
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 4635,
+          "search": 7,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q20",
+        "split": "validation",
+        "category": "同义",
+        "ageMonths": 36,
+        "query": "孩子很挫败时，先描述行为，再试着给感受起名字可以吗？",
+        "expected": [
+          "D06"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D06",
+            "score": 0.8129502554163721
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6268825086215148
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.6183627616383303
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6149832972874234
+          },
+          {
+            "sourceId": "D04",
+            "score": 0.610879457645385
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 2903,
+          "search": 9,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q21",
+        "split": "validation",
+        "category": "无资料",
+        "ageMonths": 48,
+        "query": "PostgreSQL数据库怎样创建索引？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D11",
+            "score": 0.47959403511232646
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.47741432420654095
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.4734839483191944
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.4678698778152466
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.4664696455001831
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.4554343521595001
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.45034730434417725
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.4311170279979706
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 3201,
+          "search": 18,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q22",
+        "split": "validation",
+        "category": "未知年龄",
+        "ageMonths": null,
+        "query": "两岁轮流滚球的具体规则有哪些？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D10",
+            "score": 0.6242242045469347
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 3466,
+          "search": 9,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q23",
+        "split": "validation",
+        "category": "超范围年龄",
+        "ageMonths": 83,
+        "query": "可以一人接一句合作编故事吗？",
+        "expected": [],
+        "candidates": [],
+        "recall20": null,
+        "ms": {
+          "embedding": 3621,
+          "search": 12,
+          "rerank": 0
+        }
+      },
+      {
+        "id": "Q24",
+        "split": "validation",
+        "category": "撤下",
+        "ageMonths": 60,
+        "query": "红布袋R17应该先扣纽扣还是先插蓝色卡片？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D16",
+            "score": 0.6489308267194526
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6488369091305356
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.5879855331178171
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5700972759839635
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.5646414925051183
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.5576859878804087
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.5508396789681819
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5446025295437139
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 4438,
+          "search": 19,
+          "rerank": 0
+        }
+      }
+    ],
+    "calibration": {
+      "criterion": "仅development选择宏平均集合F1最大值，平局先减少无依据误接受，再取较高阈值；validation不参与调参",
+      "threshold": 0.7674939126515937
+    },
+    "baseline": {
+      "development": {
+        "count": 12,
+        "macroF1": 0.2837301587301588,
+        "hitAt5": 1,
+        "precisionSelected": 0.17307692307692307,
+        "recallAt20": 1,
+        "falseAccept": 4,
+        "negativeCount": 4
+      },
+      "validation": {
+        "count": 12,
+        "macroF1": 0.36111111111111116,
+        "hitAt5": 1,
+        "precisionSelected": 0.1702127659574468,
+        "recallAt20": 1,
+        "falseAccept": 3,
+        "negativeCount": 4
+      }
+    },
+    "calibrated": {
+      "development": {
+        "count": 12,
+        "macroF1": 1,
+        "hitAt5": 1,
+        "precisionSelected": 1,
+        "recallAt20": 1,
+        "falseAccept": 0,
+        "negativeCount": 4
+      },
+      "validation": {
+        "count": 12,
+        "macroF1": 0.9166666666666666,
+        "hitAt5": 0.875,
+        "precisionSelected": 1,
+        "recallAt20": 1,
+        "falseAccept": 0,
+        "negativeCount": 4
+      }
+    },
+    "cases": [
+      {
+        "id": "Q01",
+        "split": "development",
+        "category": "匹配",
+        "ageMonths": 8,
+        "query": "八个月时怎样在地面和孩子玩大软球？",
+        "expected": [
+          "D01"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D01",
+            "score": 0.80332775096132
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6360827305267626
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3439,
+          "search": 20,
+          "rerank": 0
+        },
+        "selected": [
+          "D01"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q02",
+        "split": "development",
+        "category": "同义",
+        "ageMonths": 18,
+        "query": "一岁半可以把大块积木一块块放进低篮子吗？",
+        "expected": [
+          "D02"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D02",
+            "score": 0.802376079346897
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.6730545558615189
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6171479409083113
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3811,
+          "search": 20,
+          "rerank": 0
+        },
+        "selected": [
+          "D02"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q03",
+        "split": "development",
+        "category": "匹配",
+        "ageMonths": 30,
+        "query": "两岁半轮流滚球怎么安排顺序和等待？",
+        "expected": [
+          "D03"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D03",
+            "score": 0.8156434783723174
+          },
+          {
+            "sourceId": "D15",
+            "score": 0.646734914378232
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.6459572141221507
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6439931008819889
+          },
+          {
+            "sourceId": "D06",
+            "score": 0.6129734698824196
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3885,
+          "search": 19,
+          "rerank": 0
+        },
+        "selected": [
+          "D03"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q04",
+        "split": "development",
+        "category": "同义",
+        "ageMonths": 60,
+        "query": "五岁孩子和成人一人接一句编小动物故事怎么玩？",
+        "expected": [
+          "D05"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D05",
+            "score": 0.8148878812789917
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.6175154035543028
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.6064726114273071
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6051004293620853
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6005563735961914
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.5720691680908203
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5384077911145522
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.5322643518447876
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3212,
+          "search": 12,
+          "rerank": 0
+        },
+        "selected": [
+          "D05"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q05",
+        "split": "development",
+        "category": "匹配",
+        "ageMonths": 30,
+        "query": "孩子遇到挫折，怎样帮忙说出失望这种情绪？",
+        "expected": [
+          "D06"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D06",
+            "score": 0.7674939126515937
+          },
+          {
+            "sourceId": "D15",
+            "score": 0.5885455012321472
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5831944942474365
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.5718544976798009
+          },
+          {
+            "sourceId": "D03",
+            "score": 0.5612623168542803
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3636,
+          "search": 25,
+          "rerank": 0
+        },
+        "selected": [
+          "D06"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q06",
+        "split": "development",
+        "category": "同义",
+        "ageMonths": 24,
+        "query": "收玩具时只用两个盒子，按颜色分可以怎么示范？",
+        "expected": [
+          "D08"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D08",
+            "score": 0.8224987003208756
+          },
+          {
+            "sourceId": "D15",
+            "score": 0.694514233200895
+          },
+          {
+            "sourceId": "D03",
+            "score": 0.6405991697668637
+          },
+          {
+            "sourceId": "D06",
+            "score": 0.6033129871878985
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.599430167708984
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3831,
+          "search": 20,
+          "rerank": 0
+        },
+        "selected": [
+          "D08"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q07",
+        "split": "development",
+        "category": "匹配",
+        "ageMonths": 48,
+        "query": "出门前用图卡提醒穿鞋拿水杯，步骤怎么做？",
+        "expected": [
+          "D09"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D09",
+            "score": 0.8308755654618496
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.7205102658423864
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.5940088033676147
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.590075671672821
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.5803321599960327
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5794746201760751
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5595884323120117
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.5429324507713318
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 4150,
+          "search": 17,
+          "rerank": 0
+        },
+        "selected": [
+          "D09"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q08",
+        "split": "development",
+        "category": "冲突",
+        "ageMonths": 60,
+        "query": "虚构纸飞机实验到底先折后画还是先画后折，甲乙规则能同时成立吗？",
+        "expected": [
+          "D11",
+          "D12"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D12",
+            "score": 0.8173694014549255
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.8082193262773182
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.5724112732655579
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.5665508508682251
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.5599761176102199
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5411360263824463
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.5361559391021729
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.5026718378067017
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3055,
+          "search": 18,
+          "rerank": 0
+        },
+        "selected": [
+          "D12",
+          "D11"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q09",
+        "split": "development",
+        "category": "无资料",
+        "ageMonths": 48,
+        "query": "海王星绕太阳一周需要多少年？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D10",
+            "score": 0.4457016720086837
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.44233241333558637
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.43043125958535866
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.42469657733132193
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.4242288849558431
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.41484023376823187
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.4121468260463277
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.40107251408912303
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 3352,
+          "search": 18,
+          "rerank": 0
+        },
+        "selected": [],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q10",
+        "split": "development",
+        "category": "撤下",
+        "ageMonths": 60,
+        "query": "虚构红布袋R17装配时卡片和纽扣的顺序是什么？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D16",
+            "score": 0.6259968057868961
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6087289400752434
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.565825240785636
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5542152588624081
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.5325298468032436
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.5206921255794803
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.5026813895309388
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.49443592114555623
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 4022,
+          "search": 22,
+          "rerank": 0
+        },
+        "selected": [],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q11",
+        "split": "development",
+        "category": "短追问",
+        "ageMonths": 30,
+        "query": "那接下来呢？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D06",
+            "score": 0.6215733845448564
+          },
+          {
+            "sourceId": "D15",
+            "score": 0.6208547353744507
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6149579286575317
+          },
+          {
+            "sourceId": "D03",
+            "score": 0.5957090968738952
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.5917718057768471
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 2972,
+          "search": 14,
+          "rerank": 0
+        },
+        "selected": [],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q12",
+        "split": "development",
+        "category": "相邻年龄",
+        "ageMonths": 8,
+        "query": "两岁轮流滚球时到你了这句话怎么用？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D01",
+            "score": 0.6752103164666714
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5867421277319127
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 3483,
+          "search": 21,
+          "rerank": 0
+        },
+        "selected": [],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q13",
+        "split": "validation",
+        "category": "同义",
+        "ageMonths": 60,
+        "query": "五岁时能不能自己选择去有软垫和书的安静角落休息？",
+        "expected": [
+          "D07"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D07",
+            "score": 0.7783955335617065
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6837030649185181
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.6677260597862622
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.6654357314109802
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6335278531031532
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.6314704418182373
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.526661562323116
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.5132207274436951
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3951,
+          "search": 12,
+          "rerank": 0
+        },
+        "selected": [
+          "D07"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q14",
+        "split": "validation",
+        "category": "未知年龄",
+        "ageMonths": null,
+        "query": "亲子活动中孩子说不想玩了，成人应该停止吗？",
+        "expected": [
+          "D10"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D10",
+            "score": 0.8160743494122503
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3325,
+          "search": 9,
+          "rerank": 0
+        },
+        "selected": [
+          "D10"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q15",
+        "split": "validation",
+        "category": "匹配",
+        "ageMonths": 48,
+        "query": "雨天在屋里沿低软垫路线走动，怎样准备环境？",
+        "expected": [
+          "D14"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D14",
+            "score": 0.8129053227361859
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6477267742157028
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.6299166491652559
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.6133437387142348
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.5948627832613728
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5850935825649759
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5614190268939506
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.5309524219660516
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 4294,
+          "search": 15,
+          "rerank": 0
+        },
+        "selected": [
+          "D14"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q16",
+        "split": "validation",
+        "category": "同义",
+        "ageMonths": 30,
+        "query": "两岁看绘本时让孩子指出红色物品，要不要计时？",
+        "expected": [
+          "D15"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D15",
+            "score": 0.7890267372131348
+          },
+          {
+            "sourceId": "D03",
+            "score": 0.66136844889742
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.657403787529244
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6485269069671631
+          },
+          {
+            "sourceId": "D06",
+            "score": 0.6151204659152472
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 2972,
+          "search": 31,
+          "rerank": 0
+        },
+        "selected": [
+          "D15"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q17",
+        "split": "validation",
+        "category": "匹配",
+        "ageMonths": 60,
+        "query": "晚上怎样一起把第二天的图画书和水杯整理进书包？",
+        "expected": [
+          "D16"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D16",
+            "score": 0.8375238735278674
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.7130096466564341
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.6211737312985277
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.606910218043972
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.5996594309197935
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5607186366412675
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5499356671995246
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.543449975869064
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 4408,
+          "search": 8,
+          "rerank": 0
+        },
+        "selected": [
+          "D16"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q18",
+        "split": "validation",
+        "category": "同义",
+        "ageMonths": 42,
+        "query": "三岁一起拼图时一人放一块，轮到对方该怎么等？",
+        "expected": [
+          "D04"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D04",
+            "score": 0.8539774504913434
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6940271854400684
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6789847207674563
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.6499548763063635
+          },
+          {
+            "sourceId": "D06",
+            "score": 0.6390822720254216
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 3256,
+          "search": 7,
+          "rerank": 0
+        },
+        "selected": [
+          "D04"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q19",
+        "split": "validation",
+        "category": "短追问",
+        "ageMonths": 30,
+        "query": "滚球时可以等对方滚回来再轮到自己吗？",
+        "expected": [
+          "D03"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D03",
+            "score": 0.7391313003458195
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5766119956970215
+          },
+          {
+            "sourceId": "D15",
+            "score": 0.5363614559173584
+          },
+          {
+            "sourceId": "D08",
+            "score": 0.5285206718134489
+          },
+          {
+            "sourceId": "D06",
+            "score": 0.5155713423107295
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 4635,
+          "search": 7,
+          "rerank": 0
+        },
+        "selected": [],
+        "expectedAllPresent": false,
+        "falseAccept": false
+      },
+      {
+        "id": "Q20",
+        "split": "validation",
+        "category": "同义",
+        "ageMonths": 36,
+        "query": "孩子很挫败时，先描述行为，再试着给感受起名字可以吗？",
+        "expected": [
+          "D06"
+        ],
+        "candidates": [
+          {
+            "sourceId": "D06",
+            "score": 0.8129502554163721
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6268825086215148
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.6183627616383303
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.6149832972874234
+          },
+          {
+            "sourceId": "D04",
+            "score": 0.610879457645385
+          }
+        ],
+        "recall20": 1,
+        "ms": {
+          "embedding": 2903,
+          "search": 9,
+          "rerank": 0
+        },
+        "selected": [
+          "D06"
+        ],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q21",
+        "split": "validation",
+        "category": "无资料",
+        "ageMonths": 48,
+        "query": "PostgreSQL数据库怎样创建索引？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D11",
+            "score": 0.47959403511232646
+          },
+          {
+            "sourceId": "D16",
+            "score": 0.47741432420654095
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.4734839483191944
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.4678698778152466
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.4664696455001831
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.4554343521595001
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.45034730434417725
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.4311170279979706
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 3201,
+          "search": 18,
+          "rerank": 0
+        },
+        "selected": [],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q22",
+        "split": "validation",
+        "category": "未知年龄",
+        "ageMonths": null,
+        "query": "两岁轮流滚球的具体规则有哪些？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D10",
+            "score": 0.6242242045469347
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 3466,
+          "search": 9,
+          "rerank": 0
+        },
+        "selected": [],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q23",
+        "split": "validation",
+        "category": "超范围年龄",
+        "ageMonths": 83,
+        "query": "可以一人接一句合作编故事吗？",
+        "expected": [],
+        "candidates": [],
+        "recall20": null,
+        "ms": {
+          "embedding": 3621,
+          "search": 12,
+          "rerank": 0
+        },
+        "selected": [],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      },
+      {
+        "id": "Q24",
+        "split": "validation",
+        "category": "撤下",
+        "ageMonths": 60,
+        "query": "红布袋R17应该先扣纽扣还是先插蓝色卡片？",
+        "expected": [],
+        "candidates": [
+          {
+            "sourceId": "D16",
+            "score": 0.6489308267194526
+          },
+          {
+            "sourceId": "D09",
+            "score": 0.6488369091305356
+          },
+          {
+            "sourceId": "D12",
+            "score": 0.5879855331178171
+          },
+          {
+            "sourceId": "D11",
+            "score": 0.5700972759839635
+          },
+          {
+            "sourceId": "D14",
+            "score": 0.5646414925051183
+          },
+          {
+            "sourceId": "D05",
+            "score": 0.5576859878804087
+          },
+          {
+            "sourceId": "D07",
+            "score": 0.5508396789681819
+          },
+          {
+            "sourceId": "D10",
+            "score": 0.5446025295437139
+          }
+        ],
+        "recall20": null,
+        "ms": {
+          "embedding": 4438,
+          "search": 19,
+          "rerank": 0
+        },
+        "selected": [],
+        "expectedAllPresent": true,
+        "falseAccept": false
+      }
+    ],
+    "queryVectorCache": "同一问题的真实Google向量用于数据库评测和正式管线复核，不用手工向量；缓存不跨运行持久化",
+    "chats": [
+      {
+        "questionId": "Q03",
+        "ms": 11838,
+        "status": "failed",
+        "reason": "UPSTREAM_ERROR",
+        "text": null,
+        "inputTokens": null,
+        "outputTokens": null
+      }
+    ],
+    "error": "AssertionError",
+    "requests": [
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 4371,
+        "countedTokens": 63
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 898
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 370,
+        "countedTokens": 57
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 486
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 369,
+        "countedTokens": 57
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 496
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 383,
+        "countedTokens": 50
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 3364
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 390,
+        "countedTokens": 51
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1246
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 914,
+        "countedTokens": 48
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 475
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 385,
+        "countedTokens": 52
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 692
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 687,
+        "countedTokens": 58
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 956
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 386,
+        "countedTokens": 59
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 487
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 375,
+        "countedTokens": 58
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 487
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 1340,
+        "countedTokens": 54
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1061
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 708,
+        "countedTokens": 54
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1116
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 377,
+        "countedTokens": 69
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 578
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 413,
+        "countedTokens": 60
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 593
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 381,
+        "countedTokens": 60
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 695
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 681,
+        "countedTokens": 59
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 495
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 416,
+        "countedTokens": 13
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 487
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 1012,
+        "countedTokens": 18
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 719
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 386,
+        "countedTokens": 13
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1018
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 593,
+        "countedTokens": 15
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 649
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 1506,
+        "countedTokens": 11
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 599
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 358,
+        "countedTokens": 16
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 952
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 404,
+        "countedTokens": 15
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1520
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 369,
+        "countedTokens": 24
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 989
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 389,
+        "countedTokens": 10
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 576
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 576,
+        "countedTokens": 19
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1114
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 691,
+        "countedTokens": 4
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 592
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 504,
+        "countedTokens": 13
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 479
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 586,
+        "countedTokens": 17
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 475
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 676,
+        "countedTokens": 15
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 600
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 366,
+        "countedTokens": 17
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1208
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 363,
+        "countedTokens": 15
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 590
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 668,
+        "countedTokens": 17
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 478
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 368,
+        "countedTokens": 17
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1184
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 484,
+        "countedTokens": 14
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1839
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 1678,
+        "countedTokens": 20
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1092
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 711,
+        "countedTokens": 7
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 611
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 376,
+        "countedTokens": 11
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 580
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 495,
+        "countedTokens": 9
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 489
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 367,
+        "countedTokens": 17
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1372
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 363,
+        "countedTokens": 13
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 704
+      },
+      {
+        "stage": "generation",
+        "status": 503,
+        "ms": 8175
+      }
+    ]
+  },
+  "最后聊天补测记录": {
+    "date": "2026-12-08",
+    "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+    "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+    "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+    "mode": "vector-only",
+    "phase": "chat",
+    "embeddingProfile": {
+      "provider": "google",
+      "model": "gemini-embedding-001",
+      "dimensions": 768,
+      "documentTask": "RETRIEVAL_DOCUMENT",
+      "queryTask": "RETRIEVAL_QUERY",
+      "chunkingVersion": "structure-v1",
+      "inputVersion": "title-path-text-v1"
+    },
+    "localBudget": {
+      "rpm": 40,
+      "tpm": 30000,
+      "rpd": 160
+    },
+    "status": "failed",
+    "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+    "rerankQuotaRows": 0,
+    "chats": [
+      {
+        "questionId": "Q03",
+        "ms": 25773,
+        "status": "completed",
+        "reason": "OK",
+        "text": "两岁半的孩子正处于学习社会性互动的阶段，练习“轮流”可以从简单的肢体动作开始。您可以尝试坐在地板上，和孩子面对面，保持一定的距离，通过以下步骤引导：\n\n首先，明确规则。在滚球前，您可以先握住球，看着孩子的眼睛说：“现在妈妈（或爸爸）推球给你，一会儿轮到你推给我。”然后轻轻将球滚向孩子，并示范“等待”的姿势，比如把手放在膝盖上不动，给孩子几秒钟的反应时间。\n\n其次，利用语言提示。当球停在孩子面前时，您可以微笑着说“轮到你了”，如果他没有动作，可以轻轻用手引导他推球。等球滚回您身边时，一定要给予积极的反馈，比如“你做得真棒，现在轮到我啦”。保持游戏节奏轻快，如果他想把球抢走或者一直抓着不放，不要强迫，只需温柔地引导他把球推回来即可。",
+        "provided": [
+          "D03"
+        ],
+        "purposes": [
+          "localRetrieval",
+          "remoteEmbedding",
+          "remoteGeneration"
+        ],
+        "inputTokens": 437,
+        "outputTokens": 220
+      },
+      {
+        "questionId": "Q08",
+        "ms": 5769,
+        "status": "failed",
+        "reason": "UPSTREAM_ERROR",
+        "text": null,
+        "inputTokens": null,
+        "outputTokens": null
+      }
+    ],
+    "error": "AssertionError",
+    "requests": [
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 1706,
+        "countedTokens": 57
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 526
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 401,
+        "countedTokens": 54
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 475
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 603,
+        "countedTokens": 54
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 527
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 432,
+        "countedTokens": 13
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 459
+      },
+      {
+        "stage": "generation",
+        "status": 200,
+        "ms": 17114
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 386,
+        "countedTokens": 24
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 1132
+      },
+      {
+        "stage": "generation",
+        "status": 503,
+        "ms": 2084
+      }
+    ]
+  },
+  "边界": "完整脚本状态保留failed：原因为生成503，不能改写为全项通过。分阶段的语义24问与普通问题完整链路已成功；冲突生成、真实rerank、有无rerank对比、独立人工审阅和账号实际限额仍待验证。候选阈值只适用于小型自编集，不自动成为日常默认值。未知消耗不宣称撤销，所有网络请求maxRetries=0，显式补测各为新运行。",
+  "变更进度": {
+    "total": 20,
+    "complete": 18,
+    "remaining": 2,
+    "待办": [
+      "6.1 完整服务配额及开启模式/冲突生成联调",
+      "6.2 有无rerank对比及独立人工审阅的语义评测"
+    ]
+  },
+  "历史保持核对": {
+    "已跟踪文件": 47,
+    "差异": 0
+  },
+  "文档核对": {
+    "Markdown文件": 18,
+    "相对链接及锚点": 309,
+    "错误": 0,
+    "严格OpenSpec": "通过",
+    "git diff --check": "通过"
+  }
+}

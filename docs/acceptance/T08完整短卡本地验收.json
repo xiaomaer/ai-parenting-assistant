@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-09",
+  "change": "render-extractive-knowledge-answers",
+  "status": "completed",
+  "tasks": {
+    "total": 19,
+    "complete": 19
+  },
+  "checks": {
+    "pnpmCheck": "passed",
+    "frontendUnit": {
+      "total": 44,
+      "passed": 44
+    },
+    "backendUnit": {
+      "total": 68,
+      "passed": 68
+    },
+    "databaseAndHttp": {
+      "total": 129,
+      "passed": 129,
+      "externalApis": "explicit mocks"
+    },
+    "browser": {
+      "observations": 20,
+      "passed": 20,
+      "businessApis": "explicit mocks",
+      "surfaces": [
+        "Vite development proxy",
+        "Vite build preview"
+      ],
+      "viewports": [
+        [
+          1280,
+          800
+        ],
+        [
+          375,
+          812
+        ]
+      ]
+    },
+    "realRetrieval": {
+      "fixedCases": 7,
+      "matched": 7,
+      "generationCalls": 0,
+      "reviewCalls": 0,
+      "rerankEnabled": false,
+      "firstBatch": "failed after two indices; cases not executed",
+      "retest": "completed; one embedding ECONNRESET recovered with original bounded retry"
+    }
+  },
+  "evidence": [
+    "T08完整短卡真实检索验收.json",
+    "T08完整短卡真实检索复测.json",
+    "T08完整短卡界面验收.json"
+  ],
+  "corpusHashes": {
+    "knowledge-excerpts.json": "22a0e964ee64aa053f4e4c1c26c2494beefc2270f68da94a0df2715b1cdbeed8",
+    "knowledge-grounding.json": "cfd69c1ede6f1337b9189499cc0ca300be19d816d2f7519c255225aa4c486e63",
+    "knowledge-grounding-regressions.json": "236fccd10029322d3d59daf8e1323c186da2f55685312aac5100041676f3d062"
+  },
+  "priorGuard": {
+    "complete": 13,
+    "total": 14,
+    "semanticTask4_3": "not passed; unchanged"
+  },
+  "cleanup": {
+    "remainingRandomTestDatabases": 0,
+    "testPort5189Stopped": true,
+    "temporaryFrontendHarnessRemoved": true,
+    "browserTabsClosed": true,
+    "viewportReset": true,
+    "dailyDatabaseWrites": false
+  },
+  "git": {
+    "branch": "mmy/implement-extractive-knowledge-answers",
+    "stagedDiffBefore": "fdef0a72337f6a12224a41e77cdae26756a76da222373247cf89115f31575e01",
+    "stagedDiffAfter": "fdef0a72337f6a12224a41e77cdae26756a76da222373247cf89115f31575e01",
+    "committed": false,
+    "pushed": false,
+    "deployed": false
+  },
+  "limitations": [
+    "逐字一致不是来源事实、无害或个体适用证明",
+    "最后一句检索尚无多轮查询补全",
+    "首版排除长文/不完整卡，未扩容或更改日常来源准入",
+    "真实rerank未启用且未验收，独立专业审核与Linux仍未完成",
+    "主规格未同步，变更未归档"
+  ],
+  "testCorrections": [
+    "有限安全提示测试改用现有支持表达并确保释放测试屏障，没有扩大识别规则",
+    "补齐旧历史测试的真实结果类型，联合类型按生成分支显式收窄",
+    "一条未加载数据库连接的复测在连接前被拒绝，随后正确加载配置复测通过",
+    "最终审阅修复知识服务开启时固定演示的兼容路径并全量复测129/129"
+  ]
+}

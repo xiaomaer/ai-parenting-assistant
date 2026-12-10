@@ -7,10 +7,21 @@ import {
   integer,
   jsonb,
   uniqueIndex,
+  foreignKey,
+  primaryKey,
+  check,
+  customType,
+  unique,
+  type AnyPgColumn,
+  type PgTableExtraConfigValue,
 } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import type { KnowledgeMetadata } from '../knowledge/manifest.js';
+import type { EmbeddingProfile } from '../knowledge/embedding-profile.js';
+import type { RunKnowledgeSnapshot } from '../knowledge/run-validity.js';
 import type {
   Age,
-  PrototypeAnswer,
+  RunResult,
   RunReason,
   RunStatus,
 } from '@parenting/contracts';
@@ -179,7 +190,7 @@ export const runs = pgTable(
     status: text('status').$type<RunStatus>().notNull(),
     reason: text('reason').$type<RunReason>(),
     deadline: timestamp('deadline', { withTimezone: true }).notNull(),
-    result: jsonb('result').$type<PrototypeAnswer>(),
+    result: jsonb('result').$type<RunResult>(),
     inputTokens: integer('input_tokens'),
     outputTokens: integer('output_tokens'),
     createdAt: timestamp('created_at', { withTimezone: true })
@@ -199,6 +210,15 @@ export const runs = pgTable(
   ],
 );
 
+export const runKnowledge = pgTable('run_knowledge', {
+  runId: text('run_id')
+    .primaryKey()
+    .references(() => runs.id, { onDelete: 'cascade' }),
+  snapshot: jsonb('snapshot').$type<RunKnowledgeSnapshot>(),
+  invalidatedAt: timestamp('invalidated_at', { withTimezone: true }),
+  reason: text('reason').$type<'SOURCE_UNAVAILABLE' | 'CONTEXT_RESET'>(),
+});
+
 export const modelQuotaBuckets = pgTable(
   'model_quota_buckets',
   {
@@ -215,6 +235,147 @@ export const modelQuotaBuckets = pgTable(
       table.model,
       table.dimension,
       table.window,
+    ),
+  ],
+);
+
+export const knowledgeDocuments = pgTable(
+  'knowledge_documents',
+  {
+    sourceId: text('source_id').primaryKey(),
+    currentVersion: text('current_version'),
+    status: text('status').$type<'active' | 'withdrawn'>().notNull(),
+    revision: integer('revision').notNull(),
+    withdrawalReason: text('withdrawal_reason'),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }),
+  },
+  (table): PgTableExtraConfigValue[] => [
+    foreignKey({
+      columns: [table.sourceId, table.currentVersion],
+      foreignColumns: [
+        knowledgeDocumentVersions.sourceId,
+        knowledgeDocumentVersions.version,
+      ],
+    }),
+    check(
+      'knowledge_document_state',
+      sql`(${table.status} = 'active' AND ${table.currentVersion} IS NOT NULL AND ${table.withdrawnAt} IS NULL AND ${table.withdrawalReason} IS NULL) OR (${table.status} = 'withdrawn' AND ${table.currentVersion} IS NULL AND ${table.withdrawnAt} IS NOT NULL AND ${table.withdrawalReason} IS NOT NULL)`,
+    ),
+    check('knowledge_document_revision', sql`${table.revision} >= 0`),
+  ],
+);
+
+export const knowledgeDocumentVersions = pgTable(
+  'knowledge_document_versions',
+  {
+    sourceId: text('source_id')
+      .notNull()
+      .references((): AnyPgColumn => knowledgeDocuments.sourceId),
+    version: text('version').notNull(),
+    hash: text('hash').notNull(),
+    metadata: jsonb('metadata').$type<KnowledgeMetadata>().notNull(),
+    originalText: text('original_text'),
+    chineseText: text('chinese_text'),
+    purgedAt: timestamp('purged_at', { withTimezone: true }),
+    importedAt: timestamp('imported_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.sourceId, table.version] })],
+);
+
+const variableVector = customType<{ data: number[]; driverData: string }>({
+  dataType: () => 'vector',
+  toDriver: (value) => JSON.stringify(value),
+  fromDriver: (value) => JSON.parse(value) as number[],
+});
+
+export const knowledgeVectorProfiles = pgTable(
+  'knowledge_vector_profiles',
+  {
+    key: text('key').primaryKey(),
+    dimensions: integer('dimensions').notNull(),
+    profile: jsonb('profile').$type<EmbeddingProfile>().notNull(),
+  },
+  (table) => [
+    unique('knowledge_vector_profiles_key_dimensions').on(
+      table.key,
+      table.dimensions,
+    ),
+    check(
+      'knowledge_vector_profiles_dimensions',
+      sql`${table.dimensions} BETWEEN 1 AND 4096`,
+    ),
+  ],
+);
+
+export const knowledgeChunkVectors = pgTable(
+  'knowledge_chunk_vectors',
+  {
+    profileKey: text('profile_key').notNull(),
+    chunkId: text('chunk_id').notNull(),
+    sourceId: text('source_id').notNull(),
+    sourceVersion: text('source_version').notNull(),
+    sourceHash: text('source_hash').notNull(),
+    dimensions: integer('dimensions').notNull(),
+    embedding: variableVector('embedding').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileKey, table.chunkId] }),
+    foreignKey({
+      columns: [table.profileKey, table.dimensions],
+      foreignColumns: [
+        knowledgeVectorProfiles.key,
+        knowledgeVectorProfiles.dimensions,
+      ],
+    }),
+    foreignKey({
+      columns: [table.sourceId, table.sourceVersion],
+      foreignColumns: [
+        knowledgeDocumentVersions.sourceId,
+        knowledgeDocumentVersions.version,
+      ],
+    }).onDelete('cascade'),
+    check(
+      'knowledge_chunk_vector_dimensions',
+      sql`vector_dims(${table.embedding}) = ${table.dimensions}`,
+    ),
+    check(
+      'knowledge_chunk_vector_nonzero',
+      sql`vector_norm(${table.embedding}) > 0`,
+    ),
+  ],
+);
+
+export const knowledgeChunks = pgTable(
+  'knowledge_chunks',
+  {
+    id: text('id').primaryKey(),
+    sourceId: text('source_id').notNull(),
+    sourceVersion: text('source_version').notNull(),
+    sourceHash: text('source_hash').notNull(),
+    minMonths: integer('min_months').notNull(),
+    maxMonths: integer('max_months').notNull(),
+    chunk: jsonb('chunk')
+      .$type<import('../knowledge/chunks.js').KnowledgeChunk>()
+      .notNull(),
+  },
+  (table) => [
+    foreignKey({
+      columns: [table.sourceId, table.sourceVersion],
+      foreignColumns: [
+        knowledgeDocumentVersions.sourceId,
+        knowledgeDocumentVersions.version,
+      ],
+    }).onDelete('cascade'),
+    index('knowledge_chunks_source_idx').on(
+      table.sourceId,
+      table.sourceVersion,
+      table.sourceHash,
+    ),
+    check(
+      'knowledge_chunks_age',
+      sql`${table.minMonths} >= 0 AND ${table.maxMonths} <= 72 AND ${table.minMonths} <= ${table.maxMonths}`,
     ),
   ],
 );

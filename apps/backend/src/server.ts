@@ -23,11 +23,12 @@ async function start() {
     await pool.end();
   });
   try {
-    await pool.query('SELECT 1');
+    await pool.query('SELECT id FROM knowledge_chunks LIMIT 0');
+    await pool.query('SELECT snapshot FROM run_knowledge LIMIT 0');
     await app.listen(config);
   } catch {
     await app.close();
-    throw new Error('后端启动失败，请检查端口、数据库配置与连接');
+    throw new Error('后端启动失败，请检查端口、数据库连接及迁移是否完成');
   }
 
   let closing = false;

@@ -23,6 +23,13 @@ import {
 } from '@/lib/chat-transport';
 import type { AnswerState } from '@/lib/answer-stream';
 import { ChatActivity, ChatReasoning } from './chat-activity';
+import { ChatInputNotices } from './chat-input-notices';
+import { KnowledgeReferences } from './knowledge-references';
+import { knowledgeExcerpts } from '@/lib/knowledge-excerpts';
+import { visibleReferences } from '@/lib/knowledge-references';
+
+import { knowledgeNotice } from '@/lib/knowledge-notice';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
 const markdownPlugins = { cjk };
 
@@ -80,6 +87,8 @@ export function ChatMessageRow({
   edit,
   editor,
   send,
+  checking = false,
+  retry,
 }: {
   message: ChatMessage;
   current?: AnswerState | null;
@@ -88,6 +97,8 @@ export function ChatMessageRow({
   edit?: (id: string, text: string) => void;
   editor?: ReactNode;
   send?: () => void;
+  checking?: boolean;
+  retry?: () => void;
 }) {
   const user = message.role === 'user';
   const run: RunView | AnswerState | undefined =
@@ -97,8 +108,24 @@ export function ChatMessageRow({
     !user &&
     (!status || ['running', 'streaming', 'validating'].includes(status));
   const failed = !!status && !active && status !== 'completed' && !user;
-  const text = failed ? '' : messageText(message);
-  const reasoning = failed ? '' : messageReasoning(message);
+  const notice = user
+    ? null
+    : knowledgeNotice(message.metadata?.run?.knowledge);
+  const reviewing = !user && !active && checking;
+  const extractive =
+    !user &&
+    (message.metadata?.run?.result?.answerType === 'knowledge-excerpts' ||
+      (current?.runId === message.id &&
+        current.final?.answerType === 'knowledge-excerpts'));
+  const excerpts =
+    !user && !active && !failed
+      ? knowledgeExcerpts(message.metadata?.run, reviewing)
+      : null;
+  const excerptPending = !user && !active && extractive && !excerpts;
+  const blocked = reviewing || notice?.blocked || excerptPending;
+  const text = failed || blocked || extractive ? '' : messageText(message);
+  const reasoning =
+    failed || blocked || extractive ? '' : messageReasoning(message);
   const thinking = active && !text && status !== 'validating';
   return (
     <Message align={user ? 'end' : 'start'}>
@@ -107,6 +134,28 @@ export function ChatMessageRow({
           <div>
             <Badge variant="secondary">本地测试</Badge>
           </div>
+        ) : null}
+        {!user && !active && (reviewing || notice || excerptPending) ? (
+          <Alert role="status">
+            <AlertTitle>
+              {reviewing
+                ? '历史回答待核验'
+                : (notice?.title ?? '资料暂不可核验')}
+            </AlertTitle>
+            <AlertDescription>
+              <p>
+                {reviewing
+                  ? '核验完成前暂时隐藏回答；检查失败时可点击下方重新检查历史。'
+                  : (notice?.description ??
+                    '核验完成前暂不展示资料，请重新检查历史。')}
+              </p>
+              {!reviewing && (notice?.blocked || excerptPending) && retry ? (
+                <Button variant="outline" size="sm" onClick={retry}>
+                  重新检查历史
+                </Button>
+              ) : null}
+            </AlertDescription>
+          </Alert>
         ) : null}
         {!user && reasoning.trim() ? (
           <ChatReasoning text={reasoning} active={thinking} />
@@ -133,9 +182,28 @@ export function ChatMessageRow({
               </BubbleContent>
             </Bubble>
           ) : null)}
-        {active && !reasoning.trim() && !text ? (
+        {user && text ? <ChatInputNotices text={text} safetyOnly /> : null}
+        {!user && !active && !failed && !blocked ? (
+          <KnowledgeReferences
+            references={
+              excerpts
+                ? []
+                : visibleReferences(message.metadata?.run, reviewing)
+            }
+            excerpts={excerpts}
+          />
+        ) : null}
+        {active && (status === 'validating' || (!reasoning.trim() && !text)) ? (
           <ChatActivity
-            label={status === 'validating' ? '正在检查回答' : '正在思考'}
+            label={
+              current?.phase === 'retrieving'
+                ? '正在查找资料'
+                : status === 'validating'
+                  ? extractive || current?.extractive
+                    ? '正在核对资料'
+                    : '正在检查回答'
+                  : '正在思考'
+            }
           />
         ) : null}
         {failed ? (
@@ -148,10 +216,13 @@ export function ChatMessageRow({
             }
           />
         ) : null}
-        {!editor && text && (user || !active) ? (
+        {!editor && (text || excerpts) && (user || !active) ? (
           <MessageFooter>
             {user && send ? <span className="mr-2">未发送</span> : null}
-            <CopyAction text={text} label={user ? '复制消息' : '复制回答'} />
+            <CopyAction
+              text={excerpts?.text ?? text}
+              label={user ? '复制消息' : '复制回答'}
+            />
             {user && send ? (
               <Tooltip>
                 <TooltipTrigger asChild>

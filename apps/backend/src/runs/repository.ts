@@ -16,6 +16,7 @@ import {
   ageInMonths,
   answerText,
   getChatInputError,
+  getChatInputNotices,
   normalizeChatInput,
   todayInShanghai,
   type ApiError,
@@ -23,7 +24,10 @@ import {
   type ChatTurn,
   type DemoScenario,
   type Pagination,
-  type PrototypeAnswer,
+  type RunResult,
+  isPrototypeAnswer,
+  isRunResult,
+  isKnowledgeExcerptsAnswer,
   type RunCreate,
   type RunReason,
   type RunView,
@@ -34,11 +38,22 @@ import {
   conversations,
   modelQuotaBuckets,
   profiles,
+  runKnowledge,
   runs,
   session,
 } from '../db/schema.js';
 import type { ModelConfig } from '../models/config.js';
 import type { ChatModelInput, ModelUsage } from '../models/models.js';
+import { reconcileRunKnowledge } from '../knowledge/run-validity.js';
+import { readRunReferences } from '../knowledge/run-references.js';
+import { snapshotSchema } from '../knowledge/run-validity.js';
+import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
+import { KnowledgeError } from '../knowledge/errors.js';
+import {
+  buildRetrievalQuery,
+  isKnowledgeFollowup,
+  type RetrievalTurn,
+} from './retrieval-query.js';
 
 export class RunError extends Error {
   constructor(
@@ -50,6 +65,7 @@ export class RunError extends Error {
   }
 }
 type RunRow = typeof runs.$inferSelect;
+type RunTransaction = Parameters<Parameters<Database['transaction']>[0]>[0];
 
 const active = (row: RunRow) =>
   (activeRunStatuses as readonly string[]).includes(row.status);
@@ -79,10 +95,18 @@ export function quotaWindows(now: Date) {
   };
 }
 
-export function runRepository(db: Database, config: ModelConfig) {
-  const find = async (ownerId: string, id: string) =>
+export function runRepository(
+  db: Database,
+  config: ModelConfig,
+  knowledgeEnabled = false,
+) {
+  const find = async (
+    ownerId: string,
+    id: string,
+    store: Pick<Database, 'select'> = db,
+  ) =>
     (
-      await db
+      await store
         .select()
         .from(runs)
         .where(and(eq(runs.ownerId, ownerId), eq(runs.id, id)))
@@ -99,102 +123,244 @@ export function runRepository(db: Database, config: ModelConfig) {
       sql`select pg_advisory_xact_lock(hashtext(${`parenting-model:${project}`}))`,
     );
 
-  async function check(
+  async function checkInTransaction(
+    tx: RunTransaction,
     ownerId: string,
     id: string,
-    change?:
-      { status: 'streaming' | 'validating' } | { result: PrototypeAnswer },
+    change?: { status: 'streaming' | 'validating' } | { result: RunResult },
   ) {
-    const initial = await find(ownerId, id);
+    const initial = await find(ownerId, id, tx);
     if (!initial) throw notFound();
-    return db.transaction(async (tx) => {
-      await lockProject(tx, initial.project);
-      const [row] = await tx
+    await lockProject(tx, initial.project);
+    const [row] = await tx
+      .select()
+      .from(runs)
+      .where(and(eq(runs.ownerId, ownerId), eq(runs.id, id)))
+      .for('update');
+    if (!row) throw notFound();
+    if (!active(row)) return row;
+    const [conversation] = await tx
+      .select()
+      .from(conversations)
+      .where(
+        and(
+          eq(conversations.id, row.conversationId),
+          eq(conversations.ownerId, ownerId),
+        ),
+      )
+      .for('update');
+    const child = conversation?.childId
+      ? (
+          await tx
+            .select()
+            .from(profiles)
+            .where(
+              and(
+                eq(profiles.id, conversation.childId),
+                eq(profiles.ownerId, ownerId),
+              ),
+            )
+            .for('update')
+        )[0]
+      : null;
+    let reason: RunReason | null =
+      !conversation ||
+      conversation.version !== row.conversationVersion ||
+      (row.inputText === null &&
+        (child?.version ?? null) !== row.profileVersion)
+        ? 'CONTEXT_CHANGED'
+        : null;
+    if (active(row)) {
+      const [origin] = await tx
         .select()
-        .from(runs)
-        .where(and(eq(runs.ownerId, ownerId), eq(runs.id, id)))
-        .for('update');
-      if (!row) throw notFound();
-      if (!active(row)) return row;
-      const [conversation] = await tx
-        .select()
-        .from(conversations)
+        .from(session)
         .where(
-          and(
-            eq(conversations.id, row.conversationId),
-            eq(conversations.ownerId, ownerId),
-          ),
+          and(eq(session.id, row.originSessionId), eq(session.userId, ownerId)),
         )
         .for('update');
-      const child = conversation?.childId
-        ? (
-            await tx
-              .select()
-              .from(profiles)
-              .where(
-                and(
-                  eq(profiles.id, conversation.childId),
-                  eq(profiles.ownerId, ownerId),
-                ),
-              )
-              .for('update')
-          )[0]
-        : null;
-      let reason: RunReason | null =
-        !conversation ||
-        conversation.version !== row.conversationVersion ||
-        (row.inputText === null &&
-          (child?.version ?? null) !== row.profileVersion)
-          ? 'CONTEXT_CHANGED'
-          : null;
-      if (active(row)) {
-        const [origin] = await tx
-          .select()
-          .from(session)
-          .where(
-            and(
-              eq(session.id, row.originSessionId),
-              eq(session.userId, ownerId),
-            ),
-          )
-          .for('update');
-        if (!origin || origin.expiresAt <= new Date()) reason = 'SESSION_ENDED';
-        else if (row.deadline <= new Date()) reason = 'TIMEOUT';
-      }
-      if (reason)
-        return (
-          await tx
-            .update(runs)
-            .set({
-              status:
-                reason === 'CONTEXT_CHANGED'
-                  ? 'rejected'
-                  : reason === 'SESSION_ENDED'
-                    ? 'cancelled'
-                    : 'failed',
-              reason,
-              result: null,
-            })
-            .where(eq(runs.id, id))
-            .returning()
-        )[0]!;
-      if (!active(row) || !change) return row;
+      if (!origin || origin.expiresAt <= new Date()) reason = 'SESSION_ENDED';
+      else if (row.deadline <= new Date()) reason = 'TIMEOUT';
+    }
+    if (reason)
       return (
         await tx
           .update(runs)
-          .set(
-            'result' in change
-              ? { status: 'completed', reason: 'OK', result: change.result }
-              : change,
-          )
+          .set({
+            status:
+              reason === 'CONTEXT_CHANGED'
+                ? 'rejected'
+                : reason === 'SESSION_ENDED'
+                  ? 'cancelled'
+                  : 'failed',
+            reason,
+            result: null,
+          })
           .where(eq(runs.id, id))
           .returning()
       )[0]!;
+    if (!active(row) || !change) return row;
+    return (
+      await tx
+        .update(runs)
+        .set(
+          'result' in change
+            ? { status: 'completed', reason: 'OK', result: change.result }
+            : change,
+        )
+        .where(eq(runs.id, id))
+        .returning()
+    )[0]!;
+  }
+
+  async function check(
+    ownerId: string,
+    id: string,
+    change?: { status: 'streaming' | 'validating' } | { result: RunResult },
+  ) {
+    return db.transaction((tx) => checkInTransaction(tx, ownerId, id, change));
+  }
+
+  const refreshKnowledge = () =>
+    db.transaction((tx) => reconcileRunKnowledge(tx), {
+      isolationLevel: 'read committed',
     });
+
+  async function view(row: RunRow): Promise<RunView> {
+    const result = runView(row);
+    if (row.status !== 'completed') return result;
+    try {
+      return await db.transaction(async (tx) => {
+        await reconcileRunKnowledge(tx);
+        if (!isRunResult(row.result)) throw new Error('结果格式无效');
+        const [binding] = await tx
+          .select()
+          .from(runKnowledge)
+          .where(eq(runKnowledge.runId, row.id));
+        return {
+          ...result,
+          result:
+            binding?.invalidatedAt ||
+            (row.result?.answerType === 'knowledge-excerpts' &&
+              !binding?.snapshot)
+              ? null
+              : result.result,
+          ...(binding?.snapshot && !binding.invalidatedAt
+            ? {
+                references: await readRunReferences(
+                  tx,
+                  binding.snapshot,
+                  row.result,
+                ),
+              }
+            : {}),
+          knowledge: {
+            state: binding?.invalidatedAt
+              ? 'invalidated'
+              : binding?.snapshot
+                ? 'verified'
+                : 'untracked',
+            reason: binding?.reason ?? null,
+            checkedAt: new Date().toISOString(),
+          },
+        };
+      });
+    } catch {
+      return {
+        ...result,
+        result: null,
+        knowledge: {
+          state: 'unavailable',
+          reason: null,
+          checkedAt: new Date().toISOString(),
+        },
+      };
+    }
+  }
+
+  async function reserveQuota(tx: RunTransaction, now: Date) {
+    const windows = quotaWindows(now);
+    const reservations = [
+      {
+        dimension: 'rpm',
+        window: windows.minute,
+        amount: 1,
+        limit: config.rpm,
+      },
+      {
+        dimension: 'tpm',
+        window: windows.minute,
+        amount: config.inputTokenReserve + config.maxOutputTokens,
+        limit: config.tpm,
+      },
+      {
+        dimension: 'rpd',
+        window: windows.day,
+        amount: 1,
+        limit: config.rpd,
+      },
+    ];
+    for (const bucket of reservations) {
+      const id = createHash('sha256')
+        .update(
+          JSON.stringify([
+            config.project,
+            config.model,
+            bucket.dimension,
+            bucket.window,
+          ]),
+        )
+        .digest('hex');
+      const [prior] = await tx
+        .select()
+        .from(modelQuotaBuckets)
+        .where(eq(modelQuotaBuckets.id, id));
+      if ((prior?.reserved ?? 0) + bucket.amount > bucket.limit)
+        throw new RunError(
+          429,
+          'RATE_LIMITED',
+          '当前模型预留额度不足，请等待额度窗口重置',
+        );
+      await tx
+        .insert(modelQuotaBuckets)
+        .values({
+          id,
+          project: config.project,
+          model: config.model,
+          dimension: bucket.dimension,
+          window: bucket.window,
+          reserved: bucket.amount,
+        })
+        .onConflictDoUpdate({
+          target: modelQuotaBuckets.id,
+          set: {
+            reserved: sql`${modelQuotaBuckets.reserved} + ${bucket.amount}`,
+          },
+        });
+    }
   }
 
   return {
     check,
+    checkInTransaction,
+    view,
+    async safetyNotice(ownerId: string, conversationId: string, text: string) {
+      if (getChatInputError(text)) return null;
+      const notice = getChatInputNotices(text).find(
+        (item) => item.kind === 'safety',
+      );
+      if (!notice) return null;
+      const [conversation] = await db
+        .select({ id: conversations.id })
+        .from(conversations)
+        .where(
+          and(
+            eq(conversations.id, conversationId),
+            eq(conversations.ownerId, ownerId),
+          ),
+        );
+      if (!conversation) throw notFound();
+      return 'urgent-support' as const;
+    },
     async create(
       ownerId: string,
       originSessionId: string,
@@ -349,65 +515,8 @@ export function runRepository(db: Database, config: ModelConfig) {
             'RATE_LIMITED',
             '模型正在处理其他请求，请稍后再试',
           );
-        const windows = quotaWindows(now);
-        const reservations = [
-          {
-            dimension: 'rpm',
-            window: windows.minute,
-            amount: 1,
-            limit: config.rpm,
-          },
-          {
-            dimension: 'tpm',
-            window: windows.minute,
-            amount: config.inputTokenReserve + config.maxOutputTokens,
-            limit: config.tpm,
-          },
-          {
-            dimension: 'rpd',
-            window: windows.day,
-            amount: 1,
-            limit: config.rpd,
-          },
-        ];
-        for (const bucket of reservations) {
-          const id = createHash('sha256')
-            .update(
-              JSON.stringify([
-                config.project,
-                config.model,
-                bucket.dimension,
-                bucket.window,
-              ]),
-            )
-            .digest('hex');
-          const [prior] = await tx
-            .select()
-            .from(modelQuotaBuckets)
-            .where(eq(modelQuotaBuckets.id, id));
-          if ((prior?.reserved ?? 0) + bucket.amount > bucket.limit)
-            throw new RunError(
-              429,
-              'RATE_LIMITED',
-              '当前模型预留额度不足，请等待额度窗口重置',
-            );
-          await tx
-            .insert(modelQuotaBuckets)
-            .values({
-              id,
-              project: config.project,
-              model: config.model,
-              dimension: bucket.dimension,
-              window: bucket.window,
-              reserved: bucket.amount,
-            })
-            .onConflictDoUpdate({
-              target: modelQuotaBuckets.id,
-              set: {
-                reserved: sql`${modelQuotaBuckets.reserved} + ${bucket.amount}`,
-              },
-            });
-        }
+        if (!knowledgeEnabled || inputText === null)
+          await reserveQuota(tx, now);
         const [child] = conversation.childId
           ? await tx
               .select()
@@ -459,7 +568,7 @@ export function runRepository(db: Database, config: ModelConfig) {
       });
     },
     async get(ownerId: string, id: string) {
-      return runView(await check(ownerId, id));
+      return view(await check(ownerId, id));
     },
     async history(
       ownerId: string,
@@ -497,17 +606,115 @@ export function runRepository(db: Database, config: ModelConfig) {
       for (const prior of rows.slice(0, limit)) {
         const row = await check(ownerId, prior.id);
         items.push({
-          ...runView(row),
+          ...(await view(row)),
           inputText: row.inputText!,
           createdAt: row.createdAt.toISOString(),
         });
       }
       return { items, hasMore: rows.length > limit };
     },
+    async retrievalContext(ownerId: string, id: string, signal?: AbortSignal) {
+      await check(ownerId, id);
+      signal?.throwIfAborted();
+      await refreshKnowledge();
+      const row = await check(ownerId, id);
+      if (!active(row))
+        throw new KnowledgeError('RUN_INACTIVE', '本轮运行已结束');
+      if (row.inputText === null)
+        throw new KnowledgeError(
+          'CHAT_CONTEXT_REQUIRED',
+          '知识检索仅用于聊天消息',
+        );
+      const [conversation] = await db
+        .select()
+        .from(conversations)
+        .where(
+          and(
+            eq(conversations.id, row.conversationId),
+            eq(conversations.ownerId, ownerId),
+          ),
+        );
+      if (!conversation) throw notFound();
+      const history: RetrievalTurn[] = [];
+      if (isKnowledgeFollowup(row.inputText)) {
+        await db.transaction(async (tx) => {
+          await lockKnowledgeMutation(tx);
+          signal?.throwIfAborted();
+          // 状态、模式和绑定只能在限量之后判定，否则会跳过失败屏障。
+          // 不读取旧生成正文；摘录结果只包含类型和资料 ID。
+          const prior = await tx
+            .select({
+              inputText: runs.inputText,
+              status: runs.status,
+              mode: runs.mode,
+              result: sql<unknown>`case when ${runs.result}->>'answerType' = 'knowledge-excerpts' then ${runs.result} else null end`,
+              snapshot: runKnowledge.snapshot,
+              invalidatedAt: runKnowledge.invalidatedAt,
+            })
+            .from(runs)
+            .leftJoin(runKnowledge, eq(runKnowledge.runId, runs.id))
+            .where(
+              and(
+                eq(runs.ownerId, ownerId),
+                eq(runs.conversationId, row.conversationId),
+                eq(runs.conversationVersion, row.conversationVersion),
+                isNull(runs.supersededAt),
+                isNotNull(runs.inputText),
+                gte(runs.createdAt, conversation.historyStartAt),
+                sql`(${runs.createdAt}, ${runs.id}) < (${row.createdAt.toISOString()}::timestamptz, ${row.id})`,
+              ),
+            )
+            .orderBy(desc(runs.createdAt), desc(runs.id))
+            .limit(6);
+          for (const turn of prior) {
+            let usable =
+              turn.status === 'completed' &&
+              turn.mode === row.mode &&
+              isKnowledgeExcerptsAnswer(turn.result) &&
+              !turn.invalidatedAt &&
+              snapshotSchema.safeParse(turn.snapshot).success;
+            if (usable) {
+              try {
+                await readRunReferences(
+                  tx,
+                  turn.snapshot,
+                  turn.result as RunResult,
+                );
+              } catch (error) {
+                if (!(error instanceof KnowledgeError)) throw error;
+                usable = false;
+              }
+            }
+            history.push({ text: turn.inputText!, usable });
+            if (!usable || !isKnowledgeFollowup(turn.inputText!)) break;
+          }
+        });
+      }
+      signal?.throwIfAborted();
+      const checked = await check(ownerId, id);
+      if (!active(checked))
+        throw new KnowledgeError('RUN_INACTIVE', '本轮运行已结束');
+      return {
+        ageMonths: conversation.age
+          ? ageInMonths(
+              conversation.age,
+              todayInShanghai(conversation.createdAt),
+            )
+          : null,
+        query: buildRetrievalQuery(row.inputText, history),
+      };
+    },
     async context(
       ownerId: string,
       id: string,
+      knowledgeRequired = false,
+      signal?: AbortSignal,
     ): Promise<DemoScenario | ChatModelInput> {
+      // 先校验归属，再复查；复查可能推进会话版本，之后必须重新检查。
+      await check(ownerId, id);
+      signal?.throwIfAborted();
+      await refreshKnowledge();
+      signal?.throwIfAborted();
       const row = await check(ownerId, id);
       if (row.inputText === null) return row.scenario as DemoScenario;
       const [conversation] = await db
@@ -533,6 +740,13 @@ export function runRepository(db: Database, config: ModelConfig) {
             eq(runs.conversationVersion, row.conversationVersion),
             isNull(runs.supersededAt),
             gte(runs.createdAt, conversation.historyStartAt),
+            knowledgeRequired
+              ? sql`exists (
+              select 1 from ${runKnowledge} binding
+              where binding.run_id = ${runs.id}
+                and binding.snapshot is not null and binding.invalidated_at is null
+            )`
+              : undefined,
           ),
         )
         .orderBy(desc(runs.createdAt), desc(runs.id))
@@ -540,7 +754,11 @@ export function runRepository(db: Database, config: ModelConfig) {
       const pairs: ChatModelMessage[][] = [];
       let size = 0;
       for (const turn of prior) {
-        if (!turn.result || getChatInputError(turn.inputText!)) continue;
+        if (
+          !isPrototypeAnswer(turn.result) ||
+          getChatInputError(turn.inputText!)
+        )
+          continue;
         const pair: ChatModelMessage[] = [
           { role: 'user', content: turn.inputText! },
           { role: 'assistant', content: answerText(turn.result) },
@@ -582,7 +800,7 @@ export function runRepository(db: Database, config: ModelConfig) {
         )
         .orderBy(desc(runs.createdAt), desc(runs.id))
         .limit(1);
-      return row ? runView(await check(ownerId, row.id)) : null;
+      return row ? view(await check(ownerId, row.id)) : null;
     },
     async stop(
       ownerId: string,
@@ -602,7 +820,15 @@ export function runRepository(db: Database, config: ModelConfig) {
         );
       const row = await find(ownerId, id);
       if (!row) throw notFound();
-      return runView(row);
+      return view(row);
+    },
+    async reserveRetry(ownerId: string, id: string) {
+      await db.transaction(async (tx) => {
+        const row = await checkInTransaction(tx, ownerId, id);
+        if (!active(row))
+          throw new RunError(409, 'CONFLICT', '本轮已结束，不能重试');
+        await reserveQuota(tx, new Date());
+      });
     },
     async usage(ownerId: string, id: string, usage: ModelUsage) {
       await db

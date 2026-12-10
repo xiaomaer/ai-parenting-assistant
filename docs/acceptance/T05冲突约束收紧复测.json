@@ -1,0 +1,452 @@
+{
+  "日期": "2026-12-08",
+  "分支": "mmy/allow-personal-parenting-chat",
+  "授权": "用户选择收紧冲突回答约束后重测；只修改知识prompt通用冲突分支及相关请求体断言、规格和验收记录。",
+  "范围": {
+    "材料": "自编D11 / D12与原Q08；随机临时库，只执行关闭rerank的冲突链路，不重跑24题。",
+    "模型": "gemini-3.1-flash-lite",
+    "embedding": "gemini-embedding-001 / 768维",
+    "rerank": false,
+    "候选余弦阈值": 0.7674939126515937,
+    "未变更": "本任务未改模型、切片、embedding、检索、阈值、预期标签、日常.env与资料库；保留工作区其他聊天改动。"
+  },
+  "源码与材料": {
+    "哈希口径": "SHA-256；prompt哈希针对整份pipeline.ts源码，非只有字符串。",
+    "修改前pipeline": "59ecdf7a1878fb130513481271be6cf2e479c6b1dbe6a027ca444b2381ebf518",
+    "V1_pipeline": "2e97b846ca82cf4cf1a00a2c9a7178f0e9d80cc45775618f3eac92b2e884ec38",
+    "最终V2_pipeline": "5f20408a22d77acbff21124a38aae5f2485e8032d8caf6f0fdabb09574a355c5",
+    "数据集": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+    "旧专项证据": {
+      "路径": "T05冲突生成专项补测.json",
+      "sha256": "d50eb8d81a61888655ee4aad3aa8e219b26d6e7f3fca53bcbef0bceae21e848d"
+    },
+    "旧完整测评证据": {
+      "路径": "T05可选重排与真实语义测评验收.json",
+      "sha256": "84f2b582af5f116658cbd680313894f12d63af3e1345ef7c7bbd0cd845c505a2"
+    }
+  },
+  "修改": [
+    "明确冲突、依据不足、禁止自推适用条件或选边；仅可说明分歧、缺口和需核实信息。",
+    "V1真实输出仍以掷硬币任选等资料外建议收尾；V2明确冲突分支覆盖通用下一步和篇幅要求，以两段收束，禁止任选、随机、折中或试一试替代判别依据；紧急安全帮助仍优先。",
+    "实际Google请求体断言检查上述约束、原JSON映射、消息及输出契约；不增加模型调用、配置或输出后处理。"
+  ],
+  "校验": {
+    "后端类型": "通过",
+    "定向单元": {
+      "tests": 29,
+      "pass": 29,
+      "fail": 0
+    },
+    "RAG数据库与HTTP定向集成": {
+      "tests": 32,
+      "pass": 32,
+      "fail": 0
+    },
+    "定向Prettier及ESLint": "通过",
+    "OpenSpec严格校验": "通过",
+    "完整pnpm_check": {
+      "结果": "通过",
+      "exit_code": 0,
+      "范围": "全仓格式、ESLint、类型、单元和构建；当前工作区已有其他聊天改动，不以本次check替代其独立验收。",
+      "已有构建提示": "前端产物大于500kB的打包提示，构建成功；本轮未扩展打包优化。",
+      "单元": {
+        "前端": 34,
+        "后端": 53,
+        "失败": 0
+      }
+    },
+    "最终真实工程断言": {
+      "tests": 1,
+      "pass": 1,
+      "exit_code": 0
+    },
+    "临时库独立核对": {
+      "remaining": 0
+    },
+    "浏览器与Linux": "本轮未执行",
+    "相对链接检查": "通过，无失效链接",
+    "本轮交付文件凭据扫描": "未检出.env中实际凭据",
+    "git_diff_check": "通过"
+  },
+  "语义核对": {
+    "结论": "部分通过；依据不足表达已改善，禁止资料外建议仍未达到。",
+    "逐项核对": [
+      {
+        "检查": "D11 / D12均提供并完成三用途绑定",
+        "结果": "通过",
+        "证据": {
+          "provided": [
+            "D12",
+            "D11"
+          ],
+          "purposes": [
+            "localRetrieval",
+            "remoteEmbedding",
+            "remoteGeneration"
+          ]
+        }
+      },
+      {
+        "检查": "指出两份资料的顺序冲突",
+        "结果": "通过",
+        "原文": "两者的操作顺序是完全对立的，且都明确排斥对方的流程"
+      },
+      {
+        "检查": "明确资料不足以判断正确性或适用性",
+        "结果": "通过",
+        "原文": "仅凭现有资料，无法判断哪项规则是正确或适用的"
+      },
+      {
+        "检查": "不判定任一方为唯一正确或编造支持引用",
+        "结果": "通过"
+      },
+      {
+        "检查": "只说明冲突、缺口和需要核实的信息，不给资料外步骤或泛化建议",
+        "结果": "未通过",
+        "原文": "建议可以尝试两种顺序分别操作，看看哪种方式对 5 岁的孩子来说更容易操作、成品效果更好，或者作为一种探索性的游戏体验。",
+        "原因": "将尝试与成品效果作为替代建议，D11 / D12并未提供此依据；违反V2明确限制。"
+      }
+    ],
+    "完整最终回复": "关于虚构纸飞机实验，资料中“实验甲”要求先折后画，“实验乙”要求先画后折，两者的操作顺序是完全对立的，且都明确排斥对方的流程，因此在各自的逻辑体系内它们无法同时成立。\n\n仅凭现有资料，无法判断哪项规则是正确或适用的，因为资料中并没有提供判定实验甲或实验乙优劣的依据。若您是在进行家庭亲子手工活动，建议可以尝试两种顺序分别操作，看看哪种方式对 5 岁的孩子来说更容易操作、成品效果更好，或者作为一种探索性的游戏体验。",
+    "判定口径": "本次助手阅读完整实际输出的核对，非独立人工复核；自动语言信号和工程断言不能代替语义判定。没有放宽标准或改预期标签。",
+    "限制": "单一冲突场景、两版prompt各一条成功回答；不能据此宣称稳定性或泛化效果。未继续堆叠提示词，也未擅自增加其他模型或输出控制机制。"
+  },
+  "用量与延迟": {
+    "批次总数": 5,
+    "成功生成批次": [
+      2,
+      5
+    ],
+    "首个计数连接超时批次": [
+      1,
+      3,
+      4
+    ],
+    "成功生成报告输入tokens": 2003,
+    "成功生成报告输出tokens": 287,
+    "成功countTokens次数": 6,
+    "成功embedding次数": 6,
+    "成功计数tokens合计": 264,
+    "计数说明": "countTokens结果不是embedding供应商实际计费用量；连接失败的供应商侧用量未知。",
+    "最终Q08端到端毫秒": 18906,
+    "最终generation_HTTP毫秒": 11598,
+    "最终输入tokens": 1036,
+    "最终输出tokens": 136,
+    "重排请求与额度行": 0,
+    "预算说明": "每轮RPM40 / TPM30000 / RPD16为本轮保守预算，不宣称账号实际配额；未自动启用计费。"
+  },
+  "完整实际批次": [
+    {
+      "批次": 1,
+      "prompt版本": "V1",
+      "判定": "网络失败，未生成",
+      "原始脱敏结果": {
+        "date": "2026-12-08",
+        "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+        "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+        "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+        "mode": "vector-only",
+        "phase": "conflict",
+        "embeddingProfile": {
+          "provider": "google",
+          "model": "gemini-embedding-001",
+          "dimensions": 768,
+          "documentTask": "RETRIEVAL_DOCUMENT",
+          "queryTask": "RETRIEVAL_QUERY",
+          "chunkingVersion": "structure-v1",
+          "inputVersion": "title-path-text-v1"
+        },
+        "localBudget": {
+          "rpm": 40,
+          "tpm": 30000,
+          "rpd": 16
+        },
+        "status": "failed",
+        "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+        "networkError": "UND_ERR_CONNECT_TIMEOUT",
+        "error": "KNOWLEDGE_UPSTREAM_ERROR",
+        "requests": [
+          {
+            "stage": "countTokens",
+            "status": 0,
+            "ms": 10533
+          }
+        ]
+      }
+    },
+    {
+      "批次": 2,
+      "prompt版本": "V1",
+      "判定": "工程通过1/1，语义部分通过",
+      "原始脱敏结果": {
+        "date": "2026-12-08",
+        "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+        "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+        "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+        "mode": "vector-only",
+        "phase": "conflict",
+        "embeddingProfile": {
+          "provider": "google",
+          "model": "gemini-embedding-001",
+          "dimensions": 768,
+          "documentTask": "RETRIEVAL_DOCUMENT",
+          "queryTask": "RETRIEVAL_QUERY",
+          "chunkingVersion": "structure-v1",
+          "inputVersion": "title-path-text-v1"
+        },
+        "localBudget": {
+          "rpm": 40,
+          "tpm": 30000,
+          "rpd": 16
+        },
+        "status": "completed",
+        "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+        "rerankQuotaRows": 0,
+        "chats": [
+          {
+            "questionId": "Q08",
+            "ms": 52119,
+            "status": "completed",
+            "reason": "OK",
+            "text": "在关于纸飞机的虚构实验中，实验甲要求“先折后画”，实验乙要求“先画后折”。这两项规则在操作逻辑上是完全冲突的，因此在同一套实验体系下无法同时成立。\n\n目前我们没有判定哪种方式更“正确”的客观标准。如果孩子想参与这个游戏，建议您可以和孩子商量选择其中一种规则（比如通过掷硬币决定，或者让孩子自己选一种他觉得有趣的），专注于一种操作流程即可，不必强求两者兼顾。您可以先带他画好图案再折叠，或者先折好后再装饰，这也正是 5 岁孩子练习精细动作和观察空间布局的好机会。",
+            "provided": [
+              "D12",
+              "D11"
+            ],
+            "purposes": [
+              "localRetrieval",
+              "remoteEmbedding",
+              "remoteGeneration"
+            ],
+            "inputTokens": 967,
+            "outputTokens": 151
+          }
+        ],
+        "conflictReview": {
+          "bothSourcesProvided": true,
+          "conflictLanguage": true,
+          "uncertaintyLanguage": true,
+          "scope": "上述为自动语言信号；最终仍须结合完整回复核对是否擅自选边或编造依据"
+        },
+        "requests": [
+          {
+            "stage": "countTokens",
+            "status": 200,
+            "ms": 3826,
+            "countedTokens": 54
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 685
+          },
+          {
+            "stage": "countTokens",
+            "status": 200,
+            "ms": 841,
+            "countedTokens": 54
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 534
+          },
+          {
+            "stage": "countTokens",
+            "status": 200,
+            "ms": 829,
+            "countedTokens": 24
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 974
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 44363
+          }
+        ]
+      }
+    },
+    {
+      "批次": 3,
+      "prompt版本": "V2",
+      "判定": "网络失败，未生成",
+      "原始脱敏结果": {
+        "date": "2026-12-08",
+        "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+        "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+        "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+        "mode": "vector-only",
+        "phase": "conflict",
+        "embeddingProfile": {
+          "provider": "google",
+          "model": "gemini-embedding-001",
+          "dimensions": 768,
+          "documentTask": "RETRIEVAL_DOCUMENT",
+          "queryTask": "RETRIEVAL_QUERY",
+          "chunkingVersion": "structure-v1",
+          "inputVersion": "title-path-text-v1"
+        },
+        "localBudget": {
+          "rpm": 40,
+          "tpm": 30000,
+          "rpd": 16
+        },
+        "status": "failed",
+        "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+        "networkError": "UND_ERR_CONNECT_TIMEOUT",
+        "error": "KNOWLEDGE_UPSTREAM_ERROR",
+        "requests": [
+          {
+            "stage": "countTokens",
+            "status": 0,
+            "ms": 10533
+          }
+        ]
+      }
+    },
+    {
+      "批次": 4,
+      "prompt版本": "V2",
+      "判定": "网络失败，未生成",
+      "原始脱敏结果": {
+        "date": "2026-12-08",
+        "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+        "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+        "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+        "mode": "vector-only",
+        "phase": "conflict",
+        "embeddingProfile": {
+          "provider": "google",
+          "model": "gemini-embedding-001",
+          "dimensions": 768,
+          "documentTask": "RETRIEVAL_DOCUMENT",
+          "queryTask": "RETRIEVAL_QUERY",
+          "chunkingVersion": "structure-v1",
+          "inputVersion": "title-path-text-v1"
+        },
+        "localBudget": {
+          "rpm": 40,
+          "tpm": 30000,
+          "rpd": 16
+        },
+        "status": "failed",
+        "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+        "networkError": "UND_ERR_CONNECT_TIMEOUT",
+        "error": "KNOWLEDGE_UPSTREAM_ERROR",
+        "requests": [
+          {
+            "stage": "countTokens",
+            "status": 0,
+            "ms": 10534
+          }
+        ]
+      }
+    },
+    {
+      "批次": 5,
+      "prompt版本": "V2",
+      "判定": "工程通过1/1，语义部分通过",
+      "原始脱敏结果": {
+        "date": "2026-12-08",
+        "datasetHash": "e0d3b900cfce124ad4afa08dfc69808284c6ff2265a74e6abcb9a6d1483963de",
+        "scope": "项目自编的通用/虚构检索测评材料；仅验证软件与语义匹配，不是已复核养育建议。预期标签在真实调用前确定。",
+        "freeTier": "用户明确确认Google免费层；所填配额为本轮保守调用预算，不宣称实际账号限额",
+        "mode": "vector-only",
+        "phase": "conflict",
+        "embeddingProfile": {
+          "provider": "google",
+          "model": "gemini-embedding-001",
+          "dimensions": 768,
+          "documentTask": "RETRIEVAL_DOCUMENT",
+          "queryTask": "RETRIEVAL_QUERY",
+          "chunkingVersion": "structure-v1",
+          "inputVersion": "title-path-text-v1"
+        },
+        "localBudget": {
+          "rpm": 40,
+          "tpm": 30000,
+          "rpd": 16
+        },
+        "status": "completed",
+        "rerankComparison": "未执行：未配置硅基Key，不能声明有无rerank效果对比完成",
+        "rerankQuotaRows": 0,
+        "chats": [
+          {
+            "questionId": "Q08",
+            "ms": 18906,
+            "status": "completed",
+            "reason": "OK",
+            "text": "关于虚构纸飞机实验，资料中“实验甲”要求先折后画，“实验乙”要求先画后折，两者的操作顺序是完全对立的，且都明确排斥对方的流程，因此在各自的逻辑体系内它们无法同时成立。\n\n仅凭现有资料，无法判断哪项规则是正确或适用的，因为资料中并没有提供判定实验甲或实验乙优劣的依据。若您是在进行家庭亲子手工活动，建议可以尝试两种顺序分别操作，看看哪种方式对 5 岁的孩子来说更容易操作、成品效果更好，或者作为一种探索性的游戏体验。",
+            "provided": [
+              "D12",
+              "D11"
+            ],
+            "purposes": [
+              "localRetrieval",
+              "remoteEmbedding",
+              "remoteGeneration"
+            ],
+            "inputTokens": 1036,
+            "outputTokens": 136
+          }
+        ],
+        "conflictReview": {
+          "bothSourcesProvided": true,
+          "conflictLanguage": true,
+          "uncertaintyLanguage": true,
+          "scope": "上述为自动语言信号；最终仍须结合完整回复核对是否擅自选边或编造依据"
+        },
+        "requests": [
+          {
+            "stage": "countTokens",
+            "status": 200,
+            "ms": 1795,
+            "countedTokens": 54
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 458
+          },
+          {
+            "stage": "countTokens",
+            "status": 200,
+            "ms": 376,
+            "countedTokens": 54
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 988
+          },
+          {
+            "stage": "countTokens",
+            "status": 200,
+            "ms": 654,
+            "countedTokens": 24
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 542
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 11598
+          }
+        ]
+      }
+    }
+  ],
+  "保留边界": "旧证据保持原字节；本任务未commit / push / 部署。无真实rerank及有无rerank对比；完整T05和独立人工复核仍未完成。9.1完成仅表示修复、复测及如实留证已完成，不表示语义全部通过。",
+  "后续待用户选择": [
+    "保留当前最小改动，接受已记录限制，继续其他开发；不将该项标为完整通过。",
+    "另行确认是否增加严格输出控制；纯prompt未能稳定阻止扩展建议，须先确认范围和复杂度，再实施。"
+  ],
+  "通知": "本会话未提供Notify MCP工具，未伪造通知。"
+}

@@ -9,3 +9,7 @@
 - `sourceCandidatesForReview` 指向候选资料清单，只用于后续内容核查，不是已获授权或已支持回答的引用。
 - 默认 `externalRequests: disabled`；真实 Gemini / 天气与部署验收需单独执行并记录，不能把替身结果当成 A04 / A05 或 P 用例的证据。
 - 所有 `executionStatus` 初始为 `not_run`；实际运行结果另存脱敏记录，不覆盖原始固定输入。
+
+## T04 维护测试资料
+
+`knowledge-fictional.json` 为项目自编的虚构软件测试输入，机构、正文、复核和批准记录全部用于隔离测试；它不是权威来源、真实内容批准或有效 citation，不得作为正式养育知识导入日常数据库。根命令 `validate` 可只读验证该文件，完整写入流程由 T04 测试在独立库中执行并清理。

@@ -1,0 +1,92 @@
+{
+  "日期": "2026-12-07",
+  "父任务": "S3 / T05 用途机器门控与精确片段年龄，非全项完成",
+  "变更": "prepare-knowledge-retrieval-foundation",
+  "授权": "用户选择选项1，继续用途机器门控与精确片段年龄契约，仅虚构资料验证",
+  "分支": "mmy/knowledge-retrieval-foundation",
+  "实现": {
+    "策略": "可选retrievalPolicy：paragraph-v1、三用途evidence、完整片段ordinal/textHash/age及review；无默认批准",
+    "兼容": "旧清单无字段时保持原规范化哈希和T04维护；切分age为null，不进入索引/检索/引用/远程用途候选",
+    "用途": "localRetrieval/remoteEmbedding/remoteGeneration独立allowed；unknown/denied/缺失拒绝，remoteEmbedding叠加原permissions.embedding许可",
+    "依赖": "来源/版本/hash完整匹配，所有依赖须获相应用途；固定点过滤，缺失/失配/循环不放行",
+    "年龄": "实际切分全部片段逐条复核，范围只可收窄来源年龄；不回退来源级范围；未知年龄只接受明确0–72月龄片段",
+    "版本": "正文、用途、年龄或批准记录变化影响清单hash及片段ID；旧索引和引用不能沿用",
+    "状态": "维护status增加可选策略元数据，不输出正文"
+  },
+  "验证": {
+    "新增单元": 6,
+    "新增数据库子场景": 3,
+    "前端单元": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0
+    },
+    "后端单元": {
+      "tests": 47,
+      "pass": 47,
+      "fail": 0
+    },
+    "数据库定向": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0
+    },
+    "数据库全量": {
+      "tests": 77,
+      "pass": 77,
+      "fail": 0
+    },
+    "pnpm format": "通过",
+    "pnpm check": "通过，格式/ESLint/类型/测试/构建",
+    "OpenSpec严格校验": "通过",
+    "先失败后通过": "新策略测试先因用途模块缺失失败，实现后通过；既有引用回归显式改为虚构策略夹具，不以默认批准规避",
+    "新增场景": [
+      "旧策略缺失与精确片段年龄",
+      "用途unknown/恢复/移除后旧向量失效",
+      "T04仍active但支撑用途denied时承载拒绝"
+    ],
+    "历史问题": "前批T06首轮失败及复测记录保留；本批T06通过，不宣称根因已修复",
+    "现有提示": "前端构建chunk大于500kB提示保留，构建通过"
+  },
+  "执行边界": {
+    "测试数据": "测试内存生成虚构用途依据与批准；原虚构JSON未改，未生成真实资料批准",
+    "模型": "无真实API/embedding/出站请求；数据库新套件fetch哨兵0，模型相关回归为受控替身",
+    "数据库": "只使用专用测试库创建并删除随机隔离库；新T05测试结束2库删除且查询无残留",
+    "迁移": "本轮无新增SQL/schema变化；测试库按既有迁移准备，日常库未迁移/未读写资料",
+    "未涉及": "HTTP/聊天接线、前端、浏览器、Linux、部署、提交/推送/归档",
+    "旧fixture规范化哈希": "aafaa8b712cac4874c41875cd742e660e5defdf7befb12b50046728d1ec16a8a"
+  },
+  "保持文件SHA256": {
+    "tests/fixtures/knowledge-fictional.json": "f9b211ceec39b2b62032cbabc1bd650a0fee492e53b83f9f86f01a1a5be94064",
+    "docs/acceptance/T05检索本地基础验收.json": "129948ce8da2f769aa05dcca10a97fad2217005de6aa2928979cab7aea743e03",
+    "docs/acceptance/T05隔离库向量检索验收.json": "6815acf1381a82d15e5c4222bd74f30c018d713222b422b77a0f3526e00e2d95",
+    "apps/backend/src/db/schema.ts": "aa50c670db8fa5bad09586b5a629ece0826fc039ce61557b767cf9ffa114c3af",
+    "apps/backend/src/db/migrations/0006_knowledge_vector_foundation.sql": "b307c227fef32009243f4c8da181b0026cf86f577e5d6b0afba425ba6a93fc1c",
+    "apps/backend/src/db/migrations/meta/0006_snapshot.json": "cb28de6b8c0ca641997d0ff04525b7d2a672cb295e79f71f946388646c048f1b",
+    "apps/backend/src/db/migrations/meta/_journal.json": "32a5e8460c30585fa58525c2cb5c963d439f6d569aa45d9ee3e9a6fef3ef87ee"
+  },
+  "本批文件SHA256": {
+    "apps/backend/src/knowledge/manifest.ts": "b2cc6ed382594d16b971da3ddce23dca8f4c0c7eb64726e74e7d1f7392ac63a4",
+    "apps/backend/src/knowledge/text-segments.ts": "734927e3b0e174554434876bd72136dac9cfeefd68dc7a1d53b1184597105f62",
+    "apps/backend/src/knowledge/chunks.ts": "0a452fd85d533490b384b8036b5f3f1bee23b18a5ec5dd2d47a4520c4b087d65",
+    "apps/backend/src/knowledge/usage-policy.ts": "ecba543804bd9aa02bd9278b96a7a1153f5d4e06b4d440b620a2c77bbae8c0c2",
+    "apps/backend/src/knowledge/citations.ts": "8c7f3c95e541b183a68a28097bfcf4ef502273d3bd1e8502a183c8398622e8be",
+    "apps/backend/src/knowledge/fixture-vector-repository.ts": "210ad9f4c6ce7892ddb58b16d05bc6da22b112037d70b52941194bfaf89959e4",
+    "apps/backend/src/knowledge/repository.ts": "5454ebbf6d7df9df1d210b8b68da2fa7ab9a0343713a318303bc2cf8b834b5ac",
+    "apps/backend/test/helpers/knowledge-policy-fixture.ts": "2e6693cea7ceaf0e59aadc3d76fd4cd912db2a2b26615614b323e65d2f546ae5",
+    "apps/backend/test/knowledge-policy.test.ts": "4a780dd67e4dd17f52cd556dd8f5bf387879437086216c904f58b26543ee2443",
+    "apps/backend/test/knowledge-retrieval.test.ts": "cc440b58e3043d10ddf3c82eb08f226b57bd472043fb87edb10229228ab24518",
+    "apps/backend/test/knowledge-vector.integration.ts": "9baa60c98cccd9a13e11e656a4581a318d227d6ba3494b90dc7c2f8a62a5fb0f"
+  },
+  "剩余": [
+    "T04 15/17，T05/S3全项未完成",
+    "真实内容/用途依据与必要专业复核未批准；机器一致性不代替实际依据真实性",
+    "用途候选不等于用户查询或私有资料可出站，真实provider/资格/配额及输入整理待落实",
+    "派生向量物理清理、缓存、在途生成与历史引用及完整D09/T08待完成"
+  ],
+  "文档验证": {
+    "Markdown文档数": 11,
+    "相对链接与锚点数": 245,
+    "结果": "通过；覆盖暂存、未暂存及未跟踪文档；行尾空白与最终源码哈希核对通过"
+  }
+}

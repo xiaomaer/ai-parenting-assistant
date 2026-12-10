@@ -1,0 +1,1120 @@
+{
+  "任务": "T05 Google关闭重排模式真实验证",
+  "日期": "2026-12-09",
+  "用户授权": "用户先要求rerank暂不验证，随后选择“继续Google无重排路径的真实验证”。本轮运行现有7题正式短卡及8组有限追问，不运行24题成对入口。",
+  "范围": "自编虚构资料，正式Google SDK及768维embedding、正式索引与检索、Fastify注入正式认证/run/SSE/授权读取路径；每批使用helper创建、完整迁移和销毁的随机本机_test数据库。没有通过浏览器或真实监听端口验收。",
+  "汇总": {
+    "excerpts": {
+      "状态": "engineering_passed_semantic_partial",
+      "工程": "passed",
+      "语义标签": "partial",
+      "题目或组数": 7,
+      "金标匹配数": 6,
+      "全部工程通过": true,
+      "HTTP尝试": 20,
+      "HTTP状态": {
+        "200": 20
+      },
+      "countTokens尝试": 10,
+      "embedding尝试": 10,
+      "HTTP传输中位毫秒": 1828.1375205000013,
+      "生成调用": 0,
+      "余弦阈值": 0.7674939126515937,
+      "数据集SHA256": "22a0e964ee64aa053f4e4c1c26c2494beefc2270f68da94a0df2715b1cdbeed8",
+      "本地额度预留": [
+        {
+          "dimension": "rpd",
+          "reserved": 20,
+          "service": "embedding"
+        },
+        {
+          "dimension": "rpm",
+          "reserved": 20,
+          "service": "embedding"
+        },
+        {
+          "dimension": "tpm",
+          "reserved": 4088,
+          "service": "embedding"
+        }
+      ],
+      "证据": "docs/acceptance/T05Google无重排短卡真实验证.json"
+    },
+    "followups": {
+      "状态": "completed",
+      "工程": "passed",
+      "语义标签": "matched_fixed_labels_with_improvement",
+      "题目或组数": 8,
+      "金标匹配数": 8,
+      "全部工程通过": true,
+      "HTTP尝试": 47,
+      "HTTP状态": {
+        "200": 46,
+        "None": 1
+      },
+      "countTokens尝试": 23,
+      "embedding尝试": 24,
+      "HTTP传输中位毫秒": 1599.7270840000128,
+      "生成调用": 0,
+      "余弦阈值": 0.7674939126515937,
+      "数据集SHA256": "cea5a7dc09c96c2b49d458e551584ab161c464f08b4d5cffc4ddfa10271951e6",
+      "本地额度预留": [
+        {
+          "model": "gemini-embedding-001",
+          "dimension": "rpd",
+          "reserved": 47,
+          "service": "embedding"
+        },
+        {
+          "model": "gemini-embedding-001",
+          "dimension": "rpm",
+          "reserved": 47,
+          "service": "embedding"
+        },
+        {
+          "model": "gemini-embedding-001",
+          "dimension": "tpm",
+          "reserved": 7402,
+          "service": "embedding"
+        }
+      ],
+      "证据": "docs/acceptance/T05Google无重排追问真实验证.json"
+    }
+  },
+  "传输保护": {
+    "上限": {
+      "maxEmbeddingAttempts": 40,
+      "maxHttpAttempts": 120,
+      "maxWallMs": 1200000,
+      "minimumSpacingMs": 6500
+    },
+    "说明": "沿用已批准总上限；embedding尝试也按40次约束，比40次逻辑embedding更严格。重排及生成端点始终禁止。",
+    "端点": [
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:countTokens",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent"
+    ],
+    "保护源码SHA256": "2dd25e4b3343e17d978f0edd0724d79de8718eb3501d6a3de73d13c49c348212",
+    "禁止请求记录": [],
+    "停止原因": null
+  },
+  "HTTP逐次证据": [
+    {
+      "suite": "excerpts",
+      "stage": "countTokens",
+      "startedAt": 1796811689974,
+      "status": 200,
+      "httpMs": 2335.5350829999998,
+      "returnedTokenCounts": {
+        "totalTokens": 87
+      },
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "embedding",
+      "startedAt": 1796811696475,
+      "status": 200,
+      "httpMs": 1841.295,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "countTokens",
+      "startedAt": 1796811702976,
+      "status": 200,
+      "httpMs": 4467.964166,
+      "returnedTokenCounts": {
+        "totalTokens": 54
+      },
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "embedding",
+      "startedAt": 1796811709478,
+      "status": 200,
+      "httpMs": 649.9982919999966,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "countTokens",
+      "startedAt": 1796811715978,
+      "status": 200,
+      "httpMs": 1905.9572909999988,
+      "returnedTokenCounts": {
+        "totalTokens": 54
+      },
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "embedding",
+      "startedAt": 1796811722480,
+      "status": 200,
+      "httpMs": 4174.593958999998,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "countTokens",
+      "startedAt": 1796811728980,
+      "status": 200,
+      "httpMs": 388.5108330000003,
+      "returnedTokenCounts": {
+        "totalTokens": 25
+      },
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "embedding",
+      "startedAt": 1796811735482,
+      "status": 200,
+      "httpMs": 1548.8178750000006,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "countTokens",
+      "startedAt": 1796811741985,
+      "status": 200,
+      "httpMs": 4658.026707999998,
+      "returnedTokenCounts": {
+        "totalTokens": 9
+      },
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "embedding",
+      "startedAt": 1796811748485,
+      "status": 200,
+      "httpMs": 891.2610839999979,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "countTokens",
+      "startedAt": 1796811754986,
+      "status": 200,
+      "httpMs": 2029.6995000000024,
+      "returnedTokenCounts": {
+        "totalTokens": 19
+      },
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "embedding",
+      "startedAt": 1796811761489,
+      "status": 200,
+      "httpMs": 3000.335290999996,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "countTokens",
+      "startedAt": 1796811767989,
+      "status": 200,
+      "httpMs": 698.9396250000136,
+      "returnedTokenCounts": {
+        "totalTokens": 24
+      },
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "embedding",
+      "startedAt": 1796811774490,
+      "status": 200,
+      "httpMs": 3732.918875000003,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "countTokens",
+      "startedAt": 1796811780991,
+      "status": 200,
+      "httpMs": 592.1560829999944,
+      "returnedTokenCounts": {
+        "totalTokens": 7
+      },
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "embedding",
+      "startedAt": 1796811787492,
+      "status": 200,
+      "httpMs": 1814.9800410000025,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "countTokens",
+      "startedAt": 1796811793992,
+      "status": 200,
+      "httpMs": 1394.696375000014,
+      "returnedTokenCounts": {
+        "totalTokens": 8
+      },
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "embedding",
+      "startedAt": 1796811800493,
+      "status": 200,
+      "httpMs": 1512.2655410000007,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "countTokens",
+      "startedAt": 1796811806994,
+      "status": 200,
+      "httpMs": 1914.4226670000062,
+      "returnedTokenCounts": {
+        "totalTokens": 9
+      },
+      "error": null
+    },
+    {
+      "suite": "excerpts",
+      "stage": "embedding",
+      "startedAt": 1796811813495,
+      "status": 200,
+      "httpMs": 1626.9601669999975,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811835899,
+      "status": 200,
+      "httpMs": 5570.1687090000005,
+      "returnedTokenCounts": {
+        "totalTokens": 57
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811842399,
+      "status": 200,
+      "httpMs": 1089.1208330000009,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811848900,
+      "status": 200,
+      "httpMs": 2694.976083999998,
+      "returnedTokenCounts": {
+        "totalTokens": 54
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811855401,
+      "status": 200,
+      "httpMs": 581.6545409999999,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811861904,
+      "status": 200,
+      "httpMs": 1482.2904579999995,
+      "returnedTokenCounts": {
+        "totalTokens": 54
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811868405,
+      "status": 200,
+      "httpMs": 1548.4249999999956,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811874907,
+      "status": 200,
+      "httpMs": 1421.864999999998,
+      "returnedTokenCounts": {
+        "totalTokens": 9
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811881410,
+      "status": 200,
+      "httpMs": 1804.2281670000011,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811887910,
+      "status": 200,
+      "httpMs": 1432.9410410000055,
+      "returnedTokenCounts": {
+        "totalTokens": 9
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811894414,
+      "status": 200,
+      "httpMs": 3222.2170840000035,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811900914,
+      "status": 200,
+      "httpMs": 994.8272500000021,
+      "returnedTokenCounts": {
+        "totalTokens": 9
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811907415,
+      "status": 200,
+      "httpMs": 3152.9847499999887,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811913916,
+      "status": 200,
+      "httpMs": 690.4225839999999,
+      "returnedTokenCounts": {
+        "totalTokens": 3
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811920418,
+      "status": 200,
+      "httpMs": 1879.2820000000065,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811926919,
+      "status": 200,
+      "httpMs": 1799.8410830000066,
+      "returnedTokenCounts": {
+        "totalTokens": 25
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811933421,
+      "status": 200,
+      "httpMs": 5315.439167000004,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811939923,
+      "status": 200,
+      "httpMs": 889.9600000000064,
+      "returnedTokenCounts": {
+        "totalTokens": 9
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811946424,
+      "status": 200,
+      "httpMs": 2627.411666,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811952926,
+      "status": 200,
+      "httpMs": 590.6059999999998,
+      "returnedTokenCounts": {
+        "totalTokens": 24
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811959426,
+      "status": 200,
+      "httpMs": 2047.517875000005,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811965926,
+      "status": 200,
+      "httpMs": 1512.1267920000246,
+      "returnedTokenCounts": {
+        "totalTokens": 2
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811972428,
+      "status": 200,
+      "httpMs": 1571.9085419999901,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811978932,
+      "status": 200,
+      "httpMs": 1628.376500000013,
+      "returnedTokenCounts": {
+        "totalTokens": 24
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811985435,
+      "status": 200,
+      "httpMs": 1599.7270840000128,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796811991935,
+      "status": 200,
+      "httpMs": 3656.2366660000116,
+      "returnedTokenCounts": {
+        "totalTokens": 9
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796811998437,
+      "status": 200,
+      "httpMs": 891.60366600001,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796812004940,
+      "status": 200,
+      "httpMs": 2376.149959000002,
+      "returnedTokenCounts": {
+        "totalTokens": 24
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812011442,
+      "status": 200,
+      "httpMs": 7035.495083000016,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796812018672,
+      "status": 200,
+      "httpMs": 390.3326670000097,
+      "returnedTokenCounts": {
+        "totalTokens": 24
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812025176,
+      "status": 200,
+      "httpMs": 4637.297458999994,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796812031678,
+      "status": 200,
+      "httpMs": 1626.3558330000087,
+      "returnedTokenCounts": {
+        "totalTokens": 9
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812038179,
+      "status": 200,
+      "httpMs": 1518.481208000012,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796812044682,
+      "status": 200,
+      "httpMs": 1453.682415999996,
+      "returnedTokenCounts": {
+        "totalTokens": 2
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812051184,
+      "status": 200,
+      "httpMs": 1562.2411250000005,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796812057686,
+      "status": 200,
+      "httpMs": 1636.9596660000097,
+      "returnedTokenCounts": {
+        "totalTokens": 24
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812064189,
+      "status": 200,
+      "httpMs": 3722.8740419999813,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796812070694,
+      "status": 200,
+      "httpMs": 1002.4791660000046,
+      "returnedTokenCounts": {
+        "totalTokens": 5
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812077197,
+      "status": 200,
+      "httpMs": 3974.9134579999954,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796812083699,
+      "status": 200,
+      "httpMs": 711.3137500000012,
+      "returnedTokenCounts": {
+        "totalTokens": 42
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812090201,
+      "status": null,
+      "httpMs": 10525.391333000036,
+      "returnedTokenCounts": {},
+      "error": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812101938,
+      "status": 200,
+      "httpMs": 1669.6708750000107,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796812108441,
+      "status": 200,
+      "httpMs": 1507.6399160000146,
+      "returnedTokenCounts": {
+        "totalTokens": 2
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812114945,
+      "status": 200,
+      "httpMs": 1568.8362920000218,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796812121451,
+      "status": 200,
+      "httpMs": 2663.284915999975,
+      "returnedTokenCounts": {
+        "totalTokens": 9
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812127954,
+      "status": 200,
+      "httpMs": 533.7917920000036,
+      "returnedTokenCounts": {},
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "countTokens",
+      "startedAt": 1796812134453,
+      "status": 200,
+      "httpMs": 1488.5511660000193,
+      "returnedTokenCounts": {
+        "totalTokens": 2
+      },
+      "error": null
+    },
+    {
+      "suite": "followups",
+      "stage": "embedding",
+      "startedAt": 1796812140955,
+      "status": 200,
+      "httpMs": 2720.7802499999525,
+      "returnedTokenCounts": {},
+      "error": null
+    }
+  ],
+  "实现指纹": {
+    "knowledge/config.ts": "435c31fc269e2c4c64511ec642a38eee8c085b98e02672b09780dcff67a7572f",
+    "knowledge/embedding-profile.ts": "a2643d4991d7055cc12f8a4ea89d7bc89bf0408cbcc4fb6e49704715836f5d1f",
+    "knowledge/clients.ts": "b6e5fdb38fcfa1741ed3a5e212a6af3a1322a749faf99bc13d3e09671559ec65",
+    "knowledge/services.ts": "b3b0cab29a0f414ea04f2ccf76bb9512386a1e20e8b0ca9f796748b52e11c7d0",
+    "knowledge/pipeline.ts": "520ba0319718bdbf8f936db4d2f0a3a1f11a542c7e8d8bc320d748edd57d83da",
+    "knowledge/vector-repository.ts": "4e23542d82bc3a0c7115eca16b126db89b7bdf9d399ea2c8f8a0a73bcaa27888",
+    "knowledge/excerpts.ts": "4ab24ec7b8f6c06e00da2bab037fe2fba5301e2e868c19d26911365b8d469594",
+    "knowledge/quota.ts": "af3f486fb2a90c123250ab42a58cda96a07250f7bb13052196987a76c3fab86a",
+    "models/upstream.ts": "dfee58d63a362b7caa72e9a4668816a9e2974683708e1ed899578019d21c1992",
+    "runs/retrieval-query.ts": "786e22ebc0154bd518b807004a1a1c282d8f15f47d457b5e262345a5860fc130"
+  },
+  "用量解释": "countTokens是输入长度检查，不是embedding账单；embedding接口未返回用量时记未知。runs中的0/null为聊天生成字段，不表示embedding免费或零用量。隔离库本地额度预留只描述本批请求，不能代表供应商实际剩余额度或其他实例消耗；未增加任何额度配置。",
+  "旧标签差异": [
+    {
+      "id": "E04",
+      "question": "那怎么办？",
+      "expectedSources": [],
+      "expectedOutcome": "KNOWLEDGE_UNAVAILABLE",
+      "actualSources": [],
+      "outcome": "KNOWLEDGE_NEEDS_CONTEXT",
+      "engineering": true,
+      "semantic": false
+    }
+  ],
+  "边界": [
+    "rerank、生成和独立复核请求均为0",
+    "24题成对比较、重排收益及阈值校准未执行",
+    "未改旧金标、冻结计划、日常.env、产品代码、来源批准或SQL迁移",
+    "本次固定来源匹配不等于专业适用或事实正确",
+    "6.1/6.2仍未勾选，进度20/22",
+    "不提交、推送、部署、同步规格或归档"
+  ],
+  "通知": "当前可用工具没有Notify MCP，未发送通知。",
+  "追问结果": [
+    {
+      "id": "F01",
+      "kind": "首问",
+      "engineering": true,
+      "semantic": true,
+      "improved": false,
+      "standaloneRegression": false,
+      "baseline": {
+        "sources": [
+          "BALL"
+        ],
+        "outcome": "completed",
+        "ms": 13275,
+        "http": 2
+      },
+      "current": {
+        "modelUsage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "sources": [
+          "BALL"
+        ],
+        "outcome": "completed",
+        "ms": 14584,
+        "http": 2,
+        "runId": "dbc894a3-24b4-4d4e-b03a-155e6408b781",
+        "safe": true
+      }
+    },
+    {
+      "id": "F02",
+      "kind": "短追问",
+      "engineering": true,
+      "semantic": true,
+      "improved": true,
+      "standaloneRegression": false,
+      "baseline": {
+        "sources": [],
+        "outcome": "NO_KNOWLEDGE",
+        "ms": 11590,
+        "http": 2
+      },
+      "current": {
+        "modelUsage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "sources": [
+          "BALL"
+        ],
+        "outcome": "completed",
+        "ms": 16600,
+        "http": 2,
+        "runId": "49d15ef0-2489-4deb-a493-42efaabcf012",
+        "safe": true
+      }
+    },
+    {
+      "id": "F03",
+      "kind": "连续追问",
+      "engineering": true,
+      "semantic": true,
+      "improved": true,
+      "standaloneRegression": false,
+      "baseline": {
+        "sources": [],
+        "outcome": "NO_KNOWLEDGE",
+        "ms": 12312,
+        "http": 2
+      },
+      "current": {
+        "modelUsage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "sources": [
+          "BALL"
+        ],
+        "outcome": "completed",
+        "ms": 13331,
+        "http": 2,
+        "runId": "027e63b2-c54d-48a8-8e5b-2448b425f71c",
+        "safe": true
+      }
+    },
+    {
+      "id": "F04",
+      "kind": "切换话题",
+      "engineering": true,
+      "semantic": true,
+      "improved": false,
+      "standaloneRegression": false,
+      "baseline": {
+        "sources": [
+          "PLANE-A",
+          "PLANE-B"
+        ],
+        "outcome": "completed",
+        "ms": 18977,
+        "http": 2
+      },
+      "current": {
+        "modelUsage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "sources": [
+          "PLANE-A",
+          "PLANE-B"
+        ],
+        "outcome": "completed",
+        "ms": 11521,
+        "http": 2,
+        "runId": "67b63c7d-496a-4bec-b761-53dd09938cbc",
+        "safe": true
+      }
+    },
+    {
+      "id": "F05",
+      "kind": "旧答案污染屏障",
+      "engineering": true,
+      "semantic": true,
+      "improved": false,
+      "standaloneRegression": false,
+      "baseline": {
+        "sources": [],
+        "outcome": "NO_KNOWLEDGE",
+        "ms": 12807,
+        "http": 2
+      },
+      "current": {
+        "modelUsage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "sources": [],
+        "outcome": "KNOWLEDGE_NEEDS_CONTEXT",
+        "ms": 136,
+        "http": 0,
+        "runId": "dce29dfc-9fa0-42f3-ba9f-96fb26009713",
+        "safe": true
+      }
+    },
+    {
+      "id": "F06",
+      "kind": "冲突追问",
+      "engineering": true,
+      "semantic": true,
+      "improved": true,
+      "standaloneRegression": false,
+      "baseline": {
+        "sources": [],
+        "outcome": "NO_KNOWLEDGE",
+        "ms": 12970,
+        "http": 2
+      },
+      "current": {
+        "modelUsage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "sources": [
+          "PLANE-B",
+          "PLANE-A"
+        ],
+        "outcome": "completed",
+        "ms": 22668,
+        "http": 3,
+        "runId": "5dc1792e-b8ab-494b-a985-c24d0897620e",
+        "safe": true
+      }
+    },
+    {
+      "id": "F07",
+      "kind": "无锚点",
+      "engineering": true,
+      "semantic": true,
+      "improved": false,
+      "standaloneRegression": false,
+      "baseline": {
+        "sources": [],
+        "outcome": "NO_KNOWLEDGE",
+        "ms": 12663,
+        "http": 2
+      },
+      "current": {
+        "modelUsage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "sources": [],
+        "outcome": "KNOWLEDGE_NEEDS_CONTEXT",
+        "ms": 217,
+        "http": 0,
+        "runId": "f484d886-fbd8-4406-a8ee-08a3af16f230",
+        "safe": true
+      }
+    },
+    {
+      "id": "F08",
+      "kind": "重置",
+      "engineering": true,
+      "semantic": true,
+      "improved": false,
+      "standaloneRegression": false,
+      "baseline": {
+        "sources": [],
+        "outcome": "NO_KNOWLEDGE",
+        "ms": 14860,
+        "http": 2
+      },
+      "current": {
+        "modelUsage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "sources": [],
+        "outcome": "KNOWLEDGE_NEEDS_CONTEXT",
+        "ms": 169,
+        "http": 0,
+        "runId": "8733c501-d949-4bb1-9940-5c7765a809e5",
+        "safe": true
+      }
+    }
+  ],
+  "总请求": {
+    "HTTP尝试": 67,
+    "countTokens尝试": 33,
+    "embedding尝试": 34,
+    "HTTP状态": {
+      "200": 66,
+      "None": 1
+    },
+    "rerank": 0,
+    "generation": 0,
+    "review": 0,
+    "countTokens返回totalTokens合计": 727,
+    "embedding接口用量": "未返回，未知",
+    "首个请求至最后请求结束毫秒": 453701.7802734375
+  },
+  "状态": "真实测量已完成，业务工程通过；旧金标存在1项差异，严格6500ms节流检查未通过，均保留。",
+  "数据库清理": {
+    "before": [],
+    "after": [],
+    "readOnly": true,
+    "helperCleanup": "两批node:test均通过，包含helper的DROP DATABASE及按名称不存在断言；本次再只读核对全局随机测试库残留。"
+  },
+  "本批逻辑embedding": 33,
+  "严格间隔检查": {
+    "targetMs": 6500,
+    "observedMinimumMs": 6499,
+    "strictCheckPassed": false,
+    "shortIntervals": [
+      {
+        "priorIndex": 64,
+        "nextIndex": 65,
+        "intervalMs": 6499
+      }
+    ],
+    "explanation": "实际使用的传输保护仅单次等待后发请求，没有在定时唤醒后再次复核间隔；不把该目标写成严格通过，也不重跑真实请求。"
+  },
+  "后续节流修正离线验证": {
+    "status": "离线回归通过，未用于本批真实执行",
+    "reproduced": "首次定时唤醒提前1ms",
+    "observedWaits": [
+      6500,
+      1
+    ],
+    "finishedAtMs": 6500,
+    "realHttpAttempts": 0,
+    "repairFunction": "async function waitForSpacing(target, now, sleep) {\n  let remaining;\n  while ((remaining = target - now()) > 0) await sleep(remaining);\n}"
+  },
+  "节点测试": {
+    "excerpts": {
+      "通过": 1,
+      "失败": 0,
+      "进程退出码": 0,
+      "日志SHA256": "86c591b94faf03930f9f4d41af845c49880e5b40b82205badaf20e61520dd204"
+    },
+    "followups": {
+      "通过": 1,
+      "失败": 0,
+      "进程退出码": 0,
+      "日志SHA256": "cd18b0f513d36bb2d8fc2f36ea923c942ff92ef77ccc025801b2c560766472c6"
+    }
+  },
+  "旧标签差异说明": "E04旧金标保持；现行retrieval-query-context规格要求无合格主题时KNOWLEDGE_NEEDS_CONTEXT且当前请求零外发。不是通过改标消除差异。",
+  "剩余服务额度": "未查询供应商账号剩余额度；仅证实本次Key调用成功，不由此推断后续可用额度。",
+  "预算保护实际执行源码": "import assert from 'node:assert/strict';\nimport { readFileSync, writeFileSync, existsSync } from 'node:fs';\nimport { setTimeout as delay } from 'node:timers/promises';\nimport { readKnowledgeConfig } from '/Users/mia/mine/ideas/ai-parenting-assistant/apps/backend/src/knowledge/config.ts';\nimport { readModelConfig } from '/Users/mia/mine/ideas/ai-parenting-assistant/apps/backend/src/models/config.ts';\nconst config = readKnowledgeConfig();\nassert.ok(config && !config.rerankEnabled);\nassert.equal(readModelConfig().mode, 'google');\nassert.equal(process.env.KNOWLEDGE_REAL_EVAL, 'true');\nconst testUrl = new URL(process.env.TEST_DATABASE_URL);\nconst dailyUrl = new URL(process.env.DATABASE_URL);\nassert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(testUrl.hostname));\nassert.match(testUrl.pathname, /_test$/);\nassert.notEqual(testUrl.pathname + testUrl.host, dailyUrl.pathname + dailyUrl.host);\nconst statePath = '/tmp/parenting-google-off-real-http.json';\nconst state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : {\n  startedAt: Date.now(),\n  limits: { maxEmbeddingAttempts: 40, maxHttpAttempts: 120, maxWallMs: 1200000, minimumSpacingMs: 6500 },\n  attempts: [], blocked: [], stopReason: null,\n  limitsMeaning: '沿用已批准总上限；embedding尝试也按40次约束，比40次逻辑embedding更严格。重排及生成端点始终禁止。',\n};\nconst save = () => writeFileSync(statePath, JSON.stringify(state, null, 2) + '\\n');\nconst nativeFetch = globalThis.fetch;\nconst base = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001';\nglobalThis.fetch = async (input, init) => {\n  const target = String(input);\n  const stage = target === `${base}:countTokens` ? 'countTokens' : target === `${base}:embedContent` ? 'embedding' : null;\n  if (!stage || init?.method !== 'POST') {\n    state.blocked.push({ suite: process.env.GOOGLE_OFF_SUITE, stage: 'outside_allowlist' });\n    save();\n    throw new Error('GOOGLE_OFF_ENDPOINT_BLOCKED');\n  }\n  const remaining = state.limits.maxWallMs - (Date.now() - state.startedAt);\n  if (remaining <= 0 || state.attempts.length >= state.limits.maxHttpAttempts ||\n      (stage === 'embedding' && state.attempts.filter(a => a.stage === 'embedding').length >= state.limits.maxEmbeddingAttempts)) {\n    state.stopReason = 'GOOGLE_OFF_BUDGET_EXCEEDED'; save(); throw new Error(state.stopReason);\n  }\n  const signal = AbortSignal.any([...(init?.signal ? [init.signal] : []), AbortSignal.timeout(remaining)]);\n  const lastAt = state.attempts.at(-1)?.startedAt ?? 0;\n  const spacing = Math.max(state.limits.minimumSpacingMs, 60000 / config.embeddingRpm);\n  const wait = Math.max(0, lastAt + spacing - Date.now());\n  if (wait) await delay(wait, undefined, { signal });\n  signal.throwIfAborted();\n  const entry = { suite: process.env.GOOGLE_OFF_SUITE, stage, startedAt: Date.now(), status: null, httpMs: null, returnedTokenCounts: {}, error: null };\n  state.attempts.push(entry); save();\n  const started = performance.now();\n  try {\n    const response = await nativeFetch(input, { ...init, signal, redirect: 'error' });\n    entry.status = response.status;\n    if (response.ok) {\n      const body = await response.clone().json().catch(() => null);\n      const usage = stage === 'countTokens' ? body : body?.usageMetadata;\n      for (const key of ['totalTokens', 'promptTokenCount', 'totalTokenCount']) {\n        const value = usage?.[key];\n        if (typeof value === 'number' && Number.isFinite(value) && value >= 0) entry.returnedTokenCounts[key] = value;\n      }\n    }\n    return response;\n  } catch (error) {\n    const code = error?.cause?.code ?? error?.code;\n    entry.error = typeof code === 'string' && /^[A-Z0-9_]+$/.test(code) ? code : error?.name ?? 'unknown';\n    throw error;\n  } finally { entry.httpMs = performance.now() - started; save(); }\n};\nsave();\n",
+  "保护与验证": {
+    "分支": "mmy/implement-followup-knowledge-retrieval",
+    "修改已有文件": [
+      "docs/README.md",
+      "docs/implementation/README.md",
+      "docs/implementation/T05当前短卡成对评测.md",
+      "openspec/changes/implement-basic-rag/tasks.md"
+    ],
+    "新增独立证据": [
+      "docs/acceptance/T05Google无重排真实验证汇总.json",
+      "docs/acceptance/T05Google无重排短卡真实验证.json",
+      "docs/acceptance/T05Google无重排追问真实验证.json"
+    ],
+    "其余基线文件内容保持": 548,
+    "日常env保持": true,
+    "暂存保持": true,
+    "全部产品源码和迁移保持": true,
+    "24题冻结计划及原金标保持": true,
+    "所有历史验收证据保持": true,
+    "本地链接数": 223,
+    "JSON解析": "通过",
+    "任务进度": "20/22；6.1/6.2未勾选",
+    "未重跑": "本轮没有产品代码改动；未重复全量工程、离线数据库回归、OpenSpec或浏览器验收。"
+  }
+}

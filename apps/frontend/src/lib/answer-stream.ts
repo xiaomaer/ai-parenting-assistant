@@ -2,10 +2,13 @@ import {
   answerText,
   isStreamEvent,
   type AnswerBlock,
-  type PrototypeAnswer,
+  type RunResult,
   type RunCreate,
   type RunView,
   type StreamEvent,
+  readSafetyNotice,
+  safetyNoticeHeader,
+  type SafetyNoticeCode,
 } from '@parenting/contracts';
 import { ContextRequestError } from './context-api.js';
 
@@ -19,7 +22,9 @@ export type AnswerState = {
   text: string;
   reasoning: string;
   blocks: AnswerBlock[];
-  final: PrototypeAnswer | null;
+  final: RunResult | null;
+  phase?: 'generating' | 'retrieving' | 'validating';
+  extractive?: boolean;
   status: RunView['status'];
   reason: RunView['reason'];
 };
@@ -33,8 +38,11 @@ export function restoredAnswer(run: RunView): AnswerState {
     mode: run.mode,
     seq: 0,
     text: answerText(run.result),
-    reasoning: run.result?.reasoning ?? '',
-    blocks: run.result?.blocks ?? [],
+    reasoning:
+      run.result?.answerType === 'prototype'
+        ? (run.result.reasoning ?? '')
+        : '',
+    blocks: run.result?.answerType === 'prototype' ? run.result.blocks : [],
     final: run.result,
     status: run.status,
     reason: run.reason,
@@ -81,20 +89,31 @@ export function applyAnswerEvent(
     case 'run.progress':
       return {
         ...next,
+        phase: event.phase,
+        extractive: state.extractive || event.phase === 'retrieving',
         status: event.phase === 'validating' ? 'validating' : state.status,
       };
     case 'reasoning.delta':
-      if (state.final || state.reasoning.length + event.delta.length > 10000)
+      if (
+        state.extractive ||
+        state.final ||
+        state.reasoning.length + event.delta.length > 10000
+      )
         throw new Error('思考摘要超出边界');
       return { ...next, reasoning: state.reasoning + event.delta };
     case 'answer.delta':
-      if (state.final || state.text.length + event.delta.length > 10000)
+      if (
+        state.extractive ||
+        state.final ||
+        state.text.length + event.delta.length > 10000
+      )
         throw new Error('回答文字超出边界');
       return { ...next, text: state.text + event.delta, status: 'streaming' };
     case 'answer.block': {
       if (state.blocks.some((block) => block.blockId === event.block.blockId))
         return next;
       if (
+        state.extractive ||
         event.block.order !== state.blocks.length + 1 ||
         state.blocks.length >= 8 ||
         state.final
@@ -117,11 +136,22 @@ export function applyAnswerEvent(
         final: null,
       };
     case 'answer.final':
+      if (state.extractive && event.result.answerType !== 'knowledge-excerpts')
+        throw new Error('摘录路径不能变成生成结果');
+      if (
+        event.result.answerType === 'knowledge-excerpts' &&
+        (state.text || state.reasoning || state.blocks.length)
+      )
+        throw new Error('摘录结果不能混入生成内容');
       return {
         ...next,
         text: answerText(event.result),
-        reasoning: event.result.reasoning ?? '',
-        blocks: event.result.blocks,
+        reasoning:
+          event.result.answerType === 'prototype'
+            ? (event.result.reasoning ?? '')
+            : '',
+        blocks:
+          event.result.answerType === 'prototype' ? event.result.blocks : [],
         final: event.result,
         status: 'validating',
       };
@@ -203,6 +233,7 @@ export async function startAnswer(
   input: RunCreate,
   signal: AbortSignal,
   receive: (event: StreamEvent) => void,
+  onNotice?: (code: SafetyNoticeCode) => void,
 ): Promise<RunView | null> {
   const response = await fetch(`/api/conversations/${id}/runs`, {
     method: 'POST',
@@ -216,6 +247,9 @@ export async function startAnswer(
     },
     body: JSON.stringify(input),
   });
+  signal.throwIfAborted();
+  const notice = readSafetyNotice(response.headers.get(safetyNoticeHeader));
+  if (notice) onNotice?.(notice.code);
   if (response.status === 401)
     window.dispatchEvent(new Event('parenting:unauthorized'));
   if (!response.ok) {
@@ -225,6 +259,7 @@ export async function startAnswer(
     throw new ContextRequestError(
       response.status,
       error.message ?? '生成未成功，请稍后重试',
+      notice?.code,
     );
   }
   if (response.headers.get('content-type')?.includes('application/json'))

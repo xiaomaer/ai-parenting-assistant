@@ -1,0 +1,376 @@
+{
+  "日期": "2026-12-07",
+  "时区": "Asia/Shanghai",
+  "变更": "prepare-knowledge-admission",
+  "批次": "N03/N08/N11/N14六份清单本机实际导入及来源维护验收",
+  "执行授权": "上一条选项1为执行六份清单的本机导入与维护验收、先核对当前版本并备份；本次用户回复1。内容确认沿用独立准备记录。",
+  "目标": "已核对为本机回环地址的日常开发库",
+  "准备证据": "T04四项内容清单准备校验.json",
+  "执行时间": {
+    "预检查": "2026-12-07T09:27:46.803Z",
+    "导入开始": "2026-12-07T09:28:44.859Z",
+    "导入完成": "2026-12-07T09:28:58.215Z",
+    "隔离验收完成": "2026-12-07T09:29:58.327Z",
+    "日常库最终回读": "2026-12-07T09:30:06.228Z"
+  },
+  "预检查": {
+    "六份文件及内容哈希": "全部与准备记录一致",
+    "本机目标及当前版本revision": "实查匹配",
+    "迁移记录": 6,
+    "待执行迁移": false,
+    "原有效来源": 5,
+    "原有效条目": 14,
+    "既有业务表": 8
+  },
+  "备份": {
+    "文件名": "before-t04-four-cards-import-2026-12-07T09-28-37.010Z.dump",
+    "bytes": 51073,
+    "mode": "600",
+    "sha256": "b4ed402c93f992079461be360db743e75d429b0d98253130a9ff97aead1a2743",
+    "目录可读": true,
+    "恢复演练": false,
+    "范围": "导入前同机custom dump；不代表T21恢复能力已验收"
+  },
+  "实际导入": [
+    {
+      "sourceId": "SRC02",
+      "version": "local-study-2026-12-07-v1",
+      "fileName": "SRC02-local-study-2026-12-07-v1.json",
+      "fileSha256": "d956647e4beb7c76dc8f37ddd52271da72b57373d3220709df84364512c9fd23",
+      "contentHash": "fe63569e32bcb7c76b3eb87e238f4241c3817f4f3edcbbdb5ae1c9ff6c345f84",
+      "entryIds": [
+        "C-N08"
+      ],
+      "previousRevision": 0,
+      "revision": 1,
+      "status": "active",
+      "duplicateImportStable": true,
+      "statusMetadataMatches": true
+    },
+    {
+      "sourceId": "SRC03",
+      "version": "local-study-2026-12-07-v1",
+      "fileName": "SRC03-local-study-2026-12-07-v1.json",
+      "fileSha256": "81ef72a02b092cd478bd57616977411858c0453a0b06ce22e6ca98ed952f81e2",
+      "contentHash": "e72dc066ff59c513b76365c7aefa4d0b6f3990b1e25977219dfbfda88ff574bf",
+      "entryIds": [
+        "R03-01"
+      ],
+      "previousRevision": 0,
+      "revision": 1,
+      "status": "active",
+      "duplicateImportStable": true,
+      "statusMetadataMatches": true
+    },
+    {
+      "sourceId": "SRC11",
+      "version": "local-study-2026-12-07-v2",
+      "fileName": "SRC11-local-study-2026-12-07-v2.json",
+      "fileSha256": "54a0e73626e6ec63f7df1cdb6aae806e665969a4225298073c2883b03b0290f5",
+      "contentHash": "b31756e4ffdf6c8362632948bfe6846fe5ffe183d2eb9c61be573ba157f62cb9",
+      "entryIds": [
+        "D11-01",
+        "D11-02",
+        "D11-03",
+        "C-N14"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "status": "active",
+      "duplicateImportStable": true,
+      "statusMetadataMatches": true
+    },
+    {
+      "sourceId": "SRC15",
+      "version": "local-study-2026-12-07-v2",
+      "fileName": "SRC15-local-study-2026-12-07-v2.json",
+      "fileSha256": "357076770783426d35835c1bdb69c468d66f3d76b5b7691673b44aa01bf74c1b",
+      "contentHash": "a7f1450a41650a1a599fa5a38d9c696bbdfbd317b05a4099bced62a51024103b",
+      "entryIds": [
+        "D15-01",
+        "D15-02",
+        "D15-03",
+        "R15-01"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "status": "active",
+      "duplicateImportStable": true,
+      "statusMetadataMatches": true
+    },
+    {
+      "sourceId": "SRC19",
+      "version": "local-study-2026-12-07-v1",
+      "fileName": "SRC19-local-study-2026-12-07-v1.json",
+      "fileSha256": "c86aea1f12fa7497ceb57fd95e2aeedd3b08a2fd3af70b39043deb4920144141",
+      "contentHash": "c762a5bfb19133f713f0528271fff2b5f2d3640b2175ea04b41860db15ce7754",
+      "entryIds": [
+        "C-N03"
+      ],
+      "previousRevision": 0,
+      "revision": 1,
+      "status": "active",
+      "duplicateImportStable": true,
+      "statusMetadataMatches": true
+    },
+    {
+      "sourceId": "SRC20",
+      "version": "local-study-2026-12-07-v1",
+      "fileName": "SRC20-local-study-2026-12-07-v1.json",
+      "fileSha256": "d4e9a57ec75455cafb6b9a0368cd502250a1303662679458ae397f92f826de9f",
+      "contentHash": "38bda97ec3b737c508eec1cbbafa187782939d4945c8225cd13eb93eb7bff824",
+      "entryIds": [
+        "C-N11"
+      ],
+      "previousRevision": 0,
+      "revision": 1,
+      "status": "active",
+      "duplicateImportStable": true,
+      "statusMetadataMatches": true
+    }
+  ],
+  "最终有效版本": [
+    {
+      "source_id": "SRC02",
+      "current_version": "local-study-2026-12-07-v1",
+      "status": "active",
+      "revision": 1
+    },
+    {
+      "source_id": "SRC03",
+      "current_version": "local-study-2026-12-07-v1",
+      "status": "active",
+      "revision": 1
+    },
+    {
+      "source_id": "SRC09",
+      "current_version": "local-study-2026-12-07-v1",
+      "status": "active",
+      "revision": 1
+    },
+    {
+      "source_id": "SRC10",
+      "current_version": "local-study-2026-12-07-v2",
+      "status": "active",
+      "revision": 2
+    },
+    {
+      "source_id": "SRC11",
+      "current_version": "local-study-2026-12-07-v2",
+      "status": "active",
+      "revision": 2
+    },
+    {
+      "source_id": "SRC15",
+      "current_version": "local-study-2026-12-07-v2",
+      "status": "active",
+      "revision": 2
+    },
+    {
+      "source_id": "SRC17",
+      "current_version": "local-study-2026-12-07-v1",
+      "status": "active",
+      "revision": 1
+    },
+    {
+      "source_id": "SRC19",
+      "current_version": "local-study-2026-12-07-v1",
+      "status": "active",
+      "revision": 1
+    },
+    {
+      "source_id": "SRC20",
+      "current_version": "local-study-2026-12-07-v1",
+      "status": "active",
+      "revision": 1
+    }
+  ],
+  "数量": {
+    "有效来源": 9,
+    "有效条目": 20,
+    "本批新增完整卡": 4,
+    "本批新增来源支持行": 2,
+    "原14条保留": true,
+    "版本行": 12,
+    "历史版本行": 3
+  },
+  "日常库校验": {
+    "六份重复导入": true,
+    "旧版重放": [
+      {
+        "sourceId": "SRC10",
+        "duplicate": true,
+        "currentVersion": "local-study-2026-12-07-v2",
+        "revision": 2,
+        "noRollback": true
+      },
+      {
+        "sourceId": "SRC11",
+        "duplicate": true,
+        "currentVersion": "local-study-2026-12-07-v2",
+        "revision": 2,
+        "noRollback": true
+      },
+      {
+        "sourceId": "SRC15",
+        "duplicate": true,
+        "currentVersion": "local-study-2026-12-07-v2",
+        "revision": 2,
+        "noRollback": true
+      }
+    ],
+    "旧版本不作为有效内容返回": true,
+    "SRC11及SRC15原六条原样保留": true,
+    "此前版本行未变": true,
+    "非目标来源未变": [
+      "SRC09",
+      "SRC10",
+      "SRC17"
+    ],
+    "四卡正文逐字一致": true,
+    "当前四卡支持来源均有效": true,
+    "有效正文及元数据匹配批准文件": true,
+    "既有业务表未变": true,
+    "业务表数量": 8,
+    "本轮无迁移": true,
+    "原样清单文件哈希未变": true
+  },
+  "隔离来源撤下验收": {
+    "环境": "运行时独立随机命名测试库，不撤下日常库资料",
+    "来源结果": [
+      {
+        "sourceId": "SRC03",
+        "version": "local-study-2026-12-07-v1",
+        "withdrawnRevision": 2,
+        "excludedFromActive": true,
+        "purgedVersions": [
+          "local-study-2026-12-07-v1"
+        ],
+        "allOriginalAndChineseBodiesCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionsCannotReactivate": true
+      },
+      {
+        "sourceId": "SRC02",
+        "version": "local-study-2026-12-07-v1",
+        "withdrawnRevision": 2,
+        "excludedFromActive": true,
+        "purgedVersions": [
+          "local-study-2026-12-07-v1"
+        ],
+        "allOriginalAndChineseBodiesCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionsCannotReactivate": true
+      },
+      {
+        "sourceId": "SRC11",
+        "version": "local-study-2026-12-07-v2",
+        "withdrawnRevision": 3,
+        "excludedFromActive": true,
+        "purgedVersions": [
+          "local-study-2026-12-07-v1",
+          "local-study-2026-12-07-v2"
+        ],
+        "allOriginalAndChineseBodiesCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionsCannotReactivate": true
+      },
+      {
+        "sourceId": "SRC15",
+        "version": "local-study-2026-12-07-v2",
+        "withdrawnRevision": 3,
+        "excludedFromActive": true,
+        "purgedVersions": [
+          "local-study-2026-12-07-v1",
+          "local-study-2026-12-07-v2"
+        ],
+        "allOriginalAndChineseBodiesCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionsCannotReactivate": true
+      },
+      {
+        "sourceId": "SRC19",
+        "version": "local-study-2026-12-07-v1",
+        "withdrawnRevision": 2,
+        "excludedFromActive": true,
+        "purgedVersions": [
+          "local-study-2026-12-07-v1"
+        ],
+        "allOriginalAndChineseBodiesCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionsCannotReactivate": true
+      },
+      {
+        "sourceId": "SRC20",
+        "version": "local-study-2026-12-07-v1",
+        "withdrawnRevision": 2,
+        "excludedFromActive": true,
+        "purgedVersions": [
+          "local-study-2026-12-07-v1"
+        ],
+        "allOriginalAndChineseBodiesCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionsCannotReactivate": true
+      }
+    ],
+    "非目标来源保持": [
+      "SRC09",
+      "SRC10",
+      "SRC17"
+    ],
+    "隔离库已删除并核对": true,
+    "已撤下内容正文清除且旧版无法恢复": true,
+    "来源维护检查通过": true
+  },
+  "多来源依赖缺口": {
+    "withdrawnSupport": "SRC03",
+    "dependentCard": "C-N11",
+    "carrier": "SRC20",
+    "carrierBodyStillActive": true,
+    "runtimeDependencyGateImplemented": false,
+    "conclusion": "当前仅来源级有效读取；支撑来源撤下不会自动屏蔽另一来源承载的复合卡。此为T05/T08/T09后续门控缺口，不宣称多来源卡端到端撤下已验收。"
+  },
+  "通过范围": {
+    "六份本机限定清单导入及来源维护": true,
+    "四卡产品用例": false,
+    "多来源卡端到端撤下": false,
+    "RAG或聊天注入": false,
+    "用途机器门控": false,
+    "专业医疗心理或风险处置复核": false,
+    "浏览器或Linux": false,
+    "T21恢复演练": false
+  },
+  "本轮调用": {
+    "真实聊天模型": 0,
+    "embedding": 0,
+    "修改业务源码": false,
+    "全量软件测试": "未重跑；本轮执行已确认实际清单的定向维护验收",
+    "提交推送部署": false
+  },
+  "保留限制": {
+    "用途": "仅小马本机个人学习研究；公开、跨账号、商业和远程模型用途未批准",
+    "原准备证据": "保留准备时未写库状态，不覆盖为实际导入证据",
+    "T04": "继续进行中",
+    "任务1.3及5.2": "完整条件未满足，继续未勾选",
+    "变更进度": "11/13"
+  },
+  "执行过程": "首次沙箱只读连接返回EPERM，随后在获准权限下完成本机预检查和验收；备份目录可读不等于完整恢复测试。",
+  "文档检查": {
+    "修改文档": 11,
+    "相对链接及锚点": 267,
+    "失效": 0,
+    "十二个原样来源文件哈希及忽略": "通过",
+    "本批六份清单600权限": "通过",
+    "四卡展示正文": "逐字一致",
+    "九来源20条实际结果与证据": "一致",
+    "多来源门控缺口及未完成任务": "明确保留",
+    "Git差异空白检查": "通过",
+    "OpenSpec严格校验": "通过"
+  }
+}

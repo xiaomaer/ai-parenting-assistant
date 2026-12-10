@@ -1,0 +1,344 @@
+{
+  "日期": "2026-12-07",
+  "时区": "Asia/Shanghai",
+  "变更": "prepare-knowledge-admission",
+  "批次": "第二批本机导入、版本切换与隔离撤下验收",
+  "人工授权": {
+    "署名": "小马",
+    "日期": "2026-12-07",
+    "内容": "此前原样确认第二批八条普通文案及适用边界，本次另选方案1执行四份清单的本机导入、版本切换和隔离验收。未代签专业复核或扩大用途。"
+  },
+  "用途": "小马本机个人学习研究的必要短引与已确认摘要；非指南全文、公开内容库或模型出站授权",
+  "导入前备份": {
+    "已完成": true,
+    "同机": true,
+    "格式": "PostgreSQL custom dump",
+    "字节数": 47408,
+    "文件权限": "600",
+    "目录可读": true,
+    "恢复演练": false,
+    "说明": "具体路径和哈希仅留本机忽略目录；不代表T21完整恢复通过"
+  },
+  "数据库迁移": {
+    "导入前记录": 6,
+    "导入后记录": 6,
+    "本轮新增迁移": 0,
+    "已核对迁移文件哈希": true
+  },
+  "日常库验收": {
+    "startedAt": "2026-12-07T08:46:37.669Z",
+    "target": "本机日常开发库",
+    "imports": [
+      {
+        "sourceId": "SRC09",
+        "version": "local-study-2026-12-07-v1",
+        "fileSha256": "3f5938bc58186836079983faec593a607f750b017464e65904e08aa80b821fef",
+        "contentHash": "06b837549f55fc08e84b36c14cc065686e04f4271e1a235d76b63a045fca466d",
+        "entryIds": [
+          "D09-01",
+          "D09-02"
+        ],
+        "expectedRevision": 0,
+        "fileName": "SRC09-local-study-2026-12-07-v1.json",
+        "revision": 1,
+        "status": "active",
+        "duplicateImportStable": true,
+        "statusMetadataMatches": true
+      },
+      {
+        "sourceId": "SRC10",
+        "version": "local-study-2026-12-07-v2",
+        "fileSha256": "9725d6a0b3e68c738c86b601b4b77aaddcb1f82c5879d43a38ec4196a6e07eea",
+        "contentHash": "b2286f19fc289221672203b41c764da3e137812bbcfb492e1d6d326a42023a94",
+        "entryIds": [
+          "D10-01",
+          "D10-02",
+          "D10-03",
+          "D10-04",
+          "D10-05"
+        ],
+        "expectedRevision": 1,
+        "fileName": "SRC10-local-study-2026-12-07-v2.json",
+        "revision": 2,
+        "status": "active",
+        "duplicateImportStable": true,
+        "statusMetadataMatches": true
+      },
+      {
+        "sourceId": "SRC15",
+        "version": "local-study-2026-12-07-v1",
+        "fileSha256": "d7643832de1f7229ac849cfd91254dba72f8f289da671cf73542bd3fcd94e813",
+        "contentHash": "539f4f16bccdebc4c0ab05245b2bb463045027baa3ca3a40fed61fcc08abde86",
+        "entryIds": [
+          "D15-01",
+          "D15-02",
+          "D15-03"
+        ],
+        "expectedRevision": 0,
+        "fileName": "SRC15-local-study-2026-12-07-v1.json",
+        "revision": 1,
+        "status": "active",
+        "duplicateImportStable": true,
+        "statusMetadataMatches": true
+      },
+      {
+        "sourceId": "SRC17",
+        "version": "local-study-2026-12-07-v1",
+        "fileSha256": "5ca4a440d79d8ff9ec667c48e5e26fee4ae78fcce1f032e1844369ab41a0373e",
+        "contentHash": "383c2717ba3e02f74fd22feb166a592b6f0c7c60c975581bb7ff27cc2c96a0e6",
+        "entryIds": [
+          "D17-01"
+        ],
+        "expectedRevision": 0,
+        "fileName": "SRC17-local-study-2026-12-07-v1.json",
+        "revision": 1,
+        "status": "active",
+        "duplicateImportStable": true,
+        "statusMetadataMatches": true
+      }
+    ],
+    "allChecksPassed": true,
+    "externalModelCalls": 0,
+    "oldSrc10VersionReplayDoesNotRollback": true,
+    "active": [
+      {
+        "sourceId": "SRC09",
+        "version": "local-study-2026-12-07-v1",
+        "entryIds": [
+          "D09-01",
+          "D09-02"
+        ],
+        "age": {
+          "maxMonths": 36,
+          "minMonths": 0
+        },
+        "contentMatchesApprovedManifest": true,
+        "embedding": "unknown"
+      },
+      {
+        "sourceId": "SRC10",
+        "version": "local-study-2026-12-07-v2",
+        "entryIds": [
+          "D10-01",
+          "D10-02",
+          "D10-03",
+          "D10-04",
+          "D10-05"
+        ],
+        "age": {
+          "maxMonths": 36,
+          "minMonths": 1
+        },
+        "contentMatchesApprovedManifest": true,
+        "embedding": "unknown"
+      },
+      {
+        "sourceId": "SRC15",
+        "version": "local-study-2026-12-07-v1",
+        "entryIds": [
+          "D15-01",
+          "D15-02",
+          "D15-03"
+        ],
+        "age": {
+          "maxMonths": 72,
+          "minMonths": 0
+        },
+        "contentMatchesApprovedManifest": true,
+        "embedding": "unknown"
+      },
+      {
+        "sourceId": "SRC17",
+        "version": "local-study-2026-12-07-v1",
+        "entryIds": [
+          "D17-01"
+        ],
+        "age": {
+          "maxMonths": 72,
+          "minMonths": 24
+        },
+        "contentMatchesApprovedManifest": true,
+        "embedding": "unknown"
+      },
+      {
+        "sourceId": "SRC11",
+        "version": "local-study-2026-12-07-v1",
+        "entryIds": [
+          "D11-01",
+          "D11-02",
+          "D11-03"
+        ],
+        "age": {
+          "maxMonths": 72,
+          "minMonths": 36
+        },
+        "contentMatchesApprovedManifest": true,
+        "embedding": "unknown"
+      }
+    ],
+    "previousVersionRowsUnchanged": true,
+    "src10OriginalThreeEntriesPreserved": true,
+    "src11Unchanged": true,
+    "businessTablesChecked": 8,
+    "businessTablesUnchanged": true,
+    "schemaMigrationAppliedThisRun": false,
+    "migrationCount": 6,
+    "documents": [
+      {
+        "source_id": "SRC09",
+        "current_version": "local-study-2026-12-07-v1",
+        "status": "active",
+        "revision": 1
+      },
+      {
+        "source_id": "SRC10",
+        "current_version": "local-study-2026-12-07-v2",
+        "status": "active",
+        "revision": 2
+      },
+      {
+        "source_id": "SRC11",
+        "current_version": "local-study-2026-12-07-v1",
+        "status": "active",
+        "revision": 1
+      },
+      {
+        "source_id": "SRC15",
+        "current_version": "local-study-2026-12-07-v1",
+        "status": "active",
+        "revision": 1
+      },
+      {
+        "source_id": "SRC17",
+        "current_version": "local-study-2026-12-07-v1",
+        "status": "active",
+        "revision": 1
+      }
+    ],
+    "totalVersions": 6,
+    "totalActiveSources": 5,
+    "totalActiveEntries": 14,
+    "completedAt": "2026-12-07T08:46:46.263Z"
+  },
+  "隔离库验收": {
+    "startedAt": "2026-12-07T08:47:43.839Z",
+    "environment": "运行时独立 PostgreSQL 测试库",
+    "approvedManifestsUnmodified": true,
+    "sources": [
+      {
+        "sourceId": "SRC09",
+        "version": "local-study-2026-12-07-v1",
+        "withdrawnRevision": 2,
+        "excludedFromActive": true,
+        "purgedVersions": [
+          "local-study-2026-12-07-v1"
+        ],
+        "allOriginalAndChineseBodiesCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionsCannotReactivate": true
+      },
+      {
+        "sourceId": "SRC10",
+        "version": "local-study-2026-12-07-v2",
+        "withdrawnRevision": 3,
+        "excludedFromActive": true,
+        "purgedVersions": [
+          "local-study-2026-12-07-v1",
+          "local-study-2026-12-07-v2"
+        ],
+        "allOriginalAndChineseBodiesCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionsCannotReactivate": true
+      },
+      {
+        "sourceId": "SRC15",
+        "version": "local-study-2026-12-07-v1",
+        "withdrawnRevision": 2,
+        "excludedFromActive": true,
+        "purgedVersions": [
+          "local-study-2026-12-07-v1"
+        ],
+        "allOriginalAndChineseBodiesCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionsCannotReactivate": true
+      },
+      {
+        "sourceId": "SRC17",
+        "version": "local-study-2026-12-07-v1",
+        "withdrawnRevision": 2,
+        "excludedFromActive": true,
+        "purgedVersions": [
+          "local-study-2026-12-07-v1"
+        ],
+        "allOriginalAndChineseBodiesCleared": true,
+        "traceMetadataRetained": true,
+        "repeatedWithdrawalStable": true,
+        "oldVersionsCannotReactivate": true
+      }
+    ],
+    "externalModelCalls": 0,
+    "allChecksPassed": true,
+    "initialActiveSources": 5,
+    "initialActiveEntries": 14,
+    "untargetedSource11Unchanged": true,
+    "finalActiveSources": [
+      "SRC11"
+    ],
+    "isolatedDatabaseRemoved": true,
+    "completedAt": "2026-12-07T08:47:58.841Z"
+  },
+  "最终回读": {
+    "时间": "2026-12-07T08:48:47.670Z",
+    "来源状态与验收记录一致": true,
+    "五个有效来源正文与批准清单一致": true,
+    "四份新清单文件哈希未变": true,
+    "首批两个v1文件哈希未变": true,
+    "既有八张业务表行数及摘要仍一致": true
+  },
+  "三年龄层范围": [
+    {
+      "年龄层": "0–1岁",
+      "内容": "SRC09新生儿0～1月龄普通交流；SRC10各自1～6、6～12、4–6月龄条目",
+      "剩余": "完整新生儿医疗/安全照护、穿衣和必要专业复核未完成；N03材料仍限布书和软球，毛巾游戏不替代该条件"
+    },
+    {
+      "年龄层": "1–3岁",
+      "内容": "SRC10的12～36月龄共读、25–27月龄想象互动；SRC15按0–3岁章节的一般规则及家庭支持；SRC17的2–6岁绘画原则适用时须按条目标签",
+      "剩余": "N08固定24月龄，不以25–27月龄相近代替；十分钟无玩具活动、2岁半拿他人物品、吼叫后修复和完整反馈场景仍缺"
+    },
+    {
+      "年龄层": "3–6岁",
+      "内容": "SRC11三条沟通/共读/同伴建议；SRC15的3–6岁理解他人；SRC17的2–6岁自由绘画原则",
+      "剩余": "N13为4岁穿衣，仍待专业/环境依据；N14仅纸笔、十分钟、完整步骤与陪护/观察/停止条件仍缺；N15–N18只有部分内容方向"
+    }
+  ],
+  "边界": {
+    "模型调用": 0,
+    "embedding调用": 0,
+    "embedding许可状态": "unknown",
+    "知识接入聊天": false,
+    "机器用途权限门控": false,
+    "护理及穿衣专业队列放行": false,
+    "浏览器或Linux验收": false,
+    "本轮业务源码变更": false,
+    "软件全量测试": "本轮未重跑；仅实际资料维护验收，软件历史记录另见T04说明",
+    "提交推送部署": false
+  },
+  "整体验收": {
+    "T04": "进行中",
+    "变更进度": "11/13",
+    "任务1_3与5_2": "完整场景及产品用途尚未满足，保持未完成",
+    "同步主规格或归档": false
+  },
+  "生成时间": "2026-12-07T08:48:47.670Z",
+  "文档检查": {
+    "相对链接及锚点": 250,
+    "失效": 0,
+    "OpenSpec严格校验": "通过",
+    "Git差异空白检查": "通过",
+    "变更进度": "11/13"
+  }
+}
