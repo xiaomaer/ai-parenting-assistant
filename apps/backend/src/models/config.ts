@@ -21,12 +21,16 @@ export function readModelConfig(env: NodeJS.ProcessEnv = process.env) {
   const mode = env.MODEL_MODE ?? 'disabled';
   if (!['disabled', 'fixture', 'google'].includes(mode))
     throw new Error('MODEL_MODE 必须为 disabled、fixture 或 google');
+  const weatherEnabled = env.WEATHER_ENABLED ?? 'false';
+  if (!['true', 'false'].includes(weatherEnabled))
+    throw new Error('WEATHER_ENABLED 必须为 true 或 false');
   const common = {
     mode: mode as ModelMode,
     timeoutMs: positive(env, 'MODEL_TIMEOUT_MS', 90000, 90000),
     maxConcurrent: positive(env, 'MODEL_MAX_CONCURRENT', 1, 4),
     maxOutputTokens: 2048,
     inputTokenReserve: 16384,
+    weatherEnabled: weatherEnabled === 'true',
   };
   if (mode !== 'google')
     return {

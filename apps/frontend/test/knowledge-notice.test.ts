@@ -24,6 +24,14 @@ test('历史有效性中文含义：来源失效/间接重置/临时故障/未�
   );
   assert.equal(knowledgeNotice(validity('unavailable'))?.blocked, true);
   assert.equal(knowledgeNotice(validity('untracked'))?.blocked, false);
+  assert.equal(
+    knowledgeNotice(validity('untracked'))?.title,
+    '这条回答未绑定知识库依据',
+  );
+  assert.doesNotMatch(
+    knowledgeNotice(validity('untracked'))!.description,
+    /历史|已失效|天气失败/,
+  );
   assert.equal(knowledgeNotice(validity('verified')), null);
   assert.equal(knowledgeNotice(), null);
 });

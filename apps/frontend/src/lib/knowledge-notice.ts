@@ -20,8 +20,9 @@ export function knowledgeNotice(knowledge?: KnowledgeValidity) {
   if (knowledge?.state === 'untracked')
     return {
       blocked: false,
-      title: '这条历史未追踪依据',
-      description: '保留当时的原型回答供回看，不能据此确认来源有效或内容正确。',
+      title: '这条回答未绑定知识库依据',
+      description:
+        '回答中的信息未经过知识库来源核验，请结合其来源与适用范围判断。',
     };
   return null;
 }

@@ -232,6 +232,7 @@ export function createRunner(
         iterator = model
           .generate(context, signal, recordUsage, {
             runId: id,
+            guard,
             beforeRetry: async () => {
               await guard();
               try {

@@ -17,7 +17,7 @@ context: |
   开始前阅读 AGENTS.md、docs/README.md、docs/实施计划.md 及任务相关文档。docs/ 根目录保存全局需求、架构与计划，docs/implementation/ 保存阶段实现与验收说明，docs/acceptance/ 保存 JSON 验收证据，docs/screenshots/ 保存截图；文档存在不表示功能已经实现。
   openspec/specs 保存已实现并验收的能力契约；openspec/changes 保存待实施变更及增量规格，不能把未来需求批量写成现有能力。
   沿用 F / UF / D / T / N / B / A / P 编号；全局 T00–T21 与变更内子任务分开，保留映射。
-  用户已采纳 pnpm 工作区、Drizzle、Better Auth 数据库会话和 Docker Compose 本地数据库；T02 已确认邮箱密码注册后显式登录，本地允许注册、生产默认关闭。Open-Meteo 与 Caddy 仍为建议；实际版本与验收记录见 docs/implementation/T02认证与数据库.md。
+  用户已采纳 pnpm 工作区、Drizzle、Better Auth 数据库会话、Docker Compose 本地数据库及 Open-Meteo；T02 已确认邮箱密码注册后显式登录，本地允许注册、生产默认关闭。Caddy 仍为建议。2026-12-10 用户选择分阶段天气工具与有限循环，WEATHER_ENABLED 默认 false，仅非知识 Google 天气聊天开启；知识摘录保持原规则。实际版本与验收记录见 docs/implementation/T02认证与数据库.md 及 T10T11天气工具与有限循环.md。
 
 rules:
   proposal:
