@@ -1,0 +1,12 @@
+{
+  "verifiedOn": "2026-12-11",
+  "rawEvidence": "T12行动反馈真实验收第三批.json",
+  "method": "仅查询pg_database核对本批已登记的随机库名，不执行删除或迁移",
+  "databases": [
+    "parenting_rag_68118a4010674658b6aedb4f67970182_test"
+  ],
+  "remaining": 0,
+  "rawCleanup": true,
+  "cleanupErrors": [],
+  "dailyDatabaseChanged": false
+}

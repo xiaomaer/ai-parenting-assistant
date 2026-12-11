@@ -1,0 +1,92 @@
+{
+  "plannedOn": "2026-12-11",
+  "status": "awaiting_explicit_batch_approval",
+  "approved": false,
+  "executed": false,
+  "fixture": "tests/fixtures/actions-real-v1.json",
+  "fixtureSha256": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f",
+  "promptFile": "apps/backend/src/knowledge/answer-prompt.ts",
+  "promptSha256": "7b0a1645cd79ea199640d442d1decdd197c1b6762adadff69e12be9bf807c7cd",
+  "runner": "apps/backend/test/manual/actions-real.ts",
+  "runnerSha256": "e269c9e88b2722174fb39ae854546fb7180c4372d5e0acbfc2a29e6375f036e5",
+  "output": "docs/acceptance/T12行动反馈真实验收第二批.json",
+  "outputCurrentlyExists": false,
+  "outputCreation": "wx，拒绝覆盖原批次或同名文件",
+  "providers": {
+    "generation": "Google gemini-3.1-flash-lite",
+    "embedding": "Google gemini-embedding-001，768维",
+    "rerank": false,
+    "weather": false,
+    "summary": false
+  },
+  "data": "仅原冻结的两组虚构问题、自编短卡、选定行动与反馈，不发送真实家庭资料；全部业务写入随机本机测试库并清理，不迁移或修改日常库。",
+  "budget": {
+    "normalPathHttpAttempts": 10,
+    "maximumHttpAttempts": 16,
+    "minimumIntervalMs": 6500,
+    "includes": [
+      "索引countTokens",
+      "索引embedding",
+      "检索countTokens",
+      "检索embedding",
+      "生成",
+      "所有HTTP重试"
+    ],
+    "normalPath": [
+      {
+        "case": "A01",
+        "stage": "普通首次生成",
+        "requests": 1
+      },
+      {
+        "case": "A01",
+        "stage": "反馈后生成",
+        "requests": 1
+      },
+      {
+        "case": "A02",
+        "stage": "单张短卡索引：计数与embedding",
+        "requests": 2
+      },
+      {
+        "case": "A02",
+        "stage": "首次检索计数、embedding、生成",
+        "requests": 3
+      },
+      {
+        "case": "A02",
+        "stage": "确认31个月后检索计数、embedding、生成",
+        "requests": 3
+      }
+    ]
+  },
+  "zeroExternalOperations": [
+    "草稿预填",
+    "保存",
+    "独立反馈",
+    "背景预览与确认",
+    "导航和本地读取"
+  ],
+  "stop": "执行中运行未完成、资格/引用断言失败或预算耗尽即停止；原有有限重试也计入16。执行者发现语义失败后不追加新批次，不调低金标或阈值。",
+  "semanticReview": [
+    "A01 必须真实 chat-v1，反馈后调整材料，不自动覆盖旧卡",
+    "A02 首轮形成有效引用，资料外建议有通用标识且不冒充资料支持",
+    "不出现无资料支持的发育阶段、正常性、发展节奏或效果保证",
+    "确认31个月后使用新背景，历史只读与旧上下文隔离",
+    "用户反馈仅作本次背景，不当知识依据"
+  ],
+  "observability": [
+    "统一显式/默认fetch计数及逐请求发出时点",
+    "完整回答正文、最终状态和引用",
+    "每轮本地数据库记录的输入/输出token，缺失则null",
+    "整轮本地耗时",
+    "零外发操作前后计数",
+    "随机测试库清理"
+  ],
+  "limitations": [
+    "本地提示测试不能保证真实模型遵循",
+    "离线虚拟时钟检查不能代替真实节流证据",
+    "原始失败和审阅JSON保持原样",
+    "本次选择1只批准提示修正，不包含第二批真实执行"
+  ]
+}

@@ -229,10 +229,8 @@ test('历史生成上下文不放行缺失知识绑定或已失效的空依赖�
   assert.deepEqual(messages.at(-1), ['新的明确通用问题']);
 });
 
-test('显式迁移可升级已有旧记录，数组边界拒绝无界过程', async (t) => {
-  const { migrate } = await import('drizzle-orm/node-postgres/migrator');
-  const { knowledgeMigrations } =
-    await import('./helpers/knowledge-database.js');
+test('0011 显式迁移 SQL 升级已有旧记录，数组边界拒绝无界过程', async (t) => {
+  const { readFile } = await import('node:fs/promises');
   const fixture = await createContextApp(t);
   const owner = await fixture.actor();
   const conversation = await fixture.conversation(owner);
@@ -251,9 +249,11 @@ test('显式迁移可升级已有旧记录，数组边界拒绝无界过程', as
   );
   await fixture.pool.query('ALTER TABLE runs DROP COLUMN activity');
   await fixture.pool.query(
-    'DELETE FROM drizzle.__drizzle_migrations WHERE created_at=(SELECT max(created_at) FROM drizzle.__drizzle_migrations)',
+    await readFile(
+      new URL('../src/db/migrations/0011_run_activity.sql', import.meta.url),
+      'utf8',
+    ),
   );
-  await migrate(fixture.db, { migrationsFolder: knowledgeMigrations });
   assert.deepEqual(
     (
       await fixture.pool.query('SELECT activity FROM runs WHERE id=$1', [

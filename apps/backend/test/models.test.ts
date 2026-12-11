@@ -106,7 +106,7 @@ test('共享 SSE JSON Schema 与运行时校验覆盖文字增量及业务事件
       200,
     );
     for (const invalid of [
-      { ...payload, protocolVersion: 3 },
+      { ...payload, protocolVersion: 4 },
       { ...payload, unexpected: true },
     ]) {
       assert.equal(isStreamEvent(invalid), false);

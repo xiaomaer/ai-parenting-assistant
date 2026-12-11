@@ -177,7 +177,7 @@ test('摘要按字节恢复、去重和校验顺序；撤回与失败清空，�
 });
 test('非法协议、字段、ID、缺失终态、截断与过大事件不能当作完成', async () => {
   for (const invalid of [
-    { ...events[0], protocolVersion: 3 },
+    { ...events[0], protocolVersion: 4 },
     { ...events[0], secret: 'extra' },
     { ...events[1], block: { ...block, citationIds: ['invented'] } },
   ])

@@ -22,6 +22,9 @@ import type { RunKnowledgeSnapshot } from '../knowledge/run-validity.js';
 import type { SummaryItem } from '../context/summary.js';
 import type {
   Age,
+  ActionContext,
+  ActionSource,
+  ActionFeedback,
   RunResult,
   RunActivity,
   RunReason,
@@ -175,6 +178,7 @@ export const profiles = pgTable(
       .defaultNow(),
   },
   (table) => [
+    unique('profiles_id_owner').on(table.id, table.ownerId),
     index('profiles_owner_idx').on(table.ownerId),
     uniqueIndex('profiles_owner_operation_idx').on(
       table.ownerId,
@@ -208,6 +212,7 @@ export const conversations = pgTable(
       .defaultNow(),
   },
   (table) => [
+    unique('conversations_id_owner').on(table.id, table.ownerId),
     index('conversations_owner_created_idx').on(table.ownerId, table.createdAt),
     uniqueIndex('conversations_owner_operation_idx').on(
       table.ownerId,
@@ -234,6 +239,8 @@ export const runs = pgTable(
     contextVersion: text('context_version').notNull(),
     scenario: text('scenario').notNull(),
     inputText: text('input_text'),
+    actionContext: jsonb('action_context').$type<ActionContext>(),
+    actionPayload: text('action_payload'),
     supersededAt: timestamp('superseded_at', { withTimezone: true }),
     mode: text('mode').$type<'fixture' | 'google'>().notNull(),
     project: text('project').notNull(),
@@ -250,6 +257,14 @@ export const runs = pgTable(
       .defaultNow(),
   },
   (table) => [
+    unique('runs_source_owner_conversation').on(
+      table.id,
+      table.ownerId,
+      table.conversationId,
+    ),
+    index('runs_action_context_idx').on(
+      sql`(${table.actionContext}->>'actionId')`,
+    ),
     uniqueIndex('runs_owner_operation_idx').on(
       table.ownerId,
       table.operationId,
@@ -263,6 +278,102 @@ export const runs = pgTable(
       'runs_activity_bound',
       sql`jsonb_typeof(${table.activity}) = 'array' and jsonb_array_length(${table.activity}) <= 32`,
     ),
+  ],
+);
+
+export const actions = pgTable(
+  'actions',
+  {
+    id: text('id').primaryKey(),
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    childId: text('child_id'),
+    conversationId: text('conversation_id').notNull(),
+    sourceRunId: text('source_run_id').notNull(),
+    source: jsonb('source').$type<ActionSource>().notNull(),
+    subjectName: text('subject_name').notNull(),
+    age: jsonb('age').$type<Age>(),
+    sourceCreatedAt: timestamp('source_created_at', {
+      withTimezone: true,
+    }).notNull(),
+    title: text('title').notNull(),
+    steps: text('steps').notNull(),
+    conditions: text('conditions').notNull(),
+    feedback: jsonb('feedback')
+      .$type<ActionFeedback>()
+      .notNull()
+      .default({ attempt: null, helpfulness: null, reason: '' }),
+    version: integer('version').notNull().default(1),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    unique('actions_id_owner').on(table.id, table.ownerId),
+    foreignKey({
+      columns: [table.sourceRunId, table.ownerId, table.conversationId],
+      foreignColumns: [runs.id, runs.ownerId, runs.conversationId],
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [table.childId, table.ownerId],
+      foreignColumns: [profiles.id, profiles.ownerId],
+    }),
+    index('actions_owner_updated_idx').on(
+      table.ownerId,
+      table.updatedAt,
+      table.id,
+    ),
+    index('actions_source_run_idx').on(table.sourceRunId),
+    check('actions_version_positive', sql`${table.version} > 0`),
+    check(
+      'actions_text_bounds',
+      sql`length(${table.title}) between 1 and 120 and length(${table.steps}) between 1 and 10000 and length(${table.conditions}) <= 2000`,
+    ),
+    check(
+      'actions_feedback_values',
+      sql`jsonb_typeof(${table.feedback}) = 'object' and (${table.feedback}->>'attempt' is null or ${table.feedback}->>'attempt' in ('not_tried','tried','unsuitable')) and (${table.feedback}->>'helpfulness' is null or ${table.feedback}->>'helpfulness' in ('helpful','unhelpful','uncertain')) and length(${table.feedback}->>'reason') <= 1000`,
+    ),
+  ],
+);
+
+export const actionOperations = pgTable(
+  'action_operations',
+  {
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    operationId: text('operation_id').notNull(),
+    kind: text('kind').notNull(),
+    targetId: text('target_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    appliedVersion: integer('applied_version').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.ownerId, table.operationId] })],
+);
+
+export const conversationBackgrounds = pgTable(
+  'conversation_backgrounds',
+  {
+    conversationId: text('conversation_id').notNull(),
+    ownerId: text('owner_id').notNull(),
+    version: integer('version').notNull(),
+    subjectName: text('subject_name').notNull(),
+    age: jsonb('age').$type<Age>(),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.conversationId, table.version] }),
+    foreignKey({
+      columns: [table.conversationId, table.ownerId],
+      foreignColumns: [conversations.id, conversations.ownerId],
+    }).onDelete('cascade'),
   ],
 );
 

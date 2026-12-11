@@ -1,0 +1,169 @@
+{
+  "executedOn": "2026-12-11",
+  "branch": "mmy/t12-action-feedback",
+  "baseline": "54fd46b",
+  "scope": "真实本机随机 PostgreSQL / pgvector + HTTP/SSE，外部传输替身；不是 Google 语义验收",
+  "format": {
+    "command": "pnpm format",
+    "passed": true
+  },
+  "check": {
+    "command": "pnpm check",
+    "passed": true,
+    "frontendUnit": 59,
+    "backendUnit": 109,
+    "includes": [
+      "format:check",
+      "lint",
+      "typecheck",
+      "test",
+      "build"
+    ],
+    "existingWarning": "前端构建大包提示保持"
+  },
+  "integrationBatches": [
+    {
+      "name": "首次全量",
+      "command": "pnpm test:integration",
+      "logSha256": "50b4d965c770301add3fbd2d8971a204dfceac2830f47e9b5d3dd07af9993a58",
+      "metrics": {
+        "tests": 223,
+        "pass": 215,
+        "fail": 7,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "failureLines": [
+        "✖ 显式迁移可升级已有旧记录，数组边界拒绝无界过程 (573.987917ms)",
+        "✖ 三次真实SDK请求计额、SSE最终配对、历史恢复与幂等不重发 (715.492042ms)",
+        "✖ 有效缓存明确记录复用，不冒充新预报获取 (611.374166ms)",
+        "✖ ambiguous：不伪造预报成功 (198.459584ms)",
+        "✖ failed：不伪造预报成功 (254.229333ms)",
+        "✖ 截图两个整周请求走固定范围提示，零额外出站且记录零模型用量 (137.200166ms)",
+        "✖ T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和迟到隔离（外部传输为替身） (3209.063084ms)",
+        "✖ failing tests:",
+        "✖ 显式迁移可升级已有旧记录，数组边界拒绝无界过程 (573.987917ms)",
+        "✖ 三次真实SDK请求计额、SSE最终配对、历史恢复与幂等不重发 (715.492042ms)",
+        "✖ 有效缓存明确记录复用，不冒充新预报获取 (611.374166ms)",
+        "✖ ambiguous：不伪造预报成功 (198.459584ms)",
+        "✖ failed：不伪造预报成功 (254.229333ms)",
+        "✖ 截图两个整周请求走固定范围提示，零额外出站且记录零模型用量 (137.200166ms)"
+      ],
+      "resolution": "旧0011迁移测试不再删除最新ledger；天气终态断言按新版chat更新"
+    },
+    {
+      "name": "第二次全量",
+      "logSha256": "efbf3f9325980b3cb17f11a9fef003fde29b09880d4f8ac93d28648ebbd0a5fe",
+      "metrics": {
+        "tests": 228,
+        "pass": 220,
+        "fail": 5,
+        "cancelled": 2,
+        "skipped": 1,
+        "todo": 0
+      },
+      "failureLines": [
+        "✖ 检索挂起时timeout，忽略abort的迟到返回不能完成 (82278.617916ms)",
+        "✖ 摘录发布：安全提示、额度、在途取消与来源提交竞争（真实HTTP/隔离库） (90065.98175ms)",
+        "✖ 检索挂起时disconnect，忽略abort的迟到返回不能完成 (2.146541ms)",
+        "✖ 503如实终止，不自动生成 (1.07725ms)",
+        "✖ 429如实终止，不自动生成 (0.275666ms)",
+        "✖ 非法响应如实终止，不自动生成 (0.20275ms)",
+        "✖ 最终维护锁排队：来源撤下先提交，摘录不能落库 (0.920666ms)",
+        "✖ failing tests:",
+        "✖ 检索挂起时timeout，忽略abort的迟到返回不能完成 (82278.617916ms)",
+        "✖ 摘录发布：安全提示、额度、在途取消与来源提交竞争（真实HTTP/隔离库） (90065.98175ms)",
+        "✖ 检索挂起时disconnect，忽略abort的迟到返回不能完成 (2.146541ms)",
+        "✖ 503如实终止，不自动生成 (1.07725ms)",
+        "✖ 429如实终止，不自动生成 (0.275666ms)",
+        "✖ 非法响应如实终止，不自动生成 (0.20275ms)",
+        "✖ 最终维护锁排队：来源撤下先提交，摘录不能落库 (0.920666ms)"
+      ],
+      "resolution": "旧400ms测试可能在检索gate之前过期，改为进入gate后设置测试run数据库截止，产品截止不变"
+    },
+    {
+      "name": "超时专项复测",
+      "logSha256": "e5601d187859ff40dd9fbab407f951d21c167d24da0d0ba259b1b90cbdf6c56b",
+      "metrics": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failureLines": []
+    },
+    {
+      "name": "修复后全量",
+      "command": "pnpm test:integration",
+      "logSha256": "1b0e56b0ef1f5d1e5e7c274d0b29fa9edcb9e4cf9d3435e66f201332d9809a97",
+      "metrics": {
+        "tests": 228,
+        "pass": 227,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "failureLines": []
+    },
+    {
+      "name": "最终T12及迁移定向",
+      "command": "MODEL_MODE=disabled KNOWLEDGE_ENABLED=false node --env-file-if-exists=.env --import tsx --test apps/backend/test/actions.integration.ts apps/backend/test/actions-migration.integration.ts",
+      "logSha256": "7109fb9c1a20f9b593c0246b04d009869408337334c07b0ef765fe784c1a7a15",
+      "metrics": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failureLines": []
+    }
+  ],
+  "coverage": [
+    "新旧结果运行时及JSON Schema / v1 v2 v3",
+    "旧库0011到0012、重复升级、旧结果不升级资格",
+    "归属、登录、CSRF、拒绝owner额外字段",
+    "创建幂等与并发、修改乐观锁、反馈维度独立",
+    "来源撤下竞争、故障回滚、未引用资料依赖",
+    "背景原子确认、跨月生日、旧历史只读且禁止编辑",
+    "附件仅所选字段、UTF8字节边界、检索与摘要隔离、在途变化撤回"
+  ],
+  "openSpecStrict": {
+    "passed": true,
+    "items": 23
+  },
+  "gitDiffCheck": true,
+  "cleanup": {
+    "newTestDatabasesDeleted": true,
+    "temporaryPortsStopped": [
+      3199,
+      5190,
+      4190
+    ],
+    "originalFrontend5173Preserved": true,
+    "remainingOlderRandomDatabase": {
+      "count": 1,
+      "name": "parenting_rag_1929667eb37b4a80a5a7f14dc730aa56_test",
+      "actionsTableExists": false,
+      "sourceId": "preview-card",
+      "runs": 0,
+      "decision": "旧B预览库，不属于本批0012测试库，未删除或迁移"
+    }
+  },
+  "dailyDatabaseMigrated": false,
+  "commit": false,
+  "push": false,
+  "deployment": false,
+  "linuxVerified": false,
+  "overallT12Complete": false,
+  "pending": [
+    "实际减少动态与实体软键盘",
+    "完整普通与知识真实语义验收及预算证据",
+    "主规格同步与归档"
+  ]
+}

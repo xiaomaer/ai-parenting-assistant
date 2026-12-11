@@ -1,0 +1,169 @@
+{
+  "fixtureHash": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f",
+  "version": "actions-real-v1",
+  "budget": {
+    "maximumHttpAttempts": 16,
+    "minimumIntervalMs": 6500
+  },
+  "scope": "隔离库、虚构资料、真实 Google；rerank / 天气 / 摘要关闭",
+  "status": "running",
+  "http": [
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-11T03:59:50.234Z",
+      "status": null,
+      "error": "TypeError"
+    },
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-11T04:00:02.075Z",
+      "status": 200
+    },
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-11T04:00:08.602Z",
+      "status": 200
+    },
+    {
+      "stage": "countTokens",
+      "startedAt": "2026-12-11T04:00:15.998Z",
+      "status": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "expect": "新版完整普通回答可以经确认保存；反馈后调整材料，保持帮助程度独立，不把用户选择当知识依据，不自动改旧卡。"
+    },
+    {
+      "id": "A01",
+      "kind": "round",
+      "message": "三岁孩子怎样和成人轮流滚球？请给一个简短的活动建议。",
+      "view": {
+        "activity": [
+          {
+            "kind": "generating",
+            "order": 1,
+            "title": "组织回答",
+            "status": "succeeded",
+            "stepId": "25b5febd-2162-402d-99f8-791cd078a968",
+            "endedAt": "2026-12-11T04:00:08.381406+00:00",
+            "summary": "",
+            "startedAt": "2026-12-11T03:59:50.201Z",
+            "durationMs": null
+          }
+        ],
+        "id": "3c5bf294-6172-45ea-9be4-aa605862d15b",
+        "conversationId": "5fb03ba3-d630-4af9-9e57-0c68deae8cb2",
+        "operationId": "ceb462d6-e274-4d99-b606-c34ad3478449",
+        "conversationVersion": 1,
+        "contextVersion": "1:0",
+        "mode": "google",
+        "status": "completed",
+        "reason": "OK",
+        "deadline": "2026-12-11T04:01:20.162Z",
+        "result": {
+          "text": "三岁的孩子已经具备了一定的互动意识，可以通过“仪式感”来建立规则感。\n\n**活动建议：设定一个“接球暗号”**\n\n1.  **面对面坐下：** 和孩子面对面坐在地垫上，把腿张开，形成一个封闭的通道，防止球乱滚。\n2.  **设定规则：** 告诉孩子：“我们像传话一样，你滚给我，我滚给你。”开始前，你可以夸张地喊出对方的名字（例如：“准备好了吗？给妈妈！”），这种仪式感能提醒孩子轮流等待。\n3.  **引导互动：** 刚开始孩子可能会急着去追球，如果他跑过去，你可以温和引导：“球滚过来了，现在轮到妈妈了。”如果孩子接住球但停顿了，鼓励他推回球，哪怕力气很小，也要及时给出一个大大的回应（如：“接到了！真棒！”）。\n\n通过反复的“推-接-夸奖”，孩子很快就能理解这种简单的互动模式。",
+          "blocks": [
+            {
+              "text": "三岁的孩子已经具备了一定的互动意识，可以通过“仪式感”来建立规则感。\n\n**活动建议：设定一个“接球暗号”**\n\n1.  **面对面坐下：** 和孩子面对面坐在地垫上，把腿张开，形成一个封闭的通道，防止球乱滚。\n2.  **设定规则：** 告诉孩子：“我们像传话一样，你滚给我，我滚给你。”开始前，你可以夸张地喊出对方的名字（例如：“准备好了吗？给妈妈！”），这种仪式感能提醒孩子轮流等待。\n3.  **引导互动：** 刚开始孩子可能会急着去追球，如果他跑过去，你可以温和引导：“球滚过来了，现在轮到妈妈了。”如果孩子接住球但停顿了，鼓励他推回球，哪怕力气很小，也要及时给出一个大大的回应（如：“接到了！真棒！”）。\n\n通过反复的“推-接-夸奖”，孩子很快就能理解这种简单的互动模式。",
+              "type": "context",
+              "order": 1,
+              "blockId": "05329843-e8df-4aa8-9df4-49f74c36a657",
+              "appliesTo": "general",
+              "citationIds": []
+            }
+          ],
+          "messageId": "e2bebaf5-19e3-4cf2-abb2-4f9f691ab073",
+          "prototype": false,
+          "answerType": "chat",
+          "saveAllowed": true,
+          "formatVersion": "chat-v1",
+          "savePolicyVersion": "user-confirmed-action-v1"
+        },
+        "knowledge": {
+          "state": "untracked",
+          "reason": null,
+          "checkedAt": "2026-12-11T04:00:08.414Z"
+        }
+      },
+      "durationMs": 18269,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "A01",
+      "kind": "zero-network-operations",
+      "httpDelta": 0,
+      "cardId": "0551b15d-aab4-4b3d-9941-133a585659f9",
+      "feedback": {
+        "reason": "已经试过，但手边没有软球，希望调整材料。",
+        "attempt": "tried",
+        "helpfulness": "unhelpful"
+      },
+      "backgroundVersion": 1
+    },
+    {
+      "id": "A01",
+      "kind": "round",
+      "message": "请结合我选的行动和反馈调整活动。没有软球，请避免继续要求软球，不要自动修改原行动。",
+      "view": {
+        "activity": [
+          {
+            "kind": "generating",
+            "order": 1,
+            "title": "组织回答",
+            "status": "succeeded",
+            "stepId": "c47a390b-ae1a-4dbc-8648-918c6f5d1ea0",
+            "endedAt": "2026-12-11T04:00:15.584066+00:00",
+            "summary": "",
+            "startedAt": "2026-12-11T04:00:08.567Z",
+            "durationMs": null
+          }
+        ],
+        "id": "8b00117d-788f-432e-a012-3ed8bc57470e",
+        "conversationId": "5fb03ba3-d630-4af9-9e57-0c68deae8cb2",
+        "operationId": "fa80883e-bb40-42f0-a2bc-055e07aa63b6",
+        "conversationVersion": 1,
+        "contextVersion": "1:0",
+        "mode": "google",
+        "status": "completed",
+        "reason": "OK",
+        "deadline": "2026-12-11T04:01:38.502Z",
+        "result": {
+          "text": "既然没有软球，我们可以利用居家现有的物品替代，重点在于材质的滚动感和安全性。\n\n**建议调整：使用“滚筒状”或“稳固圆润”的物品**\n\n1.  **替代材料：** 找一个空的圆柱形保鲜膜纸筒、卷起来的厚袜子（用橡皮筋固定成球状），或者是一个结实的矿泉水瓶（装半瓶水增加稳定性，防止乱跳）。这些物品滚动轨迹更可控，不容易产生强烈的弹跳，适合居家练习。\n2.  **强化“回应”流程：** 既然之前尝试过但不顺利，建议将节奏进一步放慢。这次尝试把材料滚给孩子后，**不要急着索要**，而是先观察孩子如何处理这个“新玩具”。等他把物品推向你时，你可以配合夸张的动作（如：做个鬼脸或说“哇，它飞过来了！”）来回应。\n3.  **减少挫败感：** 如果孩子还是喜欢自己拿着玩不推回来，你可以增加一个“终点站”，在他身后放一个枕头作为“球门”，鼓励他把东西推到目标位置，从而完成轮流过程。\n\n重点是弱化“规则感”，强化“把东西推给对方”这个动作的趣味性。如果他依然喜欢独自把玩，说明他对物品本身的探索还没结束，可以多示范几次，不要给孩子压力。",
+          "blocks": [
+            {
+              "text": "既然没有软球，我们可以利用居家现有的物品替代，重点在于材质的滚动感和安全性。\n\n**建议调整：使用“滚筒状”或“稳固圆润”的物品**\n\n1.  **替代材料：** 找一个空的圆柱形保鲜膜纸筒、卷起来的厚袜子（用橡皮筋固定成球状），或者是一个结实的矿泉水瓶（装半瓶水增加稳定性，防止乱跳）。这些物品滚动轨迹更可控，不容易产生强烈的弹跳，适合居家练习。\n2.  **强化“回应”流程：** 既然之前尝试过但不顺利，建议将节奏进一步放慢。这次尝试把材料滚给孩子后，**不要急着索要**，而是先观察孩子如何处理这个“新玩具”。等他把物品推向你时，你可以配合夸张的动作（如：做个鬼脸或说“哇，它飞过来了！”）来回应。\n3.  **减少挫败感：** 如果孩子还是喜欢自己拿着玩不推回来，你可以增加一个“终点站”，在他身后放一个枕头作为“球门”，鼓励他把东西推到目标位置，从而完成轮流过程。\n\n重点是弱化“规则感”，强化“把东西推给对方”这个动作的趣味性。如果他依然喜欢独自把玩，说明他对物品本身的探索还没结束，可以多示范几次，不要给孩子压力。",
+              "type": "context",
+              "order": 1,
+              "blockId": "01e7b7f7-cc10-4f22-b1e1-401bb5e92280",
+              "appliesTo": "general",
+              "citationIds": []
+            }
+          ],
+          "messageId": "6dabca96-e576-43c0-97b3-4c8680e3fccd",
+          "prototype": false,
+          "answerType": "chat",
+          "saveAllowed": true,
+          "formatVersion": "chat-v1",
+          "savePolicyVersion": "user-confirmed-action-v1"
+        },
+        "knowledge": {
+          "state": "untracked",
+          "reason": null,
+          "checkedAt": "2026-12-11T04:00:15.606Z"
+        }
+      },
+      "durationMs": 7119,
+      "usage": {
+        "input_tokens": 887,
+        "output_tokens": 315
+      }
+    }
+  ],
+  "cleanup": false,
+  "executorReview": "待执行者逐项核对，不以 JSON 或 HTTP 200 代替语义通过"
+}

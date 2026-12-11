@@ -28,7 +28,9 @@ export function ConversationView({
             {detail.subjectName} ·{' '}
             {describeAge(
               detail.age,
-              todayInShanghai(new Date(detail.createdAt)),
+              todayInShanghai(
+                new Date(detail.backgroundStartedAt ?? detail.createdAt),
+              ),
             )}
           </p>
         </div>

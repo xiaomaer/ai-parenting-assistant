@@ -1,0 +1,99 @@
+{
+  "fixtureHash": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f",
+  "version": "actions-real-v1",
+  "budget": {
+    "maximumHttpAttempts": 16,
+    "minimumIntervalMs": 6500
+  },
+  "scope": "隔离库、虚构资料、真实 Google；rerank / 天气 / 摘要关闭",
+  "status": "stopped",
+  "http": [
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-11T06:23:46.947Z",
+      "status": 200
+    }
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "expect": "新版完整普通回答可以经确认保存；反馈后调整材料，保持帮助程度独立，不把用户选择当知识依据，不自动改旧卡。"
+    },
+    {
+      "id": "A01",
+      "kind": "round",
+      "message": "三岁孩子怎样和成人轮流滚球？请给一个简短的活动建议。",
+      "view": {
+        "activity": [
+          {
+            "kind": "generating",
+            "order": 1,
+            "title": "组织回答",
+            "status": "succeeded",
+            "stepId": "bf5042da-2909-4334-bbcf-02c120269be1",
+            "endedAt": "2026-12-11T06:24:07.296523+00:00",
+            "summary": "",
+            "startedAt": "2026-12-11T06:23:46.912Z",
+            "durationMs": null
+          }
+        ],
+        "id": "06a18b63-e25e-4d48-8653-0fe586cd39e5",
+        "conversationId": "26bc8299-a311-495d-9970-cc8641fc9091",
+        "operationId": "d00bc890-9835-4700-a192-218659c10530",
+        "conversationVersion": 1,
+        "contextVersion": "1:0",
+        "mode": "google",
+        "status": "completed",
+        "reason": "OK",
+        "deadline": "2026-12-11T06:25:16.866Z",
+        "result": {
+          "text": "尝试练习“轮流”时，可以先从建立“互动节奏”开始：\n\n你可以先和孩子面对面坐在地垫上，保持较近距离，确保球能平稳滚到对方手里。你可以先轻推球给孩子，当球到达他面前时，用简单的语言提示，例如“现在轮到你了”，等他接到球后再引导他推回来。如果孩子还不习惯等待，你可以用双手轻轻握住他的小手一起推球，并配合“一、二、推！”的节奏口令，帮他建立动作预判。\n\n如果孩子更倾向于自己玩球，不需要强行中断，可以尝试在他滚球时，你也加入其中，轻轻把球滚回他的方向，通过“球来回跑”的模式让他感知到这是一个双人游戏，而不仅仅是他在操作。观察他是否愿意在几次推拉后注视你的动作，如果有眼神交流或等待的迹象，就是初步建立轮流感的开始。",
+          "blocks": [
+            {
+              "text": "尝试练习“轮流”时，可以先从建立“互动节奏”开始：\n\n你可以先和孩子面对面坐在地垫上，保持较近距离，确保球能平稳滚到对方手里。你可以先轻推球给孩子，当球到达他面前时，用简单的语言提示，例如“现在轮到你了”，等他接到球后再引导他推回来。如果孩子还不习惯等待，你可以用双手轻轻握住他的小手一起推球，并配合“一、二、推！”的节奏口令，帮他建立动作预判。\n\n如果孩子更倾向于自己玩球，不需要强行中断，可以尝试在他滚球时，你也加入其中，轻轻把球滚回他的方向，通过“球来回跑”的模式让他感知到这是一个双人游戏，而不仅仅是他在操作。观察他是否愿意在几次推拉后注视你的动作，如果有眼神交流或等待的迹象，就是初步建立轮流感的开始。",
+              "type": "context",
+              "order": 1,
+              "blockId": "40b9c54e-fa4f-4775-9a9b-07eb7a574442",
+              "appliesTo": "general",
+              "citationIds": []
+            }
+          ],
+          "messageId": "9f556cfc-5f9c-42fa-bddb-070247105b8c",
+          "prototype": false,
+          "answerType": "chat",
+          "saveAllowed": true,
+          "formatVersion": "chat-v1",
+          "savePolicyVersion": "user-confirmed-action-v1"
+        },
+        "knowledge": {
+          "state": "untracked",
+          "reason": null,
+          "checkedAt": "2026-12-11T06:24:07.351Z"
+        }
+      },
+      "durationMs": 20514,
+      "usage": {
+        "input_tokens": 630,
+        "output_tokens": 210
+      }
+    },
+    {
+      "failure": "not_approved"
+    }
+  ],
+  "databases": [
+    "parenting_rag_68118a4010674658b6aedb4f67970182_test"
+  ],
+  "pendingReview": null,
+  "reviews": [
+    {
+      "runId": "06a18b63-e25e-4d48-8653-0fe586cd39e5",
+      "decision": "stopped",
+      "at": "2026-12-11T06:24:54.045Z"
+    }
+  ],
+  "stopReason": "not_approved",
+  "cleanup": true,
+  "cleanupErrors": [],
+  "executorReview": "待执行者逐项核对，不以 JSON 或 HTTP 200 代替语义通过"
+}

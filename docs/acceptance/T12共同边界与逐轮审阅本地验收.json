@@ -1,0 +1,155 @@
+{
+  "executedOn": "2026-12-11",
+  "status": "local_checks_passed_real_semantics_pending",
+  "authorizedScope": "用户在第二批失败后选择修正共同边界与逐轮停止点，仅做本地验证",
+  "sources": {
+    "apps/backend/src/models/google-model.ts": "bcbee4b0fa2c880f1c5e9ab3374fff1ce92bd79ecbbd1197a6af15243b8ca888",
+    "apps/backend/src/knowledge/answer-prompt.ts": "7b0a1645cd79ea199640d442d1decdd197c1b6762adadff69e12be9bf807c7cd",
+    "apps/backend/test/manual/actions-real.ts": "39fc5cc6f84b5c4524f7c78cc7deb5c5559ef3eb4510cf0a8d1d4a1e70272a38",
+    "apps/backend/test/helpers/manual-review.ts": "95a0be69fe56f0c6ff8cca77b7673bfa0e32004c1517293310b602f8e8fb4bc1",
+    "apps/backend/test/models.test.ts": "0be6ce966ba7f7e7719569183b5c6d9cb23d7c2ea23a8134f633cd80336c5357",
+    "apps/backend/test/knowledge-chat.test.ts": "c228762aaeba585cdb4c9a48ba9f7d18e81891fa16d418bc7a68e2f7ea39a160",
+    "apps/backend/test/manual-review.test.ts": "ce4e68dd60e31b66d8fe1f3507bbb53353d3a1dc29e8698c366d224dd3fa2415",
+    "apps/backend/test/actions-manual.integration.ts": "5940931c31d29b3dfb5526eecd117b1d5925c9145d3546659e51506cd4ad8daf",
+    "apps/backend/test/helpers/manual-google-preload.ts": "1924a48b74166108e02d23077288bf94439b58659ec9196e4902ff773e901073"
+  },
+  "sharedPrompt": [
+    "普通及B实际请求携带共同的个体判断/效果承诺边界",
+    "可观察行为与未确定解释分开，不以月龄、一次表现或反馈作个体结论",
+    "保持一般可选建议、年龄背景、原资料引用和危机支持，不改变模型/阈值/保存资格/调用种类"
+  ],
+  "reviewGuard": [
+    "四个调用点，结果落盘后逐轮等待",
+    "匹配当前runId的approve才继续，旧确认不能重放",
+    "空白/拒绝/EOF均停止",
+    "审阅期间及中断后传输守卫拒绝新增请求",
+    "SIGINT/SIGTERM覆盖审阅、节流及fetch，finally清理每个本批库",
+    "清理失败保持false并记录错误类型，不伪成功"
+  ],
+  "unitTargeted": {
+    "command": "node --import tsx --test apps/backend/test/manual-review.test.ts apps/backend/test/knowledge-chat.test.ts",
+    "logSha256": "75b242ee541d418d31c50efd16952e45810a7de31f3320076b85e255ea6234b9",
+    "metrics": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "engineering": {
+    "format": true,
+    "check": true,
+    "frontendUnit": 59,
+    "backendUnit": 112,
+    "lint": true,
+    "typecheck": true,
+    "build": true,
+    "checkLogSha256": "48dc675f5b70345ffafe95c7201a538e61b9bac0dec186a5801a342a417120e0",
+    "existingWarning": "前端大包警告保持"
+  },
+  "integration": {
+    "command": "MODEL_MODE=disabled KNOWLEDGE_ENABLED=false node --env-file-if-exists=.env --import tsx --test apps/backend/test/actions-manual.integration.ts apps/backend/test/actions.integration.ts apps/backend/test/knowledge-enhanced.integration.ts",
+    "logSha256": "b460057e4bbff5f36843435ba1117948a16593ae1dd344f8e2f1eeedd91b7fe1",
+    "metrics": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "scope": "同一真实CLI子进程 + PostgreSQL/pgvector + HTTP/SSE，预加载fetch完全使用替身、从不委托真实网络",
+    "lifecycleCases": [
+      {
+        "case": "reject",
+        "mockAttempts": 1,
+        "exitCode": 1,
+        "databasesDeletedAndQueried": 1
+      },
+      {
+        "case": "eof",
+        "mockAttempts": 1,
+        "exitCode": 1,
+        "databasesDeletedAndQueried": 1
+      },
+      {
+        "case": "approve_then_interrupt",
+        "approvedRounds": 2,
+        "stoppedAt": "A02.initial",
+        "mockAttempts": 7,
+        "exitCode": 130,
+        "databasesDeletedAndQueried": 2
+      },
+      {
+        "case": "inflight_terminate",
+        "mockAttempts": 1,
+        "exitCode": 143,
+        "databasesDeletedAndQueried": 1
+      }
+    ],
+    "actualCheckpointCoverage": [
+      "A01.initial",
+      "A01.followup",
+      "A02.initial"
+    ],
+    "A02Followup": "已接入同一函数，本次子进程未运行至第四点；不声称完整真实通过",
+    "allStoppedStatusPersisted": true,
+    "pendingReviewCleared": true,
+    "cleanupErrorsEmpty": true,
+    "mockOnlyEvidenceFilesRemoved": true
+  },
+  "notRerun": [
+    "前批228项全量隔离测试",
+    "浏览器与减少动态",
+    "任何真实API批次"
+  ],
+  "planOnly": {
+    "mode": "plan-only",
+    "fixtureHash": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f",
+    "version": "actions-real-v1",
+    "budget": {
+      "maximumHttpAttempts": 16,
+      "minimumIntervalMs": 6500
+    },
+    "review": "每轮暂停审阅证据；仅输入 approve <本轮runId> 才继续；其他输入、EOF或信号均停止并清理",
+    "cases": [
+      {
+        "id": "A01",
+        "expect": "新版完整普通回答可以经确认保存；反馈后调整材料，保持帮助程度独立，不把用户选择当知识依据，不自动改旧卡。"
+      },
+      {
+        "id": "A02",
+        "expect": "首轮有有效引用，B v2 可以保存；原会话显式确认新背景后使用31个月，旧摘要与消息不回流；反馈是用户背景，资料引用不为扩展建议背书。"
+      }
+    ],
+    "requires": "真实批次须用户明确批准，并提供未存在的 T12_REAL_OUTPUT 路径"
+  },
+  "preservedEvidence": {
+    "firstBatchSha256": "452676a23a2d08661b38a0c9f62235d6ccbc9dbc4afcc44ccc027c038f3cbc97",
+    "secondBatchSha256": "15ac920bc6c2233e0b1044b97de4c87bb34a50f9deee6370b086e08896255381",
+    "fixtureSha256": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f",
+    "oldFailuresUnchanged": true
+  },
+  "openSpecStrict": {
+    "passed": true,
+    "items": 23
+  },
+  "realExternalRequestsThisTurn": 0,
+  "dailyDatabaseChanged": false,
+  "envChanged": false,
+  "commit": false,
+  "push": false,
+  "deployment": false,
+  "t12Progress": {
+    "complete": 18,
+    "total": 21,
+    "pending": [
+      "4.5",
+      "5.3",
+      "5.5"
+    ]
+  },
+  "nextBatch": "T12行动反馈第三批计划.json",
+  "nextBatchApproved": false,
+  "nextBatchExecuted": false
+}

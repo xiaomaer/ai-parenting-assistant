@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { APICallError } from 'ai';
 import {
   activeRunStatuses,
+  answerText,
   getChatInputNotices,
   encodeStreamEvent,
   isBlockContent,
@@ -163,7 +164,8 @@ export function createRunner(
       const event = (payload: Payload) =>
         encodeStreamEvent({
           ...payload,
-          protocolVersion: 2,
+          protocolVersion:
+            initial.mode === 'google' && initial.inputText !== null ? 3 : 2,
           runId: id,
           seq: ++seq,
           conversationVersion: initial.conversationVersion,
@@ -490,16 +492,35 @@ export function createRunner(
             ? ({
                 messageId: prototype.messageId,
                 answerType: 'knowledge-chat',
-                policyVersion: 'knowledge-enhanced-v1',
+                ...(initial.mode === 'google'
+                  ? {
+                      policyVersion: 'knowledge-enhanced-v2' as const,
+                      prototype: false as const,
+                      saveAllowed: true as const,
+                      savePolicyVersion: 'user-confirmed-action-v1' as const,
+                    }
+                  : {
+                      policyVersion: 'knowledge-enhanced-v1' as const,
+                      prototype: true as const,
+                      saveAllowed: false as const,
+                    }),
                 text,
                 ...(reasoning.trim() ? { reasoning } : {}),
                 retrievalStatus: context.knowledgeStatus!,
                 knowledgeProvided: !!context.knowledge?.length,
                 citations: citations.citations,
-                prototype: true,
-                saveAllowed: false,
               } satisfies KnowledgeChatAnswer)
-            : prototype;
+            : initial.mode === 'google' && initial.inputText !== null
+              ? {
+                  ...prototype,
+                  answerType: 'chat',
+                  formatVersion: 'chat-v1',
+                  text: answerText(prototype),
+                  prototype: false,
+                  saveAllowed: true,
+                  savePolicyVersion: 'user-confirmed-action-v1',
+                }
+              : prototype;
         const completed = await guard({
           result,
           ...(summary ? { summary } : {}),

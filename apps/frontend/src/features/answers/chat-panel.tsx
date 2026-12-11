@@ -1,4 +1,9 @@
 import {
+  useActionWorkspace,
+  selectedActionContext,
+} from '@/features/action-cards/workspace';
+import { SelectionPreview } from '@/features/action-cards/continue-dialog';
+import {
   useEffect,
   useRef,
   useState,
@@ -64,7 +69,17 @@ export function ChatPanel({
   onInitialHandled: () => void;
 }) {
   const chat = useChat(detail.id, detail.version);
-  const [draft, setDraft] = useState('');
+  const workspace = useActionWorkspace();
+  const draft = workspace.drafts[detail.id] ?? '';
+
+  const setDraft = (value: import('react').SetStateAction<string>) =>
+    workspace.setDraft(detail.id, value);
+
+  const selection = workspace.selections[detail.id];
+  const pendingAction =
+    workspace.pending?.continuation.conversationId === detail.id
+      ? workspace.pending
+      : null;
   const [validation, setValidation] = useState('');
   const [editing, setEditing] = useState<{ id: string; text: string } | null>(
     null,
@@ -95,7 +110,16 @@ export function ChatPanel({
     setValidation(error);
     if (error || chat.generating) return;
     setDraft('');
-    if (!(await chat.send(text))) setDraft((previous) => previous || text);
+    if (
+      !(await chat.send(
+        text,
+        undefined,
+        undefined,
+        selectedActionContext(selection),
+      ))
+    )
+      setDraft((previous) => previous || text);
+    else workspace.select(detail.id, undefined);
   }
 
   async function submitEdit(event: FormEvent) {
@@ -249,6 +273,76 @@ export function ChatPanel({
           ) : null}
         </MessageList>
         <div className="mx-auto w-full max-w-3xl shrink-0 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          {pendingAction ? (
+            <Alert className="mb-3">
+              <AlertDescription>
+                <p>
+                  已准备好这次行动讨论。
+                  {draft
+                    ? '原输入草稿仍保留，请选择如何使用。'
+                    : '检查后可放入输入区，暂不发送。'}
+                </p>
+                <details>
+                  <summary>检查选定行动和反馈</summary>
+                  <SelectionPreview
+                    card={pendingAction.card}
+                    context={pendingAction.continuation.actionContext}
+                  />
+                </details>
+                <div className="flex flex-wrap gap-2">
+                  {draft ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        workspace.select(detail.id, pendingAction);
+                        workspace.stage(null);
+                      }}
+                    >
+                      保留原输入，带入行动
+                    </Button>
+                  ) : null}
+                  <Button
+                    type="button"
+                    onClick={() => {
+                      setDraft('请结合我选择的行动和反馈，帮我调整下一步。');
+                      workspace.select(detail.id, pendingAction);
+                      workspace.stage(null);
+                    }}
+                  >
+                    {draft ? '替换为讨论草稿' : '使用讨论草稿'}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    onClick={() => workspace.stage(null)}
+                  >
+                    取消带入
+                  </Button>
+                </div>
+              </AlertDescription>
+            </Alert>
+          ) : null}
+          {selection ? (
+            <div className="mb-3 flex flex-col gap-2 text-sm">
+              <details>
+                <summary>本次带入的行动背景</summary>
+                <SelectionPreview
+                  card={selection.card}
+                  context={selection.continuation.actionContext}
+                />
+              </details>
+              <Button
+                className="self-start"
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => workspace.select(detail.id, undefined)}
+              >
+                移除行动背景
+              </Button>
+            </div>
+          ) : null}
           {missingEditTarget ? editor : null}
           {validation || chat.error || chat.history.error ? (
             <Alert variant="destructive" className="mb-3">
@@ -346,7 +440,7 @@ export function ChatPanel({
             </InputGroup>
           </form>
           <p className="mt-2 text-center text-[11px] leading-5 text-muted-foreground">
-            AI 回答仅供参考，当前原型暂不支持保存
+            AI 回答仅供参考；完整新版回答可经确认保存为行动。
           </p>
           {chat.error ? (
             <div className="mt-2 text-center">

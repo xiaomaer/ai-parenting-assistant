@@ -1,0 +1,337 @@
+import { useId, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import {
+  actionAttachment,
+  getActionAttachmentError,
+  describeAge,
+  todayInShanghai,
+  feedbackFields,
+  attemptLabels,
+  helpfulnessLabels,
+  type ActionCard,
+  type ActionContinuation,
+  type ActionContext,
+  type ConversationDetail,
+  type Age,
+} from '@parenting/contracts';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog';
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+  FieldDescription,
+  FieldSet,
+  FieldLegend,
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { MutationError, RequestState } from '@/features/navigation/page';
+import { usePageData, useMutation } from '@/features/children/use-page-data';
+import { createOperation } from '@/lib/context-api';
+import { actionsApi } from './api';
+import { useActionWorkspace } from './workspace';
+
+export function SelectionPreview({
+  card,
+  context,
+}: {
+  card: ActionCard;
+  context: ActionContext;
+}) {
+  return (
+    <div className="flex min-w-0 flex-col gap-2 text-sm">
+      <p className="text-muted-foreground">
+        历史行动 ·{' '}
+        {new Date(card.sourceCreatedAt).toLocaleDateString('zh-CN', {
+          timeZone: 'Asia/Shanghai',
+        })}{' '}
+        ·{' '}
+        {describeAge(card.age, todayInShanghai(new Date(card.sourceCreatedAt)))}
+      </p>
+      <p className="whitespace-pre-wrap break-words">{context.excerpt}</p>
+      {context.feedbackFields.includes('attempt') ? (
+        <p>
+          尝试：
+          {card.feedback.attempt
+            ? attemptLabels[card.feedback.attempt]
+            : '未填写'}
+        </p>
+      ) : null}
+      {context.feedbackFields.includes('helpfulness') ? (
+        <p>
+          帮助：
+          {card.feedback.helpfulness
+            ? helpfulnessLabels[card.feedback.helpfulness]
+            : '未填写（未知）'}
+        </p>
+      ) : null}
+      {context.feedbackFields.includes('reason') ? (
+        <p className="whitespace-pre-wrap break-words">
+          原因：{card.feedback.reason || '未填写'}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export function ContinueDialog({ card }: { card: ActionCard }) {
+  const [open, setOpen] = useState(false);
+  const [excerpt, setExcerpt] = useState(
+    [card.title, card.steps, card.conditions].filter(Boolean).join('\n\n'),
+  );
+  const [selected, setSelected] = useState<ActionContext['feedbackFields']>([]);
+  const [plan, setPlan] = useState<ActionContinuation | null>(null);
+  const [age, setAge] = useState<Age | null>(null);
+  const id = useId();
+  const page = usePageData<ConversationDetail>(
+    open ? `/conversations/${card.source.conversationId}` : null,
+  );
+  const mutation = useMutation();
+  const operation = useRef(createOperation());
+  const workspace = useActionWorkspace();
+  const navigate = useNavigate();
+  const context = {
+    actionId: card.id,
+    expectedVersion: card.version,
+    excerpt,
+    feedbackFields: selected,
+  };
+  const error = getActionAttachmentError(actionAttachment(card, context));
+
+  async function prepare(confirm = false) {
+    if (!page.data || error) return;
+    const body = {
+      expectedVersion: card.version,
+      expectedConversationVersion:
+        plan?.expectedConversationVersion ?? page.data.version,
+      excerpt,
+      feedbackFields: selected,
+    };
+    const confirmed =
+      confirm && plan
+        ? {
+            age,
+            ...(plan.childVersion
+              ? { expectedChildVersion: plan.childVersion }
+              : {}),
+          }
+        : null;
+    const result = await mutation.perform(() =>
+      actionsApi.continue(card.id, {
+        ...body,
+        ...(confirmed
+          ? {
+              confirmation: {
+                ...confirmed,
+                operationId: operation.current({ ...body, ...confirmed }),
+              },
+            }
+          : {}),
+      }),
+    );
+    if (!result) return;
+    if (result.state === 'confirmation_required') {
+      setPlan(result);
+      setAge(result.proposed.age);
+      return;
+    }
+    workspace.stage({ continuation: result, card });
+    window.dispatchEvent(new Event('parenting:conversations-changed'));
+    setOpen(false);
+    navigate(`/conversations/${result.conversationId}`);
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(value) => {
+        if (!mutation.pending) {
+          setOpen(value);
+          if (!value) setPlan(null);
+        }
+      }}
+    >
+      <DialogTrigger asChild>
+        <Button disabled={card.sourceState !== 'available'}>继续讨论</Button>
+      </DialogTrigger>
+      <DialogContent
+        className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
+        showCloseButton={!mutation.pending}
+        onEscapeKeyDown={(event) => {
+          if (mutation.pending) event.preventDefault();
+        }}
+        onPointerDownOutside={(event) => {
+          if (mutation.pending) event.preventDefault();
+        }}
+      >
+        <DialogHeader>
+          <DialogTitle>选择这次带入的内容</DialogTitle>
+          <DialogDescription>
+            先检查行动和反馈。进入原会话后，手动发送才会生成回答。
+          </DialogDescription>
+        </DialogHeader>
+        <RequestState
+          loading={page.loading}
+          error={page.error}
+          status={page.status}
+          retry={page.reload}
+        />
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor={`${id}-excerpt`}>本次讨论的行动</FieldLabel>
+            <Textarea
+              id={`${id}-excerpt`}
+              rows={5}
+              value={excerpt}
+              disabled={mutation.pending}
+              onChange={(event) => {
+                setExcerpt(event.target.value);
+                setPlan(null);
+              }}
+            />
+            <FieldDescription>
+              长行动可以只选择相关步骤；这不会修改已保存的卡片。
+            </FieldDescription>
+          </Field>
+          <FieldSet>
+            <FieldLegend>同时带入哪些反馈</FieldLegend>
+            {feedbackFields.map((key) => (
+              <Field key={key} orientation="horizontal">
+                <input
+                  id={`${id}-${key}`}
+                  type="checkbox"
+                  checked={selected.includes(key)}
+                  disabled={mutation.pending}
+                  onChange={(event) => {
+                    setSelected(
+                      event.target.checked
+                        ? [...selected, key]
+                        : selected.filter((item) => item !== key),
+                    );
+                    setPlan(null);
+                  }}
+                />
+                <FieldLabel htmlFor={`${id}-${key}`}>
+                  {key === 'attempt'
+                    ? '是否尝试'
+                    : key === 'helpfulness'
+                      ? '是否有帮助'
+                      : '原因或限制'}
+                </FieldLabel>
+              </Field>
+            ))}
+          </FieldSet>
+        </FieldGroup>
+        <details>
+          <summary className="cursor-pointer text-sm">检查带入内容</summary>
+          <SelectionPreview card={card} context={context} />
+        </details>
+        {plan ? (
+          <section className="flex flex-col gap-4" aria-label="确认本次背景">
+            <h3 className="font-medium">确认新的会话背景</h3>
+            <p className="text-sm">
+              原背景：{plan.current.subjectName} ·{' '}
+              {describeAge(
+                plan.current.age,
+                todayInShanghai(new Date(plan.current.startedAt)),
+              )}
+            </p>
+            <p className="text-sm">
+              最新背景：{plan.proposed.subjectName} ·{' '}
+              {describeAge(plan.proposed.age)}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              确认后留在原会话，旧消息只供回看，不再用于后续生成；较早对话摘要将清理。
+            </p>
+            {!page.data?.childId ? (
+              <FieldGroup>
+                <Field orientation="horizontal">
+                  <input
+                    id={`${id}-unknown`}
+                    type="checkbox"
+                    checked={age === null}
+                    onChange={(event) =>
+                      setAge(
+                        event.target.checked
+                          ? null
+                          : {
+                              kind: 'manual',
+                              months: 0,
+                              observedOn: todayInShanghai(),
+                            },
+                      )
+                    }
+                  />
+                  <FieldLabel htmlFor={`${id}-unknown`}>
+                    本次年龄未知
+                  </FieldLabel>
+                </Field>
+                {age ? (
+                  <Field>
+                    <FieldLabel htmlFor={`${id}-months`}>
+                      确认今天的月龄
+                    </FieldLabel>
+                    <Input
+                      id={`${id}-months`}
+                      type="number"
+                      min={0}
+                      max={83}
+                      value={age.kind === 'manual' ? age.months : ''}
+                      disabled={mutation.pending}
+                      onChange={(event) =>
+                        setAge({
+                          kind: 'manual',
+                          months: Number(event.target.value),
+                          observedOn: todayInShanghai(),
+                        })
+                      }
+                    />
+                  </Field>
+                ) : null}
+              </FieldGroup>
+            ) : null}
+          </section>
+        ) : null}
+        <MutationError message={error || mutation.error} />
+        <DialogFooter>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={mutation.pending}
+            onClick={() => setOpen(false)}
+          >
+            取消
+          </Button>
+          <Button
+            type="button"
+            disabled={
+              mutation.pending ||
+              page.loading ||
+              !!page.error ||
+              !!error ||
+              !excerpt.trim()
+            }
+            onClick={() => {
+              void prepare(!!plan);
+            }}
+          >
+            {mutation.pending
+              ? '正在检查…'
+              : plan
+                ? '确认背景并准备讨论'
+                : '准备讨论草稿'}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

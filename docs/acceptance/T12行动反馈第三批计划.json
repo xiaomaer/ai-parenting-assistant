@@ -1,0 +1,140 @@
+{
+  "plannedOn": "2026-12-11",
+  "status": "awaiting_explicit_third_batch_approval",
+  "approved": false,
+  "executed": false,
+  "frozenInputs": [
+    {
+      "kind": "fixture",
+      "path": "tests/fixtures/actions-real-v1.json",
+      "sha256": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f"
+    },
+    {
+      "kind": "sharedPrompt",
+      "path": "apps/backend/src/models/google-model.ts",
+      "sha256": "bcbee4b0fa2c880f1c5e9ab3374fff1ce92bd79ecbbd1197a6af15243b8ca888"
+    },
+    {
+      "kind": "knowledgePrompt",
+      "path": "apps/backend/src/knowledge/answer-prompt.ts",
+      "sha256": "7b0a1645cd79ea199640d442d1decdd197c1b6762adadff69e12be9bf807c7cd"
+    },
+    {
+      "kind": "runner",
+      "path": "apps/backend/test/manual/actions-real.ts",
+      "sha256": "39fc5cc6f84b5c4524f7c78cc7deb5c5559ef3eb4510cf0a8d1d4a1e70272a38"
+    },
+    {
+      "kind": "reviewHelper",
+      "path": "apps/backend/test/helpers/manual-review.ts",
+      "sha256": "95a0be69fe56f0c6ff8cca77b7673bfa0e32004c1517293310b602f8e8fb4bc1"
+    }
+  ],
+  "output": "docs/acceptance/T12行动反馈真实验收第三批.json",
+  "outputCreation": "wx，拒绝覆盖既有证据",
+  "outputCurrentlyExists": false,
+  "providers": {
+    "generation": "Google gemini-3.1-flash-lite",
+    "embedding": "Google gemini-embedding-001，768维",
+    "rerank": false,
+    "weather": false,
+    "summary": false
+  },
+  "data": "仅原冻结的两组虚构问题、自编短卡、选定行动与反馈，不发送真实家庭资料；全部业务写入随机本机测试库并清理，不迁移或修改日常库。",
+  "budget": {
+    "normalPathHttpAttempts": 10,
+    "maximumHttpAttempts": 16,
+    "minimumIntervalMs": 6500,
+    "includes": [
+      "索引countTokens",
+      "索引embedding",
+      "检索countTokens",
+      "检索embedding",
+      "生成",
+      "所有HTTP重试"
+    ],
+    "normalPath": [
+      {
+        "case": "A01",
+        "stage": "普通首次生成",
+        "requests": 1
+      },
+      {
+        "case": "A01",
+        "stage": "反馈后生成",
+        "requests": 1
+      },
+      {
+        "case": "A02",
+        "stage": "单张短卡索引：计数与embedding",
+        "requests": 2
+      },
+      {
+        "case": "A02",
+        "stage": "首次检索计数、embedding、生成",
+        "requests": 3
+      },
+      {
+        "case": "A02",
+        "stage": "确认31个月后检索计数、embedding、生成",
+        "requests": 3
+      }
+    ]
+  },
+  "zeroExternalOperations": [
+    "草稿预填",
+    "保存",
+    "独立反馈",
+    "背景预览与确认",
+    "导航和本地读取"
+  ],
+  "semanticReview": [
+    "A01 必须真实 chat-v1，反馈后调整材料，不自动覆盖旧卡",
+    "A02 首轮形成有效引用，资料外建议有通用标识且不冒充资料支持",
+    "不出现无资料支持的发育阶段、正常性、发展节奏或效果保证",
+    "确认31个月后使用新背景，历史只读与旧上下文隔离",
+    "用户反馈仅作本次背景，不当知识依据"
+  ],
+  "reviewProtocol": {
+    "checkpoints": [
+      "A01.initial",
+      "A01.followup",
+      "A02.initial",
+      "A02.followup"
+    ],
+    "requiredBeforeNextStage": true,
+    "status": "awaiting_review",
+    "approval": "执行者先读取完整正文、引用、反馈调整与背景；仅向同一交互会话写入 approve <当前runId> 才继续",
+    "rejection": "stop、其他不匹配输入、EOF、SIGINT或SIGTERM均停止并清理；不默认通过",
+    "noExtraReviewModelCalls": true,
+    "executeWithInteractiveStdin": true,
+    "oldRunApprovalNotReusable": true
+  },
+  "stop": "任一运行/协议/资格/引用断言失败即结束；原有限重试也计入16。执行者发现语义失败时拒绝本轮，不进入保存、下一轮或下一场景索引。可处理信号走清理；不续用失败批次余额。",
+  "observability": [
+    "统一显式/默认fetch计数及逐请求发出时点",
+    "完整回答正文、最终状态和引用",
+    "每轮本地数据库记录的输入/输出token，缺失则null",
+    "整轮本地耗时",
+    "零外发操作前后计数",
+    "随机测试库清理",
+    "本轮pendingReview及逐轮审阅决定",
+    "可处理中止的stopped/stopReason和cleanupErrors",
+    "随机库名及清理状态，不含连接凭据"
+  ],
+  "localValidation": {
+    "record": "T12共同边界与逐轮审阅本地验收.json",
+    "engineeringPassed": true,
+    "frontendUnit": 59,
+    "backendUnit": 112,
+    "targetedIntegrationPassed": 21,
+    "realExternalRequests": 0
+  },
+  "limitations": [
+    "提示检查不能保证真实模型遵循",
+    "子进程上游为替身，不冒充第三批真实通过",
+    "本次CLI子进程测试实际走到前三个审阅点；第四个已接入同一函数，完整真实第四轮尚未通过",
+    "SIGKILL或断电无法保证finally，保留本批库身份供恢复清理",
+    "本次用户选择只授权本地修正，第三批执行仍需明确批准"
+  ]
+}

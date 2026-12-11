@@ -1,0 +1,122 @@
+{
+  "executedOn": "2026-12-11",
+  "status": "local_checks_passed_real_semantics_pending",
+  "scope": "用户选择1：收紧B提示及本地请求边界检查，准备独立新批次，不执行真实调用",
+  "changedSources": {
+    "apps/backend/src/knowledge/answer-prompt.ts": "7b0a1645cd79ea199640d442d1decdd197c1b6762adadff69e12be9bf807c7cd",
+    "apps/backend/test/knowledge-chat.test.ts": "bf6f11f8718e7c8e4c592a0633348f99ef6fbe5a71caa52bc99f787506f8ef2d",
+    "apps/backend/test/manual/actions-real.ts": "e269c9e88b2722174fb39ae854546fb7180c4372d5e0acbfc2a29e6375f036e5"
+  },
+  "promptChanges": [
+    "资料支持时先回答可支持步骤",
+    "每个资料段末就近绑定真实别名引用",
+    "通用建议另段且不借资料引用背书",
+    "禁止仅凭月龄或单次表现作无依据发育定性、正常性与节奏安抚"
+  ],
+  "adapterCheck": {
+    "realHttpAttempts": 0,
+    "retrievalStates": [
+      "matched",
+      "empty",
+      "unavailable",
+      "skipped"
+    ],
+    "oneGenerationPerState": true,
+    "checks": [
+      "实际system携带约束",
+      "实际资料别名及正文",
+      "用户显式问题保持",
+      "非命中状态真实提示",
+      "不混入旧严格策略或来源ID"
+    ],
+    "logSha256": "f41cfa367c9ca2a56abf7de2528191ef060001adc94e6a9defd76bc7db4aefcf",
+    "metrics": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "offlineTransportCheck": {
+    "scope": "执行真实脚本中的传输守卫代码；虚拟时钟、落盘耗时与上游替身，无真实网络",
+    "passed": true,
+    "mockFetchAttempts": 2,
+    "realHttpAttempts": 0,
+    "actualMockIntervalMs": 6503,
+    "timestampMatchesMockEmission": true,
+    "budgetExceededBlocked": true,
+    "otherOriginBlocked": true,
+    "globalFallbackGuardPresent": true
+  },
+  "engineering": {
+    "format": true,
+    "check": true,
+    "frontendUnit": 59,
+    "backendUnit": 109,
+    "typecheck": true,
+    "build": true,
+    "checkLogSha256": "1fa2768889093669109f7a130e23a2454f21b46d003bd8d01e5bd9517627486e",
+    "initialFailure": {
+      "stage": "typecheck",
+      "code": "TS2454",
+      "file": "test/knowledge-chat.test.ts",
+      "reason": "测试请求变量赋值分析",
+      "resolution": "实际请求集合记录并断言每轮增量，再执行完整check通过"
+    }
+  },
+  "integration": {
+    "command": "MODEL_MODE=disabled KNOWLEDGE_ENABLED=false node --env-file-if-exists=.env --import tsx --test apps/backend/test/knowledge-enhanced.integration.ts apps/backend/test/actions.integration.ts",
+    "database": "随机本机PostgreSQL / pgvector，自动清理",
+    "upstream": "受控替身",
+    "logSha256": "5d5e61ba42b182231342a65f2fd702dd17ddbd74894ffd928925918fd4a364f6",
+    "metrics": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "planOnly": {
+    "mode": "plan-only",
+    "fixtureHash": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f",
+    "version": "actions-real-v1",
+    "budget": {
+      "maximumHttpAttempts": 16,
+      "minimumIntervalMs": 6500
+    },
+    "cases": [
+      {
+        "id": "A01",
+        "expect": "新版完整普通回答可以经确认保存；反馈后调整材料，保持帮助程度独立，不把用户选择当知识依据，不自动改旧卡。"
+      },
+      {
+        "id": "A02",
+        "expect": "首轮有有效引用，B v2 可以保存；原会话显式确认新背景后使用31个月，旧摘要与消息不回流；反馈是用户背景，资料引用不为扩展建议背书。"
+      }
+    ],
+    "requires": "真实批次须用户明确批准，并提供未存在的 T12_REAL_OUTPUT 路径"
+  },
+  "oldEvidenceAndFixtureUnchanged": true,
+  "realHttpAttemptsThisTurn": 0,
+  "dailyDatabaseChanged": false,
+  "envChanged": false,
+  "browserRetested": false,
+  "reasonBrowserNotRetested": "本次没有UI改动，实际减少动态仍未验",
+  "openSpecStrict": {
+    "passed": true,
+    "items": 23
+  },
+  "t12Progress": {
+    "complete": 18,
+    "total": 21,
+    "pending": [
+      "4.5",
+      "5.3",
+      "5.5"
+    ]
+  },
+  "nextBatchPlan": "T12行动反馈第二批计划.json",
+  "nextBatchExecuted": false
+}

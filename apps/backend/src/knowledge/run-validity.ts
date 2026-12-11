@@ -1,3 +1,4 @@
+import { reconcileActionContexts } from '../action-cards/validity.js';
 import { and, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 import type { Database } from '../db/client.js';
 import {
@@ -69,7 +70,10 @@ export async function reconcileRunKnowledge(tx: Transaction) {
     .where(
       and(isNull(runKnowledge.invalidatedAt), isNotNull(runKnowledge.snapshot)),
     );
-  if (!bound.length) return true;
+  if (!bound.length) {
+    await reconcileActionContexts(tx);
+    return true;
+  }
   const invalid: typeof bound = [];
   for (const item of bound) {
     const parsed = snapshotSchema.safeParse(item.snapshot);
@@ -105,7 +109,10 @@ export async function reconcileRunKnowledge(tx: Transaction) {
       invalid.push(item);
     }
   }
-  if (!invalid.length) return true;
+  if (!invalid.length) {
+    await reconcileActionContexts(tx);
+    return true;
+  }
   const now = new Date();
   await tx
     .update(runKnowledge)
@@ -154,7 +161,7 @@ export async function reconcileRunKnowledge(tx: Transaction) {
     if (!old.length) continue;
     await tx
       .update(runs)
-      .set({ activity: [] })
+      .set({ activity: [], actionContext: null, actionPayload: null })
       .where(
         inArray(
           runs.id,
@@ -184,5 +191,6 @@ export async function reconcileRunKnowledge(tx: Transaction) {
         ),
       );
   }
+  await reconcileActionContexts(tx);
   return true;
 }

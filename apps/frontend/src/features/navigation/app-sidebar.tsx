@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Baby, ChevronRight, Menu, MessageSquarePlus } from 'lucide-react';
+import {
+  Baby,
+  BookmarkCheck,
+  ChevronRight,
+  Menu,
+  MessageSquarePlus,
+} from 'lucide-react';
 import { Link, NavLink } from 'react-router';
 import type { Conversation } from '@parenting/contracts';
 import { Brand } from '@/components/brand';
@@ -135,6 +141,14 @@ function SidebarContents({
         </div>
       </section>
       <div className="flex shrink-0 flex-col gap-4">
+        <NavLink
+          to="/actions"
+          onClick={onNavigate}
+          className="flex items-center gap-3 rounded-md py-2 text-sm hover:bg-secondary/60 aria-[current=page]:text-primary"
+        >
+          <BookmarkCheck aria-hidden="true" className="size-5" />
+          我的行动
+        </NavLink>
         <NavLink
           to="/children"
           onClick={onNavigate}
