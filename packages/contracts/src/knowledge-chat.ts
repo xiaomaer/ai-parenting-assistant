@@ -5,18 +5,29 @@ export type AnswerCitation = {
   number: number;
   referenceId: string;
 };
-export type KnowledgeChatAnswer = {
+type KnowledgeChatContent = {
   answerType: 'knowledge-chat';
-  policyVersion: 'knowledge-enhanced-v1';
   messageId: string;
   text: string;
   reasoning?: string;
   retrievalStatus: RetrievalStatus;
   knowledgeProvided: boolean;
   citations: AnswerCitation[];
-  prototype: true;
-  saveAllowed: false;
 };
+export type KnowledgeChatAnswer = KnowledgeChatContent &
+  (
+    | {
+        policyVersion: 'knowledge-enhanced-v1';
+        prototype: true;
+        saveAllowed: false;
+      }
+    | {
+        policyVersion: 'knowledge-enhanced-v2';
+        prototype: false;
+        saveAllowed: true;
+        savePolicyVersion: 'user-confirmed-action-v1';
+      }
+  );
 
 export const citationSchema = {
   type: 'object',
@@ -57,6 +68,18 @@ export const knowledgeChatSchema = {
     citations: { type: 'array', maxItems: 128, items: citationSchema },
     prototype: { type: 'boolean', const: true },
     saveAllowed: { type: 'boolean', const: false },
+  },
+} as const;
+
+export const knowledgeChatV2Schema = {
+  ...knowledgeChatSchema,
+  required: [...knowledgeChatSchema.required, 'savePolicyVersion'],
+  properties: {
+    ...knowledgeChatSchema.properties,
+    policyVersion: { type: 'string', const: 'knowledge-enhanced-v2' },
+    prototype: { type: 'boolean', const: false },
+    saveAllowed: { type: 'boolean', const: true },
+    savePolicyVersion: { type: 'string', const: 'user-confirmed-action-v1' },
   },
 } as const;
 
@@ -106,10 +129,21 @@ export function isKnowledgeChatAnswer(
   const item = value as KnowledgeChatAnswer;
   return (
     Object.keys(item).every((key) =>
-      Object.hasOwn(knowledgeChatSchema.properties, key),
+      Object.hasOwn(
+        item.policyVersion === 'knowledge-enhanced-v2'
+          ? knowledgeChatV2Schema.properties
+          : knowledgeChatSchema.properties,
+        key,
+      ),
     ) &&
     item.answerType === 'knowledge-chat' &&
-    item.policyVersion === 'knowledge-enhanced-v1' &&
+    ((item.policyVersion === 'knowledge-enhanced-v1' &&
+      item.prototype === true &&
+      item.saveAllowed === false) ||
+      (item.policyVersion === 'knowledge-enhanced-v2' &&
+        item.prototype === false &&
+        item.saveAllowed === true &&
+        item.savePolicyVersion === 'user-confirmed-action-v1')) &&
     typeof item.messageId === 'string' &&
     /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(
       item.messageId,
@@ -128,9 +162,7 @@ export function isKnowledgeChatAnswer(
     item.knowledgeProvided === (item.retrievalStatus === 'matched') &&
     Array.isArray(item.citations) &&
     validCitationPositions(item.text, item.citations) &&
-    (item.knowledgeProvided || item.citations.length === 0) &&
-    item.prototype === true &&
-    item.saveAllowed === false
+    (item.knowledgeProvided || item.citations.length === 0)
   );
 }
 

@@ -1,0 +1,27 @@
+{
+  "recordedOn": "2026-12-11",
+  "reason": "执行者发现普通回答语义失败后SIGINT停止，补执行隔离库清理",
+  "rawEvidenceCleanupFlag": false,
+  "inspected": [
+    {
+      "name": "parenting_rag_1929667eb37b4a80a5a7f14dc730aa56_test",
+      "ownedByThisBatch": false,
+      "basis": "旧结构无actions表，非本批0012隔离库",
+      "deleted": false
+    },
+    {
+      "name": "parenting_rag_faf056f807314c1b9d0957ab38c71132_test",
+      "ownedByThisBatch": true,
+      "basis": "本批原始JSON的A01会话身份匹配",
+      "deleted": true
+    },
+    {
+      "name": "parenting_rag_7c1effb6e75b4b46838bdf4ba20e8006_test",
+      "ownedByThisBatch": true,
+      "basis": "本批A02唯一虚构来源匹配",
+      "deleted": true
+    }
+  ],
+  "newBatchDatabasesDeleted": true,
+  "dailyDatabaseChanged": false
+}

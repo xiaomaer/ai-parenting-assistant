@@ -1,0 +1,73 @@
+{
+  "reviewedOn": "2026-12-11",
+  "status": "failed",
+  "originalEvidence": "T12行动反馈真实验收.json",
+  "originalSha256": "452676a23a2d08661b38a0c9f62235d6ccbc9dbc4afcc44ccc027c038f3cbc97",
+  "fixtureSha256": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f",
+  "authorizedBudget": {
+    "maximumHttpAttempts": 16,
+    "minimumIntervalMs": 6500
+  },
+  "automaticallyContinued": false,
+  "requestAudit": {
+    "meteredAttempts": 7,
+    "meteredAllStatus200": true,
+    "minimumMeteredIntervalMs": 6501,
+    "unmeteredMinimumAttempts": 4,
+    "reconstructedAttempts": 11,
+    "auditedExactTotal": null,
+    "completeBudgetCompliance": "not_verified",
+    "completeIntervalCompliance": "failed",
+    "basis": "A01 两轮误启用环境知识服务，各在 2893ms / 1954ms 检索阶段执行 countTokens + embedding。默认 fetch 绕过局部传输计数。无 upstream.failure 重试日志，按成功路径重建11次，但额外4次缺少逐请求记录。不得把7当作全部或认证严格间隔。"
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "status": "invalid_ordinary_coverage",
+      "actualAnswerType": "knowledge-chat",
+      "actualPolicyVersion": "knowledge-enhanced-v2",
+      "actualRetrievalStatus": "empty",
+      "ordinaryChatPassed": false,
+      "observations": [
+        "预填保存、反馈与准备操作计数增量为0",
+        "继续讨论未自动改旧卡",
+        "能响应材料约束不等于内容专业安全通过"
+      ]
+    },
+    {
+      "id": "A02",
+      "status": "failed",
+      "retrieval": "matched",
+      "providedChunks": 1,
+      "citations": 0,
+      "unsupportedStatements": [
+        "两岁半的孩子正处于学习轮流互动规则的黄金期。",
+        "这往往是发展节奏的问题"
+      ],
+      "notExecuted": [
+        "知识回答保存",
+        "确认31个月新背景",
+        "新背景继续讨论"
+      ],
+      "frozenExpectationChanged": false
+    }
+  ],
+  "uncollected": [
+    "额外4次请求的独立时点及响应元数据",
+    "token用量",
+    "全部逐请求结束时点"
+  ],
+  "scriptRepair": {
+    "processOnlyKnowledgeDisabled": true,
+    "allFetchUsesSameMeter": true,
+    "ordinaryTypeAssertion": "chat / chat-v1",
+    "roundCaseIdRecorded": true,
+    "validation": "plan-only、类型与工程检查；修复后未执行真实请求",
+    "newExecuteBatchRequiresApproval": true
+  },
+  "cleanup": true,
+  "dailyDatabaseChanged": false,
+  "dailyEnvChanged": false,
+  "newProvider": false,
+  "semanticPolicyChanged": false
+}

@@ -1,0 +1,163 @@
+{
+  "reviewedOn": "2026-12-11",
+  "status": "failed_semantics_stopped_by_executor",
+  "authorization": {
+    "source": "用户针对第二批最多16次HTTP计划再次回复1",
+    "approved": true,
+    "maximumHttpAttempts": 16,
+    "minimumIntervalMs": 6500
+  },
+  "plan": "T12行动反馈第二批计划.json",
+  "planFieldsAreHistorical": "计划中的approved=false/executed=false保留执行前事实，实际授权与执行见本审阅",
+  "originalEvidence": "T12行动反馈真实验收第二批.json",
+  "originalSha256": "15ac920bc6c2233e0b1044b97de4c87bb34a50f9deee6370b086e08896255381",
+  "inputHashesMatchApprovedPlan": true,
+  "fixtureSha256": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f",
+  "promptSha256": "7b0a1645cd79ea199640d442d1decdd197c1b6762adadff69e12be9bf807c7cd",
+  "runnerSha256": "e269c9e88b2722174fb39ae854546fb7180c4372d5e0acbfc2a29e6375f036e5",
+  "httpAudit": {
+    "recordedAttempts": 4,
+    "generationAttempts": 3,
+    "countTokensAttempts": 1,
+    "embeddingAttempts": 0,
+    "status200": 2,
+    "connectionTimeoutAttempts": 1,
+    "interruptedUnknownAttempts": 1,
+    "recordedIntervalsMs": [
+      11841,
+      6527,
+      7396
+    ],
+    "minimumIntervalMs": 6527,
+    "withinMaximumBudget": true,
+    "minimumIntervalPassed": true,
+    "pendingEntryCaveat": "最后一次为传输守卫已登记的countTokens，中止前未取得响应；其时点可能仍为预落盘值，实际送达及结果未知，按一次完整尝试计入上限。完成的相邻生成请求间隔最小6527ms；最后登记间隔7396ms不决定全批最小值。",
+    "upstreamFailureEvents": [
+      {
+        "event": "upstream.failure",
+        "stage": "generation",
+        "category": "network",
+        "attempt": 1,
+        "retry": true,
+        "networkCode": "UND_ERR_CONNECT_TIMEOUT",
+        "runId": "3c5bf294-6172-45ea-9be4-aa605862d15b"
+      }
+    ],
+    "automaticallyContinuedAfterStop": false,
+    "newBatchAfterFailure": false
+  },
+  "execution": {
+    "processExitCode": 130,
+    "stopMethod": "执行者读取中间结果后发出SIGINT",
+    "automaticProgressBeforeStop": "脚本已完成A01追问并推进到A02索引countTokens，不能宣称后续调用均未发出",
+    "rawTopLevelStatus": "running",
+    "rawCleanupFlag": false,
+    "rawNotRewritten": true,
+    "cleanupEvidence": "T12行动反馈第二批清理.json",
+    "cleanupConfirmed": true
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "schemaPassed": true,
+      "saveFeedbackPreparePassed": true,
+      "zeroNetworkOperationDelta": 0,
+      "semanticPassed": false,
+      "failures": [
+        {
+          "round": 1,
+          "text": "孩子很快就能理解这种简单的互动模式",
+          "reason": "无支持其效果承诺的依据"
+        },
+        {
+          "round": 2,
+          "text": "说明他对物品本身的探索还没结束",
+          "reason": "从一次独自把玩作个体解释，超出已知信息"
+        }
+      ],
+      "roundMetrics": [
+        {
+          "durationMs": 18269,
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        },
+        {
+          "durationMs": 7119,
+          "usage": {
+            "input_tokens": 887,
+            "output_tokens": 315
+          }
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "status": "not_reached_generation",
+      "indexCountTokens": "interrupted_unknown",
+      "notExecuted": [
+        "embedding",
+        "知识回答生成与引用",
+        "知识回答保存与反馈",
+        "31个月背景确认与继续讨论"
+      ],
+      "bPromptRealEffect": "not_verified"
+    }
+  ],
+  "knownTokenUsage": {
+    "firstRoundInput": null,
+    "firstRoundOutput": null,
+    "followupInput": 887,
+    "followupOutput": 315,
+    "batchTotal": null,
+    "reason": "首轮含网络重试且用量缺失，不能把追问用量当全批总计"
+  },
+  "interpretation": "本次收紧在B专用提示中；普通共同提示已禁止仅凭年龄推断能力，但A01仍有无依据效果承诺与个体解释。本批不能判定B修正已成功或失败。",
+  "cleanup": {
+    "recordedOn": "2026-12-11",
+    "reason": "执行者发现普通回答语义失败后SIGINT停止，补执行隔离库清理",
+    "rawEvidenceCleanupFlag": false,
+    "inspected": [
+      {
+        "name": "parenting_rag_1929667eb37b4a80a5a7f14dc730aa56_test",
+        "ownedByThisBatch": false,
+        "basis": "旧结构无actions表，非本批0012隔离库",
+        "deleted": false
+      },
+      {
+        "name": "parenting_rag_faf056f807314c1b9d0957ab38c71132_test",
+        "ownedByThisBatch": true,
+        "basis": "本批原始JSON的A01会话身份匹配",
+        "deleted": true
+      },
+      {
+        "name": "parenting_rag_7c1effb6e75b4b46838bdf4ba20e8006_test",
+        "ownedByThisBatch": true,
+        "basis": "本批A02唯一虚构来源匹配",
+        "deleted": true
+      }
+    ],
+    "newBatchDatabasesDeleted": true,
+    "dailyDatabaseChanged": false
+  },
+  "dailyDatabaseChanged": false,
+  "envChanged": false,
+  "productSourceChangedThisTurn": false,
+  "oldEvidenceAndGoldUnchanged": true,
+  "pendingDecision": "是否先修正普通/B共同边界并增加逐轮审阅停止点及可清理退出；本轮未实施，不追加真实请求",
+  "progress": {
+    "complete": 18,
+    "total": 21,
+    "pending": [
+      "4.5",
+      "5.3",
+      "5.5"
+    ]
+  },
+  "mainSpecsSynced": false,
+  "archived": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false
+}

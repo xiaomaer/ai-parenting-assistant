@@ -43,6 +43,7 @@ export function turnMessages(turn: ChatTurn): ChatMessage[] {
       role: 'assistant',
       parts: [
         ...((result?.answerType === 'prototype' ||
+          result?.answerType === 'chat' ||
           result?.answerType === 'knowledge-chat') &&
         result.reasoning
           ? [{ type: 'reasoning' as const, text: result.reasoning }]
@@ -74,6 +75,12 @@ export function createChatTransport(
         operationId: request.operationId,
         expectedVersion: version,
         message: messageText(user),
+        ...(request.actionContext
+          ? {
+              actionContext:
+                request.actionContext as import('@parenting/contracts').ActionContext,
+            }
+          : {}),
         ...(typeof request.replacesRunId === 'string' &&
         typeof request.expectedHeadId === 'string'
           ? {
@@ -181,6 +188,7 @@ export function createChatTransport(
               begin(existing);
               if (
                 (existing.result?.answerType === 'prototype' ||
+                  existing.result?.answerType === 'chat' ||
                   existing.result?.answerType === 'knowledge-chat') &&
                 existing.result.reasoning
               ) {
@@ -189,6 +197,7 @@ export function createChatTransport(
               }
               if (
                 existing.result?.answerType === 'prototype' ||
+                existing.result?.answerType === 'chat' ||
                 existing.result?.answerType === 'knowledge-chat'
               )
                 emit({

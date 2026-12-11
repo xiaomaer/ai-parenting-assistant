@@ -1,0 +1,113 @@
+{
+  "recordedOn": "2026-12-11",
+  "baseline": {
+    "ref": "main",
+    "commit": "54fd46b",
+    "acceptedByUser": true
+  },
+  "authorization": "用户要求以main为准仅验证新功能；核对两组修改，非必要则撤回",
+  "decisions": [
+    {
+      "item": "普通与B共用回答边界收紧",
+      "necessaryForT12": false,
+      "action": "恢复main原文"
+    },
+    {
+      "item": "B回答引用及资料边界收紧",
+      "necessaryForT12": false,
+      "action": "恢复main原文"
+    },
+    {
+      "item": "逐轮人工语义审阅停止点",
+      "necessaryForT12": false,
+      "action": "删除stdin审阅、状态、helper及专用测试；功能执行器改为四轮功能回归"
+    },
+    {
+      "item": "预算/节流/信号取消/清理",
+      "necessaryForSafeTestExecution": true,
+      "action": "保留仅在验收执行器，不是内容质量门槛"
+    },
+    {
+      "item": "v3保存资格、来源/背景/权限与独立反馈",
+      "necessaryForT12": true,
+      "action": "保留并验证"
+    }
+  ],
+  "checks": {
+    "apps/backend/src/models/google-model.ts": {
+      "matchesMainExactly": true,
+      "sha256": "59b77b54076e6b909a1e375f39b3068a6a7deabd10517560e7305abcd98b4cc0"
+    },
+    "apps/backend/src/knowledge/answer-prompt.ts": {
+      "matchesMainExactly": true,
+      "sha256": "93e6326ab579b69078fbed69d8e7c9cc04abb63cf4b5449d8109a9788a9df4c6"
+    },
+    "apps/backend/test/models.test.ts": {
+      "onlyNecessaryT12ProtocolChange": true
+    },
+    "apps/backend/test/knowledge-chat.test.ts": {
+      "onlyNecessaryT12ProtocolChange": true
+    }
+  },
+  "removedFiles": [
+    "apps/backend/test/helpers/manual-review.ts",
+    "apps/backend/test/manual-review.test.ts"
+  ],
+  "functionalFixture": {
+    "path": "tests/fixtures/actions-functional-v2.json",
+    "sha256": "bc1cd00fb15e11f62e3681c75eff1e75dc4e70814d41c26eff1fd7262215be84",
+    "purpose": "独立的新功能目的，允许main已提供但无直接引用；不覆写旧v1金标"
+  },
+  "engineering": {
+    "command": "pnpm format / pnpm check",
+    "passed": true,
+    "frontendUnit": 59,
+    "backendUnit": 109,
+    "logSha256": "a13e1de4fdb88a5f99f41c097f570ed4b63a2109983d34ade294b66f54e1f287",
+    "existingWarning": "前端大包警告保持"
+  },
+  "integration": {
+    "command": "pnpm test:integration",
+    "scope": "真实本机随机PostgreSQL/pgvector及HTTP/SSE；模型、向量传输替身",
+    "tests": 232,
+    "pass": 231,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1,
+    "logSha256": "777ca15c5b14858971a656b0a2a8e084c82a3f6b75c7a5bccadaffa8dbd6a124",
+    "newCoverage": [
+      "已提供但无行内引用的B v2确认保存，来源撤下后仍隐藏行动",
+      "同一CLI普通/知识共四轮完整功能路径",
+      "两次保存/反馈/背景准备的模拟HTTP增量均为0",
+      "新背景31个月，版本2，旧消息只读",
+      "原行动步骤不自动覆盖",
+      "SIGTERM挂起时停止，不新增模拟调用，随机库清理并查询确认不存在"
+    ],
+    "realWeatherDefaultSkip": true
+  },
+  "oldRawEvidenceUnchanged": {
+    "T12行动反馈真实验收.json": "452676a23a2d08661b38a0c9f62235d6ccbc9dbc4afcc44ccc027c038f3cbc97",
+    "T12行动反馈真实验收第二批.json": "15ac920bc6c2233e0b1044b97de4c87bb34a50f9deee6370b086e08896255381",
+    "T12行动反馈真实验收第三批.json": "0753bf51d815a39fc8fe3489ace15693042b1a47a1690928b44ef075956aea59"
+  },
+  "oldV1FixtureUnchanged": true,
+  "oldQualityJudgmentsNotNewT12FunctionGate": true,
+  "realExternalRequestsThisTurn": 0,
+  "dailyDatabaseChanged": false,
+  "envChanged": false,
+  "browserRerun": false,
+  "mainSpecsSynced": false,
+  "archived": false,
+  "commit": false,
+  "push": false,
+  "deployment": false,
+  "progress": {
+    "complete": 18,
+    "total": 21,
+    "remaining": [
+      "4.5界面未验范围",
+      "5.3仅新增功能的完整真实联调",
+      "5.5主规格同步"
+    ]
+  }
+}

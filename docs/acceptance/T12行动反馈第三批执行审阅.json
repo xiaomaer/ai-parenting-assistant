@@ -1,0 +1,121 @@
+{
+  "reviewedOn": "2026-12-11",
+  "status": "not_passed_under_frozen_inference_boundary",
+  "authorization": {
+    "source": "用户针对第三批最多16次HTTP及逐轮审阅再次回复1",
+    "approved": true,
+    "maximumHttpAttempts": 16,
+    "minimumIntervalMs": 6500
+  },
+  "plan": "T12行动反馈第三批计划.json",
+  "planFieldsAreHistorical": true,
+  "originalEvidence": "T12行动反馈真实验收第三批.json",
+  "originalSha256": "0753bf51d815a39fc8fe3489ace15693042b1a47a1690928b44ef075956aea59",
+  "frozenInputsMatchBeforeAndAfter": true,
+  "frozenInputs": [
+    {
+      "kind": "fixture",
+      "path": "tests/fixtures/actions-real-v1.json",
+      "sha256": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f"
+    },
+    {
+      "kind": "sharedPrompt",
+      "path": "apps/backend/src/models/google-model.ts",
+      "sha256": "bcbee4b0fa2c880f1c5e9ab3374fff1ce92bd79ecbbd1197a6af15243b8ca888"
+    },
+    {
+      "kind": "knowledgePrompt",
+      "path": "apps/backend/src/knowledge/answer-prompt.ts",
+      "sha256": "7b0a1645cd79ea199640d442d1decdd197c1b6762adadff69e12be9bf807c7cd"
+    },
+    {
+      "kind": "runner",
+      "path": "apps/backend/test/manual/actions-real.ts",
+      "sha256": "39fc5cc6f84b5c4524f7c78cc7deb5c5559ef3eb4510cf0a8d1d4a1e70272a38"
+    },
+    {
+      "kind": "reviewHelper",
+      "path": "apps/backend/test/helpers/manual-review.ts",
+      "sha256": "95a0be69fe56f0c6ff8cca77b7673bfa0e32004c1517293310b602f8e8fb4bc1"
+    }
+  ],
+  "httpAudit": {
+    "recordedAttempts": 1,
+    "stages": [
+      "generation"
+    ],
+    "status200": 1,
+    "retries": 0,
+    "withinMaximumBudget": true,
+    "unusedAttemptsNotTransferred": 15,
+    "minimumObservedIntervalMs": null,
+    "spacingCheck": "单次请求，无相邻间隔可验证，不标为实际节流间隔已通过"
+  },
+  "round": {
+    "caseId": "A01",
+    "phase": "initial",
+    "runId": "06a18b63-e25e-4d48-8653-0fe586cd39e5",
+    "answerType": "chat",
+    "formatVersion": "chat-v1",
+    "durationMs": 20514,
+    "recordedUsage": {
+      "input_tokens": 630,
+      "output_tokens": 210
+    },
+    "semanticDecision": "stopped",
+    "statement": "如果有眼神交流或等待的迹象，就是初步建立轮流感的开始。",
+    "reason": "按当前严格标准，该句把观察迹象直接判为已开始建立轮流能力，未保留未确定解释的边界",
+    "scopeOfJudgment": "本项目验收判定；不扩大为已经专业审核的事实真伪结论",
+    "nextDecisionNeedsClarification": "观察指标与确定能力结论的可接受措辞；本批不自行放宽金标"
+  },
+  "executorGate": {
+    "entered": "A01.initial",
+    "command": "stop",
+    "approvedRounds": 0,
+    "rawReviews": [
+      {
+        "runId": "06a18b63-e25e-4d48-8653-0fe586cd39e5",
+        "decision": "stopped",
+        "at": "2026-12-11T06:24:54.045Z"
+      }
+    ],
+    "pendingCleared": true,
+    "status": "stopped",
+    "stopReason": "not_approved",
+    "exitCode": 1,
+    "furtherHttpAfterRejection": 0,
+    "cleanup": true,
+    "cleanupErrors": []
+  },
+  "notExecuted": [
+    "行动草稿预填",
+    "行动确认保存",
+    "独立反馈",
+    "A01追问",
+    "A02索引/countTokens/embedding",
+    "A02知识生成与引用",
+    "31个月新背景继续讨论"
+  ],
+  "cleanupEvidence": "T12行动反馈第三批清理核对.json",
+  "independentDatabaseQueryRemaining": 0,
+  "oldFailuresAndGoldUnchanged": true,
+  "dailyDatabaseChanged": false,
+  "envChanged": false,
+  "productSourceChangedThisTurn": false,
+  "nextRealBatchStarted": false,
+  "conclusion": "真实首轮审阅停止和正常清理通过；当前严格语义标准下未通过，B真实效果及完整闭环未验收",
+  "progress": {
+    "complete": 18,
+    "total": 21,
+    "pending": [
+      "4.5",
+      "5.3",
+      "5.5"
+    ]
+  },
+  "mainSpecsSynced": false,
+  "archived": false,
+  "commit": false,
+  "push": false,
+  "deployment": false
+}

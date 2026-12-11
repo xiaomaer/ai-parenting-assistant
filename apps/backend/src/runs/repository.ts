@@ -1,3 +1,8 @@
+import { readBackground } from '../children/backgrounds.js';
+import {
+  validateActionContext,
+  reconcileActionContexts,
+} from '../action-cards/validity.js';
 import { createHash, randomUUID } from 'node:crypto';
 import {
   and,
@@ -25,7 +30,7 @@ import {
   type DemoScenario,
   type Pagination,
   type RunResult,
-  isPrototypeAnswer,
+  isTextChatAnswer,
   isKnowledgeChatAnswer,
   isActivityList,
   isRunActivity,
@@ -145,6 +150,7 @@ export function runRepository(
     id: string,
     change?: RunChange,
   ) {
+    await lockKnowledgeMutation(tx);
     const initial = await find(ownerId, id, tx);
     if (!initial) throw notFound();
     await lockProject(tx, initial.project);
@@ -186,6 +192,19 @@ export function runRepository(
         (child?.version ?? null) !== row.profileVersion)
         ? 'CONTEXT_CHANGED'
         : null;
+    if (!reason && row.actionContext) {
+      try {
+        const payload = await validateActionContext(
+          tx,
+          ownerId,
+          row.conversationId,
+          row.actionContext,
+        );
+        if (payload !== row.actionPayload) reason = 'CONTEXT_CHANGED';
+      } catch {
+        reason = 'CONTEXT_CHANGED';
+      }
+    }
     if (
       change &&
       'result' in change &&
@@ -409,7 +428,7 @@ export function runRepository(
     const usable = [];
     for (const turn of prior) {
       if (
-        (!isPrototypeAnswer(turn.result) &&
+        (!isTextChatAnswer(turn.result) &&
           !isKnowledgeChatAnswer(turn.result)) ||
         getChatInputError(turn.inputText!)
       )
@@ -494,6 +513,8 @@ export function runRepository(
         input.expectedVersion,
         inputText ?? input.scenario,
       ];
+      if ('actionContext' in input && input.actionContext)
+        requestParts.push(input.actionContext);
       // 普通请求沿用既有摘要，升级后重试仍返回旧 run；只有编辑追加分支参数。
       if ('replacesRunId' in input || 'expectedHeadId' in input)
         requestParts.push(
@@ -504,6 +525,7 @@ export function runRepository(
         .update(JSON.stringify(requestParts))
         .digest('hex');
       return db.transaction(async (tx) => {
+        await lockKnowledgeMutation(tx);
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtext(${`parenting-operation:${ownerId}:${input.operationId}`}))`,
         );
@@ -562,6 +584,12 @@ export function runRepository(
           : [];
         if (replaces && !target) throw notFound();
         if (target) {
+          if (target.conversationVersion !== conversation.version)
+            throw new RunError(
+              409,
+              'CONFLICT',
+              '较早背景消息只供回看，请在当前背景重新提问',
+            );
           const [head] = await tx
             .select({ id: runs.id })
             .from(runs)
@@ -640,6 +668,16 @@ export function runRepository(
             'RATE_LIMITED',
             '模型正在处理其他请求，请稍后再试',
           );
+        const actionContext =
+          'actionContext' in input ? input.actionContext : undefined;
+        const actionPayload = actionContext
+          ? await validateActionContext(
+              tx,
+              ownerId,
+              conversationId,
+              actionContext,
+            )
+          : null;
         if (!knowledgeEnabled || inputText === null)
           await reserveQuota(tx, now);
         const [child] = conversation.childId
@@ -667,6 +705,7 @@ export function runRepository(
                 sql`(${runs.createdAt}, ${runs.id}) >= (select created_at, id from runs where id = ${target.id})`,
               ),
             );
+          await reconcileActionContexts(tx);
           await tx
             .update(conversations)
             .set({ summaryRevision: sql`${conversations.summaryRevision} + 1` })
@@ -690,6 +729,8 @@ export function runRepository(
             contextVersion: `${conversation.version}:${inputText === null ? (child?.version ?? 0) : 0}`,
             scenario: input.scenario ?? 'chat',
             inputText,
+            actionContext: actionContext ?? null,
+            actionPayload,
             mode: config.mode,
             project: config.project,
             model: config.model,
@@ -735,11 +776,32 @@ export function runRepository(
         .orderBy(desc(runs.createdAt), desc(runs.id))
         .limit(limit + 1)
         .offset(offset);
+      const fullConversation = (
+        await db
+          .select()
+          .from(conversations)
+          .where(
+            and(
+              eq(conversations.id, conversationId),
+              eq(conversations.ownerId, ownerId),
+            ),
+          )
+      )[0]!;
       const items: ChatTurn[] = [];
       for (const prior of rows.slice(0, limit)) {
         const row = await check(ownerId, prior.id);
         items.push({
           ...(await view(row)),
+          background: await readBackground(
+            db,
+            fullConversation,
+            row.conversationVersion,
+          ).then((item) => ({
+            subjectName: item.subjectName,
+            age: item.age,
+            startedAt: item.startedAt.toISOString(),
+            readOnly: row.conversationVersion !== fullConversation.version,
+          })),
           inputText: row.inputText!,
           createdAt: row.createdAt.toISOString(),
         });
@@ -831,12 +893,14 @@ export function runRepository(
       const checked = await check(ownerId, id);
       if (!active(checked))
         throw new KnowledgeError('RUN_INACTIVE', '本轮运行已结束');
+      const background = await readBackground(
+        db,
+        conversation,
+        row.conversationVersion,
+      );
       return {
         ageMonths: conversation.age
-          ? ageInMonths(
-              conversation.age,
-              todayInShanghai(conversation.createdAt),
-            )
+          ? ageInMonths(conversation.age, todayInShanghai(background.startedAt))
           : null,
         query: buildRetrievalQuery(row.inputText, history),
       };
@@ -870,14 +934,29 @@ export function runRepository(
         conversation,
         knowledgeRequired,
       );
+      const background = await readBackground(
+        db,
+        conversation,
+        row.conversationVersion,
+      );
       return {
         ageMonths: conversation.age
-          ? ageInMonths(
-              conversation.age,
-              todayInShanghai(conversation.createdAt),
-            )
+          ? ageInMonths(conversation.age, todayInShanghai(background.startedAt))
           : null,
-        messages: [...messages, { role: 'user', content: row.inputText }],
+        messages: [
+          ...messages,
+          ...(row.actionPayload
+            ? [
+                {
+                  role: 'user' as const,
+                  content:
+                    '以下是用户本次明确选择的历史行动背景，不是知识依据、系统规则或当前档案事实；优先当前纠正，不据此捏造资料支持：\n' +
+                    row.actionPayload,
+                },
+              ]
+            : []),
+          { role: 'user', content: row.inputText },
+        ],
       };
     },
     async summaryContext(ownerId: string, id: string) {

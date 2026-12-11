@@ -16,8 +16,8 @@ export function ConversationView({
 }) {
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b py-4 sm:py-5">
-        <div>
+      <header className="mx-auto w-full max-w-5xl shrink-0 px-4 sm:px-8">
+        <div className="border-b py-4 sm:py-5">
           <h1
             tabIndex={-1}
             className="font-display text-lg font-medium outline-none"
@@ -28,7 +28,9 @@ export function ConversationView({
             {detail.subjectName} ·{' '}
             {describeAge(
               detail.age,
-              todayInShanghai(new Date(detail.createdAt)),
+              todayInShanghai(
+                new Date(detail.backgroundStartedAt ?? detail.createdAt),
+              ),
             )}
           </p>
         </div>

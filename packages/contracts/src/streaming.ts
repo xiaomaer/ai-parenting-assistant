@@ -1,5 +1,7 @@
+import { actionContextSchema, type ActionContext } from './actions.js';
 import {
   knowledgeChatSchema,
+  knowledgeChatV2Schema,
   citationSchema,
   isKnowledgeChatAnswer,
   isAnswerCitation,
@@ -60,6 +62,7 @@ export const runCreateSchema = {
           maxLength: 1000,
           pattern: '\\S',
         },
+        actionContext: actionContextSchema,
         replacesRunId: { type: 'string', format: 'uuid' },
         expectedHeadId: { type: 'string', format: 'uuid' },
       },
@@ -71,6 +74,7 @@ export type RunCreate = { operationId: string; expectedVersion: number } & (
   | {
       message: string;
       scenario?: never;
+      actionContext?: ActionContext;
       replacesRunId?: string;
       expectedHeadId?: string;
     }
@@ -158,6 +162,17 @@ export type PrototypeAnswer = {
   prototype: true;
   saveAllowed: false;
 };
+export type ChatAnswer = Omit<
+  PrototypeAnswer,
+  'answerType' | 'prototype' | 'saveAllowed' | 'text'
+> & {
+  answerType: 'chat';
+  formatVersion: 'chat-v1';
+  text: string;
+  prototype: false;
+  saveAllowed: true;
+  savePolicyVersion: 'user-confirmed-action-v1';
+};
 export type KnowledgeExcerptsAnswer = {
   messageId: string;
   answerType: 'knowledge-excerpts';
@@ -167,13 +182,19 @@ export type KnowledgeExcerptsAnswer = {
   saveAllowed: false;
 };
 export type RunResult =
-  PrototypeAnswer | KnowledgeExcerptsAnswer | KnowledgeChatAnswer;
+  PrototypeAnswer | ChatAnswer | KnowledgeExcerptsAnswer | KnowledgeChatAnswer;
 export type KnowledgeValidity = {
   state: 'verified' | 'invalidated' | 'untracked' | 'unavailable' | 'not_used';
   reason: 'SOURCE_UNAVAILABLE' | 'CONTEXT_RESET' | null;
   checkedAt: string;
 };
 export type RunView = {
+  background?: {
+    subjectName: string;
+    age: import('./children.js').Age | null;
+    startedAt: string;
+    readOnly: boolean;
+  };
   activity?: RunActivity[];
   knowledge?: KnowledgeValidity;
   references?: KnowledgeReference[];
@@ -203,7 +224,7 @@ export type KnowledgeReference = {
   testMaterial: boolean;
 };
 type Envelope = {
-  protocolVersion: 1 | 2;
+  protocolVersion: 1 | 2 | 3;
   runId: string;
   seq: number;
   conversationVersion: number;
@@ -281,6 +302,23 @@ const prototypeResultSchema = {
     saveAllowed: { type: 'boolean', const: false },
   },
 } as const;
+const chatResultSchema = {
+  ...prototypeResultSchema,
+  required: [
+    ...prototypeResultSchema.required,
+    'text',
+    'formatVersion',
+    'savePolicyVersion',
+  ],
+  properties: {
+    ...prototypeResultSchema.properties,
+    answerType: { type: 'string', const: 'chat' },
+    formatVersion: { type: 'string', const: 'chat-v1' },
+    prototype: { type: 'boolean', const: false },
+    saveAllowed: { type: 'boolean', const: true },
+    savePolicyVersion: { type: 'string', const: 'user-confirmed-action-v1' },
+  },
+} as const;
 const resultSchema = {
   oneOf: [
     prototypeResultSchema,
@@ -311,10 +349,12 @@ const resultSchema = {
         saveAllowed: { const: false, type: 'boolean' },
       },
     },
+    chatResultSchema,
+    knowledgeChatV2Schema,
   ],
 } as const;
 const envelopeSchema = {
-  protocolVersion: { type: 'integer', enum: [1, 2] },
+  protocolVersion: { type: 'integer', enum: [1, 2, 3] },
   runId: uuidSchema,
   seq: positiveSchema,
   conversationVersion: positiveSchema,
@@ -337,6 +377,20 @@ function eventSchema(
       ? {
           allOf: [
             {
+              if: { properties: { protocolVersion: { const: 2 } } },
+              then: {
+                properties: {
+                  result: {
+                    oneOf: [
+                      prototypeResultSchema,
+                      knowledgeChatSchema,
+                      resultSchema.oneOf[2],
+                    ],
+                  },
+                },
+              },
+            },
+            {
               if: { properties: { protocolVersion: { const: 1 } } },
               then: {
                 properties: {
@@ -352,7 +406,7 @@ function eventSchema(
     properties: {
       ...envelopeSchema,
       ...(['run.activity', 'answer.citation'].includes(type)
-        ? { protocolVersion: { type: 'integer', const: 2 } }
+        ? { protocolVersion: { type: 'integer', enum: [2, 3] } }
         : {}),
       type: { type: 'string', const: type },
       ...properties,
@@ -488,6 +542,35 @@ export function isPrototypeAnswer(value: unknown): value is PrototypeAnswer {
   );
 }
 
+export function isChatAnswer(value: unknown): value is ChatAnswer {
+  if (
+    !object(value) ||
+    value.answerType !== 'chat' ||
+    value.formatVersion !== 'chat-v1' ||
+    value.prototype !== false ||
+    value.saveAllowed !== true ||
+    value.savePolicyVersion !== 'user-confirmed-action-v1' ||
+    typeof value.text !== 'string'
+  )
+    return false;
+  const {
+    formatVersion: _format,
+    savePolicyVersion: _policy,
+    ...legacy
+  } = value;
+  return isPrototypeAnswer({
+    ...legacy,
+    answerType: 'prototype',
+    prototype: true,
+    saveAllowed: false,
+  });
+}
+
+export const isTextChatAnswer = (
+  value: unknown,
+): value is PrototypeAnswer | ChatAnswer =>
+  isPrototypeAnswer(value) || isChatAnswer(value);
+
 export function isKnowledgeExcerptsAnswer(
   value: unknown,
 ): value is KnowledgeExcerptsAnswer {
@@ -517,14 +600,14 @@ export function isKnowledgeExcerptsAnswer(
 }
 
 export const isRunResult = (value: unknown): value is RunResult =>
-  isPrototypeAnswer(value) ||
+  isTextChatAnswer(value) ||
   isKnowledgeExcerptsAnswer(value) ||
   isKnowledgeChatAnswer(value);
 
 export function isStreamEvent(value: unknown): value is StreamEvent {
   if (
     !object(value) ||
-    (value.protocolVersion !== 1 && value.protocolVersion !== 2) ||
+    !([1, 2, 3] as readonly unknown[]).includes(value.protocolVersion) ||
     !identifier(value.runId) ||
     !integer(value.seq) ||
     !integer(value.conversationVersion) ||
@@ -546,13 +629,13 @@ export function isStreamEvent(value: unknown): value is StreamEvent {
   switch (value.type) {
     case 'run.activity':
       return (
-        value.protocolVersion === 2 &&
+        Number(value.protocolVersion) >= 2 &&
         exact('activity') &&
         isRunActivity(value.activity)
       );
     case 'answer.citation':
       return (
-        value.protocolVersion === 2 &&
+        Number(value.protocolVersion) >= 2 &&
         exact('answerVersion', 'citation') &&
         value.answerVersion === 1 &&
         isAnswerCitation(value.citation)
@@ -599,7 +682,10 @@ export function isStreamEvent(value: unknown): value is StreamEvent {
         exact('answerVersion', 'result') &&
         value.answerVersion === 1 &&
         isRunResult(value.result) &&
-        (value.protocolVersion === 2 || !isKnowledgeChatAnswer(value.result))
+        (value.protocolVersion === 3 ||
+          (value.result.saveAllowed === false &&
+            (value.protocolVersion === 2 ||
+              !isKnowledgeChatAnswer(value.result))))
       );
     case 'run.ended':
       return (
@@ -624,6 +710,6 @@ export function encodeStreamEvent(event: StreamEvent) {
 export const answerText = (result: RunResult | null) =>
   result?.answerType === 'knowledge-chat'
     ? result.text
-    : result?.answerType === 'prototype'
+    : result?.answerType === 'prototype' || result?.answerType === 'chat'
       ? (result.text ?? result.blocks.map((block) => block.text).join('\n\n'))
       : '';

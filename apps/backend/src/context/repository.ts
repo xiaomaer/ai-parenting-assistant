@@ -33,7 +33,7 @@ function eligible(run: Run, conversation: Conversation) {
     isNull(runs.supersededAt),
     isNotNull(runs.inputText),
     gte(runs.createdAt, conversation.historyStartAt),
-    sql`${runs.result}->>'answerType' = 'prototype'`,
+    sql`${runs.result}->>'answerType' in ('prototype','chat')`,
     sql`(${runs.createdAt}, ${runs.id}) < (select created_at, id from runs where id = ${run.id})`,
   );
 }

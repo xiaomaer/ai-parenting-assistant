@@ -1,3 +1,4 @@
+import { SaveActionButton } from '@/features/action-cards/save-dialog';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, Copy, Pencil, Send } from 'lucide-react';
 import { runReasonMessages, type RunView } from '@parenting/contracts';
@@ -133,7 +134,8 @@ export function ChatMessageRow({
     current?.runId === message.id
       ? current.final
       : message.metadata?.run?.result;
-  const enhanced = result?.answerType === 'knowledge-chat' ? result : null;
+  const enhanced =
+    !user && result?.answerType === 'knowledge-chat' ? result : null;
   const references = visibleReferences(message.metadata?.run, reviewing);
   const citations =
     current?.runId === message.id ? current.citations : enhanced?.citations;
@@ -142,6 +144,11 @@ export function ChatMessageRow({
   return (
     <Message align={user ? 'end' : 'start'}>
       <MessageContent>
+        {message.metadata?.run?.background?.readOnly ? (
+          <p className="mb-2 text-xs text-muted-foreground">
+            较早背景 · 只供回看，不参与当前生成
+          </p>
+        ) : null}
         {!user ? (
           <RunActivityTrace items={activity} active={active} hasText={!!text} />
         ) : null}
@@ -246,6 +253,16 @@ export function ChatMessageRow({
               }
               label={user ? '复制消息' : '复制回答'}
             />
+            {!user &&
+            result?.saveAllowed &&
+            !message.metadata?.run?.background?.readOnly ? (
+              <SaveActionButton
+                runId={message.metadata?.run?.id ?? message.id}
+                disabled={
+                  busy || reviewing || !!blocked || status !== 'completed'
+                }
+              />
+            ) : null}
             {user && send ? (
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -263,7 +280,10 @@ export function ChatMessageRow({
                 <TooltipContent>发送给 AI</TooltipContent>
               </Tooltip>
             ) : null}
-            {user && edit && message.metadata?.run ? (
+            {user &&
+            edit &&
+            message.metadata?.run &&
+            !message.metadata.run.background?.readOnly ? (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button

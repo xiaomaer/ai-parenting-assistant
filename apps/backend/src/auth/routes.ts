@@ -1,3 +1,4 @@
+import { registerActionRoutes } from '../action-cards/routes.js';
 import type { FastifyInstance } from 'fastify';
 import { fromNodeHeaders } from 'better-auth/node';
 import {
@@ -161,6 +162,7 @@ export function registerIdentity(
 
       const repository = profileRepository(db);
       registerContextRoutes(privateApi, db);
+      registerActionRoutes(privateApi, db);
       registerRunRoutes(privateApi, db, models);
       registerKnowledgeAdmin(privateApi, db, knowledgeAdmin);
       const idSchema = {

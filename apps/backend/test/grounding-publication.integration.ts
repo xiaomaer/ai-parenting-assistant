@@ -186,7 +186,6 @@ test(
             await release.promise;
             return testVector();
           };
-          if (kind === 'timeout') config.timeoutMs = 400;
           const controller = new AbortController();
           const response = await nativeFetch(
             `${address}/api/conversations/${id}/runs`,
@@ -204,6 +203,12 @@ test(
               [id],
             )
           ).rows[0];
+          // 从已进入检索的等待点触发持久截止，避免负载下在 entered 前过期。
+          if (kind === 'timeout')
+            await pool.query(
+              "UPDATE runs SET deadline=now()+interval '400 milliseconds' WHERE id=$1",
+              [row.id],
+            );
           try {
             if (kind === 'cancel')
               await call('POST', `/api/runs/${row.id}/cancel`, {});

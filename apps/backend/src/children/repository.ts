@@ -1,3 +1,4 @@
+import { readBackground } from './backgrounds.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import {
@@ -160,14 +161,22 @@ export function contextRepository(db: Database) {
       ),
     async getConversation(ownerId: string, id: string) {
       const [row] = await db
-        .select(conversationFields)
+        .select()
         .from(conversations)
         .where(
           and(eq(conversations.ownerId, ownerId), eq(conversations.id, id)),
         );
+      const background = row ? await readBackground(db, row) : null;
       return row
         ? {
-            ...row,
+            id: row.id,
+            childId: row.childId,
+            subjectName: row.subjectName,
+            age: row.age,
+            question: row.question,
+            version: row.version,
+            createdAt: row.createdAt,
+            backgroundStartedAt: background!.startedAt.toISOString(),
             currentChild: row.childId
               ? ((await getChild(ownerId, row.childId)) ?? null)
               : null,

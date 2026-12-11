@@ -1,0 +1,83 @@
+{
+  "executedOn": "2026-12-11",
+  "backend": "真实隔离PostgreSQL和Fastify；模型及向量为受控替身",
+  "externalRealRequests": false,
+  "surfaces": [
+    {
+      "mode": "dev-proxy",
+      "port": 5190,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "horizontalOverflow": false,
+      "screenshot": "../screenshots/T12-dev-desktop.jpg"
+    },
+    {
+      "mode": "dev-proxy",
+      "port": 5190,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "screenshot": "../screenshots/T12-dev-mobile.jpg"
+    },
+    {
+      "mode": "production-preview",
+      "port": 4190,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "horizontalOverflow": false,
+      "screenshot": "../screenshots/T12-preview-desktop.jpg"
+    },
+    {
+      "mode": "production-preview",
+      "port": 4190,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "screenshot": "../screenshots/T12-preview-mobile.jpg"
+    }
+  ],
+  "observedPassed": [
+    "空列表",
+    "打开草稿取消后列表仍为空",
+    "用户确认保存后可找回",
+    "编辑步骤",
+    "已尝试时帮助保持未知",
+    "没帮助与原因",
+    "跨页保留未发草稿",
+    "已有输入保留/替换选择",
+    "只带选定反馈",
+    "手动发送后才生成",
+    "停止结果没有保存资格",
+    "新回答不自动改旧卡",
+    "档案30改31，继续讨论先展示差异",
+    "显式确认后原会话使用31个月",
+    "旧背景消息只读",
+    "确认后问题仍等待手动发送"
+  ],
+  "backgroundScreenshots": [
+    "../screenshots/T12-background-mobile.jpg",
+    "../screenshots/T12-background-confirmed-mobile.jpg"
+  ],
+  "consoleErrorsObserved": 0,
+  "notVerified": [
+    "实际减少动态模式",
+    "实体手机与软键盘遮挡",
+    "全部设备键盘焦点和滚动状态"
+  ],
+  "reducedMotion": {
+    "browserMatches": false,
+    "nativeSettingsAttempt": "控制未返回可用结果，未执行偏好切换",
+    "passed": false
+  },
+  "task4_5Complete": false,
+  "viewportReset": true,
+  "temporaryServicesStopped": true
+}

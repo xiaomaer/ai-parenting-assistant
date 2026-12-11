@@ -100,7 +100,7 @@ test('v2 过程与引用事件严格校验，v1 不接受新事件', () => {
     activity,
   };
   assert.ok(isStreamEvent(event));
-  for (const version of [1, 3, '2'])
+  for (const version of [1, 4, '2'])
     assert.equal(isStreamEvent({ ...event, protocolVersion: version }), false);
   assert.equal(isStreamEvent({ ...event, extra: 1 }), false);
   const final = {

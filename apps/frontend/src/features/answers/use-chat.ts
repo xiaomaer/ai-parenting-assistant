@@ -6,6 +6,7 @@ import {
   getChatInputNotices,
   normalizeChatInput,
   type ChatTurn,
+  type ActionContext,
   type ConversationDetail,
   type ModelInfo,
   type RunView,
@@ -186,6 +187,7 @@ export function useChat(conversationId: string, version: number) {
     text: string,
     initialOperationId?: string,
     replacesRunId?: string,
+    actionContext?: ActionContext,
   ) {
     if (
       busy.current ||
@@ -224,6 +226,7 @@ export function useChat(conversationId: string, version: number) {
     const input = {
       message: inputText,
       expectedVersion: currentVersion,
+      ...(actionContext ? { actionContext } : {}),
       ...(replacesRunId ? { replacesRunId, expectedHeadId } : {}),
     };
     const operationId = initialOperationId ?? operation.current(input);

@@ -1,3 +1,4 @@
+import { ActionsPage, ActionPage } from '@/features/action-cards/pages';
 import {
   BrowserRouter,
   Navigate,
@@ -59,6 +60,8 @@ function AppRoutes() {
           <Route element={<ProtectedLayout />}>
             <Route index element={<Navigate to="/ask" replace />} />
             <Route path="/ask" element={<AskPage />} />
+            <Route path="/actions" element={<ActionsPage />} />
+            <Route path="/actions/:id" element={<ActionPage />} />
             <Route path="/children" element={<ChildrenPage />} />
             <Route
               path="/children/new"

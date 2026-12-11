@@ -231,7 +231,10 @@ export type Conversation = {
   version: number;
   createdAt: string;
 };
-export type ConversationDetail = Conversation & { currentChild: Child | null };
+export type ConversationDetail = Conversation & {
+  currentChild: Child | null;
+  backgroundStartedAt?: string;
+};
 export const conversationSchema = {
   type: 'object',
   additionalProperties: false,
@@ -260,6 +263,7 @@ export const conversationDetailSchema = {
   properties: {
     ...conversationSchema.properties,
     currentChild: { anyOf: [childSchema, { type: 'null' }] },
+    backgroundStartedAt: { type: 'string' },
   },
 } as const;
 

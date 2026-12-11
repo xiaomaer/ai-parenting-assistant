@@ -22,7 +22,7 @@ export type AnswerState = {
   contextVersion: string;
   mode: 'fixture' | 'google';
   seq: number;
-  protocolVersion?: 1 | 2;
+  protocolVersion?: 1 | 2 | 3;
   activity?: RunActivity[];
   citations?: AnswerCitation[];
   text: string;
@@ -49,10 +49,15 @@ export function restoredAnswer(run: RunView): AnswerState {
     text: answerText(run.result),
     reasoning:
       run.result?.answerType === 'prototype' ||
+      run.result?.answerType === 'chat' ||
       run.result?.answerType === 'knowledge-chat'
         ? (run.result.reasoning ?? '')
         : '',
-    blocks: run.result?.answerType === 'prototype' ? run.result.blocks : [],
+    blocks:
+      run.result?.answerType === 'prototype' ||
+      run.result?.answerType === 'chat'
+        ? run.result.blocks
+        : [],
     final: run.result,
     status: run.status,
     reason: run.reason,
@@ -222,11 +227,15 @@ export function applyAnswerEvent(
             : [],
         reasoning:
           event.result.answerType === 'prototype' ||
+          event.result.answerType === 'chat' ||
           event.result.answerType === 'knowledge-chat'
             ? (event.result.reasoning ?? '')
             : '',
         blocks:
-          event.result.answerType === 'prototype' ? event.result.blocks : [],
+          event.result.answerType === 'prototype' ||
+          event.result.answerType === 'chat'
+            ? event.result.blocks
+            : [],
         final: event.result,
         status: 'validating',
       };

@@ -85,6 +85,13 @@
       "when": 1796892714689,
       "tag": "0011_run_activity",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796957700124,
+      "tag": "0012_magical_doctor_doom",
+      "breakpoints": true
     }
   ]
 }

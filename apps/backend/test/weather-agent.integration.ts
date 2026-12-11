@@ -172,7 +172,7 @@ test('T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和�
       const frames = readFrames(response.body);
       assert.equal(frames.at(-1)?.type, 'run.ended');
       const final = frames.find((event) => event.type === 'answer.final');
-      assert.ok(final?.result.answerType === 'prototype');
+      assert.ok(final?.result.answerType === 'chat');
       assert.match(final.result.text!, /天气预报 · 杭州/);
       assert.match(final.result.text!, /供应商更新时间：未知/);
       assert.equal(models, 3);
@@ -242,7 +242,7 @@ test('T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和�
       ),
     );
     const final = frames.find((event) => event.type === 'answer.final');
-    assert.ok(final?.result.answerType === 'prototype');
+    assert.ok(final?.result.answerType === 'chat');
     assert.match(final.result.text!, /十分钟内缓存/);
     assert.equal(tools, beforeTools + 1, '只查询城市，不重复请求预报');
   });
@@ -258,7 +258,7 @@ test('T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和�
       );
       const frames = readFrames(response.body);
       const final = frames.find((event) => event.type === 'answer.final');
-      assert.ok(final?.result.answerType === 'prototype');
+      assert.ok(final?.result.answerType === 'chat');
       assert.match(
         final.result.text!,
         state === 'ambiguous' ? /多个匹配地点/ : /未取得有效/,
@@ -354,7 +354,7 @@ test('T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和�
         const final = readFrames(response.body).find(
           (event) => event.type === 'answer.final',
         );
-        assert.ok(final?.result.answerType === 'prototype');
+        assert.ok(final?.result.answerType === 'chat');
         assert.match(final.result.text!, /1–6 小时/);
         assert.doesNotMatch(
           final.result.text!,

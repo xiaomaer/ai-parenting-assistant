@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-11",
+  "scope": "T09 真实处理过程的 Chain of Thought 结构与主题色优化",
+  "reference": "https://ui.shadcn.com/docs/ai-elements/base/chain-of-thought",
+  "mode": "真实组件与主题 CSS；临时独立页面中的本地替身状态，无模型或后端请求",
+  "browser": "Codex in-app browser / CUA",
+  "checks": [
+    {
+      "viewport": "1440×1000",
+      "passed": [
+        "运行及完成图标使用 primary：rgb(122, 103, 215)",
+        "失败摘要与步骤使用 destructive：rgb(180, 59, 77)",
+        "生成前展开，正文开始后自动收起",
+        "Enter 展开；手动展开后完成事件不强制收起",
+        "完成后无 running 状态及旋转动画",
+        "无横向溢出"
+      ],
+      "screenshot": "../screenshots/T09-chain-of-thought-desktop.jpg"
+    },
+    {
+      "viewport": "390×844",
+      "passed": [
+        "摘要、步骤、图标和状态保持可读",
+        "超长中英文摘要及连续 URL 换行，scrollWidth = innerWidth = 390",
+        "停止后保留已完成步骤并显示已停止，无 running 状态及旋转动画"
+      ],
+      "screenshot": "../screenshots/T09-chain-of-thought-mobile.jpg"
+    }
+  ],
+  "browserErrorsOrWarnings": [],
+  "engineering": {
+    "pnpm format": "通过",
+    "pnpm check": "通过：格式、ESLint、类型、前后端单元测试、构建",
+    "git diff --check": "通过",
+    "warning": "前端大体积 chunk 提示仍存在"
+  },
+  "notExecuted": [
+    "真实模型或工具调用；本批仅改展示",
+    "生产构建的浏览器联调",
+    "操作系统 prefers-reduced-motion: reduce 实测；当前浏览器读取为 false，代码使用 motion-safe 与既有 Trace 的 motion-reduce 规则"
+  ],
+  "cleanup": {
+    "temporaryPreviewFilesRemoved": true,
+    "viewportReset": true,
+    "temporaryTabClosed": true
+  }
+}

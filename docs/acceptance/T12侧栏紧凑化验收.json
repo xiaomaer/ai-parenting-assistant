@@ -1,0 +1,99 @@
+{
+  "executedOn": "2026-12-11",
+  "scope": "用户确认的底部一行紧凑侧栏，AC26–AC28 / 4.7",
+  "branch": "mmy/fix-question-copy",
+  "status": "passed_with_documented_device_limits",
+  "changes": [
+    "底部同排显示我的行动、孩子档案和账号头像，移除副说明与大图标底色",
+    "顶部移除副标语，模块间距16px、上下留白收紧",
+    "历史标题14px单行省略，对象和日期保留11px次行，行高48px",
+    "上海时区当年显示月/日、跨年保留年/月/日",
+    "完整标题与账号名称提供键盘提示，菜单顶部显示完整账号名称",
+    "手机抽屉宽280px并受视区上限约束，初始焦点位于品牌入口"
+  ],
+  "engineering": {
+    "format": "passed",
+    "check": "passed",
+    "frontendTests": { "total": 65, "passed": 65, "failed": 0 },
+    "backendTests": { "total": 109, "passed": 109, "failed": 0 },
+    "newTests": "2项日期显示测试，覆盖同年、跨年及上海UTC跨年边界",
+    "typesLintBuild": "passed",
+    "buildNote": "保留既有大于500kB产物提示，不扩展拆包范围",
+    "openspecStrict": "passed",
+    "fullDatabaseIntegrationRerun": false
+  },
+  "browser": {
+    "backend": "真实Fastify与随机隔离PostgreSQL；12条虚构历史和长用户名",
+    "developmentPort": 5190,
+    "productionPreviewPort": 4190,
+    "desktop1440x640": {
+      "sidebarWidth": 280,
+      "rowHeight": 48,
+      "fullyVisibleRows": 8,
+      "footerHeight": 45,
+      "footerIncludingBottomPadding": 57,
+      "horizontalOverflow": false
+    },
+    "desktop1440x768": { "fullyVisibleRows": 11 },
+    "lastRowScroll": { "lastRowBottom": 567, "footerTop": 583, "covered": false },
+    "mobile320x640": {
+      "drawerWidth": 280,
+      "horizontalOverflow": false,
+      "footerItemWidths": [101.5, 101.5, 36],
+      "footerItemY": [592, 592, 592],
+      "initialFocus": "AI养育助手首页链接",
+      "tooltipAutomaticallyOpened": false
+    },
+    "mobile390x640And390x844": "开发与构建预览检查抽屉、历史和底部入口，未观察到遮挡或横向溢出",
+    "keyboard": [
+      "历史链接Tab聚焦时能看到被省略的完整标题",
+      "账号头像键盘聚焦显示完整菜单名称，Enter打开菜单",
+      "Escape关闭账号菜单，关闭抽屉后焦点返回打开按钮"
+    ],
+    "account": {
+      "longNameWraps": true,
+      "menuWidth": 224,
+      "withinViewport": true,
+      "signedOutToLogin": true,
+      "unauthorizedAdminEntryHidden": true,
+      "authorizedAdminEntry": "条件与动作代码保持原样，本次未使用管理员账号浏览器复测"
+    },
+    "productionPreview": {
+      "rowHeight": 48,
+      "fullyVisibleRowsAt640": 8,
+      "consoleErrors": 0,
+      "coarsePointer44pxRulesPresentInBuiltCss": true
+    },
+    "screenshots": "在浏览器工具中检查桌面640px、手机320px及构建预览390px截图；本次未另存仓库截图文件"
+  },
+  "issuesFoundAndFixed": [
+    "Tooltip的asChild将NavLink动态className转成字符串，实测行高67px；改用静态样式和aria-current选中选择器后为48px，选中背景仍生效",
+    "手机抽屉自动聚焦账号头像，导致完整名称提示遮挡历史；明确将初始焦点放在品牌入口，手动键盘提示仍可用"
+  ],
+  "limits": [
+    "手机使用浏览器窄视口，未使用实体手机或实际触控设备",
+    "44px触屏目标通过代码与构建CSS检查，未以鼠标视口冒充真实触控测量",
+    "未重跑全量数据库集成、管理员浏览器分支或完整T12闭环",
+    "此前行动列表摘要接口仍待用户选择，4.6不勾选；4.5 / 5.3 / 5.5保持原状态"
+  ],
+  "cleanup": {
+    "temporaryServicesStopped": true,
+    "temporaryBrowserTabsClosed": true,
+    "viewportReset": true,
+    "database": "parenting_rag_f60086d024044a6dbcb0fb29d7ba8a07_test",
+    "databaseRemaining": 0,
+    "independentlyVerified": true,
+    "fixtureAdapterCounts": { "generations": 0, "embeddings": 0 },
+    "externalModelRequests": 0,
+    "original5173ServicePreserved": true
+  },
+  "delivery": {
+    "priorChangesPreserved": true,
+    "backendAndDependenciesChanged": false,
+    "committed": false,
+    "pushed": false,
+    "deployed": false,
+    "task4_7Complete": true,
+    "taskProgress": { "complete": 19, "total": 23 }
+  }
+}

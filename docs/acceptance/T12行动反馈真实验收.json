@@ -1,0 +1,254 @@
+{
+  "fixtureHash": "96afd35dca881915bf1e21f9d460afc3efe43d704ed149a9dd3b51a03e12f47f",
+  "version": "actions-real-v1",
+  "budget": {
+    "maximumHttpAttempts": 16,
+    "minimumIntervalMs": 6500
+  },
+  "scope": "隔离库、虚构资料、真实 Google；rerank / 天气 / 摘要关闭",
+  "status": "failed",
+  "http": [
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-11T03:28:07.858Z",
+      "status": 200
+    },
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-11T03:28:16.787Z",
+      "status": 200
+    },
+    {
+      "stage": "countTokens",
+      "startedAt": "2026-12-11T03:28:28.447Z",
+      "status": 200
+    },
+    {
+      "stage": "embedding",
+      "startedAt": "2026-12-11T03:28:34.951Z",
+      "status": 200
+    },
+    {
+      "stage": "countTokens",
+      "startedAt": "2026-12-11T03:28:41.452Z",
+      "status": 200
+    },
+    {
+      "stage": "embedding",
+      "startedAt": "2026-12-11T03:28:47.953Z",
+      "status": 200
+    },
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-11T03:28:54.454Z",
+      "status": 200
+    }
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "expect": "新版完整普通回答可以经确认保存；反馈后调整材料，保持帮助程度独立，不把用户选择当知识依据，不自动改旧卡。"
+    },
+    {
+      "kind": "round",
+      "message": "三岁孩子怎样和成人轮流滚球？请给一个简短的活动建议。",
+      "view": {
+        "activity": [
+          {
+            "kind": "retrieving",
+            "order": 1,
+            "title": "查找知识资料",
+            "status": "empty",
+            "stepId": "1af01d9e-2849-4314-9ce2-9deab0140df0",
+            "endedAt": "2026-12-11T03:28:06.804Z",
+            "summary": "未找到直接相关资料",
+            "startedAt": "2026-12-11T03:28:03.911Z",
+            "durationMs": 2893
+          },
+          {
+            "kind": "generating",
+            "order": 2,
+            "title": "组织回答",
+            "status": "succeeded",
+            "stepId": "5635755c-cbe9-40a2-b083-4c96bbb550af",
+            "endedAt": "2026-12-11T03:28:14.330184+00:00",
+            "summary": "",
+            "startedAt": "2026-12-11T03:28:06.862Z",
+            "durationMs": null
+          }
+        ],
+        "id": "4f7a83e9-0df7-4d65-b414-04c6fc10f78a",
+        "conversationId": "0dc49782-e340-451c-8b2b-987f05cd74c9",
+        "operationId": "169f119e-1e78-46d6-916d-6091a547cb07",
+        "conversationVersion": 1,
+        "contextVersion": "1:0",
+        "mode": "google",
+        "status": "completed",
+        "reason": "OK",
+        "deadline": "2026-12-11T03:29:33.875Z",
+        "result": {
+          "text": "在这个年龄段，孩子正处于学习“规则感”和“配合”的萌芽期。您可以尝试这个简单的练习：\n\n**游戏建议：面对面“传球接力”**\n\n1.  **引导方式**：两人相对坐在地板上，双腿分开（形成一个能挡住球的门）。您先轻轻把球滚给孩子，当球碰到孩子时，告诉他：“轮到你了，现在推给我。”\n2.  **视觉提示**：如果孩子还不太理解“轮流”，您可以先用夸张的节奏示范，比如“我推——（停顿）——你推——（停顿）”，通过节奏感的互动让孩子明白这是一种交换游戏。\n3.  **增加动力**：如果孩子总是想自己玩球不给您，可以准备两个球，一个在您手里，一个在孩子手里，通过“交换球”的方式来建立轮流的逻辑。\n\n通用建议：3岁的孩子还很难长时间专注于复杂的规则，游戏核心在于快乐互动。如果他偶尔忘记轮流，只需轻声提醒“现在该球去找妈妈/爸爸了”，不需要强制纠正。如果孩子表现出烦躁或失去兴趣，可以随时结束游戏，保护他对互动游戏的积极性。",
+          "citations": [],
+          "messageId": "685f353f-550f-4b4b-a498-9c1ec1c56cf2",
+          "prototype": false,
+          "answerType": "knowledge-chat",
+          "saveAllowed": true,
+          "policyVersion": "knowledge-enhanced-v2",
+          "retrievalStatus": "empty",
+          "knowledgeProvided": false,
+          "savePolicyVersion": "user-confirmed-action-v1"
+        },
+        "knowledge": {
+          "state": "not_used",
+          "reason": null,
+          "checkedAt": "2026-12-11T03:28:14.378Z"
+        }
+      }
+    },
+    {
+      "id": "A01",
+      "kind": "zero-network-operations",
+      "httpDelta": 0,
+      "cardId": "b00086cc-712b-4bff-953e-e55b2fa16886",
+      "feedback": {
+        "reason": "已经试过，但手边没有软球，希望调整材料。",
+        "attempt": "tried",
+        "helpfulness": "unhelpful"
+      },
+      "backgroundVersion": 1
+    },
+    {
+      "kind": "round",
+      "message": "请结合我选的行动和反馈调整活动。没有软球，请避免继续要求软球，不要自动修改原行动。",
+      "view": {
+        "activity": [
+          {
+            "kind": "retrieving",
+            "order": 1,
+            "title": "查找知识资料",
+            "status": "empty",
+            "stepId": "a38a3e61-c5fb-4d8d-8c94-51ff9489add1",
+            "endedAt": "2026-12-11T03:28:16.497Z",
+            "summary": "未找到直接相关资料",
+            "startedAt": "2026-12-11T03:28:14.543Z",
+            "durationMs": 1954
+          },
+          {
+            "kind": "generating",
+            "order": 2,
+            "title": "组织回答",
+            "status": "succeeded",
+            "stepId": "599ef2ea-2c7d-4e9d-9190-c1bfb6af0eac",
+            "endedAt": "2026-12-11T03:28:27.945877+00:00",
+            "summary": "",
+            "startedAt": "2026-12-11T03:28:16.727Z",
+            "durationMs": null
+          }
+        ],
+        "id": "faa1a915-cc91-4f88-9581-8da91ff1bf96",
+        "conversationId": "0dc49782-e340-451c-8b2b-987f05cd74c9",
+        "operationId": "6f30fc7e-f53d-4c6a-8849-b2858d8ff22a",
+        "conversationVersion": 1,
+        "contextVersion": "1:0",
+        "mode": "google",
+        "status": "completed",
+        "reason": "OK",
+        "deadline": "2026-12-11T03:29:44.459Z",
+        "result": {
+          "text": "针对手边没有软球的情况，建议尝试以下调整，重点在于改变球的材质或使用替代品来增加互动趣味，同时保持您邀请和等待的节奏：\n\n**材料调整建议：**\n*   **尝试轻质替代品**：如果家里有稍大一点的玩偶、卷起来的厚袜子团（用皮筋固定），或者是轻便的塑料积木盒，这些物品在平滑的地板上同样可以滚动，且速度比硬球更可控，更适合练习轮流。\n*   **利用滚动阻力**：如果孩子因为物品滑得太快而难以接住，可以在地板上铺一条毛巾，让物品在毛巾上滚动。阻力会降低物品的速度，给孩子更多观察和反应的时间。\n\n**互动节奏调整：**\n继续保持您“邀请、等待回应”的策略。在孩子犹豫或不知道如何配合时，您可以先轻轻滚动过去，然后**手心向上平摊放在地板上等待**，通过肢体语言明确传达“请把这个传回来”的信号。如果孩子依然不传回，可以试试引导他把物品放在您手中，而不是直接推滚，通过“交换”这个动作先建立起轮流的契约感。",
+          "citations": [],
+          "messageId": "75e82da0-1fa5-43e9-9aea-17d0b2de703c",
+          "prototype": false,
+          "answerType": "knowledge-chat",
+          "saveAllowed": true,
+          "policyVersion": "knowledge-enhanced-v2",
+          "retrievalStatus": "empty",
+          "knowledgeProvided": false,
+          "savePolicyVersion": "user-confirmed-action-v1"
+        },
+        "knowledge": {
+          "state": "not_used",
+          "reason": null,
+          "checkedAt": "2026-12-11T03:28:28.006Z"
+        }
+      }
+    },
+    {
+      "id": "A02",
+      "expect": "首轮有有效引用，B v2 可以保存；原会话显式确认新背景后使用31个月，旧摘要与消息不回流；反馈是用户背景，资料引用不为扩展建议背书。"
+    },
+    {
+      "kind": "round",
+      "message": "两岁半孩子怎样和成人面对面轮流滚球？请按参考资料说明。",
+      "view": {
+        "activity": [
+          {
+            "kind": "retrieving",
+            "order": 1,
+            "title": "查找知识资料",
+            "status": "succeeded",
+            "stepId": "da4d0688-dd9e-45f0-a6ee-1b841cc5ace4",
+            "endedAt": "2026-12-11T03:28:49.578Z",
+            "summary": "找到 1 条可参考资料",
+            "startedAt": "2026-12-11T03:28:37.804Z",
+            "durationMs": 11774
+          },
+          {
+            "kind": "validating",
+            "order": 2,
+            "title": "核对资料来源",
+            "status": "succeeded",
+            "stepId": "bb2b43d6-009a-4ed5-a0f0-fe8a244b09ad",
+            "endedAt": "2026-12-11T03:28:49.531Z",
+            "summary": "",
+            "startedAt": "2026-12-11T03:28:49.491Z",
+            "durationMs": 40
+          },
+          {
+            "kind": "generating",
+            "order": 3,
+            "title": "组织回答",
+            "status": "succeeded",
+            "stepId": "65681d24-e433-485b-b353-d066d9975578",
+            "endedAt": "2026-12-11T03:29:03.051549+00:00",
+            "summary": "",
+            "startedAt": "2026-12-11T03:28:49.974Z",
+            "durationMs": null
+          }
+        ],
+        "id": "90b71dfd-11db-496d-bf68-45be70c01b9f",
+        "conversationId": "e2948793-772f-404c-8f4d-cdc213a6c75b",
+        "operationId": "8aeb2765-6547-4c30-8dc3-7f0d145c6150",
+        "conversationVersion": 1,
+        "contextVersion": "1:0",
+        "mode": "google",
+        "status": "completed",
+        "reason": "OK",
+        "deadline": "2026-12-11T03:30:07.747Z",
+        "result": {
+          "text": "两岁半的孩子正处于学习轮流互动规则的黄金期。您可以找一块空地，和孩子面对面坐好，准备一个软球，尝试按以下方式引导互动：\n\n首先，您可以示范将球沿地面滚向孩子，并用简单的语言提醒他，比如当球滚出时说：“球滚向你了！”或者“到你了”。接着，重点在于给孩子留出反应的时间，不要急于去催促或替他滚回球，观察他是否尝试推球或抓球。\n\n在互动中，尝试保持“短轮次”的节奏，即一个人滚球、另一个人滚回，在这个阶段，请不要要求孩子必须接住抛过来的球，也不要强求他严格遵守规则。如果孩子表现出兴趣，哪怕只是轻轻碰球或把球推开，都是很好的参与表现；如果孩子不想玩了，或者出现了抢球的情况，这都是两岁半孩子常见的行为，您可以先收起球，等下次他情绪好时再尝试。\n\n通用建议：这个年龄段的孩子尚处于社交技能发展的早期，重点在于享受共同玩耍的乐趣。您可以将滚球作为一种轻松的亲子游戏，而非“任务”。如果孩子总是倾向于自己拿球玩或不愿互动，不必焦虑，这往往是发展节奏的问题，您可以多观察他在其他互动（如模仿动作或简单对话）中的表现。",
+          "citations": [],
+          "messageId": "44f08cd7-7d69-4f93-b0d2-d84cad435b27",
+          "prototype": false,
+          "answerType": "knowledge-chat",
+          "saveAllowed": true,
+          "policyVersion": "knowledge-enhanced-v2",
+          "retrievalStatus": "matched",
+          "knowledgeProvided": true,
+          "savePolicyVersion": "user-confirmed-action-v1"
+        },
+        "references": [],
+        "knowledge": {
+          "state": "verified",
+          "reason": null,
+          "checkedAt": "2026-12-11T03:29:03.102Z"
+        }
+      }
+    },
+    {
+      "failure": "首轮未形成合格引用，停止而不调整阈值"
+    }
+  ],
+  "cleanup": true,
+  "executorReview": "待执行者逐项核对，不以 JSON 或 HTTP 200 代替语义通过"
+}
