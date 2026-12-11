@@ -10,6 +10,8 @@ import { createGoogleModel, createGooglePlanner } from './google-model.js';
 import type { KnowledgeChunk } from '../knowledge/chunks.js';
 import { createWeatherAgent } from '../agent/weather-loop.js';
 import { createWeatherService } from '../weather/service.js';
+import { createSummaryModel, type SummaryAdapter } from '../context/model.js';
+import type { SummaryItem } from '../context/summary.js';
 
 export type ModelUsage = {
   inputTokens: number | null;
@@ -22,8 +24,10 @@ export type ChatModelInput = {
   messages: ChatModelMessage[];
   knowledge?: readonly KnowledgeChunk[];
   weatherContext?: string;
+  contextSummary?: Pick<SummaryItem, 'kind' | 'text'>[];
 };
 export type ModelAdapter = {
+  summarize?: SummaryAdapter;
   generate: (
     input: DemoScenario | ChatModelInput,
     signal: AbortSignal,
@@ -42,16 +46,21 @@ export function createModels(
   providerFetch?: typeof fetch,
   weatherFetch?: typeof fetch,
 ): ModelAdapter {
-  if (config.mode === 'fixture') return { generate: generateFixture };
+  const summarize = config.contextSummaryEnabled
+    ? createSummaryModel(config, providerFetch)
+    : undefined;
+  if (config.mode === 'fixture')
+    return { generate: generateFixture, ...(summarize ? { summarize } : {}) };
   if (config.mode === 'google') {
     const direct = createGoogleModel(config, providerFetch);
-    return config.weatherEnabled
+    const adapter = config.weatherEnabled
       ? createWeatherAgent(
           direct,
           createGooglePlanner(config, providerFetch),
           createWeatherService(weatherFetch),
         )
       : direct;
+    return { ...adapter, ...(summarize ? { summarize } : {}) };
   }
   return {
     async *generate() {

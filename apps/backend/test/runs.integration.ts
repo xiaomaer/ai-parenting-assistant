@@ -172,6 +172,20 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
     await migrate(db, { migrationsFolder: folder });
     assert.equal(
       (
+        await pool.query(
+          'SELECT summary_revision FROM conversations WHERE id=$1',
+          [legacyId],
+        )
+      ).rows[0].summary_revision,
+      1,
+    );
+    assert.equal(
+      (await pool.query('SELECT count(*) FROM conversation_summaries')).rows[0]
+        .count,
+      '0',
+    );
+    assert.equal(
+      (
         await pool.query('SELECT question FROM conversations WHERE id=$1', [
           legacyId,
         ])

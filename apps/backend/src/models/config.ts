@@ -24,6 +24,9 @@ export function readModelConfig(env: NodeJS.ProcessEnv = process.env) {
   const weatherEnabled = env.WEATHER_ENABLED ?? 'false';
   if (!['true', 'false'].includes(weatherEnabled))
     throw new Error('WEATHER_ENABLED 必须为 true 或 false');
+  const contextSummaryEnabled = env.CONTEXT_SUMMARY_ENABLED ?? 'false';
+  if (!['true', 'false'].includes(contextSummaryEnabled))
+    throw new Error('CONTEXT_SUMMARY_ENABLED 必须为 true 或 false');
   const common = {
     mode: mode as ModelMode,
     timeoutMs: positive(env, 'MODEL_TIMEOUT_MS', 90000, 90000),
@@ -31,6 +34,7 @@ export function readModelConfig(env: NodeJS.ProcessEnv = process.env) {
     maxOutputTokens: 2048,
     inputTokenReserve: 16384,
     weatherEnabled: weatherEnabled === 'true',
+    contextSummaryEnabled: contextSummaryEnabled === 'true',
   };
   if (mode !== 'google')
     return {

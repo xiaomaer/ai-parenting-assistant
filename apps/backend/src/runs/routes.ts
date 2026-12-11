@@ -41,6 +41,7 @@ export function registerRunRoutes(
     repository,
     services.adapter ?? createModels(config),
     !!knowledge,
+    config,
   );
   app.addHook('preClose', async () => {
     await runner.close();

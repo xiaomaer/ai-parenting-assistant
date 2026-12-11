@@ -198,11 +198,13 @@ export function ChatMessageRow({
             label={
               current?.phase === 'retrieving'
                 ? '正在查找资料'
-                : status === 'validating'
-                  ? extractive || current?.extractive
-                    ? '正在核对资料'
-                    : '正在检查回答'
-                  : '正在思考'
+                : current?.phase === 'summarizing'
+                  ? '正在整理对话背景'
+                  : status === 'validating'
+                    ? extractive || current?.extractive
+                      ? '正在核对资料'
+                      : '正在检查回答'
+                    : '正在思考'
             }
           />
         ) : null}

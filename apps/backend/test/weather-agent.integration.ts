@@ -22,7 +22,11 @@ test('T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和�
     BETTER_AUTH_SECRET: 'synthetic-weather-secret-at-least-32-characters',
   });
   const config = {
-    ...readModelConfig({ MODEL_MODE: 'fixture', WEATHER_ENABLED: 'true' }),
+    ...readModelConfig({
+      MODEL_MODE: 'fixture',
+      WEATHER_ENABLED: 'true',
+      CONTEXT_SUMMARY_ENABLED: 'true',
+    }),
     mode: 'google' as const,
     project: 'weather-test',
     apiKey: 'synthetic',
@@ -329,7 +333,11 @@ test('T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和�
 
 test('知识路径开启天气开关仍整卡展示，生成与工具循环不启动', async (t) => {
   const h = await createExcerptApp(t, {
-    ...readModelConfig({ MODEL_MODE: 'fixture', WEATHER_ENABLED: 'true' }),
+    ...readModelConfig({
+      MODEL_MODE: 'fixture',
+      WEATHER_ENABLED: 'true',
+      CONTEXT_SUMMARY_ENABLED: 'true',
+    }),
     mode: 'google',
     apiKey: 'synthetic',
     model: 'gemini-3.1-flash-lite',

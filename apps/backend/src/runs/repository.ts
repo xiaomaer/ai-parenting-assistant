@@ -36,6 +36,7 @@ import {
 import type { Database } from '../db/client.js';
 import {
   conversations,
+  conversationSummaries,
   modelQuotaBuckets,
   profiles,
   runKnowledge,
@@ -49,6 +50,12 @@ import { readRunReferences } from '../knowledge/run-references.js';
 import { snapshotSchema } from '../knowledge/run-validity.js';
 import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
 import { KnowledgeError } from '../knowledge/errors.js';
+import { recentMessages, type SummaryState } from '../context/summary.js';
+import {
+  readSummaryState,
+  validSummaryState,
+  writeSummaryState,
+} from '../context/repository.js';
 import {
   buildRetrievalQuery,
   isKnowledgeFollowup,
@@ -66,6 +73,9 @@ export class RunError extends Error {
 }
 type RunRow = typeof runs.$inferSelect;
 type RunTransaction = Parameters<Parameters<Database['transaction']>[0]>[0];
+type RunChange =
+  | { status: 'streaming' | 'validating' }
+  | { result: RunResult; summary?: SummaryState };
 
 const active = (row: RunRow) =>
   (activeRunStatuses as readonly string[]).includes(row.status);
@@ -127,7 +137,7 @@ export function runRepository(
     tx: RunTransaction,
     ownerId: string,
     id: string,
-    change?: { status: 'streaming' | 'validating' } | { result: RunResult },
+    change?: RunChange,
   ) {
     const initial = await find(ownerId, id, tx);
     if (!initial) throw notFound();
@@ -170,6 +180,14 @@ export function runRepository(
         (child?.version ?? null) !== row.profileVersion)
         ? 'CONTEXT_CHANGED'
         : null;
+    if (
+      change &&
+      'result' in change &&
+      change.summary &&
+      conversation &&
+      !(await validSummaryState(tx, row, conversation, change.summary))
+    )
+      reason = 'CONTEXT_CHANGED';
     if (active(row)) {
       const [origin] = await tx
         .select()
@@ -199,6 +217,8 @@ export function runRepository(
           .returning()
       )[0]!;
     if (!active(row) || !change) return row;
+    if ('result' in change && change.summary)
+      await writeSummaryState(tx, row, change.summary);
     return (
       await tx
         .update(runs)
@@ -212,11 +232,7 @@ export function runRepository(
     )[0]!;
   }
 
-  async function check(
-    ownerId: string,
-    id: string,
-    change?: { status: 'streaming' | 'validating' } | { result: RunResult },
-  ) {
+  async function check(ownerId: string, id: string, change?: RunChange) {
     return db.transaction((tx) => checkInTransaction(tx, ownerId, id, change));
   }
 
@@ -337,6 +353,51 @@ export function runRepository(
           },
         });
     }
+  }
+
+  async function readRecent(
+    row: RunRow,
+    conversation: typeof conversations.$inferSelect,
+    knowledgeRequired = false,
+  ) {
+    const prior = await db
+      .select()
+      .from(runs)
+      .where(
+        and(
+          eq(runs.ownerId, row.ownerId),
+          eq(runs.conversationId, row.conversationId),
+          eq(runs.status, 'completed'),
+          sql`(${runs.createdAt}, ${runs.id}) < (select created_at, id from runs where id = ${row.id})`,
+          eq(runs.mode, row.mode),
+          isNotNull(runs.inputText),
+          eq(runs.conversationVersion, row.conversationVersion),
+          isNull(runs.supersededAt),
+          gte(runs.createdAt, conversation.historyStartAt),
+          knowledgeRequired
+            ? sql`exists (
+              select 1 from ${runKnowledge} binding
+              where binding.run_id = ${runs.id}
+                and binding.snapshot is not null and binding.invalidated_at is null
+            )`
+            : undefined,
+        ),
+      )
+      .orderBy(desc(runs.createdAt), desc(runs.id))
+      .limit(6);
+    return recentMessages(
+      prior.flatMap((turn) =>
+        isPrototypeAnswer(turn.result) && !getChatInputError(turn.inputText!)
+          ? [
+              {
+                id: turn.id,
+                inputText: turn.inputText!,
+                text: answerText(turn.result),
+              },
+            ]
+          : [],
+      ),
+    );
   }
 
   return {
@@ -530,7 +591,7 @@ export function runRepository(
               .for('update')
           : [];
         if (conversation.childId && !child) throw notFound();
-        if (target)
+        if (target) {
           await tx
             .update(runs)
             .set({ supersededAt: now })
@@ -542,6 +603,14 @@ export function runRepository(
                 sql`(${runs.createdAt}, ${runs.id}) >= (select created_at, id from runs where id = ${target.id})`,
               ),
             );
+          await tx
+            .update(conversations)
+            .set({ summaryRevision: sql`${conversations.summaryRevision} + 1` })
+            .where(eq(conversations.id, conversationId));
+          await tx
+            .delete(conversationSummaries)
+            .where(eq(conversationSummaries.conversationId, conversationId));
+        }
         const [row] = await tx
           .insert(runs)
           .values({
@@ -727,46 +796,11 @@ export function runRepository(
           ),
         );
       if (!conversation) throw notFound();
-      const prior = await db
-        .select()
-        .from(runs)
-        .where(
-          and(
-            eq(runs.ownerId, ownerId),
-            eq(runs.conversationId, row.conversationId),
-            eq(runs.status, 'completed'),
-            eq(runs.mode, row.mode),
-            isNotNull(runs.inputText),
-            eq(runs.conversationVersion, row.conversationVersion),
-            isNull(runs.supersededAt),
-            gte(runs.createdAt, conversation.historyStartAt),
-            knowledgeRequired
-              ? sql`exists (
-              select 1 from ${runKnowledge} binding
-              where binding.run_id = ${runs.id}
-                and binding.snapshot is not null and binding.invalidated_at is null
-            )`
-              : undefined,
-          ),
-        )
-        .orderBy(desc(runs.createdAt), desc(runs.id))
-        .limit(6);
-      const pairs: ChatModelMessage[][] = [];
-      let size = 0;
-      for (const turn of prior) {
-        if (
-          !isPrototypeAnswer(turn.result) ||
-          getChatInputError(turn.inputText!)
-        )
-          continue;
-        const pair: ChatModelMessage[] = [
-          { role: 'user', content: turn.inputText! },
-          { role: 'assistant', content: answerText(turn.result) },
-        ];
-        size += Buffer.byteLength(JSON.stringify(pair));
-        if (size > 8000) break;
-        pairs.unshift(pair);
-      }
+      const { messages } = await readRecent(
+        row,
+        conversation,
+        knowledgeRequired,
+      );
       return {
         ageMonths: conversation.age
           ? ageInMonths(
@@ -774,7 +808,26 @@ export function runRepository(
               todayInShanghai(conversation.createdAt),
             )
           : null,
-        messages: [...pairs.flat(), { role: 'user', content: row.inputText }],
+        messages: [...messages, { role: 'user', content: row.inputText }],
+      };
+    },
+    async summaryContext(ownerId: string, id: string) {
+      const row = await check(ownerId, id);
+      if (!active(row)) throw new RunError(409, 'CONFLICT', '本轮已结束');
+      const [conversation] = await db
+        .select()
+        .from(conversations)
+        .where(
+          and(
+            eq(conversations.id, row.conversationId),
+            eq(conversations.ownerId, ownerId),
+          ),
+        );
+      if (!conversation) throw notFound();
+      const { ids } = await readRecent(row, conversation);
+      return {
+        state: await readSummaryState(db, row, conversation, ids),
+        recentIds: ids,
       };
     },
     async latest(ownerId: string, conversationId: string) {

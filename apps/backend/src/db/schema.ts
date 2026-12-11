@@ -19,6 +19,7 @@ import { sql } from 'drizzle-orm';
 import type { KnowledgeMetadata } from '../knowledge/manifest.js';
 import type { EmbeddingProfile } from '../knowledge/embedding-profile.js';
 import type { RunKnowledgeSnapshot } from '../knowledge/run-validity.js';
+import type { SummaryItem } from '../context/summary.js';
 import type {
   Age,
   RunResult,
@@ -200,6 +201,7 @@ export const conversations = pgTable(
     version: integer('version').notNull().default(1),
     operationId: text('operation_id').notNull(),
     requestHash: text('request_hash').notNull(),
+    summaryRevision: integer('summary_revision').notNull().default(1),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -255,6 +257,50 @@ export const runs = pgTable(
       table.createdAt,
     ),
     index('runs_project_status_idx').on(table.project, table.status),
+  ],
+);
+
+export const conversationSummaries = pgTable(
+  'conversation_summaries',
+  {
+    conversationId: text('conversation_id')
+      .notNull()
+      .references(() => conversations.id, { onDelete: 'cascade' }),
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    mode: text('mode').$type<'fixture' | 'google'>().notNull(),
+    conversationVersion: integer('conversation_version').notNull(),
+    historyStartAt: timestamp('history_start_at', {
+      withTimezone: true,
+    }).notNull(),
+    summaryRevision: integer('summary_revision').notNull(),
+    formatVersion: text('format_version').notNull(),
+    items: jsonb('items').$type<SummaryItem[]>().notNull(),
+    coveredThroughAt: timestamp('covered_through_at', {
+      withTimezone: true,
+    }).notNull(),
+    coveredThroughId: text('covered_through_id')
+      .notNull()
+      .references(() => runs.id, { onDelete: 'cascade' }),
+    createdByRunId: text('created_by_run_id')
+      .notNull()
+      .references(() => runs.id, { onDelete: 'cascade' }),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.conversationId, table.mode] }),
+    index('conversation_summaries_owner_idx').on(table.ownerId),
+    check(
+      'conversation_summaries_mode_check',
+      sql`${table.mode} in ('fixture', 'google')`,
+    ),
+    check(
+      'conversation_summaries_items_check',
+      sql`jsonb_typeof(${table.items}) = 'array' and jsonb_array_length(${table.items}) between 1 and 8`,
+    ),
   ],
 );
 

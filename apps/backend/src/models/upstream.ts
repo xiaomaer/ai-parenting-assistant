@@ -3,7 +3,7 @@ import { APICallError } from 'ai';
 import type { RunReason } from '@parenting/contracts';
 
 export type UpstreamStage =
-  'countTokens' | 'embedding' | 'rerank' | 'generation' | 'review';
+  'countTokens' | 'embedding' | 'rerank' | 'generation' | 'review' | 'summary';
 type Category = 'busy' | 'limited' | 'network' | 'configuration' | 'response';
 const transientStatuses = new Set([408, 500, 502, 503, 504]);
 const transientNetworkCodes = new Set([
@@ -76,6 +76,7 @@ function httpError(stage: UpstreamStage, status: number) {
 
 export function upstreamReason(error: UpstreamError): RunReason {
   if (error.category === 'limited') return 'UPSTREAM_LIMITED';
+  if (error.stage === 'summary') return 'CONTEXT_SUMMARY_UNAVAILABLE';
   if (error.stage === 'review') return 'ANSWER_REVIEW_UNAVAILABLE';
   if (error.stage !== 'generation') return 'KNOWLEDGE_SERVICE_ERROR';
   return {
