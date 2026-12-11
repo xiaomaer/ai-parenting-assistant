@@ -110,14 +110,13 @@ test(
         assert.equal(embedded.at(-1), '那每天几次呢');
         await execute(id, '怎样折纸飞机？');
         assert.equal(embedded.at(-1), '怎样折纸飞机?');
-        assert.equal(h.counts.generations, 0);
-        assert.equal(
+        assert.ok(h.counts.generations > 0);
+        assert.ok(
           (
             await h.pool.query(
               'SELECT count(*)::int n FROM model_quota_buckets',
             )
-          ).rows[0].n,
-          0,
+          ).rows[0].n > 0,
         );
       },
     );
@@ -170,8 +169,8 @@ test(
           );
         if (barrier === 'mismatched-ids')
           await h.pool.query(
-            "UPDATE runs SET result=jsonb_set(result,'{referenceIds}',$2::jsonb) WHERE id=$1",
-            [latest.id, JSON.stringify(['f'.repeat(64)])],
+            "UPDATE runs SET result=jsonb_set(result,'{citations,0,referenceId}',to_jsonb($2::text)) WHERE id=$1",
+            [latest.id, 'f'.repeat(64)],
           );
         if (barrier === 'untracked')
           await h.pool.query('DELETE FROM run_knowledge WHERE run_id=$1', [
@@ -438,7 +437,7 @@ test(
       });
     }
     await t.test(
-      '完整组合查询进入 countTokens、embedding 及原始额度，不预留生成额度',
+      '完整组合查询进入 countTokens、embedding 及原始额度，并预留实际生成额度',
       async () => {
         h.config.timeoutMs = timeout;
         h.knowledge.embed = originalEmbed;
@@ -492,15 +491,14 @@ test(
           bodies.reduce((n, b) => n + Buffer.byteLength(b), 0),
         );
         assert.equal(quota.find((q) => q.dimension === 'rpm').reserved, 2);
-        assert.equal(h.counts.generations, 0);
-        assert.equal(
+        assert.ok(h.counts.generations > 0);
+        assert.ok(
           (
             await h.pool.query(
               'SELECT count(*)::int n FROM model_quota_buckets WHERE project=$1',
               [h.config.project],
             )
-          ).rows[0].n,
-          0,
+          ).rows[0].n > 0,
         );
       },
     );

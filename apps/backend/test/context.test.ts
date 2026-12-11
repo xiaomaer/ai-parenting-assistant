@@ -75,7 +75,7 @@ test('会话摘要进度与失败使用共享严格协议，客户端不可注�
     );
     for (const invalid of [
       { ...payload, summary: sources },
-      { ...payload, protocolVersion: 2 },
+      { ...payload, protocolVersion: 3 },
     ]) {
       assert.equal(isStreamEvent(invalid), false);
       assert.equal(

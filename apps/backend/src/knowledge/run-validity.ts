@@ -153,6 +153,15 @@ export async function reconcileRunKnowledge(tx: Transaction) {
       );
     if (!old.length) continue;
     await tx
+      .update(runs)
+      .set({ activity: [] })
+      .where(
+        inArray(
+          runs.id,
+          old.map((item) => item.runId),
+        ),
+      );
+    await tx
       .insert(runKnowledge)
       .values(
         old.map(({ runId }) => ({

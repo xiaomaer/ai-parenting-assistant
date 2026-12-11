@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-10",
+  "scope": "B 知识增强聊天过程与引用，CUA 本机浏览器验收",
+  "status": "主要流程通过；实际减少动态待补",
+  "isolation": {
+    "backend": 3198,
+    "development": 5189,
+    "preview": 4189,
+    "data": "随机测试库、自编资料和独立测试账号",
+    "knowledge": "检索真实走pgvector；embedding / generation / 故障为受控延迟替身",
+    "realProvider": false,
+    "realWeatherUi": false,
+    "demoSelectorAdded": false
+  },
+  "layouts": [
+    {
+      "mode": "开发代理",
+      "viewport": "1440×1000",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "checks": [
+        "观察到检索后生成、正文流和最终授权前禁用引用",
+        "键盘 Enter 打开引用，关闭回到触发按钮",
+        "完成后折叠，可手动展开查看实际阶段",
+        "复制正文和实际来源，不含过程或内部别名",
+        "无命中、检索失败后生成成功、主动停止"
+      ],
+      "screenshot": "../screenshots/T05T09-dev-desktop-fallback.jpg"
+    },
+    {
+      "mode": "开发代理",
+      "viewport": "390×844",
+      "width": 390,
+      "scrollWidth": 390,
+      "checks": [
+        "触摸打开完整资料，无横向溢出",
+        "无命中继续通用回答并有固定提示",
+        "故障失败步骤与后续成功并存",
+        "刷新恢复历史，返回最新消息可用"
+      ],
+      "screenshot": "../screenshots/T05T09-dev-mobile.jpg"
+    },
+    {
+      "mode": "构建预览",
+      "viewport": "1440×1000",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "checks": [
+        "真实流式新一轮及完成后引用详情",
+        "历史展示检索失败和已停止，未复活正文",
+        "过程可展开，显示真实数量",
+        "完整短卡、来源、限制、版本与测试性质"
+      ],
+      "screenshot": "../screenshots/T05T09-preview-desktop.jpg"
+    },
+    {
+      "mode": "构建预览",
+      "viewport": "390×844",
+      "width": 390,
+      "scrollWidth": 390,
+      "checks": [
+        "引用详情可读且无溢出",
+        "键盘打开/关闭及焦点返回",
+        "复制与PC相同，来源编号对应",
+        "刷新恢复、向上读历史和返回最新消息",
+        "生成途中停止，未完成正文撤回"
+      ],
+      "screenshot": "../screenshots/T05T09-preview-mobile.jpg"
+    }
+  ],
+  "sharedFindings": [
+    "仅最终成功及授权核验后引用可用",
+    "来源缺失URL未捏造链接",
+    "普通Markdown外链无访问入口",
+    "过程失败未被生成成功覆盖",
+    "原未完成响应和内部引用标记没有复制或保留",
+    "没有新增业务演示状态选择器",
+    "预览控制台最后10条error为空"
+  ],
+  "reducedMotion": {
+    "status": "部分验证，保持任务5.4未完成",
+    "verified": [
+      "实际构建CSS含motion-safe旋转条件",
+      "既有shimmer/等待点/装饰包含reduce禁用规则",
+      "完成/停止历史没有永久旋转"
+    ],
+    "notExecuted": "操作系统开启prefers-reduced-motion:reduce后的动态界面实测；CUA浏览器仅有visibility与viewport能力，未改动用户系统偏好",
+    "continuation": {
+      "userAuthorizedTemporarySystemToggle": true,
+      "browserMediaReduceObserved": false,
+      "nativeChromeRead": "原生控制超时，未进入开发者工具",
+      "nativeSettingsRead": "原生控制超时，未读取到开关",
+      "toggleActionsExecuted": 0,
+      "preferenceWasChangedByAgent": false,
+      "status": "待人工开启后继续实际验收",
+      "preview": {
+        "backend": 3198,
+        "development": 5189,
+        "buildPreview": 4189,
+        "runningForUserTakeover": true,
+        "randomDatabasesInUse": 1
+      }
+    }
+  },
+  "firstFailure": {
+    "observed": "桌面初次生成成功后误报最终正文不一致并撤回",
+    "cause": "JSONB字段顺序变化；前端错误使用JSON.stringify比较引用",
+    "fixed": "逐字段比较身份和UTF16定位",
+    "evidence": "新增字段重排单元用例及两端再次成功显示引用"
+  },
+  "cleanup": {
+    "backendStopped": true,
+    "devStopped": true,
+    "previewStopped": true,
+    "viewportReset": true,
+    "ports3198_4189_5189": "上一轮验收结束后无监听",
+    "original5173": "PID43615原有监听未操作",
+    "randomDatabasesAfterCleanup": 0,
+    "scope": "上一轮主要流程验收的已确认清理结果"
+  }
+}

@@ -40,6 +40,7 @@ async function start() {
   try {
     await pool.query('SELECT id FROM knowledge_chunks LIMIT 0');
     await pool.query('SELECT snapshot FROM run_knowledge LIMIT 0');
+    await pool.query('SELECT activity FROM runs LIMIT 0');
     if (accounts.size)
       await pool.query('SELECT id FROM knowledge_jobs LIMIT 0');
     await pool.query('SELECT summary_revision FROM conversations LIMIT 0');

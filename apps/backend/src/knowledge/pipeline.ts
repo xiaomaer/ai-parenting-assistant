@@ -1,3 +1,4 @@
+import type { ActivityReporter } from '../runs/activity.js';
 import {
   validateRetrievalQuery,
   type RetrievalQuery,
@@ -111,6 +112,7 @@ export async function retrieveKnowledge(
   signal: AbortSignal,
   check: () => Promise<unknown>,
   onSelected?: (scores: { id: string; score: number }[]) => void,
+  activity?: ActivityReporter,
 ) {
   const query = validateRetrievalQuery(
     typeof input === 'string' ? { message: input, text: input } : input,
@@ -151,27 +153,36 @@ export async function retrieveKnowledge(
   const offered = hits.map((hit) => hit.chunk.id);
   await repository.citations(offered, offered, age, purposes);
   await guard();
-  const ranks = services.rerank
-    ? await services.rerank(
-        query,
-        hits.map((hit) => knowledgeInput(hit.chunk)),
-        signal,
+
+  const rank = async () => {
+    const result = services.rerank
+      ? await services.rerank(
+          query,
+          hits.map((hit) => knowledgeInput(hit.chunk)),
+          signal,
+        )
+      : hits.map((hit, index) => ({ index, score: 1 - hit.distance }));
+    if (
+      !Number.isFinite(services.minimumScore) ||
+      result.length !== hits.length ||
+      new Set(result.map((rank) => rank.index)).size !== result.length ||
+      result.some(
+        (rank) =>
+          !Number.isInteger(rank.index) ||
+          rank.index < 0 ||
+          rank.index >= hits.length ||
+          !Number.isFinite(rank.score),
       )
-    : hits.map((hit, index) => ({ index, score: 1 - hit.distance }));
-  await guard();
-  if (
-    !Number.isFinite(services.minimumScore) ||
-    ranks.length !== hits.length ||
-    new Set(ranks.map((rank) => rank.index)).size !== ranks.length ||
-    ranks.some(
-      (rank) =>
-        !Number.isInteger(rank.index) ||
-        rank.index < 0 ||
-        rank.index >= hits.length ||
-        !Number.isFinite(rank.score),
     )
-  )
-    throw new KnowledgeError('INVALID_RERANK', '重排结果不能映射本轮候选');
+      throw new KnowledgeError('INVALID_RERANK', '重排结果不能映射本轮候选');
+    return result;
+  };
+
+  const ranks =
+    services.rerank && activity
+      ? await activity.run('reranking', rank)
+      : await rank();
+  await guard();
   const selected: KnowledgeChunk[] = [];
   const hashes = new Set<string>();
   for (const rank of [...ranks].sort(
@@ -186,12 +197,17 @@ export async function retrieveKnowledge(
   }
   if (!selected.length)
     throw new KnowledgeError('NO_KNOWLEDGE', '当前资料不足以支持本轮回答');
-  await repository.citations(
-    selected.map((chunk) => chunk.id),
-    offered,
-    age,
-    purposes,
-  );
+
+  const validate = () =>
+    repository.citations(
+      selected.map((chunk) => chunk.id),
+      offered,
+      age,
+      purposes,
+    );
+
+  if (activity) await activity.run('validating', validate);
+  else await validate();
   await guard();
   onSelected?.(
     selected.map((chunk) => ({

@@ -177,6 +177,15 @@ test('T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和�
       assert.match(final.result.text!, /供应商更新时间：未知/);
       assert.equal(models, 3);
       assert.equal(tools, 2);
+      const activity = frames.filter((event) => event.type === 'run.activity');
+      for (const kind of ['search_cities', 'get_weather'] as const) {
+        assert.deepEqual(
+          activity
+            .filter((event) => event.activity.kind === kind)
+            .map((event) => event.activity.status),
+          ['running', 'succeeded'],
+        );
+      }
       const quota = (
         await pool.query(
           "SELECT dimension, sum(reserved)::int n FROM model_quota_buckets WHERE project='weather-test' GROUP BY dimension ORDER BY dimension",
@@ -215,6 +224,29 @@ test('T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和�
     },
   );
 
+  await t.test('有效缓存明确记录复用，不冒充新预报获取', async () => {
+    const beforeTools = tools;
+    const response = await call(
+      'POST',
+      `/api/conversations/${await conversation()}/runs`,
+      request(),
+    );
+    const frames = readFrames(response.body);
+    assert.ok(
+      frames.some(
+        (event) =>
+          event.type === 'run.activity' &&
+          event.activity.kind === 'get_weather' &&
+          event.activity.status === 'succeeded' &&
+          event.activity.summary.includes('有效缓存'),
+      ),
+    );
+    const final = frames.find((event) => event.type === 'answer.final');
+    assert.ok(final?.result.answerType === 'prototype');
+    assert.match(final.result.text!, /十分钟内缓存/);
+    assert.equal(tools, beforeTools + 1, '只查询城市，不重复请求预报');
+  });
+
   for (const state of ['ambiguous', 'failed']) {
     await t.test(`${state}：不伪造预报成功`, async () => {
       behavior = state;
@@ -224,15 +256,26 @@ test('T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和�
         `/api/conversations/${id}/runs`,
         request(),
       );
-      const final = readFrames(response.body).find(
-        (event) => event.type === 'answer.final',
-      );
+      const frames = readFrames(response.body);
+      const final = frames.find((event) => event.type === 'answer.final');
       assert.ok(final?.result.answerType === 'prototype');
       assert.match(
         final.result.text!,
         state === 'ambiguous' ? /多个匹配地点/ : /未取得有效/,
       );
       assert.doesNotMatch(final.result.text!, /天气预报 ·/);
+      const activity = frames.filter((event) => event.type === 'run.activity');
+      assert.ok(
+        activity.some(
+          (event) =>
+            event.activity.status ===
+            (state === 'ambiguous' ? 'needs_input' : 'failed'),
+        ),
+      );
+      if (state === 'ambiguous')
+        assert.ok(
+          !activity.some((event) => event.activity.kind === 'get_weather'),
+        );
     });
   }
 
@@ -331,7 +374,7 @@ test('T10/T11 真实数据库及HTTP/SSE：工具、计额、幂等、历史和�
   );
 });
 
-test('知识路径开启天气开关仍整卡展示，生成与工具循环不启动', async (t) => {
+test('知识路径开启天气开关采用 B 生成，不启动混合工具循环', async (t) => {
   const h = await createExcerptApp(t, {
     ...readModelConfig({
       MODEL_MODE: 'fixture',
@@ -351,12 +394,21 @@ test('知识路径开启天气开关仍整卡展示，生成与工具循环不�
   );
   const frames = readFrames(response.body);
   const final = frames.find((event) => event.type === 'answer.final');
-  assert.equal(final?.result.answerType, 'knowledge-excerpts');
-  assert.equal(h.counts.generations, 0);
+  assert.equal(final?.result.answerType, 'knowledge-chat');
+  assert.equal(h.counts.generations, 1);
   assert.equal(
     frames.some((event) =>
       ['answer.delta', 'reasoning.delta'].includes(event.type),
     ),
-    false,
+    true,
+  );
+  assert.ok(
+    !frames.some(
+      (event) =>
+        event.type === 'run.activity' &&
+        ['search_cities', 'get_weather', 'summarizing'].includes(
+          event.activity.kind,
+        ),
+    ),
   );
 });

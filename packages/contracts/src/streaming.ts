@@ -1,3 +1,12 @@
+import {
+  knowledgeChatSchema,
+  citationSchema,
+  isKnowledgeChatAnswer,
+  isAnswerCitation,
+  type KnowledgeChatAnswer,
+  type AnswerCitation,
+} from './knowledge-chat.js';
+import { activitySchema, isRunActivity, type RunActivity } from './activity.js';
 export const demoScenarios = {
   play: {
     label: '亲子游戏',
@@ -157,13 +166,15 @@ export type KnowledgeExcerptsAnswer = {
   prototype: true;
   saveAllowed: false;
 };
-export type RunResult = PrototypeAnswer | KnowledgeExcerptsAnswer;
+export type RunResult =
+  PrototypeAnswer | KnowledgeExcerptsAnswer | KnowledgeChatAnswer;
 export type KnowledgeValidity = {
-  state: 'verified' | 'invalidated' | 'untracked' | 'unavailable';
+  state: 'verified' | 'invalidated' | 'untracked' | 'unavailable' | 'not_used';
   reason: 'SOURCE_UNAVAILABLE' | 'CONTEXT_RESET' | null;
   checkedAt: string;
 };
 export type RunView = {
+  activity?: RunActivity[];
   knowledge?: KnowledgeValidity;
   references?: KnowledgeReference[];
 
@@ -179,6 +190,9 @@ export type RunView = {
   result: RunResult | null;
 };
 export type KnowledgeReference = {
+  url?: string;
+  version?: string;
+  publishedAt?: string;
   id: string;
   sourceId: string;
   title: string;
@@ -189,7 +203,7 @@ export type KnowledgeReference = {
   testMaterial: boolean;
 };
 type Envelope = {
-  protocolVersion: 1;
+  protocolVersion: 1 | 2;
   runId: string;
   seq: number;
   conversationVersion: number;
@@ -203,6 +217,8 @@ export type StreamEvent = Envelope &
         phase: 'generating' | 'retrieving' | 'validating' | 'summarizing';
       }
     | { type: 'reasoning.delta'; answerVersion: 1; delta: string }
+    | { type: 'run.activity'; activity: RunActivity }
+    | { type: 'answer.citation'; answerVersion: 1; citation: AnswerCitation }
     | { type: 'answer.delta'; answerVersion: 1; delta: string }
     | { type: 'answer.block'; answerVersion: 1; block: AnswerBlock }
     | {
@@ -220,6 +236,8 @@ export type StreamEvent = Envelope &
       }
   );
 export const streamEventTypes = [
+  'run.activity',
+  'answer.citation',
   'run.started',
   'run.progress',
   'reasoning.delta',
@@ -266,6 +284,7 @@ const prototypeResultSchema = {
 const resultSchema = {
   oneOf: [
     prototypeResultSchema,
+    knowledgeChatSchema,
     {
       type: 'object',
       additionalProperties: false,
@@ -295,7 +314,7 @@ const resultSchema = {
   ],
 } as const;
 const envelopeSchema = {
-  protocolVersion: { type: 'integer', const: 1 },
+  protocolVersion: { type: 'integer', enum: [1, 2] },
   runId: uuidSchema,
   seq: positiveSchema,
   conversationVersion: positiveSchema,
@@ -314,8 +333,27 @@ function eventSchema(
       'type',
       ...Object.keys(properties),
     ],
+    ...(type === 'answer.final'
+      ? {
+          allOf: [
+            {
+              if: { properties: { protocolVersion: { const: 1 } } },
+              then: {
+                properties: {
+                  result: {
+                    oneOf: [prototypeResultSchema, resultSchema.oneOf[2]],
+                  },
+                },
+              },
+            },
+          ],
+        }
+      : {}),
     properties: {
       ...envelopeSchema,
+      ...(['run.activity', 'answer.citation'].includes(type)
+        ? { protocolVersion: { type: 'integer', const: 2 } }
+        : {}),
       type: { type: 'string', const: type },
       ...properties,
     },
@@ -324,6 +362,11 @@ function eventSchema(
 
 export const streamEventSchema = {
   oneOf: [
+    eventSchema('run.activity', { activity: activitySchema }),
+    eventSchema('answer.citation', {
+      answerVersion: { type: 'integer', const: 1 },
+      citation: citationSchema,
+    }),
     eventSchema('run.started', {
       operationId: uuidSchema,
       mode: { type: 'string', enum: ['fixture', 'google'] },
@@ -474,12 +517,14 @@ export function isKnowledgeExcerptsAnswer(
 }
 
 export const isRunResult = (value: unknown): value is RunResult =>
-  isPrototypeAnswer(value) || isKnowledgeExcerptsAnswer(value);
+  isPrototypeAnswer(value) ||
+  isKnowledgeExcerptsAnswer(value) ||
+  isKnowledgeChatAnswer(value);
 
 export function isStreamEvent(value: unknown): value is StreamEvent {
   if (
     !object(value) ||
-    value.protocolVersion !== 1 ||
+    (value.protocolVersion !== 1 && value.protocolVersion !== 2) ||
     !identifier(value.runId) ||
     !integer(value.seq) ||
     !integer(value.conversationVersion) ||
@@ -499,6 +544,19 @@ export function isStreamEvent(value: unknown): value is StreamEvent {
   const exact = (...names: string[]) => keys(value, [...common, ...names]);
 
   switch (value.type) {
+    case 'run.activity':
+      return (
+        value.protocolVersion === 2 &&
+        exact('activity') &&
+        isRunActivity(value.activity)
+      );
+    case 'answer.citation':
+      return (
+        value.protocolVersion === 2 &&
+        exact('answerVersion', 'citation') &&
+        value.answerVersion === 1 &&
+        isAnswerCitation(value.citation)
+      );
     case 'run.started':
       return (
         exact('operationId', 'mode') &&
@@ -540,7 +598,8 @@ export function isStreamEvent(value: unknown): value is StreamEvent {
       return (
         exact('answerVersion', 'result') &&
         value.answerVersion === 1 &&
-        isRunResult(value.result)
+        isRunResult(value.result) &&
+        (value.protocolVersion === 2 || !isKnowledgeChatAnswer(value.result))
       );
     case 'run.ended':
       return (
@@ -563,6 +622,8 @@ export function encodeStreamEvent(event: StreamEvent) {
 }
 
 export const answerText = (result: RunResult | null) =>
-  result?.answerType === 'prototype'
-    ? (result.text ?? result.blocks.map((block) => block.text).join('\n\n'))
-    : '';
+  result?.answerType === 'knowledge-chat'
+    ? result.text
+    : result?.answerType === 'prototype'
+      ? (result.text ?? result.blocks.map((block) => block.text).join('\n\n'))
+      : '';

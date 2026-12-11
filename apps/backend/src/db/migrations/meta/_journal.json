@@ -78,6 +78,13 @@
       "when": 1796882294551,
       "tag": "0010_conversation_summary",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796892714689,
+      "tag": "0011_run_activity",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,5 @@
+import { ActivityTracker } from './activity-tracker.js';
+import { CitationParser } from './citations.js';
 import { randomUUID } from 'node:crypto';
 import { APICallError } from 'ai';
 import {
@@ -6,7 +8,8 @@ import {
   encodeStreamEvent,
   isBlockContent,
   type AnswerBlock,
-  type PrototypeAnswer,
+  type KnowledgeChatAnswer,
+  type RunActivity,
   type RunResult,
   type RunReason,
   type StreamEvent,
@@ -160,7 +163,7 @@ export function createRunner(
       const event = (payload: Payload) =>
         encodeStreamEvent({
           ...payload,
-          protocolVersion: 1,
+          protocolVersion: 2,
           runId: id,
           seq: ++seq,
           conversationVersion: initial.conversationVersion,
@@ -215,65 +218,51 @@ export function createRunner(
           mode: initial.mode,
         });
         await guard();
-        const extractive = knowledgeEnabled && initial.inputText !== null;
+        const knowledgeMode = knowledgeEnabled && initial.inputText !== null;
         yield event({
           type: 'run.progress',
-          phase: extractive ? 'retrieving' : 'generating',
+          phase: knowledgeMode ? 'retrieving' : 'generating',
         });
-        const context = await waitWithAbort(
-          () => repository.context(ownerId, id, false, signal),
-          signal,
+        const tracker = new ActivityTracker(
+          repository,
+          ownerId,
+          id,
+          () => guard(),
+          initial.activity,
+        );
+
+        async function* observed<T>(
+          operation: () => Promise<T>,
+        ): AsyncGenerator<string, T> {
+          const operationStream = tracker.observe(() =>
+            waitWithAbort(operation, signal),
+          );
+          for (;;) {
+            const next = await operationStream.next();
+            if (next.done) return next.value;
+            yield event({ type: 'run.activity', activity: next.value });
+          }
+        }
+
+        const context = yield* observed(() =>
+          repository.context(ownerId, id, false, signal, tracker),
         );
         await guard();
-        if (extractive) {
-          if (
-            typeof context === 'string' ||
-            !context.knowledge?.length ||
-            context.knowledge.some(
-              (chunk) =>
-                !checkText(chunk.text) ||
-                !checkText(chunk.title) ||
-                !checkText(chunk.limitations),
-            )
-          )
-            throw new RunStopped('CHECK_FAILED', 'rejected');
-          await guard({ status: 'validating' });
-          yield event({ type: 'run.progress', phase: 'validating' });
-          await repository.usage(ownerId, id, {
-            inputTokens: 0,
-            outputTokens: 0,
-          });
-          const completed = await guard({
-            result: {
-              messageId: randomUUID(),
-              answerType: 'knowledge-excerpts',
-              templateVersion: 'knowledge-excerpts-v1',
-              referenceIds: context.knowledge.map((chunk) => chunk.id),
-              prototype: true,
-              saveAllowed: false,
-            },
-          });
-          if (completed.status !== 'completed' || !completed.result)
-            throw new RunStopped('INTERRUPTED', 'failed');
-          yield event({
-            type: 'answer.final',
-            answerVersion: 1,
-            result: completed.result,
-          });
-          yield event({
-            type: 'run.ended',
-            status: 'completed',
-            reason: 'OK',
-            recovery: 'none',
-          });
-          return;
-        }
+        const citations =
+          knowledgeMode && typeof context !== 'string'
+            ? new CitationParser(
+                (context.knowledge ?? []).map((chunk) => chunk.id),
+              )
+            : null;
+        if (knowledgeMode) await repository.reserveRetry(ownerId, id);
         const weather =
+          !knowledgeMode &&
           typeof context !== 'string' &&
           options.weatherEnabled &&
           needsWeather(context);
         if (weather) requestLimit = 4;
         if (
+          !knowledgeMode &&
           options.contextSummaryEnabled &&
           !weather &&
           typeof context !== 'string' &&
@@ -302,16 +291,20 @@ export function createRunner(
               yield event({ type: 'run.progress', phase: 'summarizing' });
               try {
                 await guard();
-                const selected = await waitWithAbort(
-                  () =>
-                    model.summarize!(
-                      request,
+                const selected = yield* observed(() =>
+                  tracker.run('summarizing', () =>
+                    waitWithAbort(
+                      () =>
+                        model.summarize!(
+                          request,
+                          summarySignal,
+                          recordUsage,
+                          id,
+                          guard,
+                        ),
                       summarySignal,
-                      recordUsage,
-                      id,
-                      guard,
                     ),
-                  summarySignal,
+                  ),
                 );
                 await guard();
                 summary.items = rebuildSummary(selected, summary.sources);
@@ -338,15 +331,17 @@ export function createRunner(
               }));
           }
         }
+        const generating = yield* observed(() => tracker.start('generating'));
         iterator = model
           .generate(context, signal, recordUsage, {
             runId: id,
             guard,
             beforeRetry: reserveAdditional,
+            activity: tracker,
           })
           [Symbol.asyncIterator]();
         for (;;) {
-          const item = await waitWithAbort(() => iterator!.next(), signal);
+          const item = yield* observed(() => iterator!.next());
           if (item.done) break;
           if (
             item.value &&
@@ -371,19 +366,41 @@ export function createRunner(
             typeof item.value === 'object' &&
             'delta' in item.value
           ) {
-            const delta = item.value.delta;
+            const raw = item.value.delta;
             if (
               blocks.length ||
-              typeof delta !== 'string' ||
-              !delta.length ||
-              delta.length > 2000 ||
-              !checkText(text + delta)
+              typeof raw !== 'string' ||
+              !raw.length ||
+              raw.length > 2000 ||
+              !checkText(raw)
             )
               throw new RunStopped('CHECK_FAILED', 'rejected');
-            await guard({ status: 'streaming' });
-            hasDeltas = true;
-            text += delta;
-            yield event({ type: 'answer.delta', answerVersion: 1, delta });
+            let parts;
+            try {
+              parts = citations ? citations.push(raw) : [{ delta: raw }];
+            } catch {
+              throw new RunStopped('CHECK_FAILED', 'rejected');
+            }
+            for (const part of parts) {
+              await guard({ status: 'streaming' });
+              if ('citation' in part)
+                yield event({
+                  type: 'answer.citation',
+                  answerVersion: 1,
+                  citation: part.citation,
+                });
+              else {
+                if (!checkText(text + part.delta))
+                  throw new RunStopped('CHECK_FAILED', 'rejected');
+                hasDeltas = true;
+                text += part.delta;
+                yield event({
+                  type: 'answer.delta',
+                  answerVersion: 1,
+                  delta: part.delta,
+                });
+              }
+            }
             continue;
           }
           if (hasDeltas || blocks.length >= 8 || !checkBlock(item.value))
@@ -396,6 +413,32 @@ export function createRunner(
           };
           blocks.push(block);
           yield event({ type: 'answer.block', answerVersion: 1, block });
+        }
+        if (citations) {
+          let tail;
+          try {
+            tail = citations.push('', true);
+          } catch {
+            throw new RunStopped('CHECK_FAILED', 'rejected');
+          }
+          for (const part of tail) {
+            if ('delta' in part) {
+              text += part.delta;
+              hasDeltas = true;
+              yield event({
+                type: 'answer.delta',
+                answerVersion: 1,
+                delta: part.delta,
+              });
+            } else
+              yield event({
+                type: 'answer.citation',
+                answerVersion: 1,
+                citation: part.citation,
+              });
+          }
+          if (!checkText(text))
+            throw new RunStopped('CHECK_FAILED', 'rejected');
         }
         await guard({ status: 'validating' });
         yield event({ type: 'run.progress', phase: 'validating' });
@@ -433,21 +476,41 @@ export function createRunner(
           blocks.reduce((size, block) => size + block.text.length, 0) > 10000
         )
           throw new RunStopped('CHECK_FAILED', 'rejected');
-        const result: PrototypeAnswer = {
+        const prototype = {
           ...(hasDeltas ? { text } : {}),
           ...(reasoning.trim() ? { reasoning } : {}),
           messageId: randomUUID(),
           blocks,
-          answerType: 'prototype',
-          prototype: true,
-          saveAllowed: false,
+          answerType: 'prototype' as const,
+          prototype: true as const,
+          saveAllowed: false as const,
         };
+        const result: RunResult =
+          citations && typeof context !== 'string'
+            ? ({
+                messageId: prototype.messageId,
+                answerType: 'knowledge-chat',
+                policyVersion: 'knowledge-enhanced-v1',
+                text,
+                ...(reasoning.trim() ? { reasoning } : {}),
+                retrievalStatus: context.knowledgeStatus!,
+                knowledgeProvided: !!context.knowledge?.length,
+                citations: citations.citations,
+                prototype: true,
+                saveAllowed: false,
+              } satisfies KnowledgeChatAnswer)
+            : prototype;
         const completed = await guard({
           result,
           ...(summary ? { summary } : {}),
         });
         if (completed.status !== 'completed' || !completed.result)
           throw new RunStopped('INTERRUPTED', 'failed');
+        const finishedGenerating = completed.activity?.find(
+          (item: RunActivity) => item.stepId === generating.stepId,
+        );
+        if (finishedGenerating)
+          yield event({ type: 'run.activity', activity: finishedGenerating });
         yield event({
           type: 'answer.final',
           answerVersion: 1,
@@ -476,7 +539,8 @@ export function createRunner(
                     upstreamReason(cause),
                     cause.category === 'limited' ? 'limited' : 'failed',
                   )
-                : APICallError.isInstance(cause) && cause.statusCode === 429
+                : (cause instanceof RunError && cause.statusCode === 429) ||
+                    (APICallError.isInstance(cause) && cause.statusCode === 429)
                   ? new RunStopped('UPSTREAM_LIMITED', 'limited')
                   : new RunStopped('UPSTREAM_ERROR', 'failed');
         controller.abort(stopped);
@@ -487,6 +551,9 @@ export function createRunner(
             status: 'failed' as const,
             reason: 'INTERRUPTED' as const,
           }));
+        if ('activity' in terminal)
+          for (const item of terminal.activity ?? [])
+            yield event({ type: 'run.activity', activity: item });
         if (blocks.length || hasDeltas || reasoning)
           yield event({
             type: 'answer.retract',
