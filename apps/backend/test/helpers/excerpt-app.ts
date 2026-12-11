@@ -1,3 +1,4 @@
+import type { ModelAdapter } from '../../src/models/models.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import type { TestContext } from 'node:test';
@@ -25,6 +26,8 @@ import {
   testVector,
 } from './knowledge-database.js';
 
+let address = 10;
+
 export function readFrames(body: string): StreamEvent[] {
   return body
     .split('\n\n')
@@ -44,11 +47,15 @@ export function readFrames(body: string): StreamEvent[] {
 export async function createExcerptApp(
   t: TestContext,
   modelConfig = readModelConfig({ MODEL_MODE: 'fixture' }),
+  adapter?: ModelAdapter,
+  origins?: { baseURL: string; previewOrigin: string },
 ) {
   const database = await createKnowledgeDatabase(t);
   const { db, pool, cleanup } = database;
   const authConfig = readAuthConfig({
     BETTER_AUTH_SECRET: 'fictional-extract-app-secret-32-characters',
+    AUTH_BASE_URL: origins?.baseURL ?? 'http://127.0.0.1:5173',
+    AUTH_TRUSTED_ORIGINS: origins?.previewOrigin ?? 'http://127.0.0.1:4173',
   });
   const config =
     modelConfig.mode === 'fixture'
@@ -72,11 +79,22 @@ export async function createExcerptApp(
       models: {
         config,
         knowledge,
-        adapter: {
-          async *generate() {
+        adapter: adapter ?? {
+          async *generate(input, _signal, usage) {
             counts.generations++;
-            throw new Error('摘录路径禁止生成');
-            yield { delta: '' };
+            if (typeof input === 'string') throw new Error('要求聊天输入');
+            const chunks = input.knowledge ?? [];
+            yield {
+              delta: chunks.length
+                ? chunks
+                    .map(
+                      (_, index) =>
+                        `参考资料 ${index + 1}。[cite:K${index + 1}]`,
+                    )
+                    .join('\n\n')
+                : '通用建议：请补充想讨论的活动。',
+            };
+            await usage({ inputTokens: 10, outputTokens: 10 });
           },
         },
       },
@@ -88,7 +106,6 @@ export async function createExcerptApp(
     'content-type': 'application/json',
     'x-csrf-protection': '1',
   };
-  let address = 10;
 
   async function actor() {
     const payload = {
@@ -119,6 +136,7 @@ export async function createExcerptApp(
     const cookies = login.headers['set-cookie'];
     return {
       id: login.json().user.id as string,
+      email: payload.email,
       cookie: (Array.isArray(cookies) ? cookies : [cookies])
         .map((value) => String(value).split(';')[0])
         .join('; '),

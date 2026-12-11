@@ -12,6 +12,7 @@ import { createKnowledgeDatabase } from './knowledge-database.js';
 import { readFrames } from './excerpt-app.js';
 
 export type ContextActor = { id: string; cookie: string; email: string };
+let address = 10;
 
 export async function createContextApp(
   t: TestContext,
@@ -121,7 +122,6 @@ export async function createContextApp(
   );
   cleanup.push(() => app.close());
   const headers = { origin: authConfig.baseURL, 'x-csrf-protection': '1' };
-  let address = 10;
 
   async function actor(): Promise<ContextActor> {
     const payload = {

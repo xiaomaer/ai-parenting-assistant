@@ -1,0 +1,186 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { randomUUID } from 'node:crypto';
+import {
+  isKnowledgeChatAnswer,
+  isRunResult,
+  isStreamEvent,
+  isRunActivity,
+  type KnowledgeChatAnswer,
+} from '@parenting/contracts';
+
+const answer = (): KnowledgeChatAnswer => ({
+  answerType: 'knowledge-chat',
+  policyVersion: 'knowledge-enhanced-v1',
+  messageId: randomUUID(),
+  text: '一般说明。',
+  retrievalStatus: 'empty',
+  knowledgeProvided: false,
+  citations: [],
+  prototype: true,
+  saveAllowed: false,
+});
+
+test('新一般回答明确空依赖，拒绝伪造结果和身份', () => {
+  const value = answer();
+  assert.ok(isRunResult(value));
+  for (const patch of [
+    { unknown: true },
+    { toString: '伪字段' },
+    { retrievalStatus: 'matched' },
+    { knowledgeProvided: true },
+    { policyVersion: 'old' },
+    { answerType: 'other' },
+  ]) {
+    assert.equal(isKnowledgeChatAnswer({ ...value, ...patch }), false);
+  }
+});
+
+test('引用编号、字符偏移和重复资料必须一致', () => {
+  const id = 'a'.repeat(64);
+  const value = {
+    ...answer(),
+    text: '🙂建议[1]。\n继续[1]',
+    retrievalStatus: 'matched',
+    knowledgeProvided: true,
+    citations: [
+      { start: 4, end: 7, number: 1, referenceId: id },
+      { start: 11, end: 14, number: 1, referenceId: id },
+    ],
+  };
+  assert.equal(value.text.slice(4, 7), '[1]');
+  value.citations[1] = {
+    start: value.text.lastIndexOf('[1]'),
+    end: value.text.length,
+    number: 1,
+    referenceId: id,
+  };
+  assert.ok(isKnowledgeChatAnswer(value));
+  assert.equal(
+    isKnowledgeChatAnswer({
+      ...value,
+      citations: [{ ...value.citations[0], start: 1 }],
+    }),
+    false,
+  );
+  assert.equal(
+    isKnowledgeChatAnswer({
+      ...value,
+      citations: [{ ...value.citations[0], number: 2 }],
+    }),
+    false,
+  );
+  assert.equal(
+    isKnowledgeChatAnswer({ ...value, knowledgeProvided: false }),
+    false,
+  );
+});
+
+test('v2 过程与引用事件严格校验，v1 不接受新事件', () => {
+  const activity = {
+    stepId: randomUUID(),
+    order: 1,
+    kind: 'retrieving',
+    title: '查找知识资料',
+    status: 'running',
+    startedAt: new Date().toISOString(),
+    endedAt: null,
+    durationMs: null,
+    summary: '',
+  };
+  assert.ok(isRunActivity(activity));
+  assert.equal(isRunActivity({ ...activity, title: '用户私有正文' }), false);
+  const event = {
+    protocolVersion: 2,
+    runId: randomUUID(),
+    seq: 1,
+    conversationVersion: 1,
+    contextVersion: '1:0',
+    type: 'run.activity',
+    activity,
+  };
+  assert.ok(isStreamEvent(event));
+  for (const version of [1, 3, '2'])
+    assert.equal(isStreamEvent({ ...event, protocolVersion: version }), false);
+  assert.equal(isStreamEvent({ ...event, extra: 1 }), false);
+  const final = {
+    ...event,
+    type: 'answer.final',
+    activity: undefined,
+    answerVersion: 1,
+    result: answer(),
+  };
+  delete (final as { activity?: unknown }).activity;
+  assert.ok(isStreamEvent(final));
+  assert.equal(isStreamEvent({ ...final, protocolVersion: 1 }), false);
+});
+
+test('引用解析逐字拆分、普通括号、重复来源及非法标记', async () => {
+  const { CitationParser } = await import('../src/runs/citations.js');
+  const parser = new CitationParser(['a'.repeat(64), 'b'.repeat(64)]);
+  const raw = '🙂文字[cite:K2]继续[cite:K2]与[cite:K1]。';
+  const parts = [...raw].flatMap((part) => parser.push(part));
+  parts.push(...parser.push('', true));
+  assert.equal(parser.text, '🙂文字[1]继续[1]与[2]。');
+  assert.equal(parts.filter((part) => 'citation' in part).length, 3);
+  assert.ok(
+    parts.every((part) => !('delta' in part) || !part.delta.includes('cite:')),
+  );
+  for (const text of ['[cite:K9]', '[cite:K1', '[cite:K2]']) {
+    assert.throws(() => new CitationParser(['a'.repeat(64)]).push(text, true));
+  }
+  assert.equal(new CitationParser([]).push('[普通文字]', true).length, 1);
+  const unicode = new CitationParser(['a'.repeat(64)]);
+  const split = '文'.repeat(1999) + '🙂[cite:K1]';
+  const deltas = split.split('').flatMap((part) => unicode.push(part));
+  deltas.push(...unicode.push('', true));
+  assert.equal(unicode.text, '文'.repeat(1999) + '🙂[1]');
+  assert.ok(
+    deltas.every(
+      (part) => !('delta' in part) || !/[\uD800-\uDBFF]$/.test(part.delta),
+    ),
+  );
+});
+
+test('真实 Google 适配器的 B 请求带临时别名，不将旧严格规则和来源 ID 混入', async () => {
+  const { createModels } = await import('../src/models/models.js');
+  const { readModelConfig } = await import('../src/models/config.js');
+  const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
+  const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
+  const { googleTextResponse } = await import('./helpers/weather.js');
+  const chunk = prepareKnowledgeChunks(
+    approvedKnowledge('prompt-boundary'),
+  )[0]!;
+  let payload = '';
+  const model = createModels(
+    {
+      ...readModelConfig({ MODEL_MODE: 'fixture' }),
+      mode: 'google',
+      apiKey: 'synthetic-key',
+      model: 'gemini-3.1-flash-lite',
+    },
+    async (_url, init) => {
+      payload = String(init?.body);
+      return googleTextResponse();
+    },
+  );
+  for await (const part of model.generate(
+    {
+      ageMonths: 30,
+      messages: [{ role: 'user', content: '怎样玩？' }],
+      knowledge: [chunk],
+      knowledgeStatus: 'matched',
+    },
+    AbortSignal.timeout(5000),
+    async () => {},
+  ))
+    assert.ok(part);
+  assert.match(payload, /通用建议/);
+  assert.match(payload, /K1/);
+  assert.ok(!payload.includes(chunk.id));
+  assert.ok(
+    !payload.includes(
+      '本轮知识回答的事实、具体动作、发育定性、效果和量化结论只能来自以下片段',
+    ),
+  );
+});

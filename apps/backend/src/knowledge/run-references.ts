@@ -1,6 +1,8 @@
 import { and, eq, or } from 'drizzle-orm';
 import {
   isKnowledgeExcerptsAnswer,
+  isKnowledgeChatAnswer,
+  citedReferenceIds,
   type RunResult,
   type KnowledgeReference,
 } from '@parenting/contracts';
@@ -44,6 +46,19 @@ export async function readRunReferences(
       chunks.find((chunk) => chunk.id === id)!,
     );
   }
+  if (result?.answerType === 'knowledge-chat') {
+    if (
+      !isKnowledgeChatAnswer(result) ||
+      !result.knowledgeProvided ||
+      citedReferenceIds(result).some((id) => !ids.includes(id))
+    )
+      throw new KnowledgeError(
+        'INVALID_SOURCE_SNAPSHOT',
+        '生成引用与运行依据不一致',
+      );
+    const cited = citedReferenceIds(result);
+    chunks = cited.map((id) => chunks.find((chunk) => chunk.id === id)!);
+  }
   const versions = await tx
     .select({
       sourceId: knowledgeDocumentVersions.sourceId,
@@ -83,6 +98,17 @@ export async function readRunReferences(
         '参考资料与运行依据不一致',
       );
     return {
+      ...(result?.answerType === 'knowledge-chat'
+        ? {
+            version: chunk.version,
+            ...(source.metadata.publishedAt !== 'unknown'
+              ? { publishedAt: source.metadata.publishedAt }
+              : {}),
+            ...(!new URL(chunk.url).hostname.endsWith('.invalid')
+              ? { url: chunk.url }
+              : {}),
+          }
+        : {}),
       id: chunk.id,
       sourceId: chunk.sourceId,
       title: chunk.title,

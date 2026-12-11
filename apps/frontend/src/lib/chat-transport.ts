@@ -42,7 +42,9 @@ export function turnMessages(turn: ChatTurn): ChatMessage[] {
       id: turn.id,
       role: 'assistant',
       parts: [
-        ...(result?.answerType === 'prototype' && result.reasoning
+        ...((result?.answerType === 'prototype' ||
+          result?.answerType === 'knowledge-chat') &&
+        result.reasoning
           ? [{ type: 'reasoning' as const, text: result.reasoning }]
           : []),
         { type: 'text', text: answerText(result) },
@@ -178,13 +180,17 @@ export function createChatTransport(
               observe(state);
               begin(existing);
               if (
-                existing.result?.answerType === 'prototype' &&
+                (existing.result?.answerType === 'prototype' ||
+                  existing.result?.answerType === 'knowledge-chat') &&
                 existing.result.reasoning
               ) {
                 reasoningDelta(existing.result.reasoning);
                 endReasoning();
               }
-              if (existing.result?.answerType === 'prototype')
+              if (
+                existing.result?.answerType === 'prototype' ||
+                existing.result?.answerType === 'knowledge-chat'
+              )
                 emit({
                   type: 'text-delta',
                   id: 'answer',

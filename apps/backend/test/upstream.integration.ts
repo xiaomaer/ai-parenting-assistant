@@ -337,10 +337,13 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
       },
       rerank: null,
     });
-    await repository.context(s.ownerId, s.row.id);
+    const context = await repository.context(s.ownerId, s.row.id);
+    assert.ok(typeof context !== 'string');
+    assert.equal(context.knowledgeStatus, 'unavailable');
     assert.equal(
-      (await s.repository.get(s.ownerId, s.row.id)).reason,
-      'KNOWLEDGE_SERVICE_ERROR',
+      (await s.repository.get(s.ownerId, s.row.id)).status,
+      'running',
     );
+    await s.repository.stop(s.ownerId, s.row.id);
   });
 });

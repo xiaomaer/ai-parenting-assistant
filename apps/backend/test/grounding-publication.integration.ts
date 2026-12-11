@@ -77,29 +77,23 @@ test(
     };
 
     await t.test(
-      '安全响应头早于挂起的embedding，前端无需等待检索',
+      '安全响应头与即时支持不等待知识检索，危机路径跳过检索',
       async () => {
-        const entered = gate(),
-          release = gate();
+        let calls = 0;
         knowledge.embed = async () => {
-          entered.resolve();
-          await release.promise;
-          return testVector();
+          calls++;
+          throw new Error('危机不应检索');
         };
         const id = await conversation();
         const response = await post(id, request('孩子无法呼吸'));
-        try {
-          assert.equal(response.status, 200);
-          assert.equal(
-            response.headers.get(safetyNoticeHeader),
-            'urgent-support',
-          );
-          await entered.promise;
-        } finally {
-          release.resolve();
-        }
+        assert.equal(response.status, 200);
+        assert.equal(
+          response.headers.get(safetyNoticeHeader),
+          'urgent-support',
+        );
         const events = await read(response);
-        assertStopped(events, 'KNOWLEDGE_UNAVAILABLE');
+        assert.equal(events.at(-1)?.type, 'run.ended');
+        assert.equal(calls, 0);
         const missing = await call(
           'POST',
           '/api/conversations/00000000-0000-0000-0000-000000000000/runs',
@@ -117,6 +111,12 @@ test(
       '运行并发限制仍存在，同操作无重复embedding且生成额度不预留',
       async () => {
         await seed('concurrency');
+        const quotaBefore = (
+          await pool.query(
+            'SELECT count(*)::int n FROM model_quota_buckets WHERE project=$1',
+            [config.project],
+          )
+        ).rows[0].n;
         const entered = gate(),
           release = gate();
         let calls = 0;
@@ -156,7 +156,7 @@ test(
               [config.project],
             )
           ).rows[0].n,
-          0,
+          quotaBefore,
         );
         await call('POST', `/api/runs/${retry.json().id}/cancel`, {});
         assertStopped(await read(response), 'USER_CANCELLED');
@@ -176,6 +176,9 @@ test(
         `检索挂起时${kind}，忽略abort的迟到返回不能完成`,
         async () => {
           const source = await seed(`late-${kind}`);
+          const id = await conversation();
+          if (kind === 'source')
+            await call('POST', `/api/conversations/${id}/runs`, request());
           const entered = gate(),
             release = gate();
           knowledge.embed = async () => {
@@ -184,7 +187,6 @@ test(
             return testVector();
           };
           if (kind === 'timeout') config.timeoutMs = 400;
-          const id = await conversation();
           const controller = new AbortController();
           const response = await nativeFetch(
             `${address}/api/conversations/${id}/runs`,
@@ -244,7 +246,7 @@ test(
                       ? 'CONTEXT_CHANGED'
                       : kind === 'timeout'
                         ? 'TIMEOUT'
-                        : 'KNOWLEDGE_UNAVAILABLE',
+                        : 'CONTEXT_CHANGED',
               );
             }
             release.resolve();
@@ -259,7 +261,7 @@ test(
             assert.equal(
               (
                 await pool.query(
-                  'SELECT count(*)::int AS n FROM run_knowledge WHERE run_id=$1',
+                  'SELECT count(*)::int AS n FROM run_knowledge WHERE run_id=$1 AND snapshot IS NOT NULL AND invalidated_at IS NULL',
                   [row.id],
                 )
               ).rows[0].n,
@@ -304,8 +306,15 @@ test(
           `/api/conversations/${await conversation()}/runs`,
           request(),
         );
-        assertStopped(readFrames(result.body), reason);
-        assert.equal(counts.generations, 0);
+        const events = readFrames(result.body);
+        if (label === '503') {
+          assert.equal(events.at(-1)?.type, 'run.ended');
+          const final = events.find((event) => event.type === 'answer.final');
+          assert.ok(
+            final?.result.answerType === 'knowledge-chat' &&
+              final.result.retrievalStatus === 'unavailable',
+          );
+        } else assertStopped(events, reason);
       });
     }
 
@@ -338,8 +347,7 @@ test(
         repository,
         {
           async *generate() {
-            assert.fail('不应调用生成');
-            yield { delta: '' };
+            yield { delta: '资料说明。[cite:K1]' };
           },
         },
         true,
@@ -381,7 +389,12 @@ test(
         unlock.resolve();
       }
       await Promise.all([blocker, withdrawal]);
-      assertStopped(await collecting);
+      const collected = await collecting;
+      assert.ok(!collected.some((event) => event.type === 'answer.final'));
+      assert.ok(collected.some((event) => event.type === 'answer.retract'));
+      const ended = collected.at(-1);
+      assert.ok(ended?.type === 'run.ended');
+      assert.notEqual(ended.status, 'completed');
       await runner.close();
       assert.notEqual((await base.get(h.owner.id, row.id)).status, 'completed');
     });

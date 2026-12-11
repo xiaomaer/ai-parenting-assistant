@@ -1,5 +1,8 @@
 import {
   answerText,
+  type RunActivity,
+  type AnswerCitation,
+  validCitationPositions,
   isStreamEvent,
   type AnswerBlock,
   type RunResult,
@@ -19,6 +22,9 @@ export type AnswerState = {
   contextVersion: string;
   mode: 'fixture' | 'google';
   seq: number;
+  protocolVersion?: 1 | 2;
+  activity?: RunActivity[];
+  citations?: AnswerCitation[];
   text: string;
   reasoning: string;
   blocks: AnswerBlock[];
@@ -37,9 +43,13 @@ export function restoredAnswer(run: RunView): AnswerState {
     contextVersion: run.contextVersion,
     mode: run.mode,
     seq: 0,
+    activity: run.activity ?? [],
+    citations:
+      run.result?.answerType === 'knowledge-chat' ? run.result.citations : [],
     text: answerText(run.result),
     reasoning:
-      run.result?.answerType === 'prototype'
+      run.result?.answerType === 'prototype' ||
+      run.result?.answerType === 'knowledge-chat'
         ? (run.result.reasoning ?? '')
         : '',
     blocks: run.result?.answerType === 'prototype' ? run.result.blocks : [],
@@ -66,6 +76,9 @@ export function applyAnswerEvent(
       contextVersion: event.contextVersion,
       mode: event.mode,
       seq: 1,
+      protocolVersion: event.protocolVersion,
+      activity: [],
+      citations: [],
       text: '',
       reasoning: '',
       blocks: [],
@@ -79,6 +92,8 @@ export function applyAnswerEvent(
     !['running', 'streaming', 'validating'].includes(state.status) ||
     state.runId !== event.runId ||
     state.contextVersion !== event.contextVersion ||
+    (state.protocolVersion !== undefined &&
+      event.protocolVersion !== state.protocolVersion) ||
     event.seq <= state.seq
   )
     return state;
@@ -86,11 +101,49 @@ export function applyAnswerEvent(
     throw new Error('回答事件缺失，请查询运行状态');
   const next = { ...state, seq: event.seq };
   switch (event.type) {
+    case 'run.activity': {
+      const items = state.activity ?? [];
+      const previous = items.find(
+        (item) => item.stepId === event.activity.stepId,
+      );
+      if (
+        previous &&
+        JSON.stringify(previous) === JSON.stringify(event.activity)
+      )
+        return next;
+      if (
+        previous
+          ? previous.status !== 'running' ||
+            event.activity.status === 'running' ||
+            previous.order !== event.activity.order ||
+            previous.kind !== event.activity.kind ||
+            previous.startedAt !== event.activity.startedAt
+          : event.activity.order !== items.length + 1 ||
+            event.activity.status !== 'running'
+      )
+        throw new Error('执行过程状态不一致，请查询运行状态');
+      return {
+        ...next,
+        activity: previous
+          ? items.map((item) =>
+              item.stepId === event.activity.stepId ? event.activity : item,
+            )
+          : [...items, event.activity],
+      };
+    }
+    case 'answer.citation': {
+      const citations = [...(state.citations ?? []), event.citation];
+      if (state.final || !validCitationPositions(state.text, citations))
+        throw new Error('引用定位无效');
+      return { ...next, citations };
+    }
     case 'run.progress':
       return {
         ...next,
         phase: event.phase,
-        extractive: state.extractive || event.phase === 'retrieving',
+        extractive:
+          state.extractive ||
+          (event.protocolVersion === 1 && event.phase === 'retrieving'),
         status: event.phase === 'validating' ? 'validating' : state.status,
       };
     case 'reasoning.delta':
@@ -130,12 +183,29 @@ export function applyAnswerEvent(
         ...next,
         text: '',
         reasoning: '',
+        citations: [],
         blocks: state.blocks.filter(
           (block) => !event.blockIds.includes(block.blockId),
         ),
         final: null,
       };
     case 'answer.final':
+      if (
+        event.result.answerType === 'knowledge-chat' &&
+        (event.result.text !== state.text ||
+          event.result.citations.length !== (state.citations ?? []).length ||
+          event.result.citations.some((item, index) => {
+            const prior = state.citations?.[index];
+            return (
+              !prior ||
+              item.start !== prior.start ||
+              item.end !== prior.end ||
+              item.number !== prior.number ||
+              item.referenceId !== prior.referenceId
+            );
+          }))
+      )
+        throw new Error('最终回答与流式内容不一致');
       if (state.extractive && event.result.answerType !== 'knowledge-excerpts')
         throw new Error('摘录路径不能变成生成结果');
       if (
@@ -146,8 +216,13 @@ export function applyAnswerEvent(
       return {
         ...next,
         text: answerText(event.result),
+        citations:
+          event.result.answerType === 'knowledge-chat'
+            ? event.result.citations
+            : [],
         reasoning:
-          event.result.answerType === 'prototype'
+          event.result.answerType === 'prototype' ||
+          event.result.answerType === 'knowledge-chat'
             ? (event.result.reasoning ?? '')
             : '',
         blocks:
@@ -164,7 +239,13 @@ export function applyAnswerEvent(
         reason: event.reason,
         ...(event.status === 'completed'
           ? {}
-          : { text: '', reasoning: '', blocks: [], final: null }),
+          : {
+              text: '',
+              reasoning: '',
+              citations: [],
+              blocks: [],
+              final: null,
+            }),
       };
   }
 }

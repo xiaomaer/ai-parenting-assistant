@@ -26,6 +26,10 @@ import {
   type Pagination,
   type RunResult,
   isPrototypeAnswer,
+  isKnowledgeChatAnswer,
+  isActivityList,
+  isRunActivity,
+  type RunActivity,
   isRunResult,
   isKnowledgeExcerptsAnswer,
   type RunCreate,
@@ -50,6 +54,7 @@ import { readRunReferences } from '../knowledge/run-references.js';
 import { snapshotSchema } from '../knowledge/run-validity.js';
 import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
 import { KnowledgeError } from '../knowledge/errors.js';
+import { terminalActivity, type ActivityReporter } from './activity.js';
 import { recentMessages, type SummaryState } from '../context/summary.js';
 import {
   readSummaryState,
@@ -81,6 +86,7 @@ const active = (row: RunRow) =>
   (activeRunStatuses as readonly string[]).includes(row.status);
 
 export const runView = (row: RunRow): RunView => ({
+  activity: isActivityList(row.activity ?? []) ? (row.activity ?? []) : [],
   id: row.id,
   conversationId: row.conversationId,
   operationId: row.operationId,
@@ -142,6 +148,16 @@ export function runRepository(
     const initial = await find(ownerId, id, tx);
     if (!initial) throw notFound();
     await lockProject(tx, initial.project);
+    const [conversation] = await tx
+      .select()
+      .from(conversations)
+      .where(
+        and(
+          eq(conversations.id, initial.conversationId),
+          eq(conversations.ownerId, ownerId),
+        ),
+      )
+      .for('update');
     const [row] = await tx
       .select()
       .from(runs)
@@ -149,16 +165,6 @@ export function runRepository(
       .for('update');
     if (!row) throw notFound();
     if (!active(row)) return row;
-    const [conversation] = await tx
-      .select()
-      .from(conversations)
-      .where(
-        and(
-          eq(conversations.id, row.conversationId),
-          eq(conversations.ownerId, ownerId),
-        ),
-      )
-      .for('update');
     const child = conversation?.childId
       ? (
           await tx
@@ -212,6 +218,9 @@ export function runRepository(
                   : 'failed',
             reason,
             result: null,
+            activity: terminalActivity(
+              reason === 'SESSION_ENDED' ? 'cancelled' : 'interrupted',
+            ),
           })
           .where(eq(runs.id, id))
           .returning()
@@ -224,7 +233,12 @@ export function runRepository(
         .update(runs)
         .set(
           'result' in change
-            ? { status: 'completed', reason: 'OK', result: change.result }
+            ? {
+                status: 'completed',
+                reason: 'OK',
+                result: change.result,
+                activity: terminalActivity('succeeded'),
+              }
             : change,
         )
         .where(eq(runs.id, id))
@@ -254,9 +268,12 @@ export function runRepository(
           .where(eq(runKnowledge.runId, row.id));
         return {
           ...result,
+          activity: binding?.invalidatedAt ? [] : (result.activity ?? []),
           result:
             binding?.invalidatedAt ||
-            (row.result?.answerType === 'knowledge-excerpts' &&
+            ((row.result?.answerType === 'knowledge-excerpts' ||
+              (isKnowledgeChatAnswer(row.result) &&
+                row.result.knowledgeProvided)) &&
               !binding?.snapshot)
               ? null
               : result.result,
@@ -274,7 +291,11 @@ export function runRepository(
               ? 'invalidated'
               : binding?.snapshot
                 ? 'verified'
-                : 'untracked',
+                : isKnowledgeChatAnswer(row.result) &&
+                    !row.result.knowledgeProvided &&
+                    !binding?.snapshot
+                  ? 'not_used'
+                  : 'untracked',
             reason: binding?.reason ?? null,
             checkedAt: new Date().toISOString(),
           },
@@ -385,25 +406,52 @@ export function runRepository(
       )
       .orderBy(desc(runs.createdAt), desc(runs.id))
       .limit(6);
-    return recentMessages(
-      prior.flatMap((turn) =>
-        isPrototypeAnswer(turn.result) && !getChatInputError(turn.inputText!)
-          ? [
-              {
-                id: turn.id,
-                inputText: turn.inputText!,
-                text: answerText(turn.result),
-              },
-            ]
-          : [],
-      ),
-    );
+    const usable = [];
+    for (const turn of prior) {
+      if (
+        (!isPrototypeAnswer(turn.result) &&
+          !isKnowledgeChatAnswer(turn.result)) ||
+        getChatInputError(turn.inputText!)
+      )
+        continue;
+      if (isKnowledgeChatAnswer(turn.result)) {
+        const checked = await view(turn);
+        if (checked.knowledge?.state === 'unavailable')
+          throw new RunError(500, 'INTERNAL_ERROR', '历史回答依据暂时无法核验');
+        if (!checked.result) continue;
+      }
+      usable.push({
+        id: turn.id,
+        inputText: turn.inputText!,
+        text: answerText(turn.result),
+      });
+    }
+    return recentMessages(usable);
   }
 
   return {
     check,
     checkInTransaction,
     view,
+    async recover() {
+      await db.transaction(async (tx) => {
+        await lockProject(tx, config.project);
+        await tx
+          .update(runs)
+          .set({
+            status: 'failed',
+            reason: 'INTERRUPTED',
+            result: null,
+            activity: terminalActivity('interrupted'),
+          })
+          .where(
+            and(
+              eq(runs.project, config.project),
+              inArray(runs.status, [...activeRunStatuses]),
+            ),
+          );
+      });
+    },
     async safetyNotice(ownerId: string, conversationId: string, text: string) {
       if (getChatInputError(text)) return null;
       const notice = getChatInputNotices(text).find(
@@ -428,6 +476,17 @@ export function runRepository(
       conversationId: string,
       input: RunCreate,
     ) {
+      const [owned] = await db
+        .select({ id: conversations.id })
+        .from(conversations)
+        .where(
+          and(
+            eq(conversations.id, conversationId),
+            eq(conversations.ownerId, ownerId),
+          ),
+        );
+      if (!owned) throw notFound();
+      await refreshKnowledge();
       const inputText =
         input.message === undefined ? null : normalizeChatInput(input.message);
       const requestParts: unknown[] = [
@@ -544,7 +603,12 @@ export function runRepository(
         const now = new Date();
         await tx
           .update(runs)
-          .set({ status: 'failed', reason: 'INTERRUPTED', result: null })
+          .set({
+            status: 'failed',
+            reason: 'INTERRUPTED',
+            result: null,
+            activity: terminalActivity('interrupted'),
+          })
           .where(
             and(
               eq(runs.project, config.project),
@@ -716,7 +780,7 @@ export function runRepository(
               inputText: runs.inputText,
               status: runs.status,
               mode: runs.mode,
-              result: sql<unknown>`case when ${runs.result}->>'answerType' = 'knowledge-excerpts' then ${runs.result} else null end`,
+              result: sql<unknown>`case when ${runs.result}->>'answerType' = 'knowledge-excerpts' then ${runs.result} when ${runs.result}->>'answerType' = 'knowledge-chat' then ${runs.result} else null end`,
               snapshot: runKnowledge.snapshot,
               invalidatedAt: runKnowledge.invalidatedAt,
             })
@@ -739,10 +803,14 @@ export function runRepository(
             let usable =
               turn.status === 'completed' &&
               turn.mode === row.mode &&
-              isKnowledgeExcerptsAnswer(turn.result) &&
+              (isKnowledgeExcerptsAnswer(turn.result) ||
+                isKnowledgeChatAnswer(turn.result)) &&
               !turn.invalidatedAt &&
-              snapshotSchema.safeParse(turn.snapshot).success;
-            if (usable) {
+              (snapshotSchema.safeParse(turn.snapshot).success ||
+                (isKnowledgeChatAnswer(turn.result) &&
+                  !turn.result.knowledgeProvided &&
+                  !turn.snapshot));
+            if (usable && turn.snapshot) {
               try {
                 await readRunReferences(
                   tx,
@@ -778,6 +846,7 @@ export function runRepository(
       id: string,
       knowledgeRequired = false,
       signal?: AbortSignal,
+      _activity?: ActivityReporter,
     ): Promise<DemoScenario | ChatModelInput> {
       // 先校验归属，再复查；复查可能推进会话版本，之后必须重新检查。
       await check(ownerId, id);
@@ -863,7 +932,23 @@ export function runRepository(
     ) {
       await db
         .update(runs)
-        .set({ status, reason, result: null })
+        .set({
+          status,
+          reason,
+          result: null,
+          activity: terminalActivity(
+            status === 'cancelled'
+              ? 'cancelled'
+              : [
+                    'INTERRUPTED',
+                    'SERVER_SHUTDOWN',
+                    'TIMEOUT',
+                    'CONTEXT_CHANGED',
+                  ].includes(reason)
+                ? 'interrupted'
+                : 'failed',
+          ),
+        })
         .where(
           and(
             eq(runs.ownerId, ownerId),
@@ -874,6 +959,47 @@ export function runRepository(
       const row = await find(ownerId, id);
       if (!row) throw notFound();
       return view(row);
+    },
+    async activity(ownerId: string, id: string, item: RunActivity) {
+      if (!isRunActivity(item))
+        throw new RunError(500, 'INTERNAL_ERROR', '过程记录格式无效');
+      return db.transaction(async (tx) => {
+        const row = await checkInTransaction(tx, ownerId, id);
+        if (!active(row)) return row;
+        if (!isActivityList(row.activity))
+          throw new RunError(500, 'INTERNAL_ERROR', '过程记录无法核验');
+        const previous = row.activity.find(
+          (entry) => entry.stepId === item.stepId,
+        );
+        if (previous) {
+          if (
+            previous.status !== 'running' ||
+            item.status === 'running' ||
+            previous.kind !== item.kind ||
+            previous.order !== item.order ||
+            previous.startedAt !== item.startedAt
+          )
+            throw new RunError(500, 'INTERNAL_ERROR', '过程状态转换无效');
+        } else if (
+          item.status !== 'running' ||
+          item.order !== row.activity.length + 1 ||
+          row.activity.length >= 32
+        ) {
+          throw new RunError(500, 'INTERNAL_ERROR', '过程顺序超出范围');
+        }
+        const activity = previous
+          ? row.activity.map((entry) =>
+              entry.stepId === item.stepId ? item : entry,
+            )
+          : [...row.activity, item];
+        return (
+          await tx
+            .update(runs)
+            .set({ activity })
+            .where(eq(runs.id, id))
+            .returning()
+        )[0]!;
+      });
     },
     async reserveRetry(ownerId: string, id: string) {
       await db.transaction(async (tx) => {

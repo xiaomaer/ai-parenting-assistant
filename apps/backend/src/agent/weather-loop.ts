@@ -52,6 +52,7 @@ export function createWeatherAgent(
     async *generate(input, signal, onUsage, attempts) {
       if (
         typeof input === 'string' ||
+        input.knowledgeStatus ||
         input.knowledge?.length ||
         !needsWeather(input)
       ) {
@@ -137,7 +138,24 @@ export function createWeatherAgent(
                   !new RegExp(`\\b${selection}\\b`).test(latest)
                 )
                   throw new WeatherError('INVALID_INPUT');
-                cities = await weather.search(parsed.data, signal);
+                cities = attempts.activity
+                  ? await attempts.activity.run(
+                      'search_cities',
+                      () => weather.search(parsed.data, signal),
+                      (value) => ({
+                        status:
+                          value.length === 1
+                            ? 'succeeded'
+                            : value.length
+                              ? 'needs_input'
+                              : 'empty',
+                        summary:
+                          value.length === 1
+                            ? '已确认查询城市'
+                            : '请补充城市行政区',
+                      }),
+                    )
+                  : await weather.search(parsed.data, signal);
                 observations.push({
                   tool: call.toolName,
                   input: parsed.data,
@@ -155,11 +173,21 @@ export function createWeatherAgent(
                   cities[0]!.id !== weatherInput.parse(parsed.data).cityId
                 )
                   throw new WeatherError('INVALID_INPUT');
-                const report = await weather.forecast(
-                  cities[0]!,
-                  parsed.data,
-                  signal,
-                );
+
+                const forecast = () =>
+                  weather.forecast(cities[0]!, parsed.data, signal);
+
+                const report = attempts.activity
+                  ? await attempts.activity.run(
+                      'get_weather',
+                      forecast,
+                      (value) => ({
+                        summary: value.cached
+                          ? '使用有效缓存，获取时间见预报'
+                          : '已取得目标时段预报',
+                      }),
+                    )
+                  : await forecast();
                 observations.push({
                   tool: call.toolName,
                   input: parsed.data,

@@ -1,0 +1,2 @@
+ALTER TABLE "runs" ADD COLUMN "activity" jsonb DEFAULT '[]'::jsonb NOT NULL;--> statement-breakpoint
+ALTER TABLE "runs" ADD CONSTRAINT "runs_activity_bound" CHECK (jsonb_typeof("runs"."activity") = 'array' and jsonb_array_length("runs"."activity") <= 32);

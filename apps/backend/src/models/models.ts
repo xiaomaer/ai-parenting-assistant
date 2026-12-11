@@ -1,8 +1,10 @@
+import type { ActivityReporter } from '../runs/activity.js';
 import {
   demoSystemPrompt,
   type BlockContent,
   type DemoScenario,
   type ChatModelMessage,
+  type RetrievalStatus,
 } from '@parenting/contracts';
 import type { ModelConfig } from './config.js';
 import { generateFixture } from './fixture-model.js';
@@ -23,6 +25,7 @@ export type ChatModelInput = {
   ageMonths: number | null;
   messages: ChatModelMessage[];
   knowledge?: readonly KnowledgeChunk[];
+  knowledgeStatus?: RetrievalStatus;
   weatherContext?: string;
   contextSummary?: Pick<SummaryItem, 'kind' | 'text'>[];
 };
@@ -36,6 +39,7 @@ export type ModelAdapter = {
       beforeRetry: () => Promise<void>;
       guard?: () => Promise<unknown>;
       runId?: string;
+      activity?: ActivityReporter;
     },
   ) => AsyncIterable<ModelPart>;
 };

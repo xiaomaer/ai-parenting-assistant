@@ -452,32 +452,47 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
   );
   await t.test(
     'RPM / TPM / RPD 准入原子失败；不产生 run 或部分桶扣减',
-    async () => {
-      for (const field of ['rpm', 'tpm', 'rpd'] as const) {
-        const id = await conversation();
-        const saved = modelConfig[field];
-        modelConfig[field] = 1;
-        const before = (
-          await pool.query(
-            'SELECT coalesce(sum(reserved),0)::int AS total FROM model_quota_buckets',
-          )
-        ).rows[0].total;
-        const count = calls;
+    async (quotaTest) => {
+      // 本场景不依赖上一测试恰好仍处于同一分钟；失败也恢复限额。
+      quotaTest.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+      try {
+        const warm = await conversation();
         assert.equal(
-          (await call('POST', `/api/conversations/${id}/runs`, body()))
+          (await call('POST', `/api/conversations/${warm}/runs`, body()))
             .statusCode,
-          429,
+          200,
         );
-        assert.equal(calls, count);
-        assert.equal(
-          (
-            await pool.query(
-              'SELECT coalesce(sum(reserved),0)::int AS total FROM model_quota_buckets',
-            )
-          ).rows[0].total,
-          before,
-        );
-        modelConfig[field] = saved;
+        for (const field of ['rpm', 'tpm', 'rpd'] as const) {
+          const id = await conversation();
+          const saved = modelConfig[field];
+          try {
+            modelConfig[field] = 1;
+            const before = (
+              await pool.query(
+                'SELECT coalesce(sum(reserved),0)::int AS total FROM model_quota_buckets',
+              )
+            ).rows[0].total;
+            const count = calls;
+            assert.equal(
+              (await call('POST', `/api/conversations/${id}/runs`, body()))
+                .statusCode,
+              429,
+            );
+            assert.equal(calls, count);
+            assert.equal(
+              (
+                await pool.query(
+                  'SELECT coalesce(sum(reserved),0)::int AS total FROM model_quota_buckets',
+                )
+              ).rows[0].total,
+              before,
+            );
+          } finally {
+            modelConfig[field] = saved;
+          }
+        }
+      } finally {
+        quotaTest.mock.timers.reset();
       }
     },
   );

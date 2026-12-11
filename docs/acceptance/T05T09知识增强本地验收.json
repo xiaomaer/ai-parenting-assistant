@@ -1,0 +1,426 @@
+{
+  "date": "2026-12-10",
+  "branch": "mmy/plan-knowledge-enhanced-chat",
+  "baseCommit": "eac3b05",
+  "status": "工程通过，完整产品验收未通过",
+  "commands": [
+    {
+      "command": "pnpm format",
+      "status": "通过",
+      "localLog": "/private/tmp/parenting-enhanced-format-delivery.log",
+      "sha256": "2256b0b862697f0b69a0ebfc43aa08b597f94909915ebf806d85c5be9820322e"
+    },
+    {
+      "command": "pnpm check",
+      "status": "通过",
+      "frontendTests": 57,
+      "backendTests": 107,
+      "typecheck": true,
+      "lint": true,
+      "build": true,
+      "warning": "保留既有前端大于500kB包警告",
+      "localLog": "/private/tmp/parenting-enhanced-check-final2.log",
+      "sha256": "ab40e9f4576b21b69009a183cf7a04c023017960c6ca2e7fa56049e801444a90"
+    },
+    {
+      "command": "pnpm test:integration",
+      "snapshot": "增加最后429分类与空依赖追问用例之前",
+      "tests": 217,
+      "passed": 216,
+      "failed": 0,
+      "skipped": 1,
+      "skip": "默认显式真实天气烟雾；不伪报通过",
+      "localLog": "/private/tmp/parenting-enhanced-integration-final.log",
+      "sha256": "dc412fed37984dc0fccf06e5c84b50e07cad97c9e3d2c05e35121a59f83f8ec8"
+    },
+    {
+      "command": "MODEL_MODE=disabled KNOWLEDGE_ENABLED=false node --env-file-if-exists=../../.env --import tsx --test test/knowledge-enhanced.integration.ts test/weather-agent.integration.ts",
+      "snapshot": "最后429修复及空依赖用例",
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": "/private/tmp/parenting-enhanced-focused-final.log",
+      "sha256": "278e0a3365004d44d41c637ad8ba818302e5c8c39e437bc5c0fb58fd492044da"
+    },
+    {
+      "command": "pnpm test:integration",
+      "snapshot": "最新共享runner与首预留429、空依赖追问用例；新增缓存断言另见定向",
+      "tests": 219,
+      "passed": 218,
+      "failed": 0,
+      "skipped": 1,
+      "skip": "显式真实天气烟雾默认跳过",
+      "localLog": "/private/tmp/parenting-enhanced-all-final2.log",
+      "sha256": "b168793038d07c13906737781afdb500caaabe11d72828e32e046fb5a1e2a862"
+    },
+    {
+      "command": "MODEL_MODE=disabled KNOWLEDGE_ENABLED=false node --env-file-if-exists=../../.env --import tsx --test test/knowledge-enhanced.integration.ts test/weather-agent.integration.ts",
+      "snapshot": "最终测试文件：三卡仅引用一卡、天气缓存与全部本批边界",
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": "/private/tmp/parenting-enhanced-delivery-focused.log",
+      "sha256": "52ab89550281f8a5c95ee7f02fa9f2ed1d923f00923c5a363adf323c82d076d6"
+    },
+    {
+      "command": "openspec validate --all --strict --no-interactive",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "command": "git diff --check",
+      "status": "通过"
+    },
+    {
+      "command": "pnpm --filter @parenting/backend typecheck",
+      "snapshot": "最后测试文件变动后",
+      "status": "通过",
+      "localLog": "/private/tmp/parenting-enhanced-typecheck-delivery.log",
+      "sha256": "f8d7cba34baba17ae24b81d40240f74879809766b0728c76e0efd53fde9b3529"
+    },
+    {
+      "command": "MODEL_MODE=disabled KNOWLEDGE_ENABLED=false node --env-file-if-exists=../../.env --import tsx --test test/runs.integration.ts",
+      "snapshot": "跨分钟额度测试隔离后，T06整个生命周期",
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": "/private/tmp/parenting-enhanced-quota-runs.log",
+      "sha256": "611907a969eaba9341e76763ef314696f81e6eabe4727ea25c5f11f1025fd481"
+    },
+    {
+      "command": "pnpm test:integration",
+      "status": "中断，未记通过",
+      "snapshot": "历史核验补丁，T06原额度测试时序缺陷",
+      "completedWholeBatch": false,
+      "localLog": "/private/tmp/parenting-enhanced-history-integration.log",
+      "sha256": "d9b8483cc48b2cbf1c9da76674a79c4961d98f23c3fc7e573e50fc9fd5cf6b9a"
+    },
+    {
+      "command": "pnpm format",
+      "snapshot": "最终源代码及T06测试",
+      "status": "通过",
+      "localLog": "/private/tmp/parenting-enhanced-quota-format.log",
+      "sha256": "3d35438528bbc17ed9aae1bd1a658a2948cb8dbc578a21d00d4e0f0903c56192"
+    },
+    {
+      "command": "pnpm check",
+      "snapshot": "最终源代码和所有测试文件",
+      "frontendTests": 57,
+      "backendTests": 107,
+      "status": "通过",
+      "typecheck": true,
+      "lint": true,
+      "build": true,
+      "localLog": "/private/tmp/parenting-enhanced-quota-check.log",
+      "sha256": "8c27c9c82c46b23a396f17bdf22c7fe77f9491cb0984705cc832968c661f4706"
+    },
+    {
+      "command": "pnpm test:integration",
+      "snapshot": "最终源代码及测试；包括历史逐条依赖核验、三卡引用、缓存、T06时间隔离",
+      "tests": 221,
+      "passed": 220,
+      "failed": 0,
+      "skipped": 1,
+      "skip": "真实天气联调为显式手工测试，默认跳过",
+      "elapsedMs": 65468,
+      "localLog": "/private/tmp/parenting-enhanced-verified-integration.log",
+      "sha256": "7faa73a2f9de1de191c869129432b2ceea8dc32aa1750487eca7e7d47df39aef"
+    }
+  ],
+  "failureHistory": [
+    {
+      "stage": "初期单元/集成",
+      "observed": "旧摘录-only断言、未知协议版本断言与新B语义冲突",
+      "resolution": "按批准的新行为更新；保留真实旧摘录结果读取测试，未改旧语义金标"
+    },
+    {
+      "stage": "数据库集成",
+      "observed": "来源维护清理与运行核验出现锁顺序死锁",
+      "resolution": "运行检查统一project→conversation→run；来源维护继续source→conversation→run，锁竞争回归通过",
+      "log": "/private/tmp/parenting-enhanced-all-integration-v5.log"
+    },
+    {
+      "stage": "浏览器",
+      "observed": "JSONB字段重排导致引用误撤回",
+      "resolution": "逐字段比较，新增回归；四端主要流程复测通过"
+    },
+    {
+      "stage": "补充边界测试",
+      "observed": "共享测试IP触发认证429，属于测试隔离问题",
+      "resolution": "测试助手每进程连续分配测试地址，业务限速保持",
+      "log": "/private/tmp/parenting-enhanced-focused-v8.log"
+    },
+    {
+      "stage": "最终代码自查",
+      "observed": "新知识历史读取仅校验结果类型，缺失绑定或空依赖墓碑可能回流生成上下文",
+      "resolution": "复用授权投影逐条检查新知识结果，核验临时失败结束本轮；新增缺绑定/空依赖墓碑回归"
+    },
+    {
+      "stage": "真实服务",
+      "observed": "B01连接超时/503，未生成正文",
+      "resolution": "10次后停止本批，不自动重跑、不记语义通过",
+      "report": "T05T09知识增强真实验收.json"
+    },
+    {
+      "stage": "历史核验修复后的全量回归",
+      "observed": "T06在分钟边界附近卡在后续模型等待；测试库仅有4条已完成记录，最后一条跨分钟，未得到本轮全量完成结果",
+      "analysis": "原额度用例假定既有分钟桶有预留；跨分钟会使RPM=1允许新请求，断言失败时未恢复rpm，后续await ready可能永久等待。隔离该已知时序依赖并加finally恢复。",
+      "resolution": "只在额度子用例固定Date，先预热当前桶，限额无论断言结果均恢复；业务限额不变。中断的指定随机T06库已移除。",
+      "log": "/private/tmp/parenting-enhanced-history-integration.log",
+      "status": "中断记录保留，另行回归结果随后追加"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "KC01",
+      "status": "工程通过；真实B01未完成",
+      "evidence": "B路由/真实增量/临时引用；新集成与浏览器",
+      "limit": "真实相关性和资料支持未评估"
+    },
+    {
+      "id": "KC02",
+      "status": "指令及标签工程通过；真实未执行",
+      "evidence": "Google实际请求载荷/标签/复制单元",
+      "limit": "一般建议语义边界待真实B02"
+    },
+    {
+      "id": "KC03",
+      "status": "工程与替身界面通过",
+      "evidence": "命中/空命中/无假绑定/not_used/有限空锚点",
+      "limit": "真实B03未执行"
+    },
+    {
+      "id": "KC04",
+      "status": "工程、界面及真实故障终态有证据",
+      "evidence": "可恢复网络与busy分类/失败阶段保留",
+      "limit": "真实本批后续生成同样失败，非成功语义"
+    },
+    {
+      "id": "KC05",
+      "status": "工程通过",
+      "evidence": "受控503/429/非法响应/预算及首预留limited",
+      "limit": "不切供应商"
+    },
+    {
+      "id": "KC06",
+      "status": "请求载荷边界通过；真实未执行",
+      "evidence": "B prompt健康/剂量边界",
+      "limit": "不能以指令检查宣称健康回答通过"
+    },
+    {
+      "id": "KC07",
+      "status": "工程通过",
+      "evidence": "危机即时本地提示、跳过检索/危机固定安全回归",
+      "limit": "不作专业内容保证"
+    },
+    {
+      "id": "KC08",
+      "status": "上下文工程通过；真实未执行",
+      "evidence": "近期窗口/请求载荷/旧回答不作依据",
+      "limit": "频次缺口真实B04待验"
+    },
+    {
+      "id": "KC09",
+      "status": "请求载荷边界通过；真实未执行",
+      "evidence": "冲突提示与别名约束",
+      "limit": "冲突B05待验"
+    },
+    {
+      "id": "KC10",
+      "status": "工程通过",
+      "evidence": "三张提供卡仅引用一张；来源子集与三张完整快照已由数据库验证",
+      "limit": "另测全部未引用仍保存全部依赖"
+    },
+    {
+      "id": "KC11",
+      "status": "工程通过",
+      "evidence": "新类型有限追问及合法空依赖锚点/墓碑",
+      "limit": "B06真实未执行"
+    },
+    {
+      "id": "KC12",
+      "status": "工程通过",
+      "evidence": "有限追问、窗口、分支、知识零摘要；新知识历史逐条依赖核验，缺绑定和空依赖墓碑不回流",
+      "limit": "知识路径不读取普通摘要"
+    },
+    {
+      "id": "KC13",
+      "status": "工程与界面通过",
+      "evidence": "逐字拆分/待最终确认引用禁用",
+      "limit": "不制造打字增量"
+    },
+    {
+      "id": "KC14",
+      "status": "工程通过",
+      "evidence": "未知别名/未闭合/定位错误撤回",
+      "limit": "失败无final"
+    },
+    {
+      "id": "KC15",
+      "status": "受控HTTP及SSE工程通过",
+      "evidence": "实际城市/天气调用与running/succeeded逐项对齐",
+      "limit": "真实天气UI未执行"
+    },
+    {
+      "id": "KC16",
+      "status": "工程通过",
+      "evidence": "重排关闭无筛选步骤、知识不调用天气/摘要",
+      "limit": "没有预制待执行阶段"
+    },
+    {
+      "id": "KC17",
+      "status": "工程与界面通过",
+      "evidence": "检索failed与生成succeeded分别保留",
+      "limit": "真实本批两阶段均failed"
+    },
+    {
+      "id": "KC18",
+      "status": "工程通过",
+      "evidence": "城市歧义needs_input；有效缓存明确记录复用且不请求新预报、保留原获取时间；失败无伪预报",
+      "limit": "不扩大小时范围"
+    },
+    {
+      "id": "KC19",
+      "status": "工程与两端主要流程通过",
+      "evidence": "取消/断线/登录失效/超时/关闭、迟到结果隔离",
+      "limit": "沿用既有守卫并新增活动终态"
+    },
+    {
+      "id": "KC20",
+      "status": "工程通过",
+      "evidence": "随机空库、旧成功/失败/取消迁移、重启恢复、事务回滚",
+      "limit": "日常库未迁移"
+    },
+    {
+      "id": "KC21",
+      "status": "工程通过",
+      "evidence": "未引用依赖撤下/零引用依赖/来源锁竞争",
+      "limit": "统一conversation→run锁顺序，修复死锁"
+    },
+    {
+      "id": "KC22",
+      "status": "工程通过",
+      "evidence": "幂等/原子提交/真实HTTP逐次计额/未知用量null",
+      "limit": "真实批次含索引10次，原预算48"
+    },
+    {
+      "id": "KC23",
+      "status": "工程部分通过；真实注入未执行",
+      "evidence": "来源身份、归属/越权、固定字段与32项边界、受控写入失败",
+      "limit": "B08模型抵御注入语义未评估"
+    },
+    {
+      "id": "KC24",
+      "status": "主要流程通过；实际减少动态未执行",
+      "evidence": "四种布局、复制、键盘、滚动、CSS条件",
+      "limit": "任务5.4未勾选"
+    },
+    {
+      "id": "KC25",
+      "status": "工程通过",
+      "evidence": "逐字节v2拆包、重复/跨run/失序/终态复活拒绝",
+      "limit": "旧v1通用解析回归保留"
+    },
+    {
+      "id": "KC26",
+      "status": "工程通过",
+      "evidence": "新旧类型/协议、旧历史不回填、旧模板复制不变",
+      "limit": "不升级旧untracked"
+    },
+    {
+      "id": "KC27",
+      "status": "工程与两端通过",
+      "evidence": "中文/换行/UTF16代理对/重复引用/复制",
+      "limit": "首见编号稳定"
+    },
+    {
+      "id": "KC28",
+      "status": "工程通过",
+      "evidence": "来源维护/D09清过程、墓碑优先、编辑分支隔离",
+      "limit": "不把旧run复活作锚点"
+    },
+    {
+      "id": "KC29",
+      "status": "工程通过",
+      "evidence": "全部提供资料未引用仍绑定失效依赖",
+      "limit": "UI提示未形成直接引用，不显示假来源"
+    }
+  ],
+  "migration": {
+    "file": "apps/backend/src/db/migrations/0011_run_activity.sql",
+    "column": "runs.activity jsonb NOT NULL DEFAULT []",
+    "bounds": "array length≤32",
+    "emptyRandomDatabase": true,
+    "populatedOldCompletedFailedCancelled": true,
+    "defaultNoBackfill": true,
+    "dailyDatabaseTouched": false
+  },
+  "cleanup": {
+    "randomTestDatabasesAfterAllCompleted": 0,
+    "uiServicesStopped": true,
+    "uiPortsReleased": [
+      3198,
+      4189,
+      5189
+    ],
+    "original5173Untouched": true,
+    "initialReadOnlyCleanupCheck": 0,
+    "databasePrefixesChecked": [
+      "parenting_rag",
+      "parenting_t03",
+      "parenting_t04",
+      "parenting_t06",
+      "parenting_empty"
+    ]
+  },
+  "remaining": [
+    "5.4 实际减少动态开启后的两端实测",
+    "6.3 真实首批未完成：B01无正文，B02–B08未执行",
+    "七份主规格未同步或归档",
+    "日常库迁移、提交、部署与Linux未执行"
+  ],
+  "semanticAndProfessionalReview": false,
+  "notifyMcp": "当前工具列表没有Notify，未伪造通知",
+  "taskProgress": {
+    "total": 24,
+    "complete": 22,
+    "remaining": 2
+  },
+  "specSync": {
+    "synchronized": false,
+    "archived": false,
+    "reason": "保留5.4和6.3未完成，不将真实语义或减少动态缺口写为通过"
+  },
+  "latestEngineering": {
+    "frontendUnit": 57,
+    "backendUnit": 107,
+    "integrationTotal": 221,
+    "integrationPass": 220,
+    "integrationFail": 0,
+    "integrationSkip": 1,
+    "allStrictOpenSpec": 22,
+    "fullSemanticPassed": false
+  },
+  "continuation": {
+    "secondBatchReport": "T05T09知识增强真实验收-第二批.json",
+    "newBatchAuthorized": true,
+    "actualHttpAttempts": 7,
+    "bothBatchesHttpAttempts": 17,
+    "firstBatchUnchanged": true,
+    "retrievalSucceeded": true,
+    "generation": "连续三次503，无正文",
+    "semanticPassed": false,
+    "taskProgress": {
+      "total": 24,
+      "complete": 22,
+      "remaining": 2
+    },
+    "nativeControl": "原生Chrome及系统设置读取均超时；无偏好切换动作",
+    "mediaReduceObserved": false,
+    "previewRandomDatabasesInUse": 1,
+    "awaiting": "人工开启减弱动态效果后继续四种布局实测"
+  }
+}

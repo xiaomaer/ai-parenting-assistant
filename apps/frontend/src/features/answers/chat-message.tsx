@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, Copy, Pencil, Send } from 'lucide-react';
-import { Streamdown } from 'streamdown';
-import { cjk } from '@streamdown/cjk';
 import { runReasonMessages, type RunView } from '@parenting/contracts';
 import { Bubble, BubbleContent } from '@/components/ui/bubble';
 import {
@@ -31,7 +29,12 @@ import { visibleReferences } from '@/lib/knowledge-references';
 import { knowledgeNotice } from '@/lib/knowledge-notice';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
-const markdownPlugins = { cjk };
+import { CitedAnswer } from './cited-answer';
+import { RunActivityTrace } from './run-activity';
+import {
+  copyKnowledgeAnswer,
+  knowledgeAnswerLabel,
+} from '@/lib/answer-citations';
 
 function CopyAction({ text, label }: { text: string; label: string }) {
   const [status, setStatus] = useState('');
@@ -126,10 +129,27 @@ export function ChatMessageRow({
   const text = failed || blocked || extractive ? '' : messageText(message);
   const reasoning =
     failed || blocked || extractive ? '' : messageReasoning(message);
+  const result =
+    current?.runId === message.id
+      ? current.final
+      : message.metadata?.run?.result;
+  const enhanced = result?.answerType === 'knowledge-chat' ? result : null;
+  const references = visibleReferences(message.metadata?.run, reviewing);
+  const citations =
+    current?.runId === message.id ? current.citations : enhanced?.citations;
+  const activity = run?.activity ?? [];
   const thinking = active && !text && status !== 'validating';
   return (
     <Message align={user ? 'end' : 'start'}>
       <MessageContent>
+        {!user ? (
+          <RunActivityTrace items={activity} active={active} hasText={!!text} />
+        ) : null}
+        {!user && enhanced && !active && !blocked && !failed ? (
+          <p className="mb-2 text-sm text-muted-foreground">
+            {knowledgeAnswerLabel(enhanced)}
+          </p>
+        ) : null}
         {!user && (run?.mode ?? mode) === 'fixture' ? (
           <div>
             <Badge variant="secondary">本地测试</Badge>
@@ -167,23 +187,19 @@ export function ChatMessageRow({
                 {user ? (
                   <p className="whitespace-pre-wrap">{text}</p>
                 ) : (
-                  <Streamdown
-                    plugins={markdownPlugins}
-                    skipHtml
-                    disallowedElements={['img', 'a']}
-                    unwrapDisallowed
-                    mode={active ? 'streaming' : 'static'}
-                    isAnimating={active}
-                    controls={false}
-                  >
-                    {text}
-                  </Streamdown>
+                  <CitedAnswer
+                    text={text}
+                    citations={citations}
+                    references={enhanced ? references : []}
+                    ready={!active && !blocked && !failed && !checking}
+                    active={active}
+                  />
                 )}
               </BubbleContent>
             </Bubble>
           ) : null)}
         {user && text ? <ChatInputNotices text={text} safetyOnly /> : null}
-        {!user && !active && !failed && !blocked ? (
+        {!user && !active && !failed && !blocked && !enhanced ? (
           <KnowledgeReferences
             references={
               excerpts
@@ -193,7 +209,9 @@ export function ChatMessageRow({
             excerpts={excerpts}
           />
         ) : null}
-        {active && (status === 'validating' || (!reasoning.trim() && !text)) ? (
+        {active &&
+        !activity.length &&
+        (status === 'validating' || (!reasoning.trim() && !text)) ? (
           <ChatActivity
             label={
               current?.phase === 'retrieving'
@@ -222,7 +240,10 @@ export function ChatMessageRow({
           <MessageFooter>
             {user && send ? <span className="mr-2">未发送</span> : null}
             <CopyAction
-              text={excerpts?.text ?? text}
+              text={
+                excerpts?.text ??
+                (enhanced ? copyKnowledgeAnswer(enhanced, references) : text)
+              }
               label={user ? '复制消息' : '复制回答'}
             />
             {user && send ? (

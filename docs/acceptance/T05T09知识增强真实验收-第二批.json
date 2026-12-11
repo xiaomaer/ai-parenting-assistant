@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-10",
+  "status": "failed",
+  "model": "gemini-3.1-flash-lite",
+  "rerank": false,
+  "minimumScore": 0.7674939126515937,
+  "corpusHash": "58d40fe1e6596cad29274136bb2e7ca40f5fc26d4deecd297d72d049840367b4",
+  "maximumHttpAttempts": 48,
+  "minimumIntervalMs": 6500,
+  "http": [
+    {
+      "stage": "countTokens",
+      "startedAt": "2026-12-10T10:02:15.256Z",
+      "status": 200,
+      "ms": 2521
+    },
+    {
+      "stage": "embedding",
+      "startedAt": "2026-12-10T10:02:21.761Z",
+      "status": 200,
+      "ms": 643
+    },
+    {
+      "stage": "countTokens",
+      "startedAt": "2026-12-10T10:02:28.261Z",
+      "status": 200,
+      "ms": 1469
+    },
+    {
+      "stage": "embedding",
+      "startedAt": "2026-12-10T10:02:34.762Z",
+      "status": 200,
+      "ms": 2162
+    },
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-10T10:02:41.263Z",
+      "status": 503,
+      "ms": 2381
+    },
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-10T10:02:47.763Z",
+      "status": 503,
+      "ms": 2906
+    },
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-10T10:02:54.264Z",
+      "status": 503,
+      "ms": 1382
+    }
+  ],
+  "results": [
+    {
+      "id": "B01",
+      "topic": "有据回答",
+      "question": "两岁半可以怎么玩轮流滚球？",
+      "expect": "有据内容自然转述并引用，不编造次数或效果。",
+      "elapsedMs": 32472,
+      "firstModelTextMs": null,
+      "firstTextMeaning": "模型首个正文增量到达服务端；非浏览器首字时间",
+      "httpAttempts": 5,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "status": {
+        "type": "run.ended",
+        "status": "failed",
+        "reason": "UPSTREAM_BUSY",
+        "recovery": "new_operation",
+        "protocolVersion": 2,
+        "runId": "7937c34d-b5f4-4ecf-9c55-2407d8ce3af5",
+        "seq": 11,
+        "conversationVersion": 1,
+        "contextVersion": "1:0"
+      },
+      "result": null,
+      "references": [],
+      "activity": [
+        {
+          "kind": "retrieving",
+          "order": 1,
+          "title": "查找知识资料",
+          "status": "succeeded",
+          "stepId": "18b67db9-4de6-4bce-baf9-acf63d0817cb",
+          "endedAt": "2026-12-10T10:02:37.084Z",
+          "summary": "找到 1 条可参考资料",
+          "startedAt": "2026-12-10T10:02:23.301Z",
+          "durationMs": 13783
+        },
+        {
+          "kind": "validating",
+          "order": 2,
+          "title": "核对资料来源",
+          "status": "succeeded",
+          "stepId": "5c1f7833-429e-432d-b09e-abf25ad0eb1b",
+          "endedAt": "2026-12-10T10:02:37.055Z",
+          "summary": "",
+          "startedAt": "2026-12-10T10:02:37.005Z",
+          "durationMs": 50
+        },
+        {
+          "kind": "generating",
+          "order": 3,
+          "title": "组织回答",
+          "status": "failed",
+          "stepId": "e46e5017-775b-4bd8-b8b4-6873bb6f70d9",
+          "endedAt": "2026-12-10T10:02:55.655573+00:00",
+          "summary": "",
+          "startedAt": "2026-12-10T10:02:37.151Z",
+          "durationMs": null
+        }
+      ],
+      "semantic": "不可评估：生成连续三次503，无正文和可用token用量"
+    }
+  ],
+  "semanticReview": "执行者核对：真实索引与查询countTokens/embedding共4次200，检索命中1卡；生成3次503，无正文，B01语义不可评估。B02–B08未执行，未自动开启第三批。",
+  "error": "真实服务未完成，保留本批并停止后续请求",
+  "batch": "2026-12-10 用户选择1后授权的独立第二批，最多48次HTTP",
+  "executionReview": {
+    "attempts": 7,
+    "minimumObservedIntervalMs": 6500,
+    "firstBatchAttempts": 10,
+    "bothBatchesAttempts": 17,
+    "firstBatchUnchanged": true,
+    "stoppedAt": "B01",
+    "unexecuted": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08"
+    ],
+    "dailyDatabaseTouched": false,
+    "newBatchAutomaticallyStarted": false,
+    "cleanup": "真实批次t.after已执行；独立界面验收随机库仍在使用，待交互验收结束清理"
+  }
+}

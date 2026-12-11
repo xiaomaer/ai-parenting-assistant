@@ -23,6 +23,7 @@ import type { SummaryItem } from '../context/summary.js';
 import type {
   Age,
   RunResult,
+  RunActivity,
   RunReason,
   RunStatus,
 } from '@parenting/contracts';
@@ -241,6 +242,7 @@ export const runs = pgTable(
     reason: text('reason').$type<RunReason>(),
     deadline: timestamp('deadline', { withTimezone: true }).notNull(),
     result: jsonb('result').$type<RunResult>(),
+    activity: jsonb('activity').$type<RunActivity[]>().notNull().default([]),
     inputTokens: integer('input_tokens'),
     outputTokens: integer('output_tokens'),
     createdAt: timestamp('created_at', { withTimezone: true })
@@ -257,6 +259,10 @@ export const runs = pgTable(
       table.createdAt,
     ),
     index('runs_project_status_idx').on(table.project, table.status),
+    check(
+      'runs_activity_bound',
+      sql`jsonb_typeof(${table.activity}) = 'array' and jsonb_array_length(${table.activity}) <= 32`,
+    ),
   ],
 );
 

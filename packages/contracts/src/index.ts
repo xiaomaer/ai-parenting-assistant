@@ -56,3 +56,6 @@ export * from './children.js';
 export * from './streaming.js';
 export * from './chat.js';
 export * from './knowledge-admin.js';
+
+export * from './knowledge-chat.js';
+export * from './activity.js';

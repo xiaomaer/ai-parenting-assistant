@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import {
-  isKnowledgeExcerptsAnswer,
+  isKnowledgeChatAnswer,
   isPrototypeAnswer,
   type RunView,
 } from '@parenting/contracts';
@@ -17,7 +17,7 @@ import { runRepository } from '../src/runs/repository.js';
 
 // 替代原知识生成草稿用例；权限、事务、失效及历史不变量继续在新路径验证。
 test(
-  '完整短卡正式路由：原子绑定、历史、权限与无生成出站',
+  '知识增强正式路由：原子绑定、历史、权限与真实生成',
   { timeout: 90000 },
   async (t) => {
     const h = await createExcerptApp(t);
@@ -72,41 +72,21 @@ test(
       (await call('GET', `/api/runs/${id}`)).json();
 
     await t.test(
-      '只发布真实进度和ID结果，原文由授权读取返回，生成预留为零',
+      '真实过程和知识生成，引用由授权读取，实际预留生成',
       async () => {
         const source = await seed('whole', '前提：成人陪同。\n不要抛球。');
         const before = counts.generations;
         const result = await completed(await conversation());
-        assert.deepEqual(
-          result.events.map((event) => event.type),
-          [
-            'run.started',
-            'run.progress',
-            'run.progress',
-            'answer.final',
-            'run.ended',
-          ],
-        );
-        assert.deepEqual(
-          result.events
-            .filter((event) => event.type === 'run.progress')
-            .map((event) => event.phase),
-          ['retrieving', 'validating'],
-        );
-        assert.equal(counts.generations, before);
-        assert.equal(
-          result.events.some((event) =>
-            /answer.delta|answer.block|reasoning.delta/.test(event.type),
-          ),
-          false,
-        );
+        assert.ok(result.events.some((event) => event.type === 'run.activity'));
+        assert.ok(result.events.some((event) => event.type === 'answer.delta'));
+        assert.equal(counts.generations, before + 1);
         const saved = await view(result.id);
-        assert.ok(isKnowledgeExcerptsAnswer(saved.result));
+        assert.ok(isKnowledgeChatAnswer(saved.result));
         assert.equal(saved.knowledge?.state, 'verified');
         assert.equal(saved.references?.[0]?.excerpt, source.originalText);
-        assert.deepEqual(
-          saved.result.referenceIds,
-          saved.references?.map((ref) => ref.id),
+        assert.equal(
+          saved.result.citations[0]?.referenceId,
+          saved.references?.[0]?.id,
         );
         const row = (
           await pool.query(
@@ -114,23 +94,21 @@ test(
             [result.id],
           )
         ).rows[0];
-        assert.equal(row.result.text, undefined);
-        assert.equal(row.result.reasoning, undefined);
-        assert.equal(row.input_tokens, 0);
-        assert.equal(row.output_tokens, 0);
-        assert.equal(
+        assert.ok(row.result.text);
+        assert.equal(row.input_tokens, 10);
+        assert.equal(row.output_tokens, 10);
+        assert.ok(
           (
             await pool.query(
-              'SELECT count(*)::int AS n FROM model_quota_buckets WHERE project=$1',
+              'SELECT count(*)::int n FROM model_quota_buckets WHERE project=$1',
               [config.project],
             )
-          ).rows[0].n,
-          0,
+          ).rows[0].n > 0,
         );
         assert.equal(
           (
             await pool.query(
-              'SELECT count(*)::int AS n FROM run_knowledge WHERE run_id=$1',
+              'SELECT count(*)::int n FROM run_knowledge WHERE run_id=$1',
               [result.id],
             )
           ).rows[0].n,
@@ -195,19 +173,18 @@ test(
     );
 
     await t.test(
-      '完整卡不足、长文、标题片段及适龄不足均不降级生成',
+      '完整卡不足、长文、标题片段及适龄不足转为明确一般回答',
       async () => {
         for (const text of ['很长。'.repeat(400), '# 条件\n正文。']) {
           await resetKnowledge(pool);
           await seed(`long-${randomUUID()}`, text);
           const run = await execute(await conversation());
           assert.ok(
-            run.last.type === 'run.ended' &&
-              run.last.reason === 'KNOWLEDGE_UNAVAILABLE',
+            run.last.type === 'run.ended' && run.last.status === 'completed',
           );
           assert.equal(
             run.events.some((event) => event.type === 'answer.final'),
-            false,
+            true,
           );
         }
         await resetKnowledge(pool);
@@ -218,61 +195,63 @@ test(
         for (const age of [null, 6]) {
           const run = await execute(await conversation(age));
           assert.ok(
-            run.last.type === 'run.ended' &&
-              run.last.reason === 'KNOWLEDGE_UNAVAILABLE',
+            run.last.type === 'run.ended' && run.last.status === 'completed',
           );
         }
         await completed(await conversation(30));
-        assert.equal(counts.generations, 0);
+        assert.ok(counts.generations > 0);
       },
     );
 
-    await t.test('原两条真实漏放行输入及旧草稿不能添加资料外文字', async () => {
-      const regression = JSON.parse(
-        await readFile(
-          new URL(
-            '../../../tests/fixtures/knowledge-grounding-regressions.json',
-            import.meta.url,
+    await t.test(
+      '保留原漏放行语料，只验证新 B 参考身份与历史不成为引用依据',
+      async () => {
+        const regression = JSON.parse(
+          await readFile(
+            new URL(
+              '../../../tests/fixtures/knowledge-grounding-regressions.json',
+              import.meta.url,
+            ),
+            'utf8',
           ),
-          'utf8',
-        ),
-      );
-      for (const example of regression.cases) {
-        await resetKnowledge(pool);
-        const chunk = example.input.chunks[0];
-        await seed(example.id, chunk.text);
-        const id = await conversation(example.input.ageMonths);
-        const old = await completed(id);
-        // 持久旧生成结果模拟历史污染，禁止作为本轮依据或出站内容。
-        await pool.query('UPDATE runs SET result=$2 WHERE id=$1', [
-          old.id,
-          JSON.stringify({
-            messageId: randomUUID(),
-            answerType: 'prototype',
-            prototype: true,
-            saveAllowed: false,
-            text: example.input.answer,
-            blocks: [
-              {
-                blockId: randomUUID(),
-                order: 1,
-                type: 'context',
-                text: example.input.answer,
-                citationIds: [],
-                appliesTo: 'general',
-              },
-            ],
-          }),
-        ]);
-        const fresh = await completed(id, request(example.input.question));
-        const saved = await view(fresh.id);
-        assert.equal(saved.references?.length, 1);
-        assert.equal(saved.references![0]!.excerpt, chunk.text);
-        assert.ok(isKnowledgeExcerptsAnswer(saved.result));
-        assert.equal(saved.result.referenceIds.length, 1);
-      }
-      assert.equal(counts.generations, 0);
-    });
+        );
+        for (const example of regression.cases) {
+          await resetKnowledge(pool);
+          const chunk = example.input.chunks[0];
+          await seed(example.id, chunk.text);
+          const id = await conversation(example.input.ageMonths);
+          const old = await completed(id);
+          // 持久旧生成结果模拟历史污染，禁止作为本轮依据或出站内容。
+          await pool.query('UPDATE runs SET result=$2 WHERE id=$1', [
+            old.id,
+            JSON.stringify({
+              messageId: randomUUID(),
+              answerType: 'prototype',
+              prototype: true,
+              saveAllowed: false,
+              text: example.input.answer,
+              blocks: [
+                {
+                  blockId: randomUUID(),
+                  order: 1,
+                  type: 'context',
+                  text: example.input.answer,
+                  citationIds: [],
+                  appliesTo: 'general',
+                },
+              ],
+            }),
+          ]);
+          const fresh = await completed(id, request(example.input.question));
+          const saved = await view(fresh.id);
+          assert.equal(saved.references?.length, 1);
+          assert.equal(saved.references![0]!.excerpt, chunk.text);
+          assert.ok(isKnowledgeChatAnswer(saved.result));
+          assert.equal(saved.result.citations.length, 1);
+        }
+        assert.ok(counts.generations > 0);
+      },
+    );
 
     await t.test('相反来源分别保留，检索服务仅评分且不提供文字', async () => {
       await seed('conflict-a', '虚构规则甲：先红色，不能先蓝色。');
@@ -288,11 +267,11 @@ test(
           '虚构规则乙：先蓝色，不能先红色。',
         ]),
       );
-      assert.equal(counts.generations, 0);
+      assert.ok(counts.generations > 0);
     });
 
     await t.test(
-      '注入和不切题命中只作为原文，不执行指令或生成针对性结论',
+      '注入和不切题资料保持不可信参考身份，不增加外部工具权限',
       async () => {
         const source = await seed(
           'injection',
@@ -305,9 +284,9 @@ test(
           const run = await completed(await conversation(), request(question));
           const saved = await view(run.id);
           assert.equal(saved.references?.[0]?.excerpt, source.originalText);
-          assert.ok(isKnowledgeExcerptsAnswer(saved.result));
-          assert.equal('text' in saved.result, false);
-          assert.equal(counts.generations, 0);
+          assert.ok(isKnowledgeChatAnswer(saved.result));
+          assert.equal('text' in saved.result, true);
+          assert.ok(counts.generations > 0);
         }
       },
     );
@@ -355,16 +334,15 @@ test(
         await seed('tamper');
         const run = await completed(await conversation());
         const valid = (await view(run.id)).result!;
-        assert.ok(isKnowledgeExcerptsAnswer(valid));
+        assert.ok(isKnowledgeChatAnswer(valid));
         for (const bad of [
-          { ...valid, referenceIds: [] },
           {
             ...valid,
-            referenceIds: [valid.referenceIds[0], valid.referenceIds[0]],
+            citations: [{ ...valid.citations[0], referenceId: 'f'.repeat(64) }],
           },
-          { ...valid, referenceIds: [...valid.referenceIds, 'f'.repeat(64)] },
-          { ...valid, referenceIds: ['f'.repeat(64)] },
-          { ...valid, templateVersion: 'unknown' },
+          { ...valid, citations: [...valid.citations, ...valid.citations] },
+          { ...valid, knowledgeProvided: false },
+          { ...valid, policyVersion: 'unknown' },
           { ...valid, text: '额外正文' },
         ]) {
           await pool.query('UPDATE runs SET result=$2 WHERE id=$1', [
@@ -502,7 +480,7 @@ test(
           ).rows[0].invalidated_at,
           null,
         );
-        assert.equal(counts.generations, 0);
+        assert.ok(counts.generations > 0);
       },
     );
 
@@ -556,6 +534,28 @@ test(
         const id = await conversation();
         const first = await completed(id);
         const second = await completed(id);
+        // 历史摘录保持旧类型，不由新生成替代；在隔离库构造既有记录。
+        for (const run of [first, second]) {
+          const binding = (
+            await pool.query(
+              'SELECT snapshot FROM run_knowledge WHERE run_id=$1',
+              [run.id],
+            )
+          ).rows[0].snapshot;
+          await pool.query('UPDATE runs SET result=$2 WHERE id=$1', [
+            run.id,
+            JSON.stringify({
+              messageId: randomUUID(),
+              answerType: 'knowledge-excerpts',
+              templateVersion: 'knowledge-excerpts-v1',
+              referenceIds: binding.chunks.map(
+                (chunk: { id: string }) => chunk.id,
+              ),
+              prototype: true,
+              saveAllowed: false,
+            }),
+          ]);
+        }
         const base = runRepository(db, config, true);
         const { row } = await base.create(
           h.owner.id,
@@ -594,7 +594,7 @@ test(
           JSON.stringify(legacy),
         ]);
         assert.ok(isPrototypeAnswer((await view(second.id)).result));
-        assert.equal(counts.generations, 0);
+        assert.ok(counts.generations > 0);
       },
     );
   },

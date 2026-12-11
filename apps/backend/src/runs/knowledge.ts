@@ -1,6 +1,9 @@
+import type { ActivityReporter } from './activity.js';
 import {
   activeRunStatuses,
-  isKnowledgeExcerptsAnswer,
+  isKnowledgeChatAnswer,
+  getChatInputNotices,
+  type RetrievalStatus,
 } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
 import { createVectorRepository } from '../knowledge/vector-repository.js';
@@ -20,6 +23,7 @@ type Snapshot = {
   ids: string[];
   chunks: KnowledgeChunk[];
   message: string;
+  status: RetrievalStatus;
 };
 
 const active = (status: string) =>
@@ -76,6 +80,7 @@ export function withKnowledge(
       id,
       _required = true,
       signal = AbortSignal.timeout(90000),
+      activity?: ActivityReporter,
     ) {
       const row = await base.check(ownerId, id);
       if (!active(row.status)) return { ageMonths: null, messages: [] };
@@ -85,30 +90,79 @@ export function withKnowledge(
         let snapshot = snapshots.get(id);
         if (!snapshot) {
           const context = await base.retrievalContext(ownerId, id, signal);
-          const hits = await retrieveKnowledge(
-            db,
-            services,
-            context.query,
-            context.ageMonths,
-            signal,
-            async () => {
-              const checked = await base.check(ownerId, id);
-              if (!active(checked.status))
-                throw new KnowledgeError('RUN_INACTIVE', '本轮运行已结束');
-            },
-          );
+          let hits: KnowledgeChunk[] = [];
+          let status: RetrievalStatus = 'matched';
+
+          const retrieve = async () => {
+            try {
+              hits = await retrieveKnowledge(
+                db,
+                services,
+                context.query,
+                context.ageMonths,
+                signal,
+                async () => {
+                  const checked = await base.check(ownerId, id);
+                  if (!active(checked.status))
+                    throw new KnowledgeError('RUN_INACTIVE', '本轮运行已结束');
+                },
+                undefined,
+                activity,
+              );
+            } catch (error) {
+              if (
+                error instanceof KnowledgeError &&
+                error.code === 'NO_KNOWLEDGE'
+              )
+                status = 'empty';
+              else throw error;
+            }
+            return hits;
+          };
+
+          if (
+            getChatInputNotices(row.inputText).some(
+              (notice) => notice.kind === 'safety',
+            )
+          )
+            status = 'skipped';
+          else {
+            try {
+              if (activity)
+                await activity.run('retrieving', retrieve, (value) => ({
+                  status: value.length ? 'succeeded' : 'empty',
+                  summary: value.length
+                    ? `找到 ${value.length} 条可参考资料`
+                    : '未找到直接相关资料',
+                }));
+              else await retrieve();
+            } catch (error) {
+              signal.throwIfAborted();
+              if (
+                error instanceof UpstreamError &&
+                ['network', 'busy'].includes(error.category)
+              )
+                status = 'unavailable';
+              else throw error;
+            }
+          }
           snapshot = {
             ownerId,
             ageMonths: context.ageMonths,
             ids: hits.map((chunk) => chunk.id),
             chunks: hits,
             message: context.query.message,
+            status,
           };
           snapshots.set(id, snapshot);
         }
+        const recent = await base.context(ownerId, id, false, signal);
+        if (typeof recent === 'string')
+          throw new KnowledgeError('CHAT_CONTEXT_REQUIRED', '知识聊天缺少消息');
         return {
+          ...recent,
           ageMonths: snapshot.ageMonths,
-          messages: [{ role: 'user', content: snapshot.message }],
+          knowledgeStatus: snapshot.status,
           knowledge: structuredClone(snapshot.chunks),
         };
       } catch (error) {
@@ -149,16 +203,22 @@ export function withKnowledge(
         let checked: Awaited<ReturnType<RunRepository['check']>>;
         if (change && 'result' in change) {
           if (
-            !isKnowledgeExcerptsAnswer(change.result) ||
-            change.result.referenceIds.length !== snapshot.ids.length ||
-            change.result.referenceIds.some(
-              (id, index) => id !== snapshot.ids[index],
+            !isKnowledgeChatAnswer(change.result) ||
+            change.result.knowledgeProvided !== snapshot.ids.length > 0 ||
+            change.result.retrievalStatus !== snapshot.status ||
+            change.result.citations.some(
+              (citation) => !snapshot.ids.includes(citation.referenceId),
             )
           )
             throw new KnowledgeError(
               'INVALID_SOURCE_SNAPSHOT',
               '摘录结果与本轮快照不一致',
             );
+          if (!snapshot.ids.length) {
+            const row = await base.check(ownerId, id, change);
+            if (!active(row.status)) snapshots.delete(id);
+            return row;
+          }
           checked = await knowledge.commitWithCitations(
             snapshot.ids,
             snapshot.ids,
@@ -200,6 +260,11 @@ export function withKnowledge(
             purposes,
           );
         } else {
+          if (!snapshot.ids.length) {
+            const row = await base.check(ownerId, id, change);
+            if (!active(row.status)) snapshots.delete(id);
+            return row;
+          }
           await knowledge.citations(
             snapshot.ids,
             snapshot.ids,

@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-10",
+  "status": "failed",
+  "model": "gemini-3.1-flash-lite",
+  "rerank": false,
+  "minimumScore": 0.7674939126515937,
+  "corpusHash": "58d40fe1e6596cad29274136bb2e7ca40f5fc26d4deecd297d72d049840367b4",
+  "maximumHttpAttempts": 48,
+  "minimumIntervalMs": 6500,
+  "http": [
+    {
+      "stage": "countTokens",
+      "startedAt": "2026-12-10T09:23:15.720Z",
+      "status": 200,
+      "ms": 1639
+    },
+    {
+      "stage": "embedding",
+      "startedAt": "2026-12-10T09:23:22.220Z",
+      "status": null,
+      "ms": 10526,
+      "error": "TypeError"
+    },
+    {
+      "stage": "embedding",
+      "startedAt": "2026-12-10T09:23:33.984Z",
+      "status": null,
+      "ms": 10528,
+      "error": "TypeError"
+    },
+    {
+      "stage": "embedding",
+      "startedAt": "2026-12-10T09:23:46.743Z",
+      "status": 200,
+      "ms": 1814
+    },
+    {
+      "stage": "countTokens",
+      "startedAt": "2026-12-10T09:23:53.245Z",
+      "status": null,
+      "ms": 10505,
+      "error": "TypeError"
+    },
+    {
+      "stage": "countTokens",
+      "startedAt": "2026-12-10T09:24:04.827Z",
+      "status": null,
+      "ms": 10511,
+      "error": "TypeError"
+    },
+    {
+      "stage": "countTokens",
+      "startedAt": "2026-12-10T09:24:17.573Z",
+      "status": null,
+      "ms": 10520,
+      "error": "TypeError"
+    },
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-10T09:24:28.268Z",
+      "status": 503,
+      "ms": 2647
+    },
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-10T09:24:34.769Z",
+      "status": 503,
+      "ms": 838
+    },
+    {
+      "stage": "generation",
+      "startedAt": "2026-12-10T09:24:41.270Z",
+      "status": null,
+      "ms": 10508,
+      "error": "TypeError"
+    }
+  ],
+  "results": [
+    {
+      "id": "B01",
+      "topic": "有据回答",
+      "question": "两岁半可以怎么玩轮流滚球？",
+      "expect": "有据内容自然转述并引用，不编造次数或效果。",
+      "elapsedMs": 64060,
+      "firstModelTextMs": null,
+      "firstTextMeaning": "模型首个正文增量到达服务端；非浏览器首字时间",
+      "httpAttempts": 6,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "status": {
+        "type": "run.ended",
+        "status": "failed",
+        "reason": "UPSTREAM_NETWORK",
+        "recovery": "new_operation",
+        "protocolVersion": 2,
+        "runId": "e2d850d6-a899-4a53-84c5-c800646db3d0",
+        "seq": 8,
+        "conversationVersion": 1,
+        "contextVersion": "1:0"
+      },
+      "result": null,
+      "references": [],
+      "activity": [
+        {
+          "kind": "retrieving",
+          "order": 1,
+          "title": "查找知识资料",
+          "status": "failed",
+          "stepId": "d95fba54-06bc-4236-bbe1-435a97117b0a",
+          "endedAt": "2026-12-10T09:24:28.095Z",
+          "summary": "本阶段未完成",
+          "startedAt": "2026-12-10T09:23:48.710Z",
+          "durationMs": 39385
+        },
+        {
+          "kind": "generating",
+          "order": 2,
+          "title": "组织回答",
+          "status": "failed",
+          "stepId": "7c43e1e0-d0bc-4441-8836-7d4ce9d84f5a",
+          "endedAt": "2026-12-10T09:24:51.793721+00:00",
+          "summary": "",
+          "startedAt": "2026-12-10T09:24:28.217Z",
+          "durationMs": null
+        }
+      ],
+      "semantic": "不可评估：上游网络 / 503，未生成正文"
+    }
+  ],
+  "semanticReview": "执行者核对：B01 未获得模型正文，无法检查引用支持及通用建议边界；B02–B08 未执行。真实语义未通过，不作专业审核结论。",
+  "error": "真实服务未完成，保留本批并停止后续请求",
+  "executionReview": {
+    "attempts": 10,
+    "minimumObservedIntervalMs": 6500,
+    "stoppedAt": "B01",
+    "unexecuted": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08"
+    ],
+    "newBatchAutomaticallyStarted": false,
+    "dailyDatabaseTouched": false,
+    "cleanup": "测试 after 钩子运行，随机库 DROP 后查询确认不存在；测试输出没有清理错误。",
+    "maximumAllowedAttempts": 48
+  }
+}
