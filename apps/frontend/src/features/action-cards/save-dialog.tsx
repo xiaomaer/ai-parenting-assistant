@@ -8,6 +8,11 @@ import {
 } from '@parenting/contracts';
 import { Button } from '@/components/ui/button';
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -26,10 +31,12 @@ function SaveEditor({
   draft,
   mutation,
   onSaved,
+  onCancel,
 }: {
   draft: ActionDraft;
   mutation: ReturnType<typeof useMutation>;
   onSaved: (id: string) => void;
+  onCancel: () => void;
 }) {
   const [value, setValue] = useState<Fields>({
     title: draft.title,
@@ -40,7 +47,7 @@ function SaveEditor({
   const operation = useRef(createOperation());
   return (
     <form
-      className="flex min-w-0 flex-col gap-6"
+      className="flex min-h-0 min-w-0 flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();
         const error = getActionFieldsError(value);
@@ -62,21 +69,31 @@ function SaveEditor({
           });
       }}
     >
-      <p className="text-sm text-muted-foreground">
-        {draft.subjectName} ·{' '}
-        {draft.knowledgeUsed
-          ? '来源回答参考了资料；编辑后的步骤需自行确认。'
-          : '来源回答未使用知识依据。'}
-      </p>
-      <ActionFields
-        value={value}
-        onChange={setValue}
-        disabled={mutation.pending}
-      />
-      <MutationError message={error || mutation.error} />
-      <DialogFooter>
+      <div className="flex min-h-0 flex-col gap-6 overflow-y-auto">
+        <p className="text-sm text-muted-foreground">
+          {draft.subjectName} ·{' '}
+          {draft.knowledgeUsed
+            ? '来源回答参考了资料；编辑后的步骤需自行确认。'
+            : '来源回答未使用知识依据。'}
+        </p>
+        <ActionFields
+          value={value}
+          onChange={setValue}
+          disabled={mutation.pending}
+        />
+        <MutationError message={error || mutation.error} />
+      </div>
+      <DialogFooter className="shrink-0 flex-row justify-end border-t pt-4">
+        <Button
+          type="button"
+          variant="outline"
+          disabled={mutation.pending}
+          onClick={onCancel}
+        >
+          取消
+        </Button>
         <Button type="submit" disabled={mutation.pending}>
-          {mutation.pending ? '正在保存…' : '确认保存行动'}
+          {mutation.pending ? '正在保存…' : '确认保存'}
         </Button>
       </DialogFooter>
     </form>
@@ -104,14 +121,24 @@ export function SaveActionButton({
           if (!mutation.pending) setOpen(value);
         }}
       >
-        <DialogTrigger asChild>
-          <Button type="button" variant="ghost" size="sm" disabled={disabled}>
-            <BookmarkPlus aria-hidden="true" />
-            保存行动
-          </Button>
-        </DialogTrigger>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DialogTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                disabled={disabled}
+                aria-label="保存行动"
+              >
+                <BookmarkPlus aria-hidden="true" />
+              </Button>
+            </DialogTrigger>
+          </TooltipTrigger>
+          <TooltipContent>保存行动</TooltipContent>
+        </Tooltip>
         <DialogContent
-          className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
+          className="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden sm:max-w-2xl"
           showCloseButton={!mutation.pending}
           onEscapeKeyDown={(event) => {
             if (mutation.pending) event.preventDefault();
@@ -120,8 +147,8 @@ export function SaveActionButton({
             if (mutation.pending) event.preventDefault();
           }}
         >
-          <DialogHeader>
-            <DialogTitle>整理为行动</DialogTitle>
+          <DialogHeader className="shrink-0 text-left">
+            <DialogTitle>保存行动</DialogTitle>
             <DialogDescription>
               从完整回答预填。检查并修改后再保存；保存不代表专业审核通过。
             </DialogDescription>
@@ -136,20 +163,24 @@ export function SaveActionButton({
             <SaveEditor
               draft={page.data}
               mutation={mutation}
+              onCancel={() => setOpen(false)}
               onSaved={(id) => {
                 setSaved(id);
                 setOpen(false);
               }}
             />
           ) : null}
-          <Button
-            type="button"
-            variant="outline"
-            disabled={mutation.pending}
-            onClick={() => setOpen(false)}
-          >
-            取消
-          </Button>
+          {page.loading || page.error || !page.data ? (
+            <DialogFooter className="shrink-0 flex-row justify-end">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setOpen(false)}
+              >
+                取消
+              </Button>
+            </DialogFooter>
+          ) : null}
         </DialogContent>
       </Dialog>
       {saved ? (

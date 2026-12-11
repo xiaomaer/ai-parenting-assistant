@@ -1,0 +1,97 @@
+{
+  "executedOn": "2026-12-11",
+  "scope": "用户确认的方案A：单列列表与详情双页签；列表摘要的接口调整待确认",
+  "branch": "mmy/t12-action-feedback",
+  "status": "awaiting_list_excerpt_decision",
+  "engineering": {
+    "format": "passed",
+    "check": "passed",
+    "frontendUnitTests": { "total": 62, "passed": 62, "failed": 0 },
+    "backendUnitTests": { "total": 109, "passed": 109, "failed": 0 },
+    "typecheckLintAndBuild": "passed",
+    "buildNote": "保留构建工具既有的单个产物超过500kB提示，本次不扩展拆包范围",
+    "fullDatabaseIntegrationRerun": false,
+    "openspecStrict": "passed"
+  },
+  "browserEnvironment": {
+    "backend": "真实Fastify与随机隔离PostgreSQL，复用actions-preview验收脚本",
+    "generationAndEmbedding": "注入受控替身，不调用真实供应商",
+    "externalModelRequests": 0,
+    "backendPort": 3199,
+    "developmentPort": 5190,
+    "productionPreviewPort": 4190,
+    "productionPreviewConsoleErrorsAfterFix": 0,
+    "screenshots": "在浏览器工具中捕获并检查桌面弹窗、桌面详情、手机详情、390与320列表、构建预览界面；本次没有保存为仓库截图文件"
+  },
+  "observedPassed": [
+    "空列表无多余空列表边框，侧栏行动入口与孩子档案同组布局",
+    "完整回答的保存入口为带名称和提示的单图标，与复制并排",
+    "保存弹窗取消后列表仍为空；确认保存后可打开详情",
+    "桌面弹窗672px、手机358px，步骤160px并在框内滚动",
+    "长步骤和缩短视区下取消与确认保存仍同排可见，正文可独立滚动",
+    "两张已保存行动采用整行链接的单列列表，未填写帮助程度不补造标签",
+    "默认行动内容页签；尝试反馈独立，两类草稿切换后保留",
+    "方向键可切换页签，编辑可取消、可保存，并恢复阅读状态",
+    "仅保存已尝试时帮助程度保持未知，重新读取仍一致",
+    "顶部查看原会话可导航，来源说明按需展开保留实际资料",
+    "继续讨论仍先选择反馈并准备草稿，进入会话后等待手动发送，取消带入可用",
+    "原消息编辑后旧来源行动在列表标记待复核；详情持续显示异常，隐藏步骤、条件和编辑，禁用继续讨论，已保存反馈仍保留",
+    "不可核验来源不再误写成未使用知识依据",
+    "构建预览复查了列表、详情、独立反馈、手机长内容弹窗、Escape关闭及焦点返回"
+  ],
+  "measurements": {
+    "desktop1440x1000": {
+      "dialogWidth": 672,
+      "stepsHeight": 160,
+      "longStepsScrollHeight": 1336,
+      "cancelAndConfirmY": [774.875, 774.875]
+    },
+    "mobile390x844": {
+      "dialogWidth": 358,
+      "stepsHeight": 160,
+      "cancelAndConfirmY": [716.875, 716.875],
+      "horizontalOverflow": false
+    },
+    "shortViewport390x520": {
+      "dialogHeight": 488,
+      "dialogBottom": 504,
+      "footerButtonsBottom": [479, 479],
+      "bodyClientHeight": 283,
+      "bodyScrollHeight": 507
+    },
+    "narrow320x640": "截图检查列表标题和状态换行，无可见横向裁切；未记录独立DOM宽度断言"
+  },
+  "failuresAndRepairs": [
+    "首轮详情页暴露编辑Tooltip缺少Provider，已补局部Provider并增加详情独立渲染回归；复查通过",
+    "新增测试曾因必填children参数类型检查失败，修正测试构造后完整pnpm check通过",
+    "并行开发服务受Vite命令锁阻止，保留用户原5173进程，在独立5190端口启动验收前端"
+  ],
+  "pendingDecision": {
+    "finding": "repository.list在来源投影后仍将steps清空，仅改前端不能显示已确认的两行摘要",
+    "recommended": "复用steps字段返回来源核验通过的前160字，异常继续为空；小改后端并增加接口测试",
+    "alternative": "保持接口原样，列表不显示步骤摘要",
+    "backendChangedThisRound": false,
+    "task4_6Complete": false
+  },
+  "notVerified": [
+    "实体手机及真实软键盘，390x520只代表缩短视区",
+    "本次实际减少动态偏好切换与全部设备焦点遍历",
+    "列表摘要接口实现及其HTTP回归，等待用户选择",
+    "完整真实模型业务闭环、日常库迁移、部署与主规格同步"
+  ],
+  "cleanup": {
+    "temporaryServicesStopped": true,
+    "temporaryBrowserTabsClosed": true,
+    "viewportOverrideReset": true,
+    "isolatedDatabase": "parenting_rag_ed4cbdbcd1ba4242878278d3be852b13_test",
+    "isolatedDatabaseRemaining": 0,
+    "independentlyVerified": true,
+    "original5173ProcessPreserved": true
+  },
+  "delivery": {
+    "committed": false,
+    "pushed": false,
+    "deployed": false,
+    "dependencyVersionsChanged": false
+  }
+}

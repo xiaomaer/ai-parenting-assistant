@@ -1,0 +1,360 @@
+{
+  "date": "2026-12-11",
+  "fixture": true,
+  "realApiCalls": 0,
+  "skipped": [
+    {
+      "engine": "webkit",
+      "reason": "当前 Playwright 要求的 webkit-2336 未安装，未下载或更改依赖。"
+    }
+  ],
+  "errors": [],
+  "unexpected": [],
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 1920,
+      "viewportWidth": 1920,
+      "viewportHeight": 1000,
+      "documentWidth": 1920,
+      "bodyScroll": 0,
+      "viewport": {
+        "x": 280,
+        "right": 1920,
+        "width": 1640,
+        "top": 89
+      },
+      "content": {
+        "x": 716,
+        "right": 1484,
+        "width": 768,
+        "top": -361
+      },
+      "sidebar": {
+        "x": 16,
+        "right": 279,
+        "width": 263,
+        "top": 145
+      },
+      "aside": {
+        "x": 0,
+        "right": 280,
+        "width": 280,
+        "top": 0
+      },
+      "sheet": null,
+      "composer": {
+        "x": 716,
+        "right": 1484,
+        "width": 768,
+        "top": 840
+      },
+      "header": {
+        "x": 588,
+        "right": 1612,
+        "width": 1024,
+        "top": 0
+      },
+      "chatScrollbar": "thin",
+      "sidebarScrollbar": "thin",
+      "chatGutter": 0,
+      "sidebarGutter": 0,
+      "chatOverflow": true,
+      "sidebarOverflow": true,
+      "wheelScroll": true,
+      "independentScroll": true,
+      "fixedComposer": true,
+      "returnToLatest": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "bodyScroll": 0,
+      "viewport": {
+        "x": 280,
+        "right": 1440,
+        "width": 1160,
+        "top": 89
+      },
+      "content": {
+        "x": 476,
+        "right": 1244,
+        "width": 768,
+        "top": -361
+      },
+      "sidebar": {
+        "x": 16,
+        "right": 279,
+        "width": 263,
+        "top": 145
+      },
+      "aside": {
+        "x": 0,
+        "right": 280,
+        "width": 280,
+        "top": 0
+      },
+      "sheet": null,
+      "composer": {
+        "x": 476,
+        "right": 1244,
+        "width": 768,
+        "top": 840
+      },
+      "header": {
+        "x": 348,
+        "right": 1372,
+        "width": 1024,
+        "top": 0
+      },
+      "chatScrollbar": "thin",
+      "sidebarScrollbar": "thin",
+      "chatGutter": 0,
+      "sidebarGutter": 0,
+      "chatOverflow": true,
+      "sidebarOverflow": true,
+      "wheelScroll": true,
+      "independentScroll": true,
+      "fixedComposer": true,
+      "returnToLatest": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1024,
+      "viewportWidth": 1024,
+      "viewportHeight": 1000,
+      "documentWidth": 1024,
+      "bodyScroll": 0,
+      "viewport": {
+        "x": 280,
+        "right": 1024,
+        "width": 744,
+        "top": 89
+      },
+      "content": {
+        "x": 312,
+        "right": 992,
+        "width": 680,
+        "top": -361
+      },
+      "sidebar": {
+        "x": 16,
+        "right": 279,
+        "width": 263,
+        "top": 145
+      },
+      "aside": {
+        "x": 0,
+        "right": 280,
+        "width": 280,
+        "top": 0
+      },
+      "sheet": null,
+      "composer": {
+        "x": 312,
+        "right": 992,
+        "width": 680,
+        "top": 840
+      },
+      "header": {
+        "x": 280,
+        "right": 1024,
+        "width": 744,
+        "top": 0
+      },
+      "chatScrollbar": "thin",
+      "sidebarScrollbar": "thin",
+      "chatGutter": 0,
+      "sidebarGutter": 0,
+      "chatOverflow": true,
+      "sidebarOverflow": true,
+      "wheelScroll": true,
+      "independentScroll": true,
+      "fixedComposer": true,
+      "returnToLatest": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "viewportWidth": 768,
+      "viewportHeight": 1000,
+      "documentWidth": 768,
+      "bodyScroll": 0,
+      "viewport": {
+        "x": 0,
+        "right": 768,
+        "width": 768,
+        "top": 158
+      },
+      "content": {
+        "x": 32,
+        "right": 736,
+        "width": 704,
+        "top": -292
+      },
+      "sidebar": {
+        "x": 16,
+        "right": 279,
+        "width": 263,
+        "top": 145
+      },
+      "aside": {
+        "x": 0,
+        "right": 0,
+        "width": 0,
+        "top": 0
+      },
+      "sheet": {
+        "x": 0,
+        "right": 280,
+        "width": 280,
+        "top": 0
+      },
+      "composer": {
+        "x": 32,
+        "right": 736,
+        "width": 704,
+        "top": 840
+      },
+      "header": {
+        "x": 0,
+        "right": 768,
+        "width": 768,
+        "top": 69
+      },
+      "chatScrollbar": "thin",
+      "sidebarScrollbar": "thin",
+      "chatGutter": 0,
+      "sidebarGutter": 0,
+      "chatOverflow": true,
+      "sidebarOverflow": true,
+      "wheelScroll": true,
+      "independentScroll": true,
+      "fixedComposer": true,
+      "returnToLatest": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentWidth": 390,
+      "bodyScroll": 0,
+      "viewport": {
+        "x": 0,
+        "right": 390,
+        "width": 390,
+        "top": 150
+      },
+      "content": {
+        "x": 16,
+        "right": 374,
+        "width": 358,
+        "top": -3324
+      },
+      "sidebar": {
+        "x": 16,
+        "right": 279,
+        "width": 263,
+        "top": 145
+      },
+      "aside": {
+        "x": 0,
+        "right": 0,
+        "width": 0,
+        "top": 0
+      },
+      "sheet": {
+        "x": 0,
+        "right": 280,
+        "width": 280,
+        "top": 0
+      },
+      "composer": {
+        "x": 16,
+        "right": 374,
+        "width": 358,
+        "top": 684
+      },
+      "header": {
+        "x": 0,
+        "right": 390,
+        "width": 390,
+        "top": 69
+      },
+      "chatScrollbar": "thin",
+      "sidebarScrollbar": "thin",
+      "chatGutter": 0,
+      "sidebarGutter": 0,
+      "chatOverflow": true,
+      "sidebarOverflow": true,
+      "wheelScroll": true,
+      "independentScroll": true,
+      "fixedComposer": true,
+      "returnToLatest": true
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "viewportWidth": 320,
+      "viewportHeight": 844,
+      "documentWidth": 320,
+      "bodyScroll": 0,
+      "viewport": {
+        "x": 0,
+        "right": 320,
+        "width": 320,
+        "top": 150
+      },
+      "content": {
+        "x": 16,
+        "right": 304,
+        "width": 288,
+        "top": -4234
+      },
+      "sidebar": {
+        "x": 16,
+        "right": 279,
+        "width": 263,
+        "top": 145
+      },
+      "aside": {
+        "x": 0,
+        "right": 0,
+        "width": 0,
+        "top": 0
+      },
+      "sheet": {
+        "x": 0,
+        "right": 280,
+        "width": 280,
+        "top": 0
+      },
+      "composer": {
+        "x": 16,
+        "right": 304,
+        "width": 288,
+        "top": 684
+      },
+      "header": {
+        "x": 0,
+        "right": 320,
+        "width": 320,
+        "top": 69
+      },
+      "chatScrollbar": "thin",
+      "sidebarScrollbar": "thin",
+      "chatGutter": 0,
+      "sidebarGutter": 0,
+      "chatOverflow": true,
+      "sidebarOverflow": true,
+      "wheelScroll": true,
+      "independentScroll": true,
+      "fixedComposer": true,
+      "returnToLatest": true
+    }
+  ]
+}

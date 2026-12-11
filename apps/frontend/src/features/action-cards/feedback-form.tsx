@@ -58,58 +58,58 @@ export function FeedbackForm({
       }}
     >
       <FieldGroup>
-        <Field>
-          <FieldLabel htmlFor={`${id}-attempt`}>是否尝试</FieldLabel>
-          <NativeSelect
-            id={`${id}-attempt`}
-            disabled={mutation.pending}
-            value={feedback.attempt ?? ''}
-            onChange={(event) => {
-              setSaved(false);
-              setFeedback({
-                ...feedback,
-                attempt: (event.target.value ||
-                  null) as typeof feedback.attempt,
-              });
-            }}
-          >
-            <NativeSelectOption value="">未填写</NativeSelectOption>
-            {Object.entries(attemptLabels).map(([value, label]) => (
-              <NativeSelectOption key={value} value={value}>
-                {label}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor={`${id}-help`}>是否有帮助</FieldLabel>
-          <NativeSelect
-            id={`${id}-help`}
-            disabled={mutation.pending}
-            value={feedback.helpfulness ?? ''}
-            onChange={(event) => {
-              setSaved(false);
-              setFeedback({
-                ...feedback,
-                helpfulness: (event.target.value ||
-                  null) as typeof feedback.helpfulness,
-              });
-            }}
-          >
-            <NativeSelectOption value="">未填写（未知）</NativeSelectOption>
-            {Object.entries(helpfulnessLabels).map(([value, label]) => (
-              <NativeSelectOption key={value} value={value}>
-                {label}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-          <FieldDescription>
-            已尝试不等于有帮助；没有反馈时保持未知。
-          </FieldDescription>
-        </Field>
+        <div className="grid min-w-0 gap-6 sm:grid-cols-2">
+          <Field>
+            <FieldLabel htmlFor={`${id}-attempt`}>是否尝试</FieldLabel>
+            <NativeSelect
+              id={`${id}-attempt`}
+              disabled={mutation.pending}
+              value={feedback.attempt ?? ''}
+              onChange={(event) => {
+                setSaved(false);
+                setFeedback({
+                  ...feedback,
+                  attempt: (event.target.value ||
+                    null) as typeof feedback.attempt,
+                });
+              }}
+            >
+              <NativeSelectOption value="">未填写</NativeSelectOption>
+              {Object.entries(attemptLabels).map(([value, label]) => (
+                <NativeSelectOption key={value} value={value}>
+                  {label}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={`${id}-help`}>是否有帮助</FieldLabel>
+            <NativeSelect
+              id={`${id}-help`}
+              disabled={mutation.pending}
+              value={feedback.helpfulness ?? ''}
+              onChange={(event) => {
+                setSaved(false);
+                setFeedback({
+                  ...feedback,
+                  helpfulness: (event.target.value ||
+                    null) as typeof feedback.helpfulness,
+                });
+              }}
+            >
+              <NativeSelectOption value="">未填写（未知）</NativeSelectOption>
+              {Object.entries(helpfulnessLabels).map(([value, label]) => (
+                <NativeSelectOption key={value} value={value}>
+                  {label}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+          </Field>
+        </div>
         <Field>
           <FieldLabel htmlFor={`${id}-reason`}>原因或限制（选填）</FieldLabel>
           <Textarea
+            className="max-h-50 overflow-y-auto"
             id={`${id}-reason`}
             disabled={mutation.pending}
             rows={3}
@@ -120,17 +120,24 @@ export function FeedbackForm({
               setFeedback({ ...feedback, reason: event.target.value });
             }}
           />
+          <FieldDescription>
+            已尝试不等于有帮助；没有反馈时保持未知。
+          </FieldDescription>
         </Field>
       </FieldGroup>
       <MutationError message={mutation.error} />
       {mutation.error ? (
         <VersionRecovery id={card.id} state={recovery} />
       ) : null}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center justify-end gap-3 border-t pt-4">
+        {saved ? (
+          <span role="status" className="mr-auto text-sm text-muted-foreground">
+            反馈已保存
+          </span>
+        ) : null}
         <Button disabled={mutation.pending} type="submit">
           {mutation.pending ? '正在保存…' : '保存反馈'}
         </Button>
-        {saved ? <span role="status">反馈已保存</span> : null}
       </div>
     </form>
   );

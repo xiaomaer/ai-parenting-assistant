@@ -84,7 +84,7 @@ export function ProtectedLayout() {
         >
           <main
             id="main-content"
-            className={`mx-auto w-full min-w-0 flex-1 ${chatting ? 'flex min-h-0 flex-col max-w-5xl px-4 sm:px-8' : asking ? 'max-w-[824px] px-5 pt-2 pb-10 sm:px-8 sm:pt-4 xl:pt-7' : 'max-w-5xl px-5 py-10 sm:px-10 sm:py-16'}`}
+            className={`mx-auto w-full min-w-0 flex-1 ${chatting ? 'flex min-h-0 flex-col' : asking ? 'max-w-[824px] px-5 pt-2 pb-10 sm:px-8 sm:pt-4 xl:pt-7' : 'max-w-5xl px-5 py-10 sm:px-10 sm:py-16'}`}
           >
             <Outlet />
           </main>

@@ -134,7 +134,8 @@ export function ChatMessageRow({
     current?.runId === message.id
       ? current.final
       : message.metadata?.run?.result;
-  const enhanced = result?.answerType === 'knowledge-chat' ? result : null;
+  const enhanced =
+    !user && result?.answerType === 'knowledge-chat' ? result : null;
   const references = visibleReferences(message.metadata?.run, reviewing);
   const citations =
     current?.runId === message.id ? current.citations : enhanced?.citations;

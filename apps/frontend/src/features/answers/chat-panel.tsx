@@ -45,7 +45,12 @@ function MessageList({ children }: { children: ReactNode }) {
   return (
     <MessageScrollerProvider autoScroll>
       <MessageScroller className="flex-1">
-        <MessageScrollerViewport aria-label="聊天消息" role="log" tabIndex={0}>
+        <MessageScrollerViewport
+          aria-label="聊天消息"
+          role="log"
+          tabIndex={0}
+          className="px-4 sm:px-8"
+        >
           <MessageScrollerContent className="mx-auto max-w-3xl gap-6 px-1 py-6 sm:px-3">
             {children}
           </MessageScrollerContent>
@@ -272,7 +277,7 @@ export function ChatPanel({
             <ChatActivity label="正在思考" />
           ) : null}
         </MessageList>
-        <div className="mx-auto w-full max-w-3xl shrink-0 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto w-[calc(100%-2rem)] max-w-3xl shrink-0 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:w-[calc(100%-4rem)]">
           {pendingAction ? (
             <Alert className="mb-3">
               <AlertDescription>

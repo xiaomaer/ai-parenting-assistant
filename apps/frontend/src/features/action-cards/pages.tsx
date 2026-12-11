@@ -2,6 +2,12 @@ import { useActionVersion, VersionRecovery } from './version-recovery';
 import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import {
+  ArrowUpRight,
+  ChevronRight,
+  MessageSquare,
+  Pencil,
+} from 'lucide-react';
+import {
   attemptLabels,
   helpfulnessLabels,
   describeAge,
@@ -12,13 +18,13 @@ import {
 } from '@parenting/contracts';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
   PageHeader,
@@ -36,6 +42,54 @@ import { actionsApi, actionsChanged } from './api';
 import { ActionFields } from './action-fields';
 import { FeedbackForm } from './feedback-form';
 import { ContinueDialog } from './continue-dialog';
+
+export function ActionListItem({ card }: { card: ActionCard }) {
+  return (
+    <li className="min-w-0">
+      <Link
+        className="flex min-w-0 items-center gap-4 px-4 py-5 outline-ring/50 hover:bg-secondary/40 focus-visible:outline-3 focus-visible:-outline-offset-3 sm:px-6 sm:py-6"
+        to={`/actions/${card.id}`}
+      >
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <h2 className="break-words font-medium">{card.title}</h2>
+          {card.sourceState === 'available' ? (
+            <p className="line-clamp-2 break-words text-sm leading-6 text-muted-foreground">
+              {card.steps}
+            </p>
+          ) : null}
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
+            <span className="break-words">{card.subjectName}</span>
+            <span>
+              {new Date(card.createdAt).toLocaleDateString('zh-CN', {
+                timeZone: 'Asia/Shanghai',
+              })}{' '}
+              保存
+            </span>
+            <Badge variant={card.feedback.attempt ? 'secondary' : 'outline'}>
+              {card.feedback.attempt
+                ? attemptLabels[card.feedback.attempt]
+                : '尚未记录'}
+            </Badge>
+            {card.feedback.helpfulness ? (
+              <span>{helpfulnessLabels[card.feedback.helpfulness]}</span>
+            ) : null}
+            {card.sourceState !== 'available' ? (
+              <Badge variant="outline">
+                {card.sourceState === 'unavailable'
+                  ? '暂时无法核验来源'
+                  : '来源待复核'}
+              </Badge>
+            ) : null}
+          </div>
+        </div>
+        <ChevronRight
+          aria-hidden="true"
+          className="size-4 shrink-0 text-muted-foreground"
+        />
+      </Link>
+    </li>
+  );
+}
 
 export function ActionsPage() {
   const page = usePageList<ActionCard>('/actions', 'parenting:actions-changed');
@@ -62,45 +116,9 @@ export function ActionsPage() {
           </Button>
         </div>
       ) : null}
-      <ul className="grid min-w-0 gap-5 md:grid-cols-2">
+      <ul className="min-w-0 divide-y overflow-hidden rounded-lg border bg-card empty:hidden">
         {page.items.map((card) => (
-          <li key={card.id} className="min-w-0">
-            <Card>
-              <CardHeader>
-                <CardDescription>
-                  {card.subjectName} ·{' '}
-                  {new Date(card.createdAt).toLocaleDateString('zh-CN', {
-                    timeZone: 'Asia/Shanghai',
-                  })}
-                </CardDescription>
-                <CardTitle>
-                  <Link
-                    className="break-words hover:text-primary"
-                    to={`/actions/${card.id}`}
-                  >
-                    {card.title}
-                  </Link>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="secondary">
-                    {card.feedback.attempt
-                      ? attemptLabels[card.feedback.attempt]
-                      : '尚未记录尝试'}
-                  </Badge>
-                  <Badge variant="outline">
-                    {card.feedback.helpfulness
-                      ? helpfulnessLabels[card.feedback.helpfulness]
-                      : '帮助程度未知'}
-                  </Badge>
-                  {card.sourceState !== 'available' ? (
-                    <Badge variant="outline">来源待复核</Badge>
-                  ) : null}
-                </div>
-              </CardContent>
-            </Card>
-          </li>
+          <ActionListItem key={card.id} card={card} />
         ))}
       </ul>
       <MutationError message={page.moreError} />
@@ -172,24 +190,24 @@ function EditAction({
       {mutation.error ? (
         <VersionRecovery id={card.id} state={recovery} />
       ) : null}
-      <div className="flex flex-wrap gap-3">
-        <Button type="submit" disabled={mutation.pending}>
-          {mutation.pending ? '正在保存…' : '保存修改'}
-        </Button>
+      <div className="flex justify-end gap-2 border-t pt-4">
         <Button
           variant="outline"
           type="button"
           disabled={mutation.pending}
           onClick={onCancel}
         >
-          取消修改
+          取消
+        </Button>
+        <Button type="submit" disabled={mutation.pending}>
+          {mutation.pending ? '正在保存…' : '保存修改'}
         </Button>
       </div>
     </form>
   );
 }
 
-function ActionDetail({
+export function ActionDetail({
   card,
   reload,
 }: {
@@ -199,15 +217,46 @@ function ActionDetail({
   const [editing, setEditing] = useState(false);
   const available = card.sourceState === 'available';
   return (
-    <div className="flex min-w-0 flex-col gap-9">
-      <PageHeader
-        title={card.title}
-        description={`${card.subjectName} · ${describeAge(card.age, todayInShanghai(new Date(card.sourceCreatedAt)))}`}
-        back={{ to: '/actions', label: '我的行动' }}
-        action={
+    <div className="flex min-w-0 flex-col gap-6">
+      <header className="flex min-w-0 flex-col gap-5">
+        <Link
+          className="w-fit text-sm text-muted-foreground hover:text-foreground"
+          to="/actions"
+        >
+          ← 我的行动
+        </Link>
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:justify-between">
+          <div className="min-w-0">
+            <h1
+              tabIndex={-1}
+              className="break-words font-display text-2xl font-semibold tracking-tight"
+            >
+              {card.title}
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {card.subjectName} · 回答时
+              {describeAge(
+                card.age,
+                todayInShanghai(new Date(card.sourceCreatedAt)),
+              )}{' '}
+              ·{' '}
+              {new Date(card.createdAt).toLocaleDateString('zh-CN', {
+                timeZone: 'Asia/Shanghai',
+              })}{' '}
+              保存
+            </p>
+            <Link
+              className="mt-3 inline-flex w-fit items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline"
+              to={`/conversations/${card.source.conversationId}`}
+            >
+              <MessageSquare aria-hidden="true" className="size-4" />
+              查看原会话
+              <ArrowUpRight aria-hidden="true" className="size-3.5" />
+            </Link>
+          </div>
           <ContinueDialog key={`${card.id}:${card.version}`} card={card} />
-        }
-      />
+        </div>
+      </header>
       {!available ? (
         <Alert>
           <AlertTitle>
@@ -225,79 +274,120 @@ function ActionDetail({
           </AlertDescription>
         </Alert>
       ) : null}
-      {available ? (
-        <section className="flex flex-col gap-5" aria-label="行动内容">
-          {editing ? (
-            <EditAction
-              card={card}
-              onCancel={() => setEditing(false)}
-              onSaved={() => {
-                setEditing(false);
-                reload();
-              }}
-            />
-          ) : (
-            <>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-display text-lg font-medium">
-                  这次想尝试的事
-                </h2>
-                <Button variant="outline" onClick={() => setEditing(true)}>
-                  编辑行动
-                </Button>
-              </div>
-              <p className="whitespace-pre-wrap break-words leading-7">
-                {card.steps}
-              </p>
-              {card.conditions ? (
-                <div>
-                  <h3 className="mb-2 font-medium">适用条件</h3>
-                  <p className="whitespace-pre-wrap break-words text-sm text-muted-foreground">
-                    {card.conditions}
-                  </p>
-                </div>
-              ) : null}
-            </>
-          )}
-        </section>
-      ) : null}
-      <section
-        className="flex flex-col gap-5 border-t pt-7"
-        aria-label="行动反馈"
-      >
-        <h2 className="font-display text-lg font-medium">尝试之后</h2>
-        <FeedbackForm
-          key={`${card.id}:${card.version}`}
-          card={card}
-          onSaved={reload}
-        />
-      </section>
-      <section
-        className="flex min-w-0 flex-col gap-4 border-t pt-7"
-        aria-label="行动来源"
-      >
-        <h2 className="font-display text-lg font-medium">保存时的来源</h2>
-        <p className="text-sm text-muted-foreground">
-          回答时间：
-          {new Date(card.sourceCreatedAt).toLocaleString('zh-CN', {
-            timeZone: 'Asia/Shanghai',
-          })}
-          。
-          {card.knowledgeUsed
-            ? '来源回答参考了资料，编辑后的行动需自行确认。'
-            : '未确认知识依据，不能将此行动视为已获资料支持。'}
-          保存不代表专业审核通过。
-        </p>
-        <Link
-          className="w-fit text-sm text-primary underline underline-offset-4"
-          to={`/conversations/${card.source.conversationId}`}
+      <Tabs defaultValue="content" className="min-w-0 gap-6">
+        <div className="border-b">
+          <TabsList variant="line" aria-label="行动信息">
+            <TabsTrigger value="content">行动内容</TabsTrigger>
+            <TabsTrigger value="feedback">尝试反馈</TabsTrigger>
+          </TabsList>
+        </div>
+        <TabsContent
+          value="content"
+          forceMount
+          className="min-w-0 data-[state=inactive]:hidden"
         >
-          回看来源会话
-        </Link>
-        {available && card.references.length ? (
-          <KnowledgeReferences references={card.references} excerpts={null} />
-        ) : null}
-      </section>
+          {available ? (
+            <section
+              className="flex min-w-0 flex-col gap-5"
+              aria-label="行动内容"
+            >
+              {editing ? (
+                <EditAction
+                  card={card}
+                  onCancel={() => setEditing(false)}
+                  onSaved={() => {
+                    setEditing(false);
+                    reload();
+                  }}
+                />
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="font-display text-lg font-medium">
+                      这次想尝试的事
+                    </h2>
+                    <TooltipProvider>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label="编辑行动"
+                            onClick={() => setEditing(true)}
+                          >
+                            <Pencil aria-hidden="true" />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>编辑行动</TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
+                  </div>
+                  <p className="whitespace-pre-wrap break-words leading-7">
+                    {card.steps}
+                  </p>
+                  {card.conditions ? (
+                    <div className="border-t pt-5">
+                      <h3 className="mb-2 font-medium">适用条件</h3>
+                      <p className="whitespace-pre-wrap break-words text-sm text-muted-foreground">
+                        {card.conditions}
+                      </p>
+                    </div>
+                  ) : null}
+                </>
+              )}
+            </section>
+          ) : null}
+          <p className="mt-6 text-xs leading-6 text-muted-foreground">
+            {!available
+              ? '来源当前无法核验，不能将此行动视为已获资料支持。'
+              : card.knowledgeUsed
+                ? '来源回答参考了资料，编辑后的行动需自行确认。'
+                : '来源回答未使用知识依据，不能将此行动视为已获资料支持。'}
+          </p>
+          <details className="mt-4 min-w-0 border-t pt-4 text-sm text-muted-foreground">
+            <summary className="w-fit cursor-pointer rounded-sm outline-ring/50 focus-visible:outline-3">
+              来源说明
+            </summary>
+            <p className="my-4 leading-6">
+              回答时间：
+              {new Date(card.sourceCreatedAt).toLocaleString('zh-CN', {
+                timeZone: 'Asia/Shanghai',
+              })}
+              。 这份行动由你从回答中整理并保存；保存不代表专业审核通过。
+            </p>
+            {available && card.references.length ? (
+              <KnowledgeReferences
+                references={card.references}
+                excerpts={null}
+              />
+            ) : null}
+          </details>
+        </TabsContent>
+        <TabsContent
+          value="feedback"
+          forceMount
+          className="min-w-0 data-[state=inactive]:hidden"
+        >
+          <section
+            className="flex min-w-0 flex-col gap-5"
+            aria-label="行动反馈"
+          >
+            <div>
+              <h2 className="font-display text-lg font-medium">
+                这次尝试怎么样？
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                按实际情况记录，两项可以分别填写，也可以留空。
+              </p>
+            </div>
+            <FeedbackForm
+              key={`${card.id}:${card.version}`}
+              card={card}
+              onSaved={reload}
+            />
+          </section>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
@@ -317,7 +407,11 @@ export function ActionPage() {
         retry={page.reload}
       />
       {!page.error && page.data ? (
-        <ActionDetail card={page.data} reload={page.reload} />
+        <ActionDetail
+          key={page.data.id}
+          card={page.data}
+          reload={page.reload}
+        />
       ) : null}
     </>
   );

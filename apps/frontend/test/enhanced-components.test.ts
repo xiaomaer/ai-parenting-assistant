@@ -31,7 +31,43 @@ test('过程组件没有空入口，生成前展开且有正文后默认收起',
   assert.match(render([step], true, true), /aria-expanded="false"/);
   const stopped = render([step], false, false);
   assert.match(stopped, /aria-expanded="false"/);
+  assert.match(stopped, /已中断/);
   assert.ok(!stopped.includes('animate-spin'));
+  assert.ok(!stopped.includes('data-status="running"'));
+});
+
+test('过程保留无结果、待补充、失败和停止状态，不被后续成功掩盖', () => {
+  const statuses = [
+    ['empty', '无匹配结果'],
+    ['needs_input', '需要补充信息'],
+    ['failed', '未完成'],
+    ['cancelled', '已停止'],
+    ['interrupted', '已中断'],
+  ] as const;
+  for (const [status, label] of statuses) {
+    const html = renderToStaticMarkup(
+      createElement(RunActivityTrace, {
+        items: [
+          { ...step, status, summary: '保留原始处理结果' },
+          {
+            ...step,
+            stepId: randomUUID(),
+            order: 2,
+            kind: 'generating',
+            title: '组织回答',
+            status: 'succeeded',
+          },
+        ],
+        active: false,
+        hasText: true,
+      }),
+    );
+    assert.match(html, new RegExp(label));
+    assert.match(html, /保留原始处理结果/);
+    assert.match(html, /已完成/);
+    assert.ok(!html.includes('data-status="running"'));
+    if (status === 'failed') assert.match(html, /data-status="error"/);
+  }
 });
 
 test('引用组件最终授权前禁用真实引用，不把普通编号和外链转为资料', () => {

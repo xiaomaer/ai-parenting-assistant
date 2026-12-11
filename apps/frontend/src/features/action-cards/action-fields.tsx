@@ -37,6 +37,7 @@ export function ActionFields({
       <Field data-disabled={disabled}>
         <FieldLabel htmlFor={`${id}-steps`}>具体步骤</FieldLabel>
         <Textarea
+          className="field-sizing-fixed h-40 max-h-50 resize-y overflow-y-auto"
           id={`${id}-steps`}
           value={value.steps}
           maxLength={10000}
@@ -54,6 +55,7 @@ export function ActionFields({
       <Field data-disabled={disabled}>
         <FieldLabel htmlFor={`${id}-conditions`}>适用条件（选填）</FieldLabel>
         <Textarea
+          className="max-h-30 overflow-y-auto"
           id={`${id}-conditions`}
           value={value.conditions}
           maxLength={2000}

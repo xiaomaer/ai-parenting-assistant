@@ -1,18 +1,19 @@
 import { useState } from 'react';
-import {
-  BookOpen,
-  ChevronRight,
-  ExternalLink,
-  Monitor,
-  MonitorX,
-} from 'lucide-react';
+import { BookOpen, ExternalLink, Monitor, MonitorX } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { FeedbackAlert } from '@/components/feedback-alert';
+import { Button } from '@/components/ui/button';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -45,26 +46,29 @@ export function AccountMenu({
         if (value) auth.clearError();
       }}
     >
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          aria-label={`账号菜单：${accountName}`}
-          title={accountName}
-          className="flex w-full min-w-0 items-center gap-3 rounded-md py-1 text-left text-sm text-muted-foreground outline-ring/50 hover:text-primary focus-visible:outline-3 data-[state=open]:text-primary"
-        >
-          <span
-            aria-hidden="true"
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-primary"
-          >
-            {accountInitial}
-          </span>
-          <span className="truncate">{accountName}</span>
-          <ChevronRight
-            aria-hidden="true"
-            className="ml-auto size-4 shrink-0"
-          />
-        </button>
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={`账号菜单：${accountName}`}
+              className="shrink-0 pointer-coarse:size-11"
+            >
+              <span
+                aria-hidden="true"
+                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-sm text-primary"
+              >
+                {accountInitial}
+              </span>
+            </Button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent className="max-w-64 break-all">
+          账号菜单：{accountName}
+        </TooltipContent>
+      </Tooltip>
       <DropdownMenuContent
         side={side}
         align={side === 'top' ? 'start' : 'end'}
@@ -73,6 +77,10 @@ export function AccountMenu({
         className="w-56 max-w-[calc(100vw-1rem)]"
         aria-busy={auth.pending}
       >
+        <DropdownMenuLabel className="break-all whitespace-normal">
+          {accountName}
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
         {canManageKnowledge ? (
           <>
             <DropdownMenuGroup>
