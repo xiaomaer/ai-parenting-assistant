@@ -27,16 +27,21 @@ const fixture = JSON.parse(
 );
 const age = { minMonths: 0, maxMonths: 72 };
 
-test('当前profile固定Google/768维/结构切分，旧格式和未知字段拒绝', () => {
+test('默认profile保持Google/768维，模型和维度可配置，旧格式和未知字段拒绝', () => {
   assert.deepEqual(parseEmbeddingProfile(profile), profile);
   assert.equal(
     embeddingProfileKey(profile),
     embeddingProfileKey(Object.fromEntries(Object.entries(profile).reverse())),
   );
+  assert.notEqual(
+    embeddingProfileKey(profile),
+    embeddingProfileKey({ ...profile, model: 'other', dimensions: 3 }),
+  );
   for (const change of [
     { provider: 'fixture' },
-    { model: 'other' },
-    { dimensions: 3 },
+    { model: '' },
+    { dimensions: 0 },
+    { dimensions: 4097 },
     { chunkingVersion: 'old' },
     { inputVersion: undefined },
     { queryTask: 'SEMANTIC_SIMILARITY' },

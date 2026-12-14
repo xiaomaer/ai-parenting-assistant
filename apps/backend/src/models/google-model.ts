@@ -1,5 +1,5 @@
 import { enhancedKnowledgePrompt } from '../knowledge/answer-prompt.js';
-import { createGoogle } from '@ai-sdk/google';
+import { createChatLanguageModel } from './provider.js';
 import {
   APICallError,
   Output,
@@ -54,8 +54,15 @@ export function createGoogleModel(
           (attempt) => {
             requestAttempt = attempt;
           },
+          typeof input === 'string'
+            ? 'demo'
+            : input.weatherContext
+              ? 'weather-answer'
+              : input.knowledgeStatus || input.knowledge?.length
+                ? 'knowledge-answer'
+                : 'chat',
         ),
-        ...generationOptions(input),
+        ...generationOptions(input, config),
         maxOutputTokens: config.maxOutputTokens,
         maxRetries: 0,
         abortSignal: signal,
@@ -123,7 +130,13 @@ export function createGooglePlanner(
     let reported = false;
     try {
       const result = await generateText({
-        model: createSingleRequestModel(config, providerFetch, attempts),
+        model: createSingleRequestModel(
+          config,
+          providerFetch,
+          attempts,
+          undefined,
+          'weather-planning',
+        ),
         system:
           chatSystemPrompt(input.ageMonths) +
           '\n' +
@@ -177,30 +190,41 @@ function createSingleRequestModel(
   providerFetch?: typeof fetch,
   attempts?: Parameters<ModelAdapter['generate']>[3],
   onAttempt?: (attempt: number) => void,
+  purpose:
+    | 'chat'
+    | 'knowledge-answer'
+    | 'weather-answer'
+    | 'weather-planning'
+    | 'demo' = 'chat',
 ) {
   let requests = 0;
   const transport = providerFetch ?? globalThis.fetch;
   // provider 的 CONTINUATION 仍禁止；仅包装器可在首响应前重试并逐次预留。
-  const google = createGoogle({
-    apiKey: config.apiKey,
-    fetch: async (input, init) => {
-      if (++requests > 1) throw new Error('本轮模型请求上限已到达');
-      return fetchUpstream(transport, input, init, {
-        stage: 'generation',
-        ...(attempts?.runId ? { runId: attempts.runId } : {}),
-        canRetry: !!attempts,
-        beforeAttempt: async (attempt) => {
-          await attempts?.guard?.();
-          if (attempt > 1) await attempts!.beforeRetry();
-          onAttempt?.(attempt);
-        },
-      });
-    },
+  return createChatLanguageModel(config, async (input, init) => {
+    if (++requests > 1) throw new Error('本轮模型请求上限已到达');
+    return fetchUpstream(transport, input, init, {
+      stage: 'generation',
+      model: {
+        protocol: config.protocol,
+        model: config.model,
+        project: config.project,
+        purpose,
+      },
+      ...(attempts?.runId ? { runId: attempts.runId } : {}),
+      canRetry: !!attempts,
+      beforeAttempt: async (attempt) => {
+        await attempts?.guard?.();
+        if (attempt > 1) await attempts!.beforeRetry();
+        onAttempt?.(attempt);
+      },
+    });
   });
-  return google(config.model);
 }
 
-function generationOptions(input: DemoScenario | ChatModelInput) {
+function generationOptions(
+  input: DemoScenario | ChatModelInput,
+  config: ModelConfig,
+) {
   if (typeof input === 'string')
     return {
       system: demoSystemPrompt,
@@ -230,9 +254,13 @@ function generationOptions(input: DemoScenario | ChatModelInput) {
           ...input.messages,
         ]
       : input.messages,
-    providerOptions: {
-      google: { thinkingConfig: { includeThoughts: true } },
-    },
+    ...(config.protocol === 'google'
+      ? {
+          providerOptions: {
+            google: { thinkingConfig: { includeThoughts: true } },
+          },
+        }
+      : {}),
     experimental_transform: smoothStream({
       delayInMs: 12,
       chunking: new Intl.Segmenter('zh', { granularity: 'grapheme' }),

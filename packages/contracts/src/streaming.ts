@@ -29,7 +29,7 @@ export const demoScenarios = {
 export type DemoScenario = keyof typeof demoScenarios;
 export const demoSystemPrompt =
   '你在进行养育助手的通用虚构场景演示。只用中文输出 2–4 个可独立理解的简短语义块，按行动、原因、观察点组织。不作诊断、不提供药物剂量、不编造引文或链接，不输出 HTML。citationIds 必须为空数组，appliesTo 必须为 general。';
-export type ModelMode = 'disabled' | 'fixture' | 'google';
+export type ModelMode = 'disabled' | 'fixture' | 'google' | 'remote';
 export type ModelInfo = {
   mode: ModelMode;
   model: string;
@@ -204,7 +204,7 @@ export type RunView = {
   operationId: string;
   conversationVersion: number;
   contextVersion: string;
-  mode: 'fixture' | 'google';
+  mode: 'fixture' | 'google' | 'remote';
   status: RunStatus;
   reason: RunReason | null;
   deadline: string;
@@ -232,7 +232,11 @@ type Envelope = {
 };
 export type StreamEvent = Envelope &
   (
-    | { type: 'run.started'; operationId: string; mode: 'fixture' | 'google' }
+    | {
+        type: 'run.started';
+        operationId: string;
+        mode: 'fixture' | 'google' | 'remote';
+      }
     | {
         type: 'run.progress';
         phase: 'generating' | 'retrieving' | 'validating' | 'summarizing';
@@ -423,7 +427,7 @@ export const streamEventSchema = {
     }),
     eventSchema('run.started', {
       operationId: uuidSchema,
-      mode: { type: 'string', enum: ['fixture', 'google'] },
+      mode: { type: 'string', enum: ['fixture', 'google', 'remote'] },
     }),
     eventSchema('run.progress', {
       phase: {
@@ -644,7 +648,7 @@ export function isStreamEvent(value: unknown): value is StreamEvent {
       return (
         exact('operationId', 'mode') &&
         identifier(value.operationId) &&
-        ['fixture', 'google'].includes(String(value.mode))
+        ['fixture', 'google', 'remote'].includes(String(value.mode))
       );
     case 'run.progress':
       return (

@@ -29,6 +29,10 @@ export function requiredKnowledgePurposes(rerankEnabled: boolean) {
     : generationPurposes.filter((purpose) => purpose !== 'remoteRerank');
 }
 
+export type KnowledgeProviders = Partial<
+  Record<'remoteEmbedding' | 'remoteGeneration' | 'remoteRerank', string>
+>;
+
 export type KnowledgeSourceState = {
   sourceId: string;
   version: string;
@@ -39,6 +43,7 @@ export type KnowledgeSourceState = {
 export function filterKnowledgeSources<T extends KnowledgeSourceState>(
   sources: readonly T[],
   purposes: readonly KnowledgePurpose[],
+  providers: KnowledgeProviders = {},
 ) {
   const byId = new Map(sources.map((source) => [source.sourceId, source]));
   if (byId.size !== sources.length)
@@ -57,11 +62,24 @@ export function filterKnowledgeSources<T extends KnowledgeSourceState>(
             policy.purposes[purpose]?.status === 'allowed' &&
             (purpose !== 'remoteEmbedding' ||
               (source.metadata.permissions.embedding.status === 'allowed' &&
-                policy.purposes.remoteEmbedding.provider === 'google')) &&
+                ['google', 'openai'].includes(
+                  policy.purposes.remoteEmbedding.provider,
+                ) &&
+                (!providers.remoteEmbedding ||
+                  policy.purposes.remoteEmbedding.provider ===
+                    providers.remoteEmbedding))) &&
             (purpose !== 'remoteRerank' ||
-              policy.purposes.remoteRerank.provider === 'siliconflow') &&
+              (policy.purposes.remoteRerank.provider === 'siliconflow' &&
+                (!providers.remoteRerank ||
+                  policy.purposes.remoteRerank.provider ===
+                    providers.remoteRerank))) &&
             (purpose !== 'remoteGeneration' ||
-              policy.purposes.remoteGeneration.provider === 'google'),
+              (['google', 'openai'].includes(
+                policy.purposes.remoteGeneration.provider,
+              ) &&
+                (!providers.remoteGeneration ||
+                  policy.purposes.remoteGeneration.provider ===
+                    providers.remoteGeneration))),
         )
       )
         continue;

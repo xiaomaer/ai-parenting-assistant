@@ -55,7 +55,7 @@ export function createModels(
     : undefined;
   if (config.mode === 'fixture')
     return { generate: generateFixture, ...(summarize ? { summarize } : {}) };
-  if (config.mode === 'google') {
+  if (config.mode === 'google' || config.mode === 'remote') {
     const direct = createGoogleModel(config, providerFetch);
     const adapter = config.weatherEnabled
       ? createWeatherAgent(

@@ -39,6 +39,20 @@ export function createKnowledgeServices(
       try {
         const response = await fetchUpstream(transport, input, init, {
           stage,
+          model:
+            service === 'rerank' && config.rerankEnabled
+              ? {
+                  protocol: config.rerank.protocol,
+                  model: config.rerank.model,
+                  project: config.rerankProject,
+                  purpose: 'rerank',
+                }
+              : {
+                  protocol: config.embedding.protocol,
+                  model: config.embedding.model,
+                  project: config.embedding.project,
+                  purpose: 'embedding',
+                },
           beforeAttempt: async () => {
             await reserveKnowledgeQuota(
               db,
@@ -73,17 +87,11 @@ export function createKnowledgeServices(
     };
 
   return createKnowledgeClients(
-    {
-      googleKey: config.googleKey,
-      minimumScore: config.minimumScore,
-      ...(config.rerankEnabled
-        ? { siliconflowKey: config.siliconflowKey }
-        : {}),
-    },
+    config,
     limited(
       {
-        project: `embedding:${config.googleProject}`,
-        model: 'gemini-embedding-001',
+        project: `embedding:${config.embedding.project}`,
+        model: config.embedding.model,
         rpm: config.embeddingRpm,
         tpm: config.embeddingTpm,
         rpd: config.embeddingRpd,
@@ -93,11 +101,11 @@ export function createKnowledgeServices(
     limited(
       config.rerankEnabled
         ? {
-            project: `rerank:${config.siliconflowProject}`,
-            model: 'BAAI/bge-reranker-v2-m3',
-            rpm: config.rerankRpm,
-            tpm: config.rerankTpm,
-            rpd: config.rerankRpd,
+            project: `rerank:${config.rerankProject!}`,
+            model: config.rerank!.model,
+            rpm: config.rerankRpm!,
+            tpm: config.rerankTpm!,
+            rpd: config.rerankRpd!,
           }
         : null,
       'rerank',

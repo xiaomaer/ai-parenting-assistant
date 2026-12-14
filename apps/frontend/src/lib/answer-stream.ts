@@ -20,7 +20,7 @@ export type AnswerState = {
   operationId: string;
   version: number;
   contextVersion: string;
-  mode: 'fixture' | 'google';
+  mode: 'fixture' | 'google' | 'remote';
   seq: number;
   protocolVersion?: 1 | 2 | 3;
   activity?: RunActivity[];

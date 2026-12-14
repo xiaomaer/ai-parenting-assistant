@@ -238,10 +238,24 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
 
   const knowledgeConfig = {
     rerankEnabled: true as const,
-    googleKey: 'synthetic',
-    googleProject: 'google',
-    siliconflowKey: 'synthetic',
-    siliconflowProject: 'siliconflow',
+    embedding: {
+      protocol: 'google' as const,
+      baseURL: 'https://generativelanguage.googleapis.com/v1beta',
+      apiKey: 'synthetic',
+      model: 'gemini-embedding-001',
+      dimensions: 768,
+      project: 'google',
+    },
+
+    generationProtocol: 'google' as const,
+
+    rerank: {
+      protocol: 'siliconflow' as const,
+      baseURL: 'https://api.siliconflow.cn/v1',
+      apiKey: 'synthetic',
+      model: 'BAAI/bge-reranker-v2-m3',
+    },
+    rerankProject: 'siliconflow',
     embeddingRpm: 20,
     embeddingTpm: 100000,
     embeddingRpd: 100,

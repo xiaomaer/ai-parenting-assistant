@@ -41,9 +41,13 @@ const retrievalPolicy = z
     purposes: z
       .object({
         localRetrieval: evidence,
-        remoteEmbedding: evidence.extend({ provider: z.literal('google') }),
+        remoteEmbedding: evidence.extend({
+          provider: z.enum(['google', 'openai']),
+        }),
         remoteRerank: evidence.extend({ provider: z.literal('siliconflow') }),
-        remoteGeneration: evidence.extend({ provider: z.literal('google') }),
+        remoteGeneration: evidence.extend({
+          provider: z.enum(['google', 'openai']),
+        }),
       })
       .strict(),
     chunks: z

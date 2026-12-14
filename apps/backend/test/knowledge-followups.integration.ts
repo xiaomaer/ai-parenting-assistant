@@ -448,8 +448,18 @@ test(
         const services = createKnowledgeServices(
           h.db,
           {
-            googleKey: 'synthetic',
-            googleProject: 'followup-quota',
+            embedding: {
+              protocol: 'google' as const,
+              baseURL: 'https://generativelanguage.googleapis.com/v1beta',
+              apiKey: 'synthetic',
+              model: 'gemini-embedding-001',
+              dimensions: 768,
+              project: 'followup-quota',
+            },
+
+            generationProtocol: 'google' as const,
+
+            rerank: undefined,
             embeddingRpm: 10,
             embeddingTpm: 100000,
             embeddingRpd: 10,

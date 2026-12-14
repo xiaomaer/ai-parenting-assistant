@@ -2,7 +2,13 @@ import { createGoogle } from '@ai-sdk/google';
 import { embed } from 'ai';
 import { z } from 'zod';
 import { KnowledgeError } from './errors.js';
-import { normalizeEmbedding } from './embedding-profile.js';
+import {
+  createEmbeddingProfile,
+  normalizeEmbedding,
+  type EmbeddingProfile,
+} from './embedding-profile.js';
+import type { KnowledgeConfig } from './config.js';
+import type { KnowledgeProviders } from './usage-policy.js';
 import {
   classifyUpstream,
   logUpstream,
@@ -14,6 +20,8 @@ export type EmbeddingTask = 'RETRIEVAL_DOCUMENT' | 'RETRIEVAL_QUERY';
 export type Rank = { index: number; score: number };
 export type KnowledgeServices = {
   minimumScore: number;
+  profile?: EmbeddingProfile;
+  providers?: KnowledgeProviders;
   embed: (
     text: string,
     task: EmbeddingTask,
@@ -28,31 +36,90 @@ export type KnowledgeServices = {
     | null;
 };
 
-const googleBase =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001';
-
 export function createKnowledgeClients(
-  keys: { googleKey: string; siliconflowKey?: string; minimumScore: number },
+  config: Pick<
+    KnowledgeConfig,
+    'embedding' | 'rerank' | 'generationProtocol' | 'minimumScore'
+  >,
   googleFetch: typeof fetch,
   rerankFetch: typeof fetch,
 ): KnowledgeServices {
-  const google = createGoogle({ apiKey: keys.googleKey, fetch: googleFetch });
+  const connection = config.embedding;
+  const profile = createEmbeddingProfile(connection);
+  const google = createGoogle({
+    apiKey: connection.apiKey,
+    baseURL: connection.baseURL,
+    fetch: googleFetch,
+  });
   return {
-    minimumScore: keys.minimumScore,
+    minimumScore: config.minimumScore,
+    profile,
+    providers: {
+      remoteEmbedding: connection.protocol,
+      remoteGeneration: config.generationProtocol,
+      remoteRerank: 'siliconflow',
+    },
     async embed(text, task, signal) {
       signal.throwIfAborted();
-      let stage: UpstreamStage = 'countTokens';
+      let stage: UpstreamStage =
+        connection.protocol === 'google' ? 'countTokens' : 'embedding';
       try {
-        const response = await googleFetch(`${googleBase}:countTokens`, {
-          method: 'POST',
-          redirect: 'error',
-          signal,
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': keys.googleKey,
+        if (
+          !text.trim() ||
+          (connection.protocol === 'openai' && Buffer.byteLength(text) > 16000)
+        )
+          throw new KnowledgeError(
+            'EMBEDDING_INPUT_TOO_LONG',
+            '知识向量输入为空或超出输入边界',
+          );
+        if (connection.protocol === 'openai') {
+          const response = await googleFetch(
+            `${connection.baseURL}/embeddings`,
+            {
+              method: 'POST',
+              redirect: 'error',
+              signal,
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${connection.apiKey}`,
+              },
+              body: JSON.stringify({
+                model: connection.model,
+                input: text,
+                dimensions: connection.dimensions,
+              }),
+            },
+          );
+          const result = z
+            .object({
+              data: z
+                .array(
+                  z.object({
+                    index: z.literal(0),
+                    embedding: z.array(z.number()),
+                  }),
+                )
+                .length(1),
+            })
+            .safeParse(await response.json());
+          if (!response.ok || !result.success)
+            throw new UpstreamError(stage, 'response');
+          signal.throwIfAborted();
+          return normalizeEmbedding(result.data.data[0]!.embedding, profile);
+        }
+        const response = await googleFetch(
+          `${connection.baseURL}/models/${encodeURIComponent(connection.model)}:countTokens`,
+          {
+            method: 'POST',
+            redirect: 'error',
+            signal,
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': connection.apiKey,
+            },
+            body: JSON.stringify({ contents: [{ parts: [{ text }] }] }),
           },
-          body: JSON.stringify({ contents: [{ parts: [{ text }] }] }),
-        });
+        );
         const count = z
           .object({ totalTokens: z.number().int().nonnegative() })
           .safeParse(await response.json());
@@ -66,16 +133,19 @@ export function createKnowledgeClients(
         signal.throwIfAborted();
         stage = 'embedding';
         const result = await embed({
-          model: google.embeddingModel('gemini-embedding-001'),
+          model: google.embeddingModel(connection.model),
           value: text,
           maxRetries: 0,
           abortSignal: signal,
           providerOptions: {
-            google: { taskType: task, outputDimensionality: 768 },
+            google: {
+              taskType: task,
+              outputDimensionality: connection.dimensions,
+            },
           },
         });
         signal.throwIfAborted();
-        return normalizeEmbedding(result.embedding);
+        return normalizeEmbedding(result.embedding, profile);
       } catch (error) {
         signal.throwIfAborted();
         if (error instanceof KnowledgeError) throw error;
@@ -85,7 +155,7 @@ export function createKnowledgeClients(
         throw failure;
       }
     },
-    rerank: keys.siliconflowKey
+    rerank: config.rerank
       ? async (query, documents, signal) => {
           signal.throwIfAborted();
           if (!documents.length) return [];
@@ -93,17 +163,17 @@ export function createKnowledgeClients(
             throw new KnowledgeError('INVALID_RERANK', '重排候选数量无效');
           try {
             const response = await rerankFetch(
-              'https://api.siliconflow.cn/v1/rerank',
+              `${config.rerank!.baseURL}/rerank`,
               {
                 method: 'POST',
                 redirect: 'error',
                 signal,
                 headers: {
-                  Authorization: `Bearer ${keys.siliconflowKey}`,
+                  Authorization: `Bearer ${config.rerank!.apiKey}`,
                   'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                  model: 'BAAI/bge-reranker-v2-m3',
+                  model: config.rerank!.model,
                   query,
                   documents,
                   top_n: documents.length,

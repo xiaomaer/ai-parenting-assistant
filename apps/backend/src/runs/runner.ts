@@ -165,7 +165,10 @@ export function createRunner(
         encodeStreamEvent({
           ...payload,
           protocolVersion:
-            initial.mode === 'google' && initial.inputText !== null ? 3 : 2,
+            (initial.mode === 'google' || initial.mode === 'remote') &&
+            initial.inputText !== null
+              ? 3
+              : 2,
           runId: id,
           seq: ++seq,
           conversationVersion: initial.conversationVersion,
@@ -492,7 +495,7 @@ export function createRunner(
             ? ({
                 messageId: prototype.messageId,
                 answerType: 'knowledge-chat',
-                ...(initial.mode === 'google'
+                ...(initial.mode === 'google' || initial.mode === 'remote'
                   ? {
                       policyVersion: 'knowledge-enhanced-v2' as const,
                       prototype: false as const,
@@ -510,7 +513,8 @@ export function createRunner(
                 knowledgeProvided: !!context.knowledge?.length,
                 citations: citations.citations,
               } satisfies KnowledgeChatAnswer)
-            : initial.mode === 'google' && initial.inputText !== null
+            : (initial.mode === 'google' || initial.mode === 'remote') &&
+                initial.inputText !== null
               ? {
                   ...prototype,
                   answerType: 'chat',

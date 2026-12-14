@@ -92,6 +92,13 @@
       "when": 1796957700124,
       "tag": "0012_magical_doctor_doom",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797216563024,
+      "tag": "0013_configurable_models",
+      "breakpoints": true
     }
   ]
 }

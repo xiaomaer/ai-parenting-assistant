@@ -1,4 +1,4 @@
-import { createGoogle } from '@ai-sdk/google';
+import { createChatLanguageModel } from '../models/provider.js';
 import { generateText, Output } from 'ai';
 import type { ModelConfig } from '../models/config.js';
 import type { ModelUsage } from '../models/models.js';
@@ -42,23 +42,26 @@ export function createSummaryModel(
     let reported = false;
     let requests = 0;
     try {
-      const google = createGoogle({
-        apiKey: config.apiKey,
-        fetch: async (input, init) => {
-          if (++requests > 1) throw new Error('摘要请求上限已到达');
-          return fetchUpstream(transport, input, init, {
-            stage: 'summary',
-            canRetry: false,
-            runId,
-            beforeAttempt: async () => {
-              await guard?.();
-              signal.throwIfAborted();
-            },
-          });
-        },
+      const model = createChatLanguageModel(config, async (input, init) => {
+        if (++requests > 1) throw new Error('摘要请求上限已到达');
+        return fetchUpstream(transport, input, init, {
+          stage: 'summary',
+          model: {
+            protocol: config.protocol,
+            model: config.model,
+            project: config.project,
+            purpose: 'summary',
+          },
+          canRetry: false,
+          runId,
+          beforeAttempt: async () => {
+            await guard?.();
+            signal.throwIfAborted();
+          },
+        });
       });
       const result = await generateText({
-        model: google(config.model),
+        model,
         ...request,
         output: Output.object({ schema: summarySelectionSchema }),
         maxRetries: 0,

@@ -4,8 +4,21 @@ import { createKnowledgeClients } from '../src/knowledge/clients.js';
 import { readKnowledgeConfig } from '../src/knowledge/config.js';
 
 const keys = {
-  googleKey: 'synthetic-google-key',
-  siliconflowKey: 'synthetic-rerank-key',
+  embedding: {
+    protocol: 'google' as const,
+    baseURL: 'https://generativelanguage.googleapis.com/v1beta',
+    apiKey: 'synthetic-google-key',
+    model: 'gemini-embedding-001',
+    dimensions: 768,
+    project: 'google-test',
+  },
+  rerank: {
+    protocol: 'siliconflow' as const,
+    baseURL: 'https://api.siliconflow.cn/v1',
+    apiKey: 'synthetic-rerank-key',
+    model: 'BAAI/bge-reranker-v2-m3',
+  },
+  generationProtocol: 'google' as const,
   minimumScore: 0.2,
 };
 const vector = [3, 4, ...Array(766).fill(0)];
@@ -23,8 +36,8 @@ test('知识配置默认关闭，启用要求两服务凭据、独立配额和�
   const env = {
     KNOWLEDGE_ENABLED: 'true',
     KNOWLEDGE_RERANK_ENABLED: 'true',
-    GOOGLE_GENERATIVE_AI_API_KEY: keys.googleKey,
-    SILICONFLOW_API_KEY: keys.siliconflowKey,
+    GOOGLE_GENERATIVE_AI_API_KEY: keys.embedding.apiKey,
+    SILICONFLOW_API_KEY: keys.rerank.apiKey,
     MODEL_PROJECT_ALIAS: 'google-test',
     RERANK_PROJECT_ALIAS: 'rerank-test',
     EMBEDDING_RPM: '10',
@@ -58,7 +71,8 @@ test('知识配置默认关闭，启用要求两服务凭据、独立配额和�
     assert.throws(
       () => readKnowledgeConfig({ ...env, [name]: '' }),
       (error) =>
-        error instanceof Error && !error.message.includes(keys.googleKey),
+        error instanceof Error &&
+        !error.message.includes(keys.embedding.apiKey),
     );
   for (const change of [
     { KNOWLEDGE_ENABLED: 'yes' },
@@ -71,7 +85,7 @@ test('知识配置默认关闭，启用要求两服务凭据、独立配额和�
 test('重排默认关闭，无硅基配置也可启用；两种分数不互用，开关必须显式布尔字符串', () => {
   const base = {
     KNOWLEDGE_ENABLED: 'true',
-    GOOGLE_GENERATIVE_AI_API_KEY: keys.googleKey,
+    GOOGLE_GENERATIVE_AI_API_KEY: keys.embedding.apiKey,
     MODEL_PROJECT_ALIAS: 'google-test',
     EMBEDDING_RPM: '10',
     EMBEDDING_TPM: '100000',
@@ -112,7 +126,7 @@ test('重排默认关闭，无硅基配置也可启用；两种分数不互用�
   };
 
   const client = createKnowledgeClients(
-    { googleKey: keys.googleKey, minimumScore: 0.65 },
+    { ...keys, rerank: undefined, minimumScore: 0.65 },
     transport,
     transport,
   );
