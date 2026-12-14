@@ -93,5 +93,55 @@
       "替身与非模型请求不冒充模型调用"
     ],
     "realApi": "未执行；模型传输为替身"
+  },
+  "reasoningEffort": {
+    "date": "2026-12-14",
+    "change": "configure-chat-reasoning-effort",
+    "env": "CHAT_REASONING_EFFORT",
+    "default": "缺失 / 空白 / default 均不传强度",
+    "scope": "聊天组场景 1–4 共用；向量 / 重排不受影响",
+    "protocolMapping": {
+      "openai": "providerOptions.openai.reasoningEffort -> reasoning_effort",
+      "googleLevel": "显式 thinkingConfig.thinkingLevel",
+      "googleBudget": "已知 Gemini 2.5 使用当前 SDK reasoning-to-budget 映射"
+    },
+    "checks": {
+      "pnpm format": "通过",
+      "pnpm check": "通过",
+      "frontend": {
+        "passed": 66,
+        "failed": 0
+      },
+      "backend": {
+        "passed": 129,
+        "failed": 0
+      },
+      "relatedIntegration": {
+        "passed": 25,
+        "failed": 0,
+        "skipped": 0
+      },
+      "summaryIntegration": {
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0
+      },
+      "strictMainSpecs": {
+        "passed": 15,
+        "failed": 0
+      }
+    },
+    "preserved": [
+      "输出上限 / 额度 / 并发 / 超时 / 重试",
+      "默认配置不提高强度",
+      "取消与版本边界",
+      "原 Google 思考摘要显示行为",
+      "本机 .env 未改动"
+    ],
+    "notExecuted": [
+      "真实供应商效果及账单验证",
+      "两端真实交互",
+      "Linux 部署"
+    ]
   }
 }

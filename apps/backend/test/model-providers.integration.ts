@@ -339,6 +339,7 @@ test('向量和重排日志使用各自配置，只在额度预留通过后记�
     ],
   );
   assert.doesNotMatch(JSON.stringify(logs), /private|synthetic|https:/);
+  assert.ok(logs.every((line) => !('reasoningEffort' in line)));
   const blocked = createKnowledgeServices(
     db,
     { ...config, embeddingRpm: 1 },

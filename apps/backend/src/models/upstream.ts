@@ -1,6 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { APICallError } from 'ai';
 import type { RunReason } from '@parenting/contracts';
+import type { ReasoningEffort } from './reasoning.js';
 
 export type UpstreamStage =
   'countTokens' | 'embedding' | 'rerank' | 'generation' | 'review' | 'summary';
@@ -8,6 +9,7 @@ type ModelRequest = {
   protocol: 'google' | 'openai' | 'siliconflow';
   model: string;
   project: string;
+  reasoningEffort?: ReasoningEffort;
   purpose:
     | 'chat'
     | 'knowledge-answer'
@@ -160,6 +162,9 @@ export async function fetchUpstream(
             protocol: options.model.protocol,
             model: options.model.model,
             project: options.model.project,
+            ...(options.model.reasoningEffort
+              ? { reasoningEffort: options.model.reasoningEffort }
+              : {}),
             attempt,
             ...(options.runId && /^[\da-f-]{36}$/i.test(options.runId)
               ? { runId: options.runId }

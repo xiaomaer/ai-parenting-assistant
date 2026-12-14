@@ -1,4 +1,5 @@
 import type { ModelMode } from '@parenting/contracts';
+import { readReasoningEffort, type ReasoningEffort } from './reasoning.js';
 import {
   googleBaseURL,
   hasConnection,
@@ -27,6 +28,7 @@ export function readModelConfig(env: NodeJS.ProcessEnv = process.env) {
     inputTokenReserve: 16384,
     weatherEnabled: weatherEnabled === 'true',
     contextSummaryEnabled: contextSummaryEnabled === 'true',
+    reasoningEffort: 'default' as ReasoningEffort,
   };
   if (mode === 'disabled' || mode === 'fixture')
     return {
@@ -59,6 +61,7 @@ export function readModelConfig(env: NodeJS.ProcessEnv = process.env) {
   return {
     ...common,
     ...connection,
+    reasoningEffort: readReasoningEffort(env.CHAT_REASONING_EFFORT, connection),
     project: projectAlias(env, 'MODEL_PROJECT_ALIAS'),
     rpm: positive(env, 'MODEL_RPM'),
     tpm: positive(env, 'MODEL_TPM', undefined, 100_000_000),

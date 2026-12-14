@@ -1,5 +1,6 @@
 import { enhancedKnowledgePrompt } from '../knowledge/answer-prompt.js';
 import { createChatLanguageModel } from './provider.js';
+import { chatReasoningOptions } from './reasoning.js';
 import {
   APICallError,
   Output,
@@ -130,6 +131,7 @@ export function createGooglePlanner(
     let reported = false;
     try {
       const result = await generateText({
+        ...chatReasoningOptions(config),
         model: createSingleRequestModel(
           config,
           providerFetch,
@@ -209,6 +211,7 @@ function createSingleRequestModel(
         model: config.model,
         project: config.project,
         purpose,
+        reasoningEffort: config.reasoningEffort,
       },
       ...(attempts?.runId ? { runId: attempts.runId } : {}),
       canRetry: !!attempts,
@@ -227,6 +230,7 @@ function generationOptions(
 ) {
   if (typeof input === 'string')
     return {
+      ...chatReasoningOptions(config),
       system: demoSystemPrompt,
       prompt: demoScenarios[input].prompt,
       output: Output.array({ element }),
@@ -254,13 +258,7 @@ function generationOptions(
           ...input.messages,
         ]
       : input.messages,
-    ...(config.protocol === 'google'
-      ? {
-          providerOptions: {
-            google: { thinkingConfig: { includeThoughts: true } },
-          },
-        }
-      : {}),
+    ...chatReasoningOptions(config, true),
     experimental_transform: smoothStream({
       delayInMs: 12,
       chunking: new Intl.Segmenter('zh', { granularity: 'grapheme' }),

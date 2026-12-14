@@ -1,4 +1,5 @@
 import { createChatLanguageModel } from '../models/provider.js';
+import { chatReasoningOptions } from '../models/reasoning.js';
 import { generateText, Output } from 'ai';
 import type { ModelConfig } from '../models/config.js';
 import type { ModelUsage } from '../models/models.js';
@@ -51,6 +52,7 @@ export function createSummaryModel(
             model: config.model,
             project: config.project,
             purpose: 'summary',
+            reasoningEffort: config.reasoningEffort,
           },
           canRetry: false,
           runId,
@@ -63,6 +65,7 @@ export function createSummaryModel(
       const result = await generateText({
         model,
         ...request,
+        ...chatReasoningOptions(config),
         output: Output.object({ schema: summarySelectionSchema }),
         maxRetries: 0,
         maxOutputTokens: config.maxOutputTokens,
