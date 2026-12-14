@@ -70,6 +70,10 @@ export function independentCareQuestion(message: string) {
   if (second) {
     if (isIndependentWeatherRequest(first)) care = second;
     else if (isIndependentWeatherRequest(second)) care = first;
+  } else {
+    const questionEnd = first.indexOf('?') + 1;
+    if (questionEnd && isWeatherQuestion(first.slice(0, questionEnd)))
+      care = first.slice(questionEnd).trim();
   }
   if (
     !care ||

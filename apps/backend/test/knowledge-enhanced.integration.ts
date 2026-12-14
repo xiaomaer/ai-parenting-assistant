@@ -31,7 +31,13 @@ test('B 策略：命中、无命中、实际引用子集及完整依赖', async 
     async *generate(input, _signal, onUsage) {
       if (typeof input === 'string') throw new Error('要求真实聊天输入');
       const parts = input.knowledge?.length
-        ? ['根据资料可以轮流。', '[ci', 'te:K1', ']']
+        ? [
+            '根据资料可以轮流。',
+            '[ci',
+            'te:K1',
+            ']\n\n**通用',
+            '建议：**可以停顿一下。[cite:K2]',
+          ]
         : ['通用建议：可以先补充想讨论的活动。'];
       for (const delta of parts) yield { delta };
       await onUsage({ inputTokens: 10, outputTokens: 10 });
@@ -55,10 +61,20 @@ test('B 策略：命中、无命中、实际引用子集及完整依赖', async 
     final && final.result.answerType === 'knowledge-chat',
     response.body,
   );
-  assert.equal(final.result.text, '根据资料可以轮流。[1]');
+  assert.equal(
+    final.result.text,
+    '根据资料可以轮流。[1]\n\n**通用建议：**可以停顿一下。',
+  );
   assert.equal(final.result.citations.length, 1);
+  assert.deepEqual(
+    events.flatMap((event) =>
+      event.type === 'answer.citation' ? [event.citation] : [],
+    ),
+    final.result.citations,
+  );
   const stored = await fixture.call('GET', `/api/runs/${events[0]!.runId}`);
   assert.equal(stored.json().references.length, 1);
+  assert.deepEqual(stored.json().result.citations, final.result.citations);
   assert.equal(stored.json().knowledge.state, 'verified');
   const binding = await fixture.pool.query(
     'SELECT snapshot FROM run_knowledge WHERE run_id=$1',

@@ -2,6 +2,13 @@ import type { AnswerCitation } from '@parenting/contracts';
 
 export type CitationPart = { delta: string } | { citation: AnswerCitation };
 
+function isGeneralAdviceParagraph(text: string) {
+  const paragraph = text.split(/\r?\n[ \t]*\r?\n/u).at(-1)!;
+  return /^(?:#{1,6}[ \t]+)?(?:\*{1,2}|_{1,2})?通用建议(?:\*{1,2}|_{1,2})?(?:[：:]|\s|$)/u.test(
+    paragraph.trimStart(),
+  );
+}
+
 export class CitationParser {
   text = '';
   readonly citations: AnswerCitation[] = [];
@@ -62,6 +69,8 @@ export class CitationParser {
         : undefined;
       if (!referenceId || this.citations.length >= 128)
         throw new Error('引用不属于本轮资料');
+      this.buffer = this.buffer.slice(end + 1);
+      if (isGeneralAdviceParagraph(this.text)) continue;
       if (!this.numbers.has(referenceId))
         this.numbers.set(referenceId, this.numbers.size + 1);
       const number = this.numbers.get(referenceId)!;
@@ -75,7 +84,6 @@ export class CitationParser {
       };
       this.citations.push(citation);
       output.push({ citation });
-      this.buffer = this.buffer.slice(end + 1);
     }
     return output;
   }

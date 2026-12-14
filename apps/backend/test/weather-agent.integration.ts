@@ -549,7 +549,7 @@ test('知识、天气及摘要同轮组合，共用四次调用并隔离阶段�
     })),
   );
   const care = normalizeChatInput('怎样陪孩子在家轮流滚球？');
-  const question = normalizeChatInput(`杭州现在天气怎么样？另外，${care}`);
+  const question = normalizeChatInput(`杭州现在天气怎么样？${care}`);
   const frames = readFrames(
     (await h.call('POST', `/api/conversations/${id}/runs`, h.request(question)))
       .body,
