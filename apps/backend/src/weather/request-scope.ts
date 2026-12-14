@@ -1,3 +1,48 @@
+export function isWeatherOnly(message: string | null, mode: string) {
+  if (!message || mode === 'fixture') return false;
+  const match =
+    /^([^,，；;。！？!?\n]{0,32})(?:天气(?:预报)?|气温|体感温度|风速|降雨概率)(?:怎么样|怎样|如何|好不好|是多少|多少|高吗|低吗|冷吗|热吗|会下雨吗)?[呢啊呀吗]?[。！？!?]*$/u.exec(
+      message.trim(),
+    );
+  return (
+    !!match &&
+    !/孩子|宝宝|婴儿|亲子|什么是|为什么|什么叫|影响|建议|活动|比较|以及|顺便|如何|怎么|和/u.test(
+      match[1]!,
+    )
+  );
+}
+
+export function isWeatherClothingFollowup(message: string, previous: string) {
+  return (
+    /天气|气温|体感温度/u.test(previous) &&
+    /(?:怎么|怎样|如何)穿|穿什么|穿衣建议|该穿|要穿/u.test(message) &&
+    !/(?:查|看)[^，,。；;!?！？]{0,16}(?:天气|气温)|天气(?:预报|怎么样|怎样|如何)|气温(?:多少|怎么样)|(?:会|要)下雨吗/u.test(
+      message,
+    )
+  );
+}
+
+export function explicitlyCurrentWeather(message: string) {
+  return (
+    /(?:现在|当前|目前|此刻)(?:的)?(?:天气|气温|风速|体感)|(?:天气|气温|风速|体感)(?:现在|当前|目前|此刻)/u.test(
+      message,
+    ) &&
+    !/明天|后天|昨天|前天|早上|上午|中午|下午|傍晚|晚上|晚点|稍后|一会儿|周[一二三四五六日天]|\d{1,2}[时点:]|[一二三四五六七八九十\d]+\s*(?:个)?小时|\d+[年月日]/u.test(
+      message,
+    )
+  );
+}
+
+export function asksForCareAlongsideWeather(message: string) {
+  return message
+    .split(/[，,。！？;；!?]/u)
+    .some(
+      (clause) =>
+        /孩子|宝宝|婴儿|亲子|滚球|游戏/u.test(clause) &&
+        /怎么|怎样|如何|要不要|能不能|能否|可以|适合|建议/u.test(clause),
+    );
+}
+
 export function weatherRangeNotice(message: string) {
   const week =
     /[一两二三四五六七八九十\d]+\s*(?:周|星期)|(?:最近|近|过去|未来|接下来)\s*(?:七|[7-9]|\d{2,})\s*天(?!内)|[上下本这]周(?![一二三四五六日]|天(?!气))/u.test(

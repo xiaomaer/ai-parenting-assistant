@@ -4,6 +4,7 @@ import { Children, createElement, isValidElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TooltipProvider } from '../src/components/ui/tooltip.js';
 import { registerHooks } from 'node:module';
+import type { AnswerState } from '../src/lib/answer-stream.js';
 
 // 仅为服务端渲染回归忽略样式资源，组件逻辑仍真实执行。
 const css = registerHooks({
@@ -138,4 +139,54 @@ test('知识增强轮次的问题复制原文，回答复制正文与来源说�
       }
     }
   }
+});
+
+test('预报末尾仅在等待后续正文时显示正在组织回答', () => {
+  const current: AnswerState = {
+    runId: 'assistant-weather',
+    operationId: 'operation-weather',
+    version: 1,
+    contextVersion: '1:0',
+    mode: 'remote',
+    seq: 2,
+    text: '天气预报 · 杭州市',
+    reasoning: '',
+    blocks: [],
+    final: null,
+    phase: 'answering_after_weather',
+    status: 'streaming',
+    reason: null,
+  };
+
+  const render = (state: AnswerState) =>
+    renderToStaticMarkup(
+      createElement(
+        TooltipProvider,
+        null,
+        createElement(ChatMessageRow, {
+          current: state,
+          busy: true,
+          message: {
+            id: current.runId,
+            role: 'assistant',
+            parts: [{ type: 'text', text: state.text }],
+          },
+        }),
+      ),
+    );
+
+  assert.match(render(current), /天气预报 · 杭州市.*正在组织后续回答/s);
+  assert.doesNotMatch(render({ ...current, text: '' }), /正在组织后续回答/);
+  assert.doesNotMatch(
+    render({
+      ...current,
+      phase: 'generating',
+      text: current.text + '\n\n后续建议',
+    }),
+    /正在组织后续回答/,
+  );
+  assert.doesNotMatch(
+    render({ ...current, status: 'cancelled', reason: 'USER_CANCELLED' }),
+    /正在组织后续回答/,
+  );
 });

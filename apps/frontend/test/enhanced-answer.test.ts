@@ -323,8 +323,8 @@ test('检索提示区分无命中、故障、跳过和已提供但无直接引�
   };
   assert.match(knowledgeAnswerLabel(base), /未形成直接引用/);
   for (const [retrievalStatus, expected] of [
-    ['empty', /未找到/],
-    ['unavailable', /暂不可用/],
+    ['empty', /^本次未找到可引用的知识库资料$/],
+    ['unavailable', /^知识库资料暂不可用$/],
     ['skipped', /优先安全支持/],
   ] as const)
     assert.match(

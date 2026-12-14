@@ -21,6 +21,7 @@ import { RunError, type RunRepository } from './repository.js';
 import { UpstreamError, upstreamReason } from '../models/upstream.js';
 import type { runs } from '../db/schema.js';
 import { needsWeather } from '../agent/weather-loop.js';
+import { isWeatherOnly } from '../weather/request-scope.js';
 import {
   SummaryError,
   buildSummaryRequest,
@@ -223,7 +224,13 @@ export function createRunner(
           mode: initial.mode,
         });
         await guard();
-        const knowledgeMode = knowledgeEnabled && initial.inputText !== null;
+        const deferredQuota = knowledgeEnabled && initial.inputText !== null;
+        const knowledgeMode =
+          deferredQuota &&
+          !(
+            options.weatherEnabled &&
+            isWeatherOnly(initial.inputText, initial.mode)
+          );
         yield event({
           type: 'run.progress',
           phase: knowledgeMode ? 'retrieving' : 'generating',
@@ -259,17 +266,15 @@ export function createRunner(
                 (context.knowledge ?? []).map((chunk) => chunk.id),
               )
             : null;
-        if (knowledgeMode) await repository.reserveRetry(ownerId, id);
+        if (deferredQuota) await repository.reserveRetry(ownerId, id);
         const weather =
-          !knowledgeMode &&
           typeof context !== 'string' &&
           options.weatherEnabled &&
           needsWeather(context);
         if (weather) requestLimit = 4;
         if (
-          !knowledgeMode &&
           options.contextSummaryEnabled &&
-          !weather &&
+          initial.inputText !== null &&
           typeof context !== 'string' &&
           !getChatInputNotices(initial.inputText ?? '').some(
             (notice) => notice.kind === 'safety',
@@ -336,18 +341,23 @@ export function createRunner(
               }));
           }
         }
-        const generating = yield* observed(() => tracker.start('generating'));
+        let generating: RunActivity | undefined;
+        let awaitingWeatherAnswer = false;
+        if (!weather)
+          generating = yield* observed(() => tracker.start('generating'));
         iterator = model
           .generate(context, signal, recordUsage, {
             runId: id,
             guard,
             beforeRetry: reserveAdditional,
             activity: tracker,
+            ...(weather && { weatherPlanningLimit: requestLimit - requests }),
           })
           [Symbol.asyncIterator]();
         for (;;) {
           const item = yield* observed(() => iterator!.next());
           if (item.done) break;
+          generating ??= yield* observed(() => tracker.start('generating'));
           if (
             item.value &&
             typeof item.value === 'object' &&
@@ -372,6 +382,9 @@ export function createRunner(
             'delta' in item.value
           ) {
             const raw = item.value.delta;
+            const waiting =
+              'weatherPrelude' in item.value &&
+              item.value.weatherPrelude === true;
             if (
               blocks.length ||
               typeof raw !== 'string' ||
@@ -397,6 +410,13 @@ export function createRunner(
               else {
                 if (!checkText(text + part.delta))
                   throw new RunStopped('CHECK_FAILED', 'rejected');
+                if (waiting !== awaitingWeatherAnswer) {
+                  awaitingWeatherAnswer = waiting;
+                  yield event({
+                    type: 'run.progress',
+                    phase: waiting ? 'answering_after_weather' : 'generating',
+                  });
+                }
                 hasDeltas = true;
                 text += part.delta;
                 yield event({
@@ -532,7 +552,7 @@ export function createRunner(
         if (completed.status !== 'completed' || !completed.result)
           throw new RunStopped('INTERRUPTED', 'failed');
         const finishedGenerating = completed.activity?.find(
-          (item: RunActivity) => item.stepId === generating.stepId,
+          (item: RunActivity) => item.stepId === generating?.stepId,
         );
         if (finishedGenerating)
           yield event({ type: 'run.activity', activity: finishedGenerating });

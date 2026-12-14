@@ -20,13 +20,17 @@ export type ModelUsage = {
   outputTokens: number | null;
 };
 export type ModelPart =
-  BlockContent | { delta: string } | { reasoningDelta: string };
+  | BlockContent
+  | { delta: string; weatherPrelude?: true }
+  | { reasoningDelta: string };
 export type ChatModelInput = {
   ageMonths: number | null;
   messages: ChatModelMessage[];
+  weatherMessages?: ChatModelMessage[];
   knowledge?: readonly KnowledgeChunk[];
   knowledgeStatus?: RetrievalStatus;
   weatherContext?: string;
+  clothingFollowup?: boolean;
   contextSummary?: Pick<SummaryItem, 'kind' | 'text'>[];
 };
 export type ModelAdapter = {
@@ -40,6 +44,7 @@ export type ModelAdapter = {
       guard?: () => Promise<unknown>;
       runId?: string;
       activity?: ActivityReporter;
+      weatherPlanningLimit?: number;
     },
   ) => AsyncIterable<ModelPart>;
 };

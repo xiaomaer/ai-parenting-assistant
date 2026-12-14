@@ -101,9 +101,11 @@ export function RunActivityTrace({
   const running = active
     ? [...items].reverse().find((item) => item.status === 'running')
     : undefined;
+  const waiting = active && !hasText;
+  const inProgress = !!running || waiting;
   const failed = items.some((item) => item.status === 'failed');
   const complete = items.every((item) => item.status === 'succeeded');
-  const Icon = running
+  const Icon = inProgress
     ? LoaderCircle
     : failed
       ? CircleAlert
@@ -115,18 +117,24 @@ export function RunActivityTrace({
       <TraceCollapsible open={open} onOpenChange={setManual}>
         <TraceCollapsibleTrigger>
           <TraceLine
-            {...(running
+            {...(inProgress
               ? { status: 'running' as const }
               : failed
                 ? { status: 'error' as const }
                 : {})}
-            className={failed && !running ? undefined : 'text-primary'}
+            className={failed && !inProgress ? undefined : 'text-primary'}
           >
-            <TraceIcon>
-              <Icon className={running ? 'motion-safe:animate-spin' : ''} />
+            <TraceIcon
+              className={inProgress ? 'motion-safe:animate-spin' : undefined}
+            >
+              <Icon />
             </TraceIcon>
-            <TraceTitle className="whitespace-normal wrap-break-word">
-              {running ? running.title : `处理过程 · ${items.length} 项`}
+            <TraceTitle
+              aria-live="polite"
+              className="whitespace-normal wrap-break-word"
+            >
+              {running?.title ??
+                (waiting ? '继续处理' : `处理过程 · ${items.length} 项`)}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>

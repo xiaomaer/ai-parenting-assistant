@@ -230,6 +230,15 @@ type Envelope = {
   conversationVersion: number;
   contextVersion: string;
 };
+const progressPhases = [
+  'generating',
+  'retrieving',
+  'validating',
+  'summarizing',
+  'answering_after_weather',
+] as const;
+export type RunProgressPhase = (typeof progressPhases)[number];
+
 export type StreamEvent = Envelope &
   (
     | {
@@ -239,7 +248,7 @@ export type StreamEvent = Envelope &
       }
     | {
         type: 'run.progress';
-        phase: 'generating' | 'retrieving' | 'validating' | 'summarizing';
+        phase: RunProgressPhase;
       }
     | { type: 'reasoning.delta'; answerVersion: 1; delta: string }
     | { type: 'run.activity'; activity: RunActivity }
@@ -432,7 +441,7 @@ export const streamEventSchema = {
     eventSchema('run.progress', {
       phase: {
         type: 'string',
-        enum: ['generating', 'retrieving', 'validating', 'summarizing'],
+        enum: progressPhases,
       },
     }),
     eventSchema('reasoning.delta', {
@@ -652,10 +661,7 @@ export function isStreamEvent(value: unknown): value is StreamEvent {
       );
     case 'run.progress':
       return (
-        exact('phase') &&
-        ['generating', 'retrieving', 'validating', 'summarizing'].includes(
-          String(value.phase),
-        )
+        exact('phase') && progressPhases.some((phase) => phase === value.phase)
       );
     case 'reasoning.delta':
     case 'answer.delta':

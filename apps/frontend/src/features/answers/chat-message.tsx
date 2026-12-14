@@ -141,6 +141,11 @@ export function ChatMessageRow({
     current?.runId === message.id ? current.citations : enhanced?.citations;
   const activity = run?.activity ?? [];
   const thinking = active && !text && status !== 'validating';
+  const awaitingWeatherAnswer =
+    active &&
+    !!text &&
+    current?.runId === message.id &&
+    current.phase === 'answering_after_weather';
   return (
     <Message align={user ? 'end' : 'start'}>
       <MessageContent>
@@ -205,6 +210,9 @@ export function ChatMessageRow({
               </BubbleContent>
             </Bubble>
           ) : null)}
+        {awaitingWeatherAnswer ? (
+          <ChatActivity label="正在组织后续回答" />
+        ) : null}
         {user && text ? <ChatInputNotices text={text} safetyOnly /> : null}
         {!user && !active && !failed && !blocked && !enhanced ? (
           <KnowledgeReferences

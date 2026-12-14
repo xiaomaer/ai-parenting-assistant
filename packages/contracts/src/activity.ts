@@ -4,6 +4,8 @@ export const activityTitles = {
   validating: '核对资料来源',
   summarizing: '整理对话背景',
   generating: '组织回答',
+  planning_weather_city: '判断查询地点',
+  planning_weather_period: '确定预报时段',
   search_cities: '查询城市',
   get_weather: '查询天气预报',
 } as const;
