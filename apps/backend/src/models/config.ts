@@ -20,6 +20,9 @@ export function readModelConfig(env: NodeJS.ProcessEnv = process.env) {
   const contextSummaryEnabled = env.CONTEXT_SUMMARY_ENABLED ?? 'false';
   if (!['true', 'false'].includes(contextSummaryEnabled))
     throw new Error('CONTEXT_SUMMARY_ENABLED 必须为 true 或 false');
+  const knowledgeSubtopicsEnabled = env.KNOWLEDGE_SUBTOPICS_ENABLED ?? 'false';
+  if (!['true', 'false'].includes(knowledgeSubtopicsEnabled))
+    throw new Error('KNOWLEDGE_SUBTOPICS_ENABLED 必须为 true 或 false');
   const common = {
     mode: mode as ModelMode,
     timeoutMs: positive(env, 'MODEL_TIMEOUT_MS', 90000, 90000),
@@ -28,6 +31,7 @@ export function readModelConfig(env: NodeJS.ProcessEnv = process.env) {
     inputTokenReserve: 16384,
     weatherEnabled: weatherEnabled === 'true',
     contextSummaryEnabled: contextSummaryEnabled === 'true',
+    knowledgeSubtopicsEnabled: knowledgeSubtopicsEnabled === 'true',
     reasoningEffort: 'default' as ReasoningEffort,
   };
   if (mode === 'disabled' || mode === 'fixture')

@@ -5,7 +5,7 @@ import {
 } from '../runs/retrieval-query.js';
 import type { Database } from '../db/client.js';
 import { prepareKnowledgeChunks, type KnowledgeChunk } from './chunks.js';
-import type { KnowledgeServices } from './clients.js';
+import type { KnowledgeAttempt, KnowledgeServices } from './clients.js';
 import {
   knowledgeEmbeddingProfile,
   normalizeEmbedding,
@@ -115,6 +115,7 @@ export async function retrieveKnowledge(
   check: () => Promise<unknown>,
   onSelected?: (scores: { id: string; score: number }[]) => void,
   activity?: ActivityReporter,
+  attempt?: KnowledgeAttempt,
 ) {
   const query = validateRetrievalQuery(
     typeof input === 'string' ? { message: input, text: input } : input,
@@ -131,7 +132,7 @@ export async function retrieveKnowledge(
 
   await guard();
   const vector = normalizeEmbedding(
-    await services.embed(query, 'RETRIEVAL_QUERY', signal),
+    await services.embed(query, 'RETRIEVAL_QUERY', signal, attempt),
     profile,
   );
   await guard();

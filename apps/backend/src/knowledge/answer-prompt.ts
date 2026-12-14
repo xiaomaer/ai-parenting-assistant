@@ -1,5 +1,34 @@
 import type { RetrievalStatus } from '@parenting/contracts';
 import type { KnowledgeChunk } from './chunks.js';
+import type { SubtopicEvidence } from '../runs/subtopics.js';
+
+export function subtopicKnowledgePrompt(
+  chunks: readonly KnowledgeChunk[],
+  subtopics: SubtopicEvidence,
+) {
+  return (
+    enhancedKnowledgePrompt(chunks, 'matched') +
+    '\n这是一轮分题回答。只回答下列编号允许的子题，按编号顺序输出；' +
+    '每题以精确标记 [[Q1]] 或 [[Q2]] 开始，随后直接写一句有依据的话及其紧邻引用。' +
+    '不要输出开场、标题、额外建议、其他题或代码围栏。单题仅允许使用为该题分配的来源别名；' +
+    '如果该题的资料确实不足，只在该题段落表达资料缺口。\n' +
+    JSON.stringify(
+      subtopics.flatMap((topic, index) =>
+        topic
+          ? [
+              {
+                marker: `[[Q${index + 1}]]`,
+                aliases: topic.referenceIds.map(
+                  (id) =>
+                    `K${chunks.findIndex((chunk) => chunk.id === id) + 1}`,
+                ),
+              },
+            ]
+          : [],
+      ),
+    )
+  );
+}
 
 export function enhancedKnowledgePrompt(
   chunks: readonly KnowledgeChunk[],

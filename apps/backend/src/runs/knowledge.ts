@@ -1,4 +1,5 @@
 import type { ActivityReporter } from './activity.js';
+import { waitWithAbort } from './abort.js';
 import {
   activeRunStatuses,
   isKnowledgeChatAnswer,
@@ -17,6 +18,16 @@ import { completeShortCards } from '../knowledge/excerpts.js';
 import { runKnowledge } from '../db/schema.js';
 import { UpstreamError, upstreamReason } from '../models/upstream.js';
 import { isWeatherOnly } from '../weather/request-scope.js';
+import type { ModelConfig } from '../models/config.js';
+import { SummaryError } from '../context/summary.js';
+import { needsWeather } from '../agent/weather-loop.js';
+import type { RetrievalQuery } from './retrieval-query.js';
+import {
+  selectSubtopicEvidence,
+  splitKnowledgeSubtopics,
+  SubtopicBudget,
+  type SubtopicEvidence,
+} from './subtopics.js';
 
 type Snapshot = {
   ownerId: string;
@@ -25,16 +36,25 @@ type Snapshot = {
   chunks: KnowledgeChunk[];
   message: string;
   status: RetrievalStatus;
+  subtopics?: SubtopicEvidence;
 };
 
 const active = (status: string) =>
   (activeRunStatuses as readonly string[]).includes(status);
+
+const temporaryFailure = (error: unknown) =>
+  error instanceof UpstreamError &&
+  ['network', 'busy'].includes(error.category);
 
 export function withKnowledge(
   db: Database,
   base: RunRepository,
   services: KnowledgeServices,
   weatherEnabled = false,
+  options?: Pick<
+    ModelConfig,
+    'knowledgeSubtopicsEnabled' | 'contextSummaryEnabled'
+  >,
 ): RunRepository {
   const knowledge = createVectorRepository(
     db,
@@ -97,62 +117,142 @@ export function withKnowledge(
         return base.context(ownerId, id, false, signal);
       try {
         let snapshot = snapshots.get(id);
+        let recent: Awaited<ReturnType<RunRepository['context']>> | undefined;
         if (!snapshot) {
           const context = await base.retrievalContext(ownerId, id, signal);
           let hits: KnowledgeChunk[] = [];
           let status: RetrievalStatus = 'matched';
+          let subtopics: SubtopicEvidence | undefined;
+          const safety = getChatInputNotices(row.inputText).some(
+            (notice) => notice.kind === 'safety',
+          );
+          const split =
+            options?.knowledgeSubtopicsEnabled &&
+            (row.mode === 'google' || row.mode === 'remote') &&
+            context.ageMonths !== null &&
+            !safety &&
+            services.profile?.provider === 'google' &&
+            !services.rerank
+              ? splitKnowledgeSubtopics(context.query)
+              : undefined;
+          const budget = split
+            ? new SubtopicBudget(row.deadline.getTime())
+            : undefined;
 
-          const retrieve = async () => {
-            try {
-              hits = await retrieveKnowledge(
-                db,
-                services,
-                context.query,
-                context.ageMonths,
-                signal,
-                async () => {
-                  const checked = await base.check(ownerId, id);
-                  if (!active(checked.status))
-                    throw new KnowledgeError('RUN_INACTIVE', '本轮运行已结束');
-                },
-                undefined,
-                activity,
-              );
-            } catch (error) {
-              if (
-                error instanceof KnowledgeError &&
-                error.code === 'NO_KNOWLEDGE'
-              )
-                status = 'empty';
-              else throw error;
-            }
-            return hits;
-          };
+          const retrieve = async (
+            query: RetrievalQuery,
+            querySignal: AbortSignal,
+            laterQueries: number,
+          ) => {
+            const scores = new Map<string, number>();
 
-          if (
-            getChatInputNotices(row.inputText).some(
-              (notice) => notice.kind === 'safety',
-            )
-          )
-            status = 'skipped';
-          else {
-            try {
-              if (activity)
-                await activity.run('retrieving', retrieve, (value) => ({
+            const guard = async () => {
+              querySignal.throwIfAborted();
+              const checked = await base.check(ownerId, id);
+              if (!active(checked.status))
+                throw new KnowledgeError('RUN_INACTIVE', '本轮运行已结束');
+              querySignal.throwIfAborted();
+            };
+
+            const search = async () => {
+              try {
+                return await waitWithAbort(
+                  () =>
+                    retrieveKnowledge(
+                      db,
+                      services,
+                      query,
+                      context.ageMonths,
+                      querySignal,
+                      guard,
+                      (selected) =>
+                        selected.forEach(({ id, score }) =>
+                          scores.set(id, score),
+                        ),
+                      activity,
+                      budget?.forQuery(laterQueries, guard),
+                    ),
+                  querySignal,
+                );
+              } catch (error) {
+                if (
+                  error instanceof KnowledgeError &&
+                  error.code === 'NO_KNOWLEDGE'
+                )
+                  return [];
+                throw error;
+              }
+            };
+
+            const chunks = activity
+              ? await activity.run('retrieving', search, (value) => ({
                   status: value.length ? 'succeeded' : 'empty',
                   summary: value.length
                     ? `找到 ${value.length} 条可参考资料`
                     : '未找到直接相关资料',
-                }));
-              else await retrieve();
+                }))
+              : await search();
+            return { chunks, scores };
+          };
+
+          if (safety) status = 'skipped';
+          else {
+            try {
+              hits = (await retrieve(context.query, signal, 0)).chunks;
+              if (!hits.length) status = 'empty';
             } catch (error) {
               signal.throwIfAborted();
-              if (
-                error instanceof UpstreamError &&
-                ['network', 'busy'].includes(error.category)
-              )
-                status = 'unavailable';
+              if (temporaryFailure(error)) status = 'unavailable';
               else throw error;
+            }
+          }
+          if (
+            status === 'empty' &&
+            split &&
+            budget &&
+            budget.remainingTime() > 0
+          ) {
+            recent = await base.context(ownerId, id, false, signal);
+            let summaryNeeded = false;
+            if (options?.contextSummaryEnabled) {
+              try {
+                summaryNeeded =
+                  (await base.summaryContext(ownerId, id)).state?.write ??
+                  false;
+              } catch (error) {
+                if (!(error instanceof SummaryError)) throw error;
+                // 保留生成入口对既有摘要错误的终态处理。
+                summaryNeeded = true;
+              }
+            }
+            const time = budget.remainingTime();
+            if (
+              typeof recent !== 'string' &&
+              (!weatherEnabled || !needsWeather(recent)) &&
+              !summaryNeeded &&
+              time > 0
+            ) {
+              const deadline = AbortSignal.timeout(time);
+              const querySignal = AbortSignal.any([signal, deadline]);
+              try {
+                const first = await retrieve(split[0], querySignal, 1);
+                const second = await retrieve(split[1], querySignal, 0);
+                querySignal.throwIfAborted();
+                const result = selectSubtopicEvidence(split, [first, second]);
+                hits = result.chunks;
+                subtopics = result.subtopics;
+                if (hits.length) status = 'matched';
+              } catch (error) {
+                signal.throwIfAborted();
+                if (
+                  error === deadline.reason ||
+                  temporaryFailure(error) ||
+                  (error instanceof KnowledgeError &&
+                    error.code === 'SUBTOPIC_BUDGET')
+                )
+                  status = 'unavailable';
+                else throw error;
+              }
             }
           }
           snapshot = {
@@ -162,10 +262,11 @@ export function withKnowledge(
             chunks: hits,
             message: context.query.message,
             status,
+            ...(subtopics && { subtopics }),
           };
           snapshots.set(id, snapshot);
         }
-        const recent = await base.context(ownerId, id, false, signal);
+        recent ??= await base.context(ownerId, id, false, signal);
         if (typeof recent === 'string')
           throw new KnowledgeError('CHAT_CONTEXT_REQUIRED', '知识聊天缺少消息');
         return {
@@ -173,6 +274,9 @@ export function withKnowledge(
           ageMonths: snapshot.ageMonths,
           knowledgeStatus: snapshot.status,
           knowledge: structuredClone(snapshot.chunks),
+          ...(snapshot.subtopics && {
+            knowledgeSubtopics: structuredClone(snapshot.subtopics),
+          }),
         };
       } catch (error) {
         if (signal.aborted) {

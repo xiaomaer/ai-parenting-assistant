@@ -33,6 +33,7 @@ export type PlanStep = (
 ) => Promise<{ toolName: string; input: unknown }[]>;
 
 export function needsWeather(input: ChatModelInput) {
+  if (input.knowledgeSubtopics) return false;
   const messages = input.weatherMessages ?? input.messages;
   const latest = messages.at(-1)?.content ?? '';
   if (getChatInputNotices(latest).some((notice) => notice.kind === 'safety'))

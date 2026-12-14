@@ -1,5 +1,6 @@
 import { ActivityTracker } from './activity-tracker.js';
-import { CitationParser } from './citations.js';
+import { waitWithAbort } from './abort.js';
+import { CitationParser, SubtopicCitationParser } from './citations.js';
 import { randomUUID } from 'node:crypto';
 import { APICallError } from 'ai';
 import {
@@ -63,38 +64,6 @@ export function checkBlock(value: unknown) {
 
 export const checkText = (text: string) =>
   text.length <= 10000 && !/<\/?[a-z][^>]*>/i.test(text);
-
-function waitWithAbort<T>(
-  operation: () => Promise<T>,
-  signal: AbortSignal,
-): Promise<T> {
-  signal.throwIfAborted();
-  return new Promise((resolve, reject) => {
-    const aborted = () => {
-      cleanup();
-      reject(signal.reason);
-    };
-
-    const cleanup = () => signal.removeEventListener('abort', aborted);
-
-    signal.addEventListener('abort', aborted, { once: true });
-    Promise.resolve()
-      .then(() => {
-        signal.throwIfAborted();
-        return operation();
-      })
-      .then(
-        (value) => {
-          cleanup();
-          resolve(value);
-        },
-        (error) => {
-          cleanup();
-          reject(error);
-        },
-      );
-  });
-}
 
 export function createRunner(
   repository: RunRepository,
@@ -260,13 +229,23 @@ export function createRunner(
           repository.context(ownerId, id, false, signal, tracker),
         );
         await guard();
+        const subtopics =
+          typeof context === 'string' ? undefined : context.knowledgeSubtopics;
+        const localAnswer =
+          subtopics?.every((topic) => topic === null) ?? false;
         const citations =
           knowledgeMode && typeof context !== 'string'
-            ? new CitationParser(
-                (context.knowledge ?? []).map((chunk) => chunk.id),
-              )
+            ? subtopics
+              ? new SubtopicCitationParser(
+                  (context.knowledge ?? []).map((chunk) => chunk.id),
+                  subtopics,
+                )
+              : new CitationParser(
+                  (context.knowledge ?? []).map((chunk) => chunk.id),
+                )
             : null;
-        if (deferredQuota) await repository.reserveRetry(ownerId, id);
+        if (deferredQuota && !localAnswer)
+          await repository.reserveRetry(ownerId, id);
         const weather =
           typeof context !== 'string' &&
           options.weatherEnabled &&
@@ -274,6 +253,7 @@ export function createRunner(
         if (weather) requestLimit = 4;
         if (
           options.contextSummaryEnabled &&
+          !subtopics &&
           initial.inputText !== null &&
           typeof context !== 'string' &&
           !getChatInputNotices(initial.inputText ?? '').some(
@@ -343,26 +323,61 @@ export function createRunner(
         }
         let generating: RunActivity | undefined;
         let awaitingWeatherAnswer = false;
-        if (!weather)
-          generating = yield* observed(() => tracker.start('generating'));
-        iterator = model
-          .generate(context, signal, recordUsage, {
-            runId: id,
-            guard,
-            beforeRetry: reserveAdditional,
-            activity: tracker,
-            ...(weather && { weatherPlanningLimit: requestLimit - requests }),
-          })
-          [Symbol.asyncIterator]();
-        for (;;) {
+        let modelStarted = false;
+        if (!localAnswer) {
+          if (!weather)
+            generating = yield* observed(() => tracker.start('generating'));
+          const input =
+            subtopics && typeof context !== 'string'
+              ? {
+                  ageMonths: context.ageMonths,
+                  knowledge: context.knowledge ?? [],
+                  knowledgeStatus: 'matched' as const,
+                  knowledgeSubtopics: subtopics,
+                  messages: [
+                    {
+                      role: 'user' as const,
+                      content: JSON.stringify(
+                        subtopics.flatMap((topic, index) =>
+                          topic
+                            ? [
+                                {
+                                  number: index + 1,
+                                  question: topic.question,
+                                },
+                              ]
+                            : [],
+                        ),
+                      ),
+                    },
+                  ],
+                }
+              : context;
+          iterator = model
+            .generate(input, signal, recordUsage, {
+              runId: id,
+              guard,
+              beforeRetry: async () => {
+                if (subtopics && modelStarted)
+                  throw new RunStopped('UPSTREAM_ERROR', 'failed');
+                await reserveAdditional();
+              },
+              activity: tracker,
+              ...(weather && { weatherPlanningLimit: requestLimit - requests }),
+            })
+            [Symbol.asyncIterator]();
+        }
+        while (iterator) {
           const item = yield* observed(() => iterator!.next());
           if (item.done) break;
+          modelStarted = true;
           generating ??= yield* observed(() => tracker.start('generating'));
           if (
             item.value &&
             typeof item.value === 'object' &&
             'reasoningDelta' in item.value
           ) {
+            if (subtopics) continue;
             const delta = item.value.reasoningDelta;
             if (
               typeof delta !== 'string' ||
@@ -428,7 +443,12 @@ export function createRunner(
             }
             continue;
           }
-          if (hasDeltas || blocks.length >= 8 || !checkBlock(item.value))
+          if (
+            subtopics ||
+            hasDeltas ||
+            blocks.length >= 8 ||
+            !checkBlock(item.value)
+          )
             throw new RunStopped('CHECK_FAILED', 'rejected');
           await guard({ status: 'streaming' });
           const block: AnswerBlock = {
@@ -447,7 +467,10 @@ export function createRunner(
             throw new RunStopped('CHECK_FAILED', 'rejected');
           }
           for (const part of tail) {
+            await guard({ status: 'streaming' });
             if ('delta' in part) {
+              if (!checkText(text + part.delta))
+                throw new RunStopped('CHECK_FAILED', 'rejected');
               text += part.delta;
               hasDeltas = true;
               yield event({
