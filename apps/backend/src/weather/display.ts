@@ -74,3 +74,33 @@ export function forecastForModel(report: Forecast) {
     timeBasis: `所有时间均为城市当地时间 ${report.city.timezone}，不是UTC；数据类型为预报。`,
   };
 }
+
+export function clothingForecastBasis(report: Forecast) {
+  const local = new Intl.DateTimeFormat('zh-CN', {
+    timeZone: report.city.timezone,
+    month: 'numeric',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  });
+
+  const range = (values: number[]) => {
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    return min === max ? `${min}` : `${min}–${max}`;
+  };
+
+  const times = local.formatRange(
+    new Date(report.validFor.start),
+    new Date(report.validFor.end),
+  );
+  return (
+    `\n\n**天气依据 · ${report.city.name}**（${times}，${report.city.timezone}）` +
+    ` · 体感 ${range(report.hours.map((hour) => hour.apparentTemperature))} °C` +
+    ` · 风速 ${range(report.hours.map((hour) => hour.windSpeed))} km/h` +
+    ` · 降水概率 ${range(report.hours.map((hour) => hour.precipitationProbability))}%` +
+    '\n\n[Open-Meteo](https://open-meteo.com/) · [GeoNames](https://www.geonames.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)' +
+    ` · 获取 ${local.format(new Date(report.retrievedAt))}（${report.cached ? '缓存' : '本次获取'}，供应商更新未知）`
+  );
+}

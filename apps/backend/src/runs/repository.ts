@@ -934,6 +934,7 @@ export function runRepository(
         conversation,
         knowledgeRequired,
       );
+      const latest = { role: 'user' as const, content: row.inputText };
       const background = await readBackground(
         db,
         conversation,
@@ -955,8 +956,9 @@ export function runRepository(
                 },
               ]
             : []),
-          { role: 'user', content: row.inputText },
+          latest,
         ],
+        ...(row.actionPayload && { weatherMessages: [...messages, latest] }),
       };
     },
     async summaryContext(ownerId: string, id: string) {

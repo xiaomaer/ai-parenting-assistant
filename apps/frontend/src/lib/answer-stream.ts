@@ -7,6 +7,7 @@ import {
   type AnswerBlock,
   type RunResult,
   type RunCreate,
+  type RunProgressPhase,
   type RunView,
   type StreamEvent,
   readSafetyNotice,
@@ -29,7 +30,7 @@ export type AnswerState = {
   reasoning: string;
   blocks: AnswerBlock[];
   final: RunResult | null;
-  phase?: 'generating' | 'retrieving' | 'validating' | 'summarizing';
+  phase?: RunProgressPhase;
   extractive?: boolean;
   status: RunView['status'];
   reason: RunView['reason'];

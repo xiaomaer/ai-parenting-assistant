@@ -8,7 +8,6 @@ import {
   required,
   siliconflowBaseURL,
   type ModelConnection,
-  type ModelProtocol,
 } from '../models/connection-config.js';
 
 export function readKnowledgeConfig(env: NodeJS.ProcessEnv = process.env) {
@@ -80,12 +79,8 @@ export function readKnowledgeConfig(env: NodeJS.ProcessEnv = process.env) {
       };
     } else throw new Error('重排已开启，请完整填写 RERANK_* 连接配置');
   }
-  const generationProtocol = env.CHAT_PROTOCOL ?? 'google';
-  if (generationProtocol !== 'google' && generationProtocol !== 'openai')
-    throw new Error('CHAT_PROTOCOL 必须为 google 或 openai');
   const common = {
     embedding,
-    generationProtocol: generationProtocol as ModelProtocol,
     embeddingRpm: positive(env, 'EMBEDDING_RPM'),
     embeddingTpm: positive(env, 'EMBEDDING_TPM', undefined, 100_000_000),
     embeddingRpd: positive(env, 'EMBEDDING_RPD'),

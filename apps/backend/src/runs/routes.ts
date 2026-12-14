@@ -36,7 +36,9 @@ export function registerRunRoutes(
     services.knowledge ??
     (knowledgeConfig ? createKnowledgeServices(db, knowledgeConfig) : null);
   const base = runRepository(db, config, !!knowledge);
-  const repository = knowledge ? withKnowledge(db, base, knowledge) : base;
+  const repository = knowledge
+    ? withKnowledge(db, base, knowledge, config.weatherEnabled)
+    : base;
   app.addHook('onReady', () => base.recover());
   const runner = createRunner(
     repository,

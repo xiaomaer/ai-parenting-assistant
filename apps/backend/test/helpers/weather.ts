@@ -55,7 +55,9 @@ export function googleToolResponse(name: string, args: object) {
   });
 }
 
-export function googleTextResponse() {
+export function googleTextResponse(
+  text = '请结合现场风雨和活动情况调整，留意孩子的感受。',
+) {
   return new Response(
     `data: ${JSON.stringify({
       candidates: [
@@ -63,7 +65,7 @@ export function googleTextResponse() {
           index: 0,
           content: {
             role: 'model',
-            parts: [{ text: '请结合现场风雨和活动情况调整，留意孩子的感受。' }],
+            parts: [{ text }],
           },
           finishReason: 'STOP',
         },

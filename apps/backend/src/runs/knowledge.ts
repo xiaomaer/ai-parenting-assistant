@@ -16,6 +16,7 @@ import type { RunRepository } from './repository.js';
 import { completeShortCards } from '../knowledge/excerpts.js';
 import { runKnowledge } from '../db/schema.js';
 import { UpstreamError, upstreamReason } from '../models/upstream.js';
+import { isWeatherOnly } from '../weather/request-scope.js';
 
 type Snapshot = {
   ownerId: string;
@@ -33,8 +34,13 @@ export function withKnowledge(
   db: Database,
   base: RunRepository,
   services: KnowledgeServices,
+  weatherEnabled = false,
 ): RunRepository {
-  const knowledge = createVectorRepository(db);
+  const knowledge = createVectorRepository(
+    db,
+    services.profile,
+    services.providers,
+  );
   const purposes = requiredKnowledgePurposes(services.rerank !== null);
   const snapshots = new Map<string, Snapshot>();
 
@@ -84,7 +90,10 @@ export function withKnowledge(
     ) {
       const row = await base.check(ownerId, id);
       if (!active(row.status)) return { ageMonths: null, messages: [] };
-      if (row.inputText === null)
+      if (
+        row.inputText === null ||
+        (weatherEnabled && isWeatherOnly(row.inputText, row.mode))
+      )
         return base.context(ownerId, id, false, signal);
       try {
         let snapshot = snapshots.get(id);
@@ -180,7 +189,10 @@ export function withKnowledge(
         snapshots.delete(id);
         return row;
       }
-      if (row.inputText === null)
+      if (
+        row.inputText === null ||
+        (weatherEnabled && isWeatherOnly(row.inputText, row.mode))
+      )
         return change ? base.check(ownerId, id, change) : row;
       const snapshot = snapshots.get(id);
       if (!snapshot) {

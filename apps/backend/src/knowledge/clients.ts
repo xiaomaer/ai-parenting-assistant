@@ -37,10 +37,7 @@ export type KnowledgeServices = {
 };
 
 export function createKnowledgeClients(
-  config: Pick<
-    KnowledgeConfig,
-    'embedding' | 'rerank' | 'generationProtocol' | 'minimumScore'
-  >,
+  config: Pick<KnowledgeConfig, 'embedding' | 'rerank' | 'minimumScore'>,
   googleFetch: typeof fetch,
   rerankFetch: typeof fetch,
 ): KnowledgeServices {
@@ -56,7 +53,6 @@ export function createKnowledgeClients(
     profile,
     providers: {
       remoteEmbedding: connection.protocol,
-      remoteGeneration: config.generationProtocol,
       remoteRerank: 'siliconflow',
     },
     async embed(text, task, signal) {

@@ -380,7 +380,7 @@ test('profile 保持默认 Google 身份，区分服务地址且不包含 Key', 
   assert.ok(!JSON.stringify(current).includes(config.embedding.apiKey));
 });
 
-test('Google 资料许可不能用于 OpenAI 外发，新的明确许可可按实际协议通过', () => {
+test('向量用途绑定协议，生成用途按允许状态判断', () => {
   const manifest = approvedKnowledge('provider-policy');
 
   const snapshot = () => [
@@ -406,9 +406,12 @@ test('Google 资料许可不能用于 OpenAI 外发，新的明确许可可按�
     1,
   );
   assert.equal(
-    filterKnowledgeSources(snapshot(), ['remoteGeneration'], {
-      remoteGeneration: 'openai',
-    }).length,
+    filterKnowledgeSources(snapshot(), ['remoteGeneration']).length,
+    1,
+  );
+  manifest.retrievalPolicy.purposes.remoteGeneration.status = 'denied';
+  assert.equal(
+    filterKnowledgeSources(snapshot(), ['remoteGeneration']).length,
     0,
   );
 });

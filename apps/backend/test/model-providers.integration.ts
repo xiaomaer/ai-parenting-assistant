@@ -27,6 +27,87 @@ import { readModelConfig } from '../src/models/config.js';
 import { chatEnv, knowledgeEnv } from './helpers/provider-config.js';
 import { readKnowledgeConfig } from '../src/knowledge/config.js';
 import { createKnowledgeServices } from '../src/knowledge/services.js';
+import { requiredKnowledgePurposes } from '../src/knowledge/usage-policy.js';
+
+test('Google 向量独立于聊天端点，检索按生成用途状态筛选', async (t) => {
+  const { db } = await createKnowledgeDatabase(t);
+  const env = {
+    ...knowledgeEnv,
+    EMBEDDING_PROTOCOL: 'google',
+  };
+  const approved = approvedKnowledge('approved-source');
+  const unknown = approvedKnowledge('unknown-source');
+  const denied = approvedKnowledge('denied-source');
+  unknown.retrievalPolicy.purposes.remoteGeneration.status = 'unknown';
+  denied.retrievalPolicy.purposes.remoteGeneration.status = 'denied';
+  const config = readKnowledgeConfig(env)!;
+  assert.equal(readModelConfig(env).protocol, 'openai');
+  assert.deepEqual(
+    readKnowledgeConfig({
+      ...env,
+      CHAT_PROTOCOL: 'google',
+      CHAT_BASE_URL: 'https://chat.example.invalid/other',
+    }),
+    config,
+  );
+  const actual = createKnowledgeServices(db, config);
+  const services = { ...actual, embed: async () => [1, 0, 0] };
+  const sources = createKnowledgeRepository(db);
+  const purposes = requiredKnowledgePurposes(false);
+  for (const manifest of [approved, unknown, denied]) {
+    await sources.import(manifest, 0);
+    await indexKnowledge(
+      db,
+      services,
+      manifest.sourceId,
+      manifestHash(manifest),
+      AbortSignal.timeout(5000),
+    );
+  }
+
+  const query = () =>
+    retrieveKnowledge(
+      db,
+      services,
+      '如何轮流？',
+      30,
+      AbortSignal.timeout(5000),
+      async () => {},
+    );
+
+  const hits = await query();
+  assert.deepEqual(
+    hits.map(({ sourceId }) => sourceId),
+    [approved.sourceId],
+  );
+  const ids = hits.map(({ id }) => id);
+  const active = createVectorRepository(
+    db,
+    services.profile,
+    services.providers,
+  );
+  await active.commitWithCitations(ids, ids, 30, async () => {}, purposes);
+  assert.equal(
+    (await createVectorRepository(db).citations(ids, ids, 30, purposes)).length,
+    1,
+  );
+  const next = { ...approved, version: 'version-2' };
+  await sources.import(next, 1);
+  await indexKnowledge(
+    db,
+    services,
+    next.sourceId,
+    manifestHash(next),
+    AbortSignal.timeout(5000),
+  );
+  assert.deepEqual(
+    (await query()).map(({ version }) => version),
+    [next.version],
+  );
+  await assert.rejects(active.citations(ids, ids, 30, purposes), {
+    code: 'CITATION_UNAVAILABLE',
+  });
+});
 
 test('配置化向量：正式仓储、检索、管理就绪及队列均绑定当前 profile', async (t) => {
   const { db, pool } = await createKnowledgeDatabase(t);
@@ -40,7 +121,6 @@ test('配置化向量：正式仓储、检索、管理就绪及队列均绑定�
   const profile = createEmbeddingProfile(connection);
   const providers = {
     remoteEmbedding: 'openai',
-    remoteGeneration: 'openai',
     remoteRerank: 'siliconflow',
   };
   let embeddings = 0;

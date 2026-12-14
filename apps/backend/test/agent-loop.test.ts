@@ -14,7 +14,11 @@ import {
   type PlanStep,
 } from '../src/agent/weather-loop.js';
 import { createWeatherService } from '../src/weather/service.js';
-import { weatherRangeNotice } from '../src/weather/request-scope.js';
+import {
+  isWeatherClothingFollowup,
+  isWeatherOnly,
+  weatherRangeNotice,
+} from '../src/weather/request-scope.js';
 import {
   weatherCity,
   forecastData,
@@ -51,6 +55,26 @@ test('当前天气不是前天天气；明确周范围受限，指定周三及�
     '未来七天天气',
   ])
     assert.match(weatherRangeNotice(message), /1–6 小时/);
+});
+
+test('识别成都天气后的穿衣追问，明确要求再查天气时保留完整报告', () => {
+  const history = '今天成都天气怎么样呢';
+  assert.equal(isWeatherOnly(history, 'remote'), true);
+  assert.equal(
+    isWeatherClothingFollowup('小朋友出去玩怎么穿呢', history),
+    true,
+  );
+  assert.equal(
+    isWeatherClothingFollowup(
+      '小朋友出去玩怎么穿呢，再查一下成都天气',
+      history,
+    ),
+    false,
+  );
+  assert.equal(
+    isWeatherClothingFollowup('小朋友出去玩怎么穿呢', '一起看什么书'),
+    false,
+  );
 });
 
 test('截图周天气请求明确范围，零外部调用、零用量、不追加年龄和观测借口', async () => {
@@ -188,6 +212,57 @@ async function collect(model: ModelAdapter, value = input, hooks = attempts) {
   };
 }
 
+test('天气正文刚被读取、还没有请求下一项时，最终生成已经启动', async () => {
+  let started = false;
+
+  let finish = () => {};
+
+  const finishing = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  const direct: ModelAdapter = {
+    async *generate() {
+      started = true;
+      await finishing;
+      yield { delta: '后续建议' };
+    },
+  };
+  const weather = createWeatherService(async (url) =>
+    Response.json(
+      String(url).includes('geocoding')
+        ? { results: [weatherCity] }
+        : forecastData(
+            Date.parse(new Date().toISOString().slice(0, 13) + ':00:00Z'),
+          ),
+    ),
+  );
+  const model = createWeatherAgent(
+    direct,
+    async (_input, observations) =>
+      observations.length
+        ? [{ toolName: 'get_weather', input: { cityId: weatherCity.id } }]
+        : [{ toolName: 'search_cities', input: { name: '杭州' } }],
+    weather,
+  );
+  const stream = model
+    .generate(input, signal(), async () => {}, attempts)
+    [Symbol.asyncIterator]();
+
+  try {
+    const first = await stream.next();
+    assert.ok(!first.done && 'delta' in first.value);
+    assert.match(first.value.delta, /天气预报 · 杭州/);
+    assert.equal(first.value.weatherPrelude, true);
+    assert.equal(started, true);
+    finish();
+    const next = await stream.next();
+    assert.deepEqual(next.value, { delta: '后续建议' });
+  } finally {
+    finish();
+    await stream.return?.();
+  }
+});
+
 test('真实SDK单步工具链：两次规划、一次最终流，逐次预留并聚合用量，规划文字与签名不发布', async () => {
   let calls = 0,
     weatherCalls = 0,
@@ -323,7 +398,10 @@ test('重复与四次模型预算停止收集，非法工具 / 城市不出站',
       tools++;
       return Response.json({ results: [weatherCity] });
     });
-    const result = await collect(createWeatherAgent(direct, plan, weather));
+    const result = await collect(createWeatherAgent(direct, plan, weather), {
+      ...input,
+      messages: [{ role: 'user', content: '杭州明天上午天气怎么样？' }],
+    });
     assert.equal(finals, 0);
     assert.equal(plans, kind === 'repeated' ? 2 : kind === 'budget' ? 3 : 1);
     assert.equal(tools, kind === 'repeated' ? 1 : kind === 'budget' ? 3 : 0);

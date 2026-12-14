@@ -9,7 +9,12 @@ import {
   sql,
 } from 'drizzle-orm';
 import type { Database } from '../db/client.js';
-import { conversations, conversationSummaries, runs } from '../db/schema.js';
+import {
+  conversations,
+  conversationSummaries,
+  runKnowledge,
+  runs,
+} from '../db/schema.js';
 import { getChatInputError } from '@parenting/contracts';
 import {
   SummaryError,
@@ -33,7 +38,20 @@ function eligible(run: Run, conversation: Conversation) {
     isNull(runs.supersededAt),
     isNotNull(runs.inputText),
     gte(runs.createdAt, conversation.historyStartAt),
-    sql`${runs.result}->>'answerType' in ('prototype','chat')`,
+    sql`(
+      ${runs.result}->>'answerType' in ('prototype', 'chat')
+      or (${runs.result}->>'answerType' = 'knowledge-chat' and (
+        ${runs.result}->>'knowledgeProvided' = 'false'
+        or exists (
+          select 1 from ${runKnowledge} binding
+          where binding.run_id = ${runs.id} and binding.snapshot is not null
+        )
+      ))
+    )`,
+    sql`not exists (
+      select 1 from ${runKnowledge} binding
+      where binding.run_id = ${runs.id} and binding.invalidated_at is not null
+    )`,
     sql`(${runs.createdAt}, ${runs.id}) < (select created_at, id from runs where id = ${run.id})`,
   );
 }

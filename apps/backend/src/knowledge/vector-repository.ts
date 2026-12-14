@@ -133,6 +133,7 @@ export async function validateKnowledgeCitations(
   offered: unknown,
   ageMonths: unknown,
   purposes: readonly KnowledgePurpose[] = generationPurposes,
+  providers?: KnowledgeProviders,
 ) {
   const input = z
     .object({ requested: idsSchema, offered: idsSchema, age: ageSchema })
@@ -150,6 +151,7 @@ export async function validateKnowledgeCitations(
     store,
     purposes,
     candidates.map((row) => row.sourceId),
+    providers,
   );
   const rows = candidates.filter((row) => {
     const age = input.data.age;
@@ -417,7 +419,14 @@ export function createVectorRepository(
     ) {
       return db.transaction(
         (tx) =>
-          validateKnowledgeCitations(tx, requested, offered, age, purposes),
+          validateKnowledgeCitations(
+            tx,
+            requested,
+            offered,
+            age,
+            purposes,
+            providers,
+          ),
         { isolationLevel: 'repeatable read' },
       );
     },
@@ -439,6 +448,7 @@ export function createVectorRepository(
             offered,
             age,
             purposes,
+            providers,
           );
           return commit(tx);
         },

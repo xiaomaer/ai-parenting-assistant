@@ -70,6 +70,26 @@ test('过程保留无结果、待补充、失败和停止状态，不被后续�
   }
 });
 
+test('上一步结束但运行仍活跃时保留过渡等待，有正文或已结束时清除', () => {
+  const settled = {
+    ...step,
+    status: 'empty' as const,
+    endedAt: step.startedAt,
+    durationMs: 0,
+  };
+
+  const render = (active: boolean, hasText: boolean) =>
+    renderToStaticMarkup(
+      createElement(RunActivityTrace, { items: [settled], active, hasText }),
+    );
+
+  assert.match(render(true, false), /继续处理/);
+  assert.match(render(true, false), /data-status="running"/);
+  assert.doesNotMatch(render(true, true), /继续处理|animate-spin/);
+  assert.doesNotMatch(render(false, false), /继续处理|animate-spin/);
+  assert.match(render(false, false), /处理过程 · 1 项/);
+});
+
 test('引用组件最终授权前禁用真实引用，不把普通编号和外链转为资料', () => {
   const text = '普通[1]，资料[1]，外链[示例](https://example.com)';
   const citations = [
