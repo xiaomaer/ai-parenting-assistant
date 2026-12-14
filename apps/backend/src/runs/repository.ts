@@ -902,7 +902,11 @@ export function runRepository(
         ageMonths: conversation.age
           ? ageInMonths(conversation.age, todayInShanghai(background.startedAt))
           : null,
-        query: buildRetrievalQuery(row.inputText, history),
+        query: buildRetrievalQuery(
+          row.inputText,
+          history,
+          config.weatherEnabled && row.mode !== 'fixture',
+        ),
       };
     },
     async context(

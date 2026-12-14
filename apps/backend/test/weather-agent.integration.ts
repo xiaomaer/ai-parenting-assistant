@@ -548,9 +548,8 @@ test('知识、天气及摘要同轮组合，共用四次调用并隔离阶段�
       },
     })),
   );
-  const question = normalizeChatInput(
-    '杭州现在天气怎么样，出门后怎么陪孩子轮流滚球？',
-  );
+  const care = normalizeChatInput('怎样陪孩子在家轮流滚球？');
+  const question = normalizeChatInput(`杭州现在天气怎么样？另外，${care}`);
   const frames = readFrames(
     (await h.call('POST', `/api/conversations/${id}/runs`, h.request(question)))
       .body,
@@ -559,7 +558,7 @@ test('知识、天气及摘要同轮组合，共用四次调用并隔离阶段�
   assert.ok(final?.result.answerType === 'knowledge-chat');
   assert.match(final.result.text, /天气预报 · 杭州/);
   assert.equal(final.result.citations.length, 1);
-  assert.deepEqual(queries, [oldQuestion, question]);
+  assert.deepEqual(queries, [oldQuestion, care]);
   assert.deepEqual(
     calls.slice(1).map(({ kind }) => kind),
     ['summary', 'weather', 'weather', 'answer'],
@@ -575,7 +574,12 @@ test('知识、天气及摘要同轮组合，共用四次调用并隔离阶段�
     ])
       assert.ok(!body.includes(excluded));
   }
-  for (const expected of [oldQuestion, cardText, 'factsAlreadyDisplayed'])
+  for (const expected of [
+    oldQuestion,
+    question,
+    cardText,
+    'factsAlreadyDisplayed',
+  ])
     assert.ok(calls[4]?.body.includes(expected));
   const [accounting] = (
     await h.pool.query(
@@ -609,13 +613,14 @@ test('知识、天气及摘要同轮组合，共用四次调用并隔离阶段�
       await h.call(
         'POST',
         `/api/conversations/${other}/runs`,
-        h.request('苏州天气怎样，也可以怎么轮流滚球？'),
+        h.request(`苏州天气怎样？另外，${care}`),
       )
     ).body,
   ).find((event) => event.type === 'answer.final');
   assert.ok(fallback?.result.answerType === 'knowledge-chat');
   assert.match(fallback.result.text, /尚未查询天气/);
   assert.equal(fallback.result.citations.length, 1);
+  assert.deepEqual(queries, [oldQuestion, care, care]);
   assert.deepEqual(
     calls.slice(5).map(({ kind }) => kind),
     ['weather', 'answer'],

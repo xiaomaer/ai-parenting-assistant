@@ -1,5 +1,8 @@
 export function isWeatherOnly(message: string | null, mode: string) {
-  if (!message || mode === 'fixture') return false;
+  return mode !== 'fixture' && !!message && isWeatherQuestion(message);
+}
+
+function isWeatherQuestion(message: string) {
   const match =
     /^([^,，；;。！？!?\n]{0,32})(?:天气(?:预报)?|气温|体感温度|风速|降雨概率)(?:怎么样|怎样|如何|好不好|是多少|多少|高吗|低吗|冷吗|热吗|会下雨吗)?[呢啊呀吗]?[。！？!?]*$/u.exec(
       message.trim(),
@@ -41,6 +44,42 @@ export function asksForCareAlongsideWeather(message: string) {
         /孩子|宝宝|婴儿|亲子|滚球|游戏/u.test(clause) &&
         /怎么|怎样|如何|要不要|能不能|能否|可以|适合|建议/u.test(clause),
     );
+}
+
+function isIndependentWeatherRequest(text: string) {
+  const [question, location, extra] = text.split(/[。!?;\n]+/u).filter(Boolean);
+  return (
+    !!question &&
+    !extra &&
+    isWeatherQuestion(question) &&
+    (!location ||
+      /^(?:地点|地名|城市名)(?:就是|是|叫)[^,]{1,32}(?:,(?:请)?(?:不要|别)(?:替换|换|猜成)[^,]{1,24})?$/u.test(
+        location.trim(),
+      ))
+  );
+}
+
+export function independentCareQuestion(message: string) {
+  if (/["“”「」『』]/u.test(message)) return undefined;
+  const [first, second, ...rest] = message
+    .split(/(?<=[,。!?;\n])\s*(?:另外|顺便|还有一个问题)\s*[,、:]?\s*/u)
+    .map((part) => part.trim().replace(/[,;]$/u, ''));
+  if (!first || rest.length) return undefined;
+
+  let care: string | undefined;
+  if (second) {
+    if (isIndependentWeatherRequest(first)) care = second;
+    else if (isIndependentWeatherRequest(second)) care = first;
+  }
+  if (
+    !care ||
+    !asksForCareAlongsideWeather(care) ||
+    /天气|气象|气温|体感|雨|雪|晴天|阴天|刮风|风大|冷|热|出门|外出|户外|室外|去外面|公园|散步|晒太阳|穿衣|穿什么|穿多少|(?:怎么|怎样|如何)穿|^(?:那|所以|这样|这种情况)/u.test(
+      care,
+    )
+  )
+    return undefined;
+  return care;
 }
 
 export function weatherRangeNotice(message: string) {

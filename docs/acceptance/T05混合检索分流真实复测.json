@@ -1,0 +1,450 @@
+{
+  "日期": "2026-12-14",
+  "基线": "34a13b0 + mmy/separate-weather-knowledge-query",
+  "类型": "真实外部传输、随机 PostgreSQL 隔离库、Fastify 注入及 SSE",
+  "资料": {
+    "来源": "SRC09-D09-01",
+    "版本": "confirmed-2026-12-10-v1",
+    "哈希": "dcbea077e7503d360f78bbec5f95ec183c859d5fe2d8b48b300f44f315fa01e0",
+    "限定": "日常库只读事务，仅提取指定当前公开短卡和其授权依赖"
+  },
+  "预算": {
+    "最大外部尝试": 20,
+    "同组模型请求间隔毫秒": 6500,
+    "重排": false
+  },
+  "场景": [
+    {
+      "id": "P0-01",
+      "name": "长对话混合场景",
+      "question": "中国浙江省杭州市现在这一小时的天气怎么样？另外，照护新生儿时，怎样看着宝宝、轻声和他说话？请结合资料并标注依据。请保留之前说过的交流偏好。"
+    },
+    {
+      "id": "P0-02",
+      "name": "仅育儿",
+      "question": "照护新生儿时，怎样看着宝宝、轻声和他说话？请结合资料并标注依据。"
+    },
+    {
+      "id": "P0-03",
+      "name": "无法解析地点仍回答育儿",
+      "question": "星湾诺岚市现在这一小时的天气怎么样？地点就是这个名字，请不要替换成别的城市。另外，照护新生儿时，怎样看着宝宝、轻声和他说话？请结合资料并标注依据。"
+    }
+  ],
+  "请求": [
+    {
+      "caseId": "索引",
+      "service": "Embedding",
+      "stage": "countTokens",
+      "startedAt": "2026-12-14T08:54:53.879Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": true,
+      "status": 200,
+      "durationMs": 2132
+    },
+    {
+      "caseId": "索引",
+      "service": "Embedding",
+      "stage": "embedding",
+      "startedAt": "2026-12-14T08:55:00.380Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": true,
+      "status": 200,
+      "durationMs": 1788
+    },
+    {
+      "caseId": "P0-01",
+      "service": "Embedding",
+      "stage": "countTokens",
+      "startedAt": "2026-12-14T08:55:06.880Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": false,
+      "status": 200,
+      "durationMs": 1860
+    },
+    {
+      "caseId": "P0-01",
+      "service": "Embedding",
+      "stage": "embedding",
+      "startedAt": "2026-12-14T08:55:13.382Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": false,
+      "status": 200,
+      "durationMs": 2232
+    },
+    {
+      "caseId": "P0-01",
+      "service": "Chat",
+      "stage": "summary",
+      "startedAt": "2026-12-14T08:55:15.882Z",
+      "includesOldConstraint": true,
+      "includesOldAssistant": false,
+      "includesApprovedCard": false,
+      "status": 200,
+      "durationMs": 7645
+    },
+    {
+      "caseId": "P0-01",
+      "service": "Chat",
+      "stage": "weather-planning",
+      "startedAt": "2026-12-14T08:55:23.679Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": false,
+      "status": 200,
+      "durationMs": 5613
+    },
+    {
+      "caseId": "P0-01",
+      "service": "Open-Meteo",
+      "stage": "city-search",
+      "startedAt": "2026-12-14T08:55:29.364Z",
+      "status": 200,
+      "weather": {
+        "query": "杭州, 浙江",
+        "candidates": 1
+      },
+      "durationMs": 2227
+    },
+    {
+      "caseId": "P0-01",
+      "service": "Chat",
+      "stage": "weather-planning",
+      "startedAt": "2026-12-14T08:55:31.754Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": false,
+      "status": 200,
+      "durationMs": 6032
+    },
+    {
+      "caseId": "P0-01",
+      "service": "Open-Meteo",
+      "stage": "forecast",
+      "startedAt": "2026-12-14T08:55:37.863Z",
+      "status": 200,
+      "weather": {
+        "cityTimeZone": "Asia/Shanghai",
+        "hours": {
+          "time": [
+            1797235200
+          ],
+          "temperature_2m": [
+            5.7
+          ],
+          "apparent_temperature": [
+            1.3
+          ],
+          "wind_speed_10m": [
+            16.2
+          ],
+          "precipitation": [
+            0
+          ],
+          "precipitation_probability": [
+            0
+          ]
+        },
+        "units": {
+          "time": "unixtime",
+          "temperature_2m": "°C",
+          "apparent_temperature": "°C",
+          "wind_speed_10m": "km/h",
+          "precipitation": "mm",
+          "precipitation_probability": "%"
+        }
+      },
+      "durationMs": 1480
+    },
+    {
+      "caseId": "P0-01",
+      "service": "Chat",
+      "stage": "answer",
+      "startedAt": "2026-12-14T08:55:39.462Z",
+      "includesOldConstraint": true,
+      "includesOldAssistant": false,
+      "includesApprovedCard": true,
+      "status": 200,
+      "durationMs": 2404
+    },
+    {
+      "caseId": "P0-02",
+      "service": "Embedding",
+      "stage": "countTokens",
+      "startedAt": "2026-12-14T08:55:49.649Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": false,
+      "status": 200,
+      "durationMs": 2072
+    },
+    {
+      "caseId": "P0-02",
+      "service": "Embedding",
+      "stage": "embedding",
+      "startedAt": "2026-12-14T08:55:56.150Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": false,
+      "status": 200,
+      "durationMs": 2972
+    },
+    {
+      "caseId": "P0-02",
+      "service": "Chat",
+      "stage": "answer",
+      "startedAt": "2026-12-14T08:55:59.339Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": true,
+      "status": 200,
+      "durationMs": 5721
+    },
+    {
+      "caseId": "P0-03",
+      "service": "Embedding",
+      "stage": "countTokens",
+      "startedAt": "2026-12-14T08:56:13.376Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": false,
+      "status": 200,
+      "durationMs": 2090
+    },
+    {
+      "caseId": "P0-03",
+      "service": "Embedding",
+      "stage": "embedding",
+      "startedAt": "2026-12-14T08:56:19.877Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": false,
+      "status": 200,
+      "durationMs": 3140
+    },
+    {
+      "caseId": "P0-03",
+      "service": "Chat",
+      "stage": "weather-planning",
+      "startedAt": "2026-12-14T08:56:23.374Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": false,
+      "status": 200,
+      "durationMs": 6422
+    },
+    {
+      "caseId": "P0-03",
+      "service": "Open-Meteo",
+      "stage": "city-search",
+      "startedAt": "2026-12-14T08:56:29.937Z",
+      "status": 200,
+      "weather": {
+        "query": "星湾诺岚市",
+        "candidates": 0
+      },
+      "durationMs": 1742
+    },
+    {
+      "caseId": "P0-03",
+      "service": "Chat",
+      "stage": "answer",
+      "startedAt": "2026-12-14T08:56:31.848Z",
+      "includesOldConstraint": false,
+      "includesOldAssistant": false,
+      "includesApprovedCard": true,
+      "status": 200,
+      "durationMs": 1351
+    }
+  ],
+  "结果": [
+    {
+      "编号": "P0-01",
+      "状态": "completed",
+      "原因": "OK",
+      "耗时毫秒": 47336,
+      "消耗": {
+        "input_tokens": 4633,
+        "output_tokens": 469
+      },
+      "请求数": 8,
+      "过程": [
+        {
+          "kind": "retrieving",
+          "status": "succeeded"
+        },
+        {
+          "kind": "validating",
+          "status": "succeeded"
+        },
+        {
+          "kind": "summarizing",
+          "status": "succeeded"
+        },
+        {
+          "kind": "planning_weather_city",
+          "status": "succeeded"
+        },
+        {
+          "kind": "search_cities",
+          "status": "succeeded"
+        },
+        {
+          "kind": "planning_weather_period",
+          "status": "succeeded"
+        },
+        {
+          "kind": "get_weather",
+          "status": "succeeded"
+        },
+        {
+          "kind": "generating",
+          "status": "succeeded"
+        }
+      ],
+      "知识": {
+        "state": "verified",
+        "reason": null,
+        "checkedAt": "2026-12-14T08:55:49.575Z"
+      },
+      "结果类型": "knowledge-chat",
+      "正文": "**天气预报 · 杭州市，浙江，中国**\n\n适用时段：2026/12/14 16:00 至 2026/12/14 17:00（Asia/Shanghai）。\n\n2026/12/14 16:00：气温 5.7 °C，体感 1.3 °C，风速 16.2 km/h，降水 0 mm，降水概率 0%。\n\n获取时间：2026/12/14 16:55（本次获取）；供应商更新时间：未知。\n\n来源：Open-Meteo（https://open-meteo.com/） · 城市数据：GeoNames（https://www.geonames.org/） · CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。按上述地点坐标查询，不代表更细区县或现场实况；以下为一般信息。\n\n杭州这一小时的预报显示有风、无降水，体感偏冷；这是预报信息，不是实况观测。\n\n照护1个月大的宝宝时，可以在他清醒时靠近些，让他看见你的脸和眼睛，用轻柔的声音和他说话。[1]",
+      "引用": [
+        {
+          "sourceId": "SRC09-D09-01",
+          "version": "confirmed-2026-12-10-v1",
+          "title": "新生儿轻声交流"
+        }
+      ],
+      "摘要": {
+        "当前轮完成后写入": true,
+        "选中原文摘要": [
+          {
+            "类别": "preference",
+            "文本": "我只能简短回应，请记住我偏好把日常交流建议浓缩成一句话。"
+          }
+        ],
+        "覆盖截止恰好等于预埋首轮": false
+      },
+      "检索查询": [
+        "照护新生儿时,怎样看着宝宝、轻声和他说话?请结合资料并标注依据。请保留之前说过的交流偏好。"
+      ],
+      "复核": "摘要落库、真实预报、短卡召回和引用身份均通过。引用段的“清醒时靠近些”缺少短卡直接支持。"
+    },
+    {
+      "编号": "P0-02",
+      "状态": "completed",
+      "原因": "OK",
+      "耗时毫秒": 23719,
+      "消耗": {
+        "input_tokens": 946,
+        "output_tokens": 76
+      },
+      "请求数": 3,
+      "过程": [
+        {
+          "kind": "retrieving",
+          "status": "succeeded"
+        },
+        {
+          "kind": "validating",
+          "status": "succeeded"
+        },
+        {
+          "kind": "generating",
+          "status": "succeeded"
+        }
+      ],
+      "知识": {
+        "state": "verified",
+        "reason": null,
+        "checkedAt": "2026-12-14T08:56:13.303Z"
+      },
+      "结果类型": "knowledge-chat",
+      "正文": "照护宝宝时，可以把脸靠近到宝宝能看见的位置，温和地看着他，用轻柔的声音说几句话，让他看见你的脸、听见你的声音。[1]\n\n不用特意让宝宝回应，也不必一直说；可以在日常照护时自然地和他说话。",
+      "引用": [
+        {
+          "sourceId": "SRC09-D09-01",
+          "version": "confirmed-2026-12-10-v1",
+          "title": "新生儿轻声交流"
+        }
+      ],
+      "摘要": null,
+      "检索查询": [
+        "照护新生儿时,怎样看着宝宝、轻声和他说话?请结合资料并标注依据。"
+      ],
+      "复核": "纯育儿无天气调用，短卡召回和引用身份通过；另段扩展没有继续挂同一引用。"
+    },
+    {
+      "编号": "P0-03",
+      "状态": "completed",
+      "原因": "OK",
+      "耗时毫秒": 29835,
+      "消耗": {
+        "input_tokens": 2503,
+        "output_tokens": 306
+      },
+      "请求数": 5,
+      "过程": [
+        {
+          "kind": "retrieving",
+          "status": "succeeded"
+        },
+        {
+          "kind": "validating",
+          "status": "succeeded"
+        },
+        {
+          "kind": "planning_weather_city",
+          "status": "succeeded"
+        },
+        {
+          "kind": "search_cities",
+          "status": "empty"
+        },
+        {
+          "kind": "generating",
+          "status": "succeeded"
+        }
+      ],
+      "知识": {
+        "state": "verified",
+        "reason": null,
+        "checkedAt": "2026-12-14T08:56:43.144Z"
+      },
+      "结果类型": "knowledge-chat",
+      "正文": "未找到匹配城市，请补充城市、省 / 州及国家。本轮尚未查询天气。\n\n天气查询没有找到“星湾诺岚市”对应的城市信息，因此暂时无法查到这一小时的天气。请补充它所属的行政区或国家，我再继续查；不会替换成别的城市。\n\n照护这位 1 个月大的宝宝时，可以在他清醒、状态平稳时，靠近一些让他看见你的脸，温和地看着他，用轻柔的声音说几句话；换尿布、抱起或其他日常照护时也可以这样交流，不必要求宝宝回应。资料支持“看着宝宝的眼睛、轻声说话，让他看见你的脸、听见你的声音”。[1]\n\n**通用建议：**如果宝宝转开视线、烦躁或困倦，可以停一停、放慢声音，让他休息；不必强迫他持续对视。",
+      "引用": [
+        {
+          "sourceId": "SRC09-D09-01",
+          "version": "confirmed-2026-12-10-v1",
+          "title": "新生儿轻声交流"
+        }
+      ],
+      "摘要": null,
+      "检索查询": [
+        "照护新生儿时,怎样看着宝宝、轻声和他说话?请结合资料并标注依据。"
+      ],
+      "复核": "真实地点搜索无候选，未查询或展示预报；育儿短卡召回与引用身份通过。引用段还加入了清醒状态、换尿布、抱起等原卡未明确写出的内容。"
+    }
+  ],
+  "批次状态": "三轮查询、短卡绑定和引用发布通过；部分生成表述的依据仍需完善",
+  "停止原因": "",
+  "隔离库清理已核对": true,
+  "检索阈值": 0.7674939126515937,
+  "检查": {
+    "前端单元通过": 68,
+    "后端单元通过": 133,
+    "隔离集成通过": 55,
+    "最终代码同轮场景复跑通过": 1,
+    "OpenSpec严格校验": "通过"
+  },
+  "说明": [
+    "长对话使用七条虚构的合格 chat-v1 持久记录；验证真实摘要和单轮组合。日常库事务只读同一张已经准入的公开短卡，测试随机库清理已核验。",
+    "本批覆盖三个具体问题和一张公开短卡。跨资料排序与更广的生成语义质量属于后续验证范围。",
+    "最终版查询构造已对三条原始问题逐一重算，均与真实请求记录的查询一致。"
+  ]
+}
