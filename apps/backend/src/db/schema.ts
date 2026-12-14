@@ -242,7 +242,7 @@ export const runs = pgTable(
     actionContext: jsonb('action_context').$type<ActionContext>(),
     actionPayload: text('action_payload'),
     supersededAt: timestamp('superseded_at', { withTimezone: true }),
-    mode: text('mode').$type<'fixture' | 'google'>().notNull(),
+    mode: text('mode').$type<'fixture' | 'google' | 'remote'>().notNull(),
     project: text('project').notNull(),
     model: text('model').notNull(),
     status: text('status').$type<RunStatus>().notNull(),
@@ -386,7 +386,7 @@ export const conversationSummaries = pgTable(
     ownerId: text('owner_id')
       .notNull()
       .references(() => user.id, { onDelete: 'cascade' }),
-    mode: text('mode').$type<'fixture' | 'google'>().notNull(),
+    mode: text('mode').$type<'fixture' | 'google' | 'remote'>().notNull(),
     conversationVersion: integer('conversation_version').notNull(),
     historyStartAt: timestamp('history_start_at', {
       withTimezone: true,
@@ -412,7 +412,7 @@ export const conversationSummaries = pgTable(
     index('conversation_summaries_owner_idx').on(table.ownerId),
     check(
       'conversation_summaries_mode_check',
-      sql`${table.mode} in ('fixture', 'google')`,
+      sql`${table.mode} in ('fixture', 'google', 'remote')`,
     ),
     check(
       'conversation_summaries_items_check',

@@ -16,7 +16,6 @@ import { readKnowledgeState } from '../source-state.js';
 import { lockKnowledgeMutation } from '../vector-cleanup.js';
 import { createVectorRepository } from '../vector-repository.js';
 
-const profileKey = embeddingProfileKey(knowledgeEmbeddingProfile);
 const active = ['queued', 'running'];
 
 export const jobDto = (row: typeof jobs.$inferSelect) => ({
@@ -59,8 +58,14 @@ export async function enqueueIndex(
   sourceId: string,
   sourceHash: string,
   requestId: string,
+  services?: KnowledgeServices,
 ) {
-  await createVectorRepository(db).source(sourceId, sourceHash);
+  const profile = services?.profile ?? knowledgeEmbeddingProfile;
+  const profileKey = embeddingProfileKey(profile);
+  await createVectorRepository(db, profile, services?.providers).source(
+    sourceId,
+    sourceHash,
+  );
   return db.transaction(async (tx) => {
     await tx.execute(sql`SELECT pg_advisory_xact_lock(71260210)`);
     const [existing] = await tx
@@ -117,6 +122,9 @@ export function createIndexWorker(
   db: Database,
   services: KnowledgeServices | null,
 ) {
+  const profileKey = embeddingProfileKey(
+    services?.profile ?? knowledgeEmbeddingProfile,
+  );
   let closing = false;
   let running: Promise<void> | null = null;
   let abort: AbortController | null = null;
@@ -274,6 +282,7 @@ export function createIndexWorker(
             tx,
             ['localRetrieval', 'remoteEmbedding'],
             [claimed.sourceId],
+            services?.providers,
           );
           if (!current.some((source) => source.hash === claimed.sourceHash))
             throw new KnowledgeError('SOURCE_VERSION_CHANGED', '来源已变化');

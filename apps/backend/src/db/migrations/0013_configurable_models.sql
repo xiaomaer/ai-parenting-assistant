@@ -1,0 +1,2 @@
+ALTER TABLE "conversation_summaries" DROP CONSTRAINT "conversation_summaries_mode_check";--> statement-breakpoint
+ALTER TABLE "conversation_summaries" ADD CONSTRAINT "conversation_summaries_mode_check" CHECK ("conversation_summaries"."mode" in ('fixture', 'google', 'remote'));

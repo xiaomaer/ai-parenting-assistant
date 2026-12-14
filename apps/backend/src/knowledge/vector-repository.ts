@@ -22,6 +22,7 @@ import {
   filterKnowledgeSources,
   generationPurposes,
   type KnowledgePurpose,
+  type KnowledgeProviders,
 } from './usage-policy.js';
 import { lockKnowledgeMutation } from './vector-cleanup.js';
 
@@ -33,8 +34,14 @@ async function approvedChunkRows(
   store: Store,
   purposes: readonly KnowledgePurpose[],
   sourceIds?: readonly string[],
+  providers?: KnowledgeProviders,
 ) {
-  const sources = await readKnowledgeState(store, purposes, sourceIds);
+  const sources = await readKnowledgeState(
+    store,
+    purposes,
+    sourceIds,
+    providers,
+  );
   const approved = new Map<string, typeof chunks.$inferSelect>();
   if (!sources.length) return approved;
   const rows = await store
@@ -72,7 +79,7 @@ async function approvedChunkRows(
     }
   });
   // 正文或批准绑定损坏的支撑来源同样不能继续授权其承载资料。
-  for (const source of filterKnowledgeSources(validated, purposes)) {
+  for (const source of filterKnowledgeSources(validated, purposes, providers)) {
     for (const chunk of prepareKnowledgeChunks(source.manifest)) {
       if (chunk.age)
         approved.set(chunk.id, {
@@ -108,9 +115,12 @@ async function available(
   store: Store,
   age: number | null,
   purposes: readonly KnowledgePurpose[],
+  providers?: KnowledgeProviders,
 ) {
   return and(
-    approvedChunkCondition(await approvedChunkRows(store, purposes)),
+    approvedChunkCondition(
+      await approvedChunkRows(store, purposes, undefined, providers),
+    ),
     age === null
       ? and(eq(chunks.minMonths, 0), eq(chunks.maxMonths, 72))
       : and(lte(chunks.minMonths, age), gte(chunks.maxMonths, age)),
@@ -156,12 +166,16 @@ export async function validateKnowledgeCitations(
   return ids.map((id) => byId.get(id)!);
 }
 
-export function createVectorRepository(db: Database) {
-  const key = embeddingProfileKey(knowledgeEmbeddingProfile);
+export function createVectorRepository(
+  db: Database,
+  currentProfile = knowledgeEmbeddingProfile,
+  providers?: KnowledgeProviders,
+) {
+  const key = embeddingProfileKey(currentProfile);
   const compatibleProfile = sql`EXISTS (
     SELECT 1 FROM ${profiles} WHERE ${profiles.key} = ${key}
-    AND ${profiles.dimensions} = ${knowledgeEmbeddingProfile.dimensions}
-    AND ${profiles.profile} = ${JSON.stringify(knowledgeEmbeddingProfile)}::jsonb
+    AND ${profiles.dimensions} = ${currentProfile.dimensions}
+    AND ${profiles.profile} = ${JSON.stringify(currentProfile)}::jsonb
   )`;
   return {
     async source(sourceId: string, expectedHash: string) {
@@ -172,6 +186,7 @@ export function createVectorRepository(db: Database) {
               tx,
               ['localRetrieval', 'remoteEmbedding'],
               [sourceId],
+              providers,
             )
           ).find((item) => item.sourceId === sourceId);
           if (!source)
@@ -221,6 +236,11 @@ export function createVectorRepository(db: Database) {
       ) => Promise<void>,
     ) {
       const profile = parseEmbeddingProfile(input);
+      if (embeddingProfileKey(profile) !== key)
+        throw new KnowledgeError(
+          'INVALID_EMBEDDING_PROFILE',
+          '当前向量配置不匹配',
+        );
       return db.transaction(
         async (tx) => {
           await lockKnowledgeMutation(tx);
@@ -230,6 +250,7 @@ export function createVectorRepository(db: Database) {
               tx,
               ['localRetrieval', 'remoteEmbedding'],
               [sourceId],
+              providers,
             )
           ).find((item) => item.sourceId === sourceId);
           if (!source)
@@ -344,6 +365,11 @@ export function createVectorRepository(db: Database) {
       purposes: readonly KnowledgePurpose[] = generationPurposes,
     ) {
       const profile = parseEmbeddingProfile(input);
+      if (embeddingProfileKey(profile) !== key)
+        throw new KnowledgeError(
+          'INVALID_EMBEDDING_PROFILE',
+          '当前向量配置不匹配',
+        );
       const vector = parseEmbeddingVector(embedding, profile);
       const options = z
         .object({ age: ageSchema, limit: z.number().int().min(1).max(20) })
@@ -373,7 +399,7 @@ export function createVectorRepository(db: Database) {
               and(
                 compatibleProfile,
                 eq(vectors.dimensions, profile.dimensions),
-                await available(tx, options.data.age, purposes),
+                await available(tx, options.data.age, purposes, providers),
               ),
             )
             .orderBy(distance, chunks.id)
@@ -424,7 +450,12 @@ export function createVectorRepository(db: Database) {
         async (tx) => {
           await lockKnowledgeMutation(tx);
           const valid = approvedChunkCondition(
-            await approvedChunkRows(tx, ['localRetrieval', 'remoteEmbedding']),
+            await approvedChunkRows(
+              tx,
+              ['localRetrieval', 'remoteEmbedding'],
+              undefined,
+              providers,
+            ),
           );
           const removed = await tx
             .delete(vectors)
@@ -432,7 +463,7 @@ export function createVectorRepository(db: Database) {
               not(
                 and(
                   eq(vectors.profileKey, key),
-                  eq(vectors.dimensions, knowledgeEmbeddingProfile.dimensions),
+                  eq(vectors.dimensions, currentProfile.dimensions),
                   compatibleProfile,
                   sql`EXISTS (
                     SELECT 1 FROM ${chunks}

@@ -68,7 +68,7 @@ export async function actionSource(
   if (
     run.status !== 'completed' ||
     run.reason !== 'OK' ||
-    run.mode !== 'google' ||
+    (run.mode !== 'google' && run.mode !== 'remote') ||
     run.supersededAt ||
     !isRunResult(run.result) ||
     !run.result.saveAllowed ||

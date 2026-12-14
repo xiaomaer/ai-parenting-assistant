@@ -12,6 +12,7 @@ import {
   knowledgeDocumentVersions as versions,
 } from '../../db/schema.js';
 import { prepareKnowledgeChunks } from '../chunks.js';
+import type { KnowledgeServices } from '../clients.js';
 import { chunkingVersion } from '../embedding-profile.js';
 import { completeShortCard } from '../excerpts.js';
 import {
@@ -41,12 +42,18 @@ export async function inspectReadiness(
   active: boolean,
   rerank: boolean,
   candidate = false,
+  services?: KnowledgeServices | null,
 ): Promise<KnowledgeReadiness> {
   const chunks = prepareKnowledgeChunks(manifest);
   const completeCard =
     chunks.length === 1 && completeShortCard(manifest, chunks[0]!);
   const required = requiredKnowledgePurposes(rerank);
-  const existing = await readKnowledgeState(db, required);
+  const existing = await readKnowledgeState(
+    db,
+    required,
+    undefined,
+    services?.providers,
+  );
   const identity = {
     sourceId: manifest.sourceId,
     version: manifest.version,
@@ -56,12 +63,16 @@ export async function inspectReadiness(
   const inputs = candidate
     ? [...existing.filter((s) => s.sourceId !== manifest.sourceId), identity]
     : existing;
-  const purposes = filterKnowledgeSources(inputs, required).some(
-    (s) => s.sourceId === identity.sourceId && s.hash === identity.hash,
-  );
-  const indexed = await createVectorRepository(db).indexed(
-    chunks.map((chunk) => chunk.id),
-  );
+  const purposes = filterKnowledgeSources(
+    inputs,
+    required,
+    services?.providers,
+  ).some((s) => s.sourceId === identity.sourceId && s.hash === identity.hash);
+  const indexed = await createVectorRepository(
+    db,
+    services?.profile,
+    services?.providers,
+  ).indexed(chunks.map((chunk) => chunk.id));
   const reasons = [
     !active && '来源不是当前有效版本',
     !purposes && '用途、片段复核或完整依赖条件不满足',
@@ -71,12 +82,11 @@ export async function inspectReadiness(
   if (!candidate && active && indexed && completeCard && purposes) {
     try {
       const ids = chunks.map((chunk) => chunk.id);
-      await createVectorRepository(db).citations(
-        ids,
-        ids,
-        chunks[0]!.age!.minMonths,
-        required,
-      );
+      await createVectorRepository(
+        db,
+        services?.profile,
+        services?.providers,
+      ).citations(ids, ids, chunks[0]!.age!.minMonths, required);
     } catch {
       reasons.push('持久片段或索引身份无法核验');
     }
@@ -95,6 +105,7 @@ export async function preflight(
   input: unknown,
   rerank: boolean,
   chunkAges?: { minMonths: number; maxMonths: number }[],
+  services?: KnowledgeServices | null,
 ): Promise<KnowledgePreflight> {
   let prepared = input;
   if (
@@ -161,7 +172,14 @@ export async function preflight(
         )
     : [];
   const hash = manifestHash(manifest);
-  const readiness = await inspectReadiness(db, manifest, true, rerank, true);
+  const readiness = await inspectReadiness(
+    db,
+    manifest,
+    true,
+    rerank,
+    true,
+    services,
+  );
   return {
     valid: true,
     manifest,
@@ -202,6 +220,7 @@ export async function sourceDetail(
   db: Database,
   sourceId: string,
   rerank: boolean,
+  services?: KnowledgeServices | null,
 ) {
   const [document] = await db
     .select()
@@ -240,6 +259,8 @@ export async function sourceDetail(
           manifest,
           document.status === 'active',
           rerank,
+          false,
+          services,
         )
       : unavailableReadiness,
   };
@@ -272,6 +293,7 @@ export async function sourceList(
   filter = 'all',
   topic = '',
   months: number | undefined = undefined,
+  services?: KnowledgeServices | null,
 ) {
   const candidates = await db
     .select({ sourceId: documents.sourceId })
@@ -291,7 +313,7 @@ export async function sourceList(
     const batch = await Promise.all(
       candidates
         .slice(index, index + 20)
-        .map((row) => sourceDetail(db, row.sourceId, rerank)),
+        .map((row) => sourceDetail(db, row.sourceId, rerank, services)),
     );
     for (const detail of batch) {
       if (!detail) continue;

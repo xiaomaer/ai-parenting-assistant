@@ -1,5 +1,7 @@
 # AI 养育助手
 
+2026-12-14：三组模型环境配置已接入，聊天四场景共用 `CHAT_*`，文档 / 查询共用 `EMBEDDING_*`，可选重排使用 `RERANK_*`；协议值为 `google` / `openai` / `siliconflow`，真实模式使用 `MODEL_MODE=remote`。配置、迁移与本批验证见[三组模型配置](./docs/implementation/T05T06三组模型配置.md)。
+
 2026-12-10：普通聊天的有界原文摘录式摘要已完成本批验收，默认关闭；软件、隔离数据库、两端与四组真实上下文场景通过。累计9次真实HTTP包含1次保留的原超时，主规格已同步；不代表完整T07。启用、迁移、预算与局限见[长对话上下文与摘要](./docs/implementation/T07长对话上下文与摘要.md)。
 
 面向 0–6 岁孩子家长的 AI 应用实践项目，采用 React + Vite、Tailwind CSS + shadcn/ui、Fastify 和共享契约包。

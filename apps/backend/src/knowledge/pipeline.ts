@@ -67,7 +67,8 @@ export async function indexKnowledge(
     ) => Promise<void>;
   } = {},
 ) {
-  const repository = createVectorRepository(db);
+  const profile = services.profile ?? knowledgeEmbeddingProfile;
+  const repository = createVectorRepository(db, profile, services.providers);
   signal.throwIfAborted();
   const source = await repository.source(sourceId, expectedHash);
   const chunks = prepareKnowledgeChunks(source);
@@ -86,6 +87,7 @@ export async function indexKnowledge(
           'RETRIEVAL_DOCUMENT',
           signal,
         ),
+        profile,
       ),
     );
     await options.progress?.(vectors.length, chunks.length, 'embedding');
@@ -97,7 +99,7 @@ export async function indexKnowledge(
     ...(await repository.index(
       sourceId,
       expectedHash,
-      knowledgeEmbeddingProfile,
+      profile,
       vectors,
       options.guard,
     )),
@@ -117,7 +119,8 @@ export async function retrieveKnowledge(
   const query = validateRetrievalQuery(
     typeof input === 'string' ? { message: input, text: input } : input,
   );
-  const repository = createVectorRepository(db);
+  const profile = services.profile ?? knowledgeEmbeddingProfile;
+  const repository = createVectorRepository(db, profile, services.providers);
   const purposes = requiredKnowledgePurposes(services.rerank !== null);
 
   const guard = async () => {
@@ -129,10 +132,11 @@ export async function retrieveKnowledge(
   await guard();
   const vector = normalizeEmbedding(
     await services.embed(query, 'RETRIEVAL_QUERY', signal),
+    profile,
   );
   await guard();
   const candidates = await repository.search(
-    knowledgeEmbeddingProfile,
+    profile,
     vector,
     age,
     20,

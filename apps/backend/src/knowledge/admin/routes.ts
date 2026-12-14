@@ -128,6 +128,7 @@ export function registerKnowledgeAdmin(
         query.filter,
         query.topic,
         query.months,
+        services.knowledge,
       );
     });
     scope.get(`${base}/sources/:id`, async (request) => {
@@ -136,6 +137,7 @@ export function registerKnowledgeAdmin(
         db,
         id,
         services.knowledge?.rerank != null,
+        services.knowledge,
       );
       if (!result) throw new KnowledgeError('NOT_FOUND', '来源不存在');
       return result;
@@ -155,6 +157,7 @@ export function registerKnowledgeAdmin(
         body.manifest,
         services.knowledge?.rerank != null,
         body.chunkAges,
+        services.knowledge,
       );
     });
     scope.post(`${base}/imports`, { bodyLimit: 525000 }, async (request) => {
@@ -218,6 +221,7 @@ export function registerKnowledgeAdmin(
         body.sourceId,
         body.hash,
         request.id,
+        services.knowledge,
       );
       return reply.code(202).send(result);
     });
@@ -302,7 +306,11 @@ export function registerKnowledgeAdmin(
             '资料已变化，请重新测试',
           );
         const ids = cards.map((card) => card.id);
-        await createVectorRepository(db).citations(
+        await createVectorRepository(
+          db,
+          knowledge.profile,
+          knowledge.providers,
+        ).citations(
           ids,
           ids,
           body.age,

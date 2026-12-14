@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-14",
+  "change": "configure-model-providers",
+  "branch": "mmy/configurable-model-providers",
+  "scope": "七场景三组环境变量；协议值 google / openai / siliconflow；MODEL_MODE=remote",
+  "engineering": {
+    "pnpm format": "通过",
+    "pnpm check": "通过",
+    "frontendUnit": {
+      "passed": 66,
+      "failed": 0
+    },
+    "backendUnit": {
+      "passed": 121,
+      "failed": 0
+    },
+    "build": "前后端及 contracts 通过；保留既有前端分包超过 500 kB 的提示"
+  },
+  "integration": {
+    "command": "MODEL_MODE=disabled KNOWLEDGE_ENABLED=false node --env-file-if-exists=.env --import tsx --test --test-concurrency=3 apps/backend/test/*.integration.ts",
+    "total": 234,
+    "passed": 233,
+    "failed": 0,
+    "skipped": 1,
+    "skip": "T10/T11 显式真实天气与Gemini最小联调未启用",
+    "transport": "模型 / embedding / rerank / 天气均为受控传输替身；PostgreSQL 为真实随机隔离库",
+    "newCases": [
+      "不同服务 profile、索引幂等、检索与管理就绪、队列配置切换及用途隔离",
+      "remote SSE、摘要约束迁移、行动保存及旧 Google 记录共存"
+    ],
+    "cleanup": "新增用例使用现有随机库辅助，结束后断言各自数据库不存在；只读全局审计另见一个归属未确认的 parenting_rag_*_test 库，未擅自删除"
+  },
+  "specs": {
+    "changeStrict": "通过",
+    "mainSpecsStrict": {
+      "passed": 15,
+      "failed": 0
+    }
+  },
+  "unchanged": [
+    "本机 .env 与真实供应商凭据",
+    "日常数据库未迁移",
+    "未提交、推送或部署"
+  ],
+  "notExecuted": [
+    "新配置目标供应商真实 API 与语义质量",
+    "手机 / PC 对目标供应商的真实交互",
+    "Linux 部署"
+  ],
+  "migration": "0013_configurable_models.sql；部署前显式执行，不删除旧运行记录",
+  "requestLogging": {
+    "date": "2026-12-14",
+    "change": "log-model-invocations",
+    "event": "model.request",
+    "fields": [
+      "stage",
+      "purpose",
+      "protocol",
+      "model",
+      "project",
+      "attempt",
+      "runId（合法且可用时）"
+    ],
+    "excluded": [
+      "Key",
+      "URL",
+      "请求 / 响应正文",
+      "思考",
+      "完整配置对象"
+    ],
+    "checks": {
+      "pnpm format": "通过",
+      "pnpm check": "通过",
+      "frontend": {
+        "passed": 66,
+        "failed": 0
+      },
+      "backend": {
+        "passed": 124,
+        "failed": 0
+      },
+      "focusedIntegration": {
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "coverage": [
+      "白名单与配置脱敏",
+      "三组实际配置及聊天 / 知识 / 天气规划 / 摘要用途",
+      "逐次重试对应 attempt",
+      "取消 / 权限 / 额度拒绝零请求事件",
+      "替身与非模型请求不冒充模型调用"
+    ],
+    "realApi": "未执行；模型传输为替身"
+  },
+  "reasoningEffort": {
+    "date": "2026-12-14",
+    "change": "configure-chat-reasoning-effort",
+    "env": "CHAT_REASONING_EFFORT",
+    "default": "缺失 / 空白 / default 均不传强度",
+    "scope": "聊天组场景 1–4 共用；向量 / 重排不受影响",
+    "protocolMapping": {
+      "openai": "providerOptions.openai.reasoningEffort -> reasoning_effort",
+      "googleLevel": "显式 thinkingConfig.thinkingLevel",
+      "googleBudget": "已知 Gemini 2.5 使用当前 SDK reasoning-to-budget 映射"
+    },
+    "checks": {
+      "pnpm format": "通过",
+      "pnpm check": "通过",
+      "frontend": {
+        "passed": 66,
+        "failed": 0
+      },
+      "backend": {
+        "passed": 129,
+        "failed": 0
+      },
+      "relatedIntegration": {
+        "passed": 25,
+        "failed": 0,
+        "skipped": 0
+      },
+      "summaryIntegration": {
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0
+      },
+      "strictMainSpecs": {
+        "passed": 15,
+        "failed": 0
+      }
+    },
+    "preserved": [
+      "输出上限 / 额度 / 并发 / 超时 / 重试",
+      "默认配置不提高强度",
+      "取消与版本边界",
+      "原 Google 思考摘要显示行为",
+      "本机 .env 未改动"
+    ],
+    "notExecuted": [
+      "真实供应商效果及账单验证",
+      "两端真实交互",
+      "Linux 部署"
+    ]
+  }
+}

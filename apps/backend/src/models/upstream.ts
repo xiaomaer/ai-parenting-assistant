@@ -1,9 +1,25 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { APICallError } from 'ai';
 import type { RunReason } from '@parenting/contracts';
+import type { ReasoningEffort } from './reasoning.js';
 
 export type UpstreamStage =
   'countTokens' | 'embedding' | 'rerank' | 'generation' | 'review' | 'summary';
+type ModelRequest = {
+  protocol: 'google' | 'openai' | 'siliconflow';
+  model: string;
+  project: string;
+  reasoningEffort?: ReasoningEffort;
+  purpose:
+    | 'chat'
+    | 'knowledge-answer'
+    | 'weather-planning'
+    | 'weather-answer'
+    | 'summary'
+    | 'embedding'
+    | 'rerank'
+    | 'demo';
+};
 type Category = 'busy' | 'limited' | 'network' | 'configuration' | 'response';
 const transientStatuses = new Set([408, 500, 502, 503, 504]);
 const transientNetworkCodes = new Set([
@@ -127,6 +143,7 @@ export async function fetchUpstream(
     beforeAttempt?: (attempt: number) => Promise<void>;
     runId?: string;
     canRetry?: boolean;
+    model?: ModelRequest;
   },
 ) {
   const signal = init?.signal ?? undefined;
@@ -136,6 +153,24 @@ export async function fetchUpstream(
     signal?.throwIfAborted();
     let response: Response | undefined;
     try {
+      if (options.model)
+        console.info(
+          JSON.stringify({
+            event: 'model.request',
+            stage: options.stage,
+            purpose: options.model.purpose,
+            protocol: options.model.protocol,
+            model: options.model.model,
+            project: options.model.project,
+            ...(options.model.reasoningEffort
+              ? { reasoningEffort: options.model.reasoningEffort }
+              : {}),
+            attempt,
+            ...(options.runId && /^[\da-f-]{36}$/i.test(options.runId)
+              ? { runId: options.runId }
+              : {}),
+          }),
+        );
       response = await transport(input, { ...init, redirect: 'error' });
       signal?.throwIfAborted();
       if (!response.ok) throw httpError(options.stage, response.status);

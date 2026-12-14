@@ -7,12 +7,14 @@ import {
 import {
   filterKnowledgeSources,
   type KnowledgePurpose,
+  type KnowledgeProviders,
 } from './usage-policy.js';
 
 export async function readKnowledgeState(
   db: Pick<Database, 'select'>,
   purposes: readonly KnowledgePurpose[],
   sourceIds?: readonly string[],
+  providers?: KnowledgeProviders,
 ) {
   const related =
     sourceIds &&
@@ -54,5 +56,5 @@ export async function readKnowledgeState(
         related,
       ),
     );
-  return filterKnowledgeSources(sources, purposes);
+  return filterKnowledgeSources(sources, purposes, providers);
 }
