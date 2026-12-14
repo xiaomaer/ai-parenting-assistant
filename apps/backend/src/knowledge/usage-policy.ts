@@ -30,7 +30,7 @@ export function requiredKnowledgePurposes(rerankEnabled: boolean) {
 }
 
 export type KnowledgeProviders = Partial<
-  Record<'remoteEmbedding' | 'remoteGeneration' | 'remoteRerank', string>
+  Record<'remoteEmbedding' | 'remoteRerank', string>
 >;
 
 export type KnowledgeSourceState = {
@@ -72,14 +72,7 @@ export function filterKnowledgeSources<T extends KnowledgeSourceState>(
               (policy.purposes.remoteRerank.provider === 'siliconflow' &&
                 (!providers.remoteRerank ||
                   policy.purposes.remoteRerank.provider ===
-                    providers.remoteRerank))) &&
-            (purpose !== 'remoteGeneration' ||
-              (['google', 'openai'].includes(
-                policy.purposes.remoteGeneration.provider,
-              ) &&
-                (!providers.remoteGeneration ||
-                  policy.purposes.remoteGeneration.provider ===
-                    providers.remoteGeneration))),
+                    providers.remoteRerank))),
         )
       )
         continue;

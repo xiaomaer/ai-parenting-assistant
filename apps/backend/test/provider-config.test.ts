@@ -15,7 +15,15 @@ test('三组连接独立，模型标识不再限 Gemini，禁用组不要求凭�
   assert.equal(knowledge.embedding.apiKey, knowledgeEnv.EMBEDDING_API_KEY);
   assert.equal(knowledge.embedding.project, 'vector-project');
   assert.equal(knowledge.embedding.dimensions, 3);
-  assert.equal(knowledge.generationProtocol, 'openai');
+  assert.deepEqual(
+    readKnowledgeConfig({
+      ...knowledgeEnv,
+      CHAT_PROTOCOL: 'invalid',
+      CHAT_BASE_URL: 'invalid',
+      KNOWLEDGE_GENERATION_APPROVALS_FILE: '/unused-runtime-approvals.json',
+    }),
+    knowledge,
+  );
   assert.equal(knowledge.rerankEnabled, false);
   assert.equal(knowledge.rerank, undefined);
   assert.equal(

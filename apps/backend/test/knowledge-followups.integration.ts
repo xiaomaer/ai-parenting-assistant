@@ -457,8 +457,6 @@ test(
               project: 'followup-quota',
             },
 
-            generationProtocol: 'google' as const,
-
             rerank: undefined,
             embeddingRpm: 10,
             embeddingTpm: 100000,

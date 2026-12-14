@@ -34,7 +34,11 @@ export function withKnowledge(
   base: RunRepository,
   services: KnowledgeServices,
 ): RunRepository {
-  const knowledge = createVectorRepository(db);
+  const knowledge = createVectorRepository(
+    db,
+    services.profile,
+    services.providers,
+  );
   const purposes = requiredKnowledgePurposes(services.rerank !== null);
   const snapshots = new Map<string, Snapshot>();
 

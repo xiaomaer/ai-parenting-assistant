@@ -18,7 +18,6 @@ const keys = {
     apiKey: 'synthetic-rerank-key',
     model: 'BAAI/bge-reranker-v2-m3',
   },
-  generationProtocol: 'google' as const,
   minimumScore: 0.2,
 };
 const vector = [3, 4, ...Array(766).fill(0)];

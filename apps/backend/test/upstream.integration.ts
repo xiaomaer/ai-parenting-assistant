@@ -247,8 +247,6 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
       project: 'google',
     },
 
-    generationProtocol: 'google' as const,
-
     rerank: {
       protocol: 'siliconflow' as const,
       baseURL: 'https://api.siliconflow.cn/v1',
