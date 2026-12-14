@@ -1,5 +1,5 @@
 import type { Database } from '../db/client.js';
-import { createKnowledgeClients } from './clients.js';
+import { createKnowledgeClients, type KnowledgeAttempt } from './clients.js';
 import type { KnowledgeConfig } from './config.js';
 import { reserveKnowledgeQuota, type ServiceQuota } from './quota.js';
 import { KnowledgeError } from './errors.js';
@@ -19,11 +19,12 @@ export function createKnowledgeServices(
   let active = 0;
 
   const limited =
-    (
-      quota: ServiceQuota | null,
-      service: 'embedding' | 'rerank',
-    ): typeof fetch =>
-    async (input, init) => {
+    (quota: ServiceQuota | null, service: 'embedding' | 'rerank') =>
+    async (
+      input: Parameters<typeof fetch>[0],
+      init: Parameters<typeof fetch>[1],
+      attempt?: KnowledgeAttempt,
+    ) => {
       if (!quota)
         throw new KnowledgeError('KNOWLEDGE_DISABLED', '重排尚未启用');
       if (active >= config.maxConcurrent)
@@ -37,7 +38,12 @@ export function createKnowledgeServices(
           ? 'countTokens'
           : service;
       try {
-        const response = await fetchUpstream(transport, input, init, {
+        const counted: typeof fetch = (input, init) => {
+          attempt?.record();
+          return transport(input, init);
+        };
+
+        const response = await fetchUpstream(counted, input, init, {
           stage,
           model:
             service === 'rerank' && config.rerankEnabled
@@ -54,6 +60,8 @@ export function createKnowledgeServices(
                   purpose: 'embedding',
                 },
           beforeAttempt: async () => {
+            await attempt?.check(stage);
+            init?.signal?.throwIfAborted();
             await reserveKnowledgeQuota(
               db,
               quota,

@@ -18,6 +18,15 @@ import {
 
 export type EmbeddingTask = 'RETRIEVAL_DOCUMENT' | 'RETRIEVAL_QUERY';
 export type Rank = { index: number; score: number };
+export type KnowledgeAttempt = {
+  check: (stage: UpstreamStage) => Promise<void>;
+  record: () => void;
+};
+type KnowledgeFetch = (
+  input: Parameters<typeof fetch>[0],
+  init: Parameters<typeof fetch>[1],
+  attempt?: KnowledgeAttempt,
+) => ReturnType<typeof fetch>;
 export type KnowledgeServices = {
   minimumScore: number;
   profile?: EmbeddingProfile;
@@ -26,6 +35,7 @@ export type KnowledgeServices = {
     text: string,
     task: EmbeddingTask,
     signal: AbortSignal,
+    attempt?: KnowledgeAttempt,
   ) => Promise<number[]>;
   rerank:
     | ((
@@ -38,16 +48,20 @@ export type KnowledgeServices = {
 
 export function createKnowledgeClients(
   config: Pick<KnowledgeConfig, 'embedding' | 'rerank' | 'minimumScore'>,
-  googleFetch: typeof fetch,
+  googleFetch: KnowledgeFetch,
   rerankFetch: typeof fetch,
 ): KnowledgeServices {
   const connection = config.embedding;
   const profile = createEmbeddingProfile(connection);
-  const google = createGoogle({
-    apiKey: connection.apiKey,
-    baseURL: connection.baseURL,
-    fetch: googleFetch,
-  });
+
+  const googleClient = (attempt?: KnowledgeAttempt) =>
+    createGoogle({
+      apiKey: connection.apiKey,
+      baseURL: connection.baseURL,
+      fetch: (input, init) => googleFetch(input, init, attempt),
+    });
+
+  const google = googleClient();
   return {
     minimumScore: config.minimumScore,
     profile,
@@ -55,7 +69,7 @@ export function createKnowledgeClients(
       remoteEmbedding: connection.protocol,
       remoteRerank: 'siliconflow',
     },
-    async embed(text, task, signal) {
+    async embed(text, task, signal, attempt) {
       signal.throwIfAborted();
       let stage: UpstreamStage =
         connection.protocol === 'google' ? 'countTokens' : 'embedding';
@@ -115,6 +129,7 @@ export function createKnowledgeClients(
             },
             body: JSON.stringify({ contents: [{ parts: [{ text }] }] }),
           },
+          attempt,
         );
         const count = z
           .object({ totalTokens: z.number().int().nonnegative() })
@@ -129,7 +144,9 @@ export function createKnowledgeClients(
         signal.throwIfAborted();
         stage = 'embedding';
         const result = await embed({
-          model: google.embeddingModel(connection.model),
+          model: (attempt ? googleClient(attempt) : google).embeddingModel(
+            connection.model,
+          ),
           value: text,
           maxRetries: 0,
           abortSignal: signal,
@@ -145,6 +162,8 @@ export function createKnowledgeClients(
       } catch (error) {
         signal.throwIfAborted();
         if (error instanceof KnowledgeError) throw error;
+        if (error instanceof Error && error.cause instanceof KnowledgeError)
+          throw error.cause;
         if (error instanceof UpstreamError) throw error;
         const failure = classifyUpstream(error, stage);
         logUpstream(failure, 1, false);

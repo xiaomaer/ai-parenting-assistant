@@ -142,6 +142,42 @@ test('引用解析逐字拆分、普通括号、重复来源及非法标记', as
   );
 });
 
+test('明确标注的通用建议段不发布引用，不消耗后续来源编号', async () => {
+  const { CitationParser } = await import('../src/runs/citations.js');
+  const first = 'a'.repeat(64);
+  const second = 'b'.repeat(64);
+  const parser = new CitationParser([first, second]);
+  const raw =
+    '照护时看着宝宝，轻声说话。[cite:K1]\r\n\r\n' +
+    '**通用建议：**可以停顿一下。[cite:K2]\n\n' +
+    '通用建议:给回应留些时间。[cite:K2]\n\n' +
+    '共读时可以聊聊画面。[cite:K2]';
+  const parts = [...raw].flatMap((part) => parser.push(part));
+  parts.push(...parser.push('', true));
+  assert.equal(
+    parser.text,
+    '照护时看着宝宝，轻声说话。[1]\r\n\r\n' +
+      '**通用建议：**可以停顿一下。\n\n' +
+      '通用建议:给回应留些时间。\n\n' +
+      '共读时可以聊聊画面。[2]',
+  );
+  const published = parts.flatMap((part) =>
+    'citation' in part ? [part.citation] : [],
+  );
+  assert.deepEqual(published, parser.citations);
+  assert.deepEqual(
+    published.map(({ referenceId, number }) => [referenceId, number]),
+    [
+      [first, 1],
+      [second, 2],
+    ],
+  );
+  assert.throws(
+    () => new CitationParser([first]).push('通用建议：说明。[cite:K2]', true),
+    /不属于本轮资料/,
+  );
+});
+
 test('真实 Google 适配器的 B 请求带临时别名，不将旧严格规则和来源 ID 混入', async () => {
   const { createModels } = await import('../src/models/models.js');
   const { readModelConfig } = await import('../src/models/config.js');
@@ -175,7 +211,8 @@ test('真实 Google 适配器的 B 请求带临时别名，不将旧严格规则
     async () => {},
   ))
     assert.ok(part);
-  assert.match(payload, /通用建议/);
+  assert.match(payload, /引用只覆盖紧邻的上一句/);
+  assert.match(payload, /以“通用建议：”开头/);
   assert.match(payload, /K1/);
   assert.ok(!payload.includes(chunk.id));
   assert.ok(

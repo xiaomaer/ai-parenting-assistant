@@ -14,6 +14,7 @@ import { createWeatherAgent } from '../agent/weather-loop.js';
 import { createWeatherService } from '../weather/service.js';
 import { createSummaryModel, type SummaryAdapter } from '../context/model.js';
 import type { SummaryItem } from '../context/summary.js';
+import type { SubtopicEvidence } from '../runs/subtopics.js';
 
 export type ModelUsage = {
   inputTokens: number | null;
@@ -29,6 +30,7 @@ export type ChatModelInput = {
   weatherMessages?: ChatModelMessage[];
   knowledge?: readonly KnowledgeChunk[];
   knowledgeStatus?: RetrievalStatus;
+  knowledgeSubtopics?: SubtopicEvidence;
   weatherContext?: string;
   clothingFollowup?: boolean;
   contextSummary?: Pick<SummaryItem, 'kind' | 'text'>[];

@@ -1,5 +1,6 @@
 import { getChatInputError, normalizeChatInput } from '@parenting/contracts';
 import { KnowledgeError } from '../knowledge/errors.js';
+import { independentCareQuestion } from '../weather/request-scope.js';
 
 const followups = new Set([
   '那怎么办',
@@ -38,11 +39,16 @@ export function validateRetrievalQuery(query: RetrievalQuery) {
 export function buildRetrievalQuery(
   input: string,
   history: readonly RetrievalTurn[],
+  weatherEnabled = false,
 ): RetrievalQuery {
   const message = normalizeChatInput(input);
   const query = { message, text: message };
   validateRetrievalQuery(query);
-  if (!isKnowledgeFollowup(message)) return query;
+  if (!isKnowledgeFollowup(message)) {
+    if (weatherEnabled)
+      query.text = independentCareQuestion(message) ?? message;
+    return query;
+  }
   for (const turn of history.slice(0, 6)) {
     if (!turn.usable || getChatInputError(turn.text)) needsContext();
     if (isKnowledgeFollowup(turn.text)) continue;
