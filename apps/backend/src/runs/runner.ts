@@ -66,6 +66,9 @@ export function checkBlock(value: unknown) {
 export const checkText = (text: string) =>
   text.length <= 10000 && !/<\/?[a-z][^>]*>/i.test(text);
 
+const runMissing = (error: unknown) =>
+  error instanceof RunError && error.statusCode === 404;
+
 export function createRunner(
   repository: RunRepository,
   model: ModelAdapter,
@@ -91,7 +94,11 @@ export function createRunner(
       await Promise.all(
         [...controllers].map(async ([id, { controller, ownerId }]) => {
           controller.abort(new RunStopped('SERVER_SHUTDOWN', 'failed'));
-          await repository.stop(ownerId, id, 'SERVER_SHUTDOWN', 'failed');
+          await repository
+            .stop(ownerId, id, 'SERVER_SHUTDOWN', 'failed')
+            .catch((error: unknown) => {
+              if (!runMissing(error)) throw error;
+            });
         }),
       );
     },
@@ -105,6 +112,7 @@ export function createRunner(
             initial.conversationId,
             initial.conversationVersion,
             initial.actionContext?.actionId,
+            initial.memoryContext,
           ))
         )
           throw new RunStopped('CONTEXT_CHANGED', 'rejected');
@@ -622,7 +630,10 @@ export function createRunner(
           recovery: 'none',
         });
       } catch (error) {
-        const cause: unknown = signal.aborted ? signal.reason : error;
+        const failure: unknown = signal.aborted ? signal.reason : error;
+        const cause = runMissing(failure)
+          ? new RunStopped('CONTEXT_CHANGED', 'rejected')
+          : failure;
         const stopped =
           cause instanceof RunStopped
             ? cause
@@ -649,10 +660,14 @@ export function createRunner(
         // 存储中断时不把含 SQL / 参数的原始异常交给流框架记录。
         const stored = await repository
           .stop(ownerId, id, stopped.reason, stopped.status)
-          .catch(() => ({
-            status: 'failed' as const,
-            reason: 'INTERRUPTED' as const,
-          }));
+          .catch((error: unknown) =>
+            runMissing(error)
+              ? {
+                  status: 'rejected' as const,
+                  reason: 'CONTEXT_CHANGED' as const,
+                }
+              : { status: 'failed' as const, reason: 'INTERRUPTED' as const },
+          );
         // 删除前已落库的回答仍供本地回看，旧流的公开终态独立撤回。
         const terminal =
           stored.status === 'completed'

@@ -1,17 +1,32 @@
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import type { Conversation, ConversationDetail } from '@parenting/contracts';
 import { Button } from '@/components/ui/button';
+import { actionsChanged } from '@/features/action-cards/api';
+import { useActionWorkspace } from '@/features/action-cards/workspace';
+import { memoriesChanged } from '@/features/memories/api';
 import {
   PageHeader,
   MutationError,
   RequestState,
 } from '@/features/navigation/page';
 import { ConversationView } from './conversation-view';
+import {
+  DeleteConversation,
+  DeletedConversationReceipt,
+  conversationReceiptPath,
+  type ConversationDeletionReceipt,
+} from './delete-conversation';
 import { useInitialQuestion } from './initial-question';
 import { usePageData, usePageList } from './use-page-data';
 
 export function HistoryPage() {
-  const page = usePageList<Conversation>('/conversations');
+  const { deletedConversations } = useActionWorkspace();
+  const page = usePageList<Conversation>(
+    '/conversations',
+    'parenting:conversations-changed',
+  );
+  const items = page.items.filter((row) => !deletedConversations.has(row.id));
   return (
     <>
       <PageHeader
@@ -31,13 +46,13 @@ export function HistoryPage() {
       />
       {!page.loading && !page.error ? (
         <>
-          {!page.items.length ? (
+          {!items.length ? (
             <p className="border-t py-10 text-sm text-muted-foreground">
               还没有会话，从一个新问题开始。
             </p>
           ) : null}
           <ul className="divide-y border-t">
-            {page.items.map((row) => (
+            {items.map((row) => (
               <li key={row.id} className="min-w-0">
                 <Link
                   to={`/conversations/${row.id}`}
@@ -82,35 +97,95 @@ export function HistoryPage() {
 
 export function ConversationPage() {
   const { id } = useParams();
+  return id ? <ConversationPageContent key={id} id={id} /> : null;
+}
+
+function ConversationPageContent({ id }: { id: string }) {
   const location = useLocation();
   const { initialQuestion, setInitialQuestion } = useInitialQuestion();
+  const { deletedConversations, discardDeletedConversation } =
+    useActionWorkspace();
+  const [confirmed, setConfirmed] = useState<ConversationDeletionReceipt>();
   const initial =
     location.state?.sendInitial === true &&
     initialQuestion?.conversationId === id
       ? initialQuestion
       : null;
-  const page = usePageData<ConversationDetail>(
-    `/conversations/${id}`,
+  const knownDeleted = deletedConversations.has(id);
+  const detail = usePageData<ConversationDetail>(
+    confirmed || knownDeleted ? null : `/conversations/${id}`,
     'parenting:children-changed',
   );
-  return (
-    <div className="flex h-full min-h-0 flex-col">
-      <RequestState
-        loading={page.loading}
-        error={page.error}
-        status={page.status}
-        retry={page.reload}
+  const lookup = !confirmed && (knownDeleted || detail.status === 404);
+  const lookupPage = usePageData<ConversationDeletionReceipt>(
+    lookup ? conversationReceiptPath(id) : null,
+  );
+  const receipt = confirmed ?? (!lookupPage.error ? lookupPage.data : null);
+
+  useEffect(() => {
+    if (!receipt || knownDeleted) return;
+    discardDeletedConversation(id);
+    setInitialQuestion((question) =>
+      question?.conversationId === id ? null : question,
+    );
+    window.dispatchEvent(new Event('parenting:conversations-changed'));
+    if (receipt.affected.actions) actionsChanged();
+    if (receipt.affected.memories)
+      window.dispatchEvent(new Event(memoriesChanged));
+  }, [
+    receipt,
+    knownDeleted,
+    id,
+    discardDeletedConversation,
+    setInitialQuestion,
+  ]);
+
+  if (receipt) {
+    return (
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-8">
+          <DeletedConversationReceipt receipt={receipt} />
+        </div>
+      </div>
+    );
+  }
+
+  if (!lookup && !detail.loading && !detail.error && detail.data) {
+    return (
+      <ConversationView
+        detail={detail.data}
+        initial={initial}
+        onInitialHandled={() => setInitialQuestion(null)}
+        action={
+          <DeleteConversation
+            id={id}
+            onDeleted={setConfirmed}
+            onUncertainClose={detail.reload}
+          />
+        }
       />
-      {page.data ? (
-        <ConversationView
-          key={page.data.id}
-          detail={page.data}
-          initial={initial}
-          onInitialHandled={() => {
-            setInitialQuestion(null);
-          }}
+    );
+  }
+
+  const state = lookup ? lookupPage : detail;
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-8">
+        <RequestState
+          loading={state.loading}
+          error={state.error}
+          status={state.status}
+          retry={state.reload}
         />
-      ) : null}
+        {lookup && !state.loading && state.status === 404 ? (
+          <Button
+            variant="outline"
+            onClick={knownDeleted ? lookupPage.reload : detail.reload}
+          >
+            重新核对删除结果
+          </Button>
+        ) : null}
+      </div>
     </div>
   );
 }

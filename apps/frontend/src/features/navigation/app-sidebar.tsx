@@ -18,6 +18,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { AccountMenu } from '@/features/auth/account-menu';
+import { useActionWorkspace } from '@/features/action-cards/workspace';
 import { usePageData, usePageList } from '@/features/children/use-page-data';
 import { formatSidebarDate } from './sidebar-date';
 
@@ -178,6 +179,7 @@ function SidebarContents({
 
 export function AppSidebar({ accountInitial }: { accountInitial: string }) {
   const [open, setOpen] = useState(false);
+  const { deletedConversations } = useActionWorkspace();
   const mobileSidebar = useRef<HTMLDivElement>(null);
   const access = usePageData<{ allowed: boolean }>('/admin/knowledge/access');
   useEffect(() => {
@@ -197,7 +199,10 @@ export function AppSidebar({ accountInitial }: { accountInitial: string }) {
 
   const contents = (menuSide: 'right' | 'top') => (
     <SidebarContents
-      history={history}
+      history={{
+        ...history,
+        items: history.items.filter((row) => !deletedConversations.has(row.id)),
+      }}
       canManage={
         !access.loading && !access.error && access.data?.allowed === true
       }

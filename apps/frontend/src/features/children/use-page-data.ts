@@ -11,7 +11,10 @@ export function usePageData<T>(path: string | null, refreshEvent?: string) {
   }>({ path, data: null, error: '' });
   const [loading, setLoading] = useState(!!path);
   const [attempt, setAttempt] = useState(0);
-  const reload = useCallback(() => setAttempt((value) => value + 1), []);
+  const reload = useCallback(() => {
+    setLoading(true);
+    setAttempt((value) => value + 1);
+  }, []);
   useEffect(() => {
     if (!refreshEvent) return;
     window.addEventListener(refreshEvent, reload);

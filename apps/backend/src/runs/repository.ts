@@ -30,6 +30,7 @@ import {
   type ChatModelMessage,
   type ChatTurn,
   type DemoScenario,
+  type MemoryContext,
   type Pagination,
   type RunResult,
   isTextChatAnswer,
@@ -49,6 +50,7 @@ import {
   actions,
   conversations,
   conversationSummaries,
+  memories,
   modelQuotaBuckets,
   profiles,
   runKnowledge,
@@ -293,11 +295,14 @@ export function runRepository(
     try {
       return await db.transaction(async (tx) => {
         await reconcileRunKnowledge(tx);
+        const [current] = await tx
+          .select({ binding: runKnowledge })
+          .from(runs)
+          .leftJoin(runKnowledge, eq(runKnowledge.runId, runs.id))
+          .where(and(eq(runs.id, row.id), eq(runs.ownerId, row.ownerId)));
+        if (!current) throw notFound();
         if (!isRunResult(row.result)) throw new Error('结果格式无效');
-        const [binding] = await tx
-          .select()
-          .from(runKnowledge)
-          .where(eq(runKnowledge.runId, row.id));
+        const { binding } = current;
         return {
           ...result,
           activity: binding?.invalidatedAt ? [] : (result.activity ?? []),
@@ -333,7 +338,8 @@ export function runRepository(
           },
         };
       });
-    } catch {
+    } catch (error) {
+      if (error instanceof RunError && error.statusCode === 404) throw error;
       return {
         ...result,
         result: null,
@@ -786,6 +792,7 @@ export function runRepository(
       conversationId: string,
       version: number,
       actionId?: string,
+      memory?: MemoryContext | null,
     ) {
       const [conversation] = await db
         .select({ id: conversations.id })
@@ -809,6 +816,21 @@ export function runRepository(
                     ),
                 )
               : undefined,
+            memory
+              ? exists(
+                  db
+                    .select({ id: memories.id })
+                    .from(memories)
+                    .where(
+                      and(
+                        eq(memories.id, memory.memoryId),
+                        eq(memories.ownerId, ownerId),
+                        eq(memories.childId, conversations.childId),
+                        eq(memories.version, memory.expectedVersion),
+                      ),
+                    ),
+                )
+              : undefined,
           ),
         );
       return !!conversation;
@@ -820,7 +842,7 @@ export function runRepository(
       oldVersions = false,
     ) {
       const [conversation] = await db
-        .select({ id: conversations.id })
+        .select()
         .from(conversations)
         .where(
           and(
@@ -845,17 +867,6 @@ export function runRepository(
         .orderBy(desc(runs.createdAt), desc(runs.id))
         .limit(limit + 1)
         .offset(offset);
-      const fullConversation = (
-        await db
-          .select()
-          .from(conversations)
-          .where(
-            and(
-              eq(conversations.id, conversationId),
-              eq(conversations.ownerId, ownerId),
-            ),
-          )
-      )[0]!;
       const items: ChatTurn[] = [];
       for (const prior of rows.slice(0, limit)) {
         const row = await check(ownerId, prior.id);
@@ -863,13 +874,13 @@ export function runRepository(
           ...(await view(row)),
           background: await readBackground(
             db,
-            fullConversation,
+            conversation,
             row.conversationVersion,
           ).then((item) => ({
             subjectName: item.subjectName,
             age: item.age,
             startedAt: item.startedAt.toISOString(),
-            readOnly: row.conversationVersion !== fullConversation.version,
+            readOnly: row.conversationVersion !== conversation.version,
           })),
           inputText: row.inputText!,
           createdAt: row.createdAt.toISOString(),

@@ -1,5 +1,7 @@
 # 实施记录与 OpenSpec 追溯
 
+2026-12-15 T15 单个会话删除通过本地联合回归，8 项实施与验收任务完成并归档。已同步随源清理、跨会话历史隔离和原地址回执。 [交付记录](./T15单个会话删除.md#第-4-组-联合回归与交付记录) · [data-deletion 主规格](../../openspec/specs/data-deletion/spec.md) · [归档任务](../../openspec/changes/archive/2026-12-15-add-conversation-deletion/tasks.md)
+
 2026-12-15 T15 首批已归档，单张行动卡的预览、确认、派生清理、历史隔离和原地址回执恢复共 8 项任务通过本地验收。其余删除对象另行推进。 [实施与验收](./T15行动卡删除与回执恢复.md) · [data-deletion 主规格](../../openspec/specs/data-deletion/spec.md) · [归档任务](../../openspec/changes/archive/2026-12-15-add-action-deletion-and-receipts/tasks.md)
 
 2026-12-15 T13：本地长期记忆的确认、按轮选用、纠正、删除和历史隔离已验收并归档，共 11 项任务。普通和知识增强的两条选用轮均只采用部分约束，详见[实施记录](./T13长期记忆私有接口.md)、[真实验收](../acceptance/T13长期记忆真实验收.json)及[归档任务](../../openspec/changes/archive/2026-12-15-add-local-long-term-memory/tasks.md)。

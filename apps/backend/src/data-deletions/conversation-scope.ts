@@ -1,4 +1,4 @@
-import { and, eq, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, or, sql } from 'drizzle-orm';
 import {
   activeRunStatuses,
   type ConversationDeletionCounts,
@@ -7,16 +7,38 @@ import {
 import type { Database } from '../db/client.js';
 import {
   actions,
+  actionOperations,
   conversationBackgrounds,
   conversations,
   conversationSummaries,
   memories,
+  memoryOperations,
+  profiles,
   runKnowledge,
   runs,
 } from '../db/schema.js';
+import { terminalActivity } from '../runs/activity.js';
 import { deletionFingerprint } from './preview-token.js';
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0];
+type ConversationFootprint = {
+  affected: ConversationDeletionCounts;
+  footprint: unknown;
+  action_ids: string[];
+  memory_ids: string[];
+  linked_runs: {
+    id: string;
+    conversationId: string;
+    actionId: string | null;
+    memoryId: string | null;
+  }[];
+  reset_ids: string[];
+  active_ids: string[];
+  summaries: {
+    conversationId: string;
+    mode: (typeof conversationSummaries.$inferSelect)['mode'];
+  }[];
+};
 const activeStatuses = sql.join(
   activeRunStatuses.map((status) => sql`${status}`),
   sql`, `,
@@ -47,10 +69,7 @@ export async function conversationDeletionScope(
   if (!target) return null;
 
   const [scope] = (
-    await tx.execute<{
-      affected: ConversationDeletionCounts;
-      footprint: unknown;
-    }>(
+    await tx.execute<ConversationFootprint>(
       sql`
         with recursive scoped_chats as (
           select id, version, summary_revision, history_start_at
@@ -113,9 +132,13 @@ export async function conversationDeletionScope(
             (s.conversation_version = c.version and s.history_start_at = c.history_start_at
               and s.summary_revision = c.summary_revision) as current_summary,
             exists (
-              select 1 from jsonb_array_elements(s.items) as item
-              join linked_runs linked on linked.id = item->>'sourceRunId'
-                and linked.conversation_id = s.conversation_id
+              select 1 from linked_runs linked
+              where linked.conversation_id = s.conversation_id
+                and (linked.id in (s.covered_through_id, s.created_by_run_id)
+                  or exists (
+                    select 1 from jsonb_array_elements(s.items) as item
+                    where item->>'sourceRunId' = linked.id
+                  ))
             ) as linked_summary
           from ${conversationSummaries} s
           join scoped_chats c on c.id = s.conversation_id
@@ -182,7 +205,18 @@ export async function conversationDeletionScope(
           (select jsonb_agg(r order by id) from active_runs r),
           (select jsonb_agg(version order by version) from backgrounds),
           (select jsonb_agg(k order by run_id) from private_references k)
-        ) as footprint
+        ) as footprint,
+        array(select id from affected_actions order by id) as action_ids,
+        array(select id from source_memories order by id) as memory_ids,
+        coalesce((select jsonb_agg(jsonb_build_object(
+          'id', id, 'conversationId', conversation_id,
+          'actionId', action_id, 'memoryId', memory_id
+        ) order by id) from linked_runs), '[]'::jsonb) as linked_runs,
+        array(select id from reset_chats order by id) as reset_ids,
+        array(select id from active_runs order by id) as active_ids,
+        coalesce((select jsonb_agg(jsonb_build_object(
+          'conversationId', conversation_id, 'mode', mode
+        ) order by conversation_id, mode) from affected_summaries), '[]'::jsonb) as summaries
       `,
     )
   ).rows;
@@ -195,8 +229,181 @@ export async function conversationDeletionScope(
     createdAt: target.createdAt.toISOString(),
   };
   return {
+    conversationId,
+    childId: target.childId,
     conversation,
     affected: scope.affected,
     hash: deletionFingerprint([target, scope.footprint]),
+    actionIds: scope.action_ids,
+    memoryIds: scope.memory_ids,
+    linkedRuns: scope.linked_runs,
+    resetConversationIds: scope.reset_ids,
+    activeRunIds: scope.active_ids,
+    summaries: scope.summaries,
   };
+}
+
+type ConversationDeletionPlan = NonNullable<
+  Awaited<ReturnType<typeof conversationDeletionScope>>
+>;
+
+// 准入、保存和最终提交先取得知识维护锁。单独停止运行仍可能改变预览。
+export async function lockConversationDeletionScope(
+  tx: Transaction,
+  ownerId: string,
+  plan: ConversationDeletionPlan,
+) {
+  if (plan.childId)
+    await tx
+      .select({ id: profiles.id })
+      .from(profiles)
+      .where(and(eq(profiles.ownerId, ownerId), eq(profiles.id, plan.childId)))
+      .for('update');
+  await tx
+    .select({ id: conversations.id })
+    .from(conversations)
+    .where(
+      and(
+        eq(conversations.ownerId, ownerId),
+        inArray(conversations.id, [
+          plan.conversationId,
+          ...new Set(
+            plan.linkedRuns.map(({ conversationId }) => conversationId),
+          ),
+        ]),
+      ),
+    )
+    .orderBy(asc(conversations.id))
+    .for('update');
+  await tx
+    .select({ id: runs.id })
+    .from(runs)
+    .where(
+      and(
+        eq(runs.ownerId, ownerId),
+        or(
+          eq(runs.conversationId, plan.conversationId),
+          inArray(runs.id, [
+            ...new Set([
+              ...plan.activeRunIds,
+              ...plan.linkedRuns.map(({ id }) => id),
+            ]),
+          ]),
+        ),
+      ),
+    )
+    .orderBy(asc(runs.id))
+    .for('update');
+}
+
+export async function deleteConversationScope(
+  tx: Transaction,
+  ownerId: string,
+  plan: ConversationDeletionPlan,
+) {
+  if (plan.resetConversationIds.length)
+    await tx
+      .update(conversations)
+      .set({
+        version: sql`${conversations.version} + 1`,
+        deletionResetVersion: sql`${conversations.version} + 1`,
+        summaryRevision: sql`${conversations.summaryRevision} + 1`,
+        historyStartAt: sql`clock_timestamp()`,
+      })
+      .where(
+        and(
+          eq(conversations.ownerId, ownerId),
+          inArray(conversations.id, plan.resetConversationIds),
+        ),
+      );
+  const summaries = plan.summaries.filter(
+    ({ conversationId }) => conversationId !== plan.conversationId,
+  );
+  if (summaries.length)
+    await tx
+      .delete(conversationSummaries)
+      .where(
+        and(
+          eq(conversationSummaries.ownerId, ownerId),
+          or(
+            ...summaries.map(({ conversationId, mode }) =>
+              and(
+                eq(conversationSummaries.conversationId, conversationId),
+                eq(conversationSummaries.mode, mode),
+              ),
+            ),
+          ),
+        ),
+      );
+  if (plan.activeRunIds.length)
+    await tx
+      .update(runs)
+      .set({
+        status: 'rejected',
+        reason: 'CONTEXT_CHANGED',
+        result: null,
+        activity: terminalActivity('interrupted'),
+      })
+      .where(
+        and(eq(runs.ownerId, ownerId), inArray(runs.id, plan.activeRunIds)),
+      );
+
+  const actionRunIds = plan.linkedRuns
+    .filter(({ actionId }) => actionId !== null)
+    .map(({ id }) => id);
+  const memoryRunIds = plan.linkedRuns
+    .filter(({ memoryId }) => memoryId !== null)
+    .map(({ id }) => id);
+  if (actionRunIds.length)
+    await tx
+      .update(runs)
+      .set({ actionContext: null, actionPayload: null })
+      .where(and(eq(runs.ownerId, ownerId), inArray(runs.id, actionRunIds)));
+  if (memoryRunIds.length)
+    await tx
+      .update(runs)
+      .set({ memoryContext: null, memoryHistoryExcluded: true })
+      .where(and(eq(runs.ownerId, ownerId), inArray(runs.id, memoryRunIds)));
+
+  if (plan.memoryIds.length) {
+    await tx
+      .delete(memoryOperations)
+      .where(
+        and(
+          eq(memoryOperations.ownerId, ownerId),
+          inArray(memoryOperations.memoryId, plan.memoryIds),
+        ),
+      );
+    await tx
+      .delete(memories)
+      .where(
+        and(
+          eq(memories.ownerId, ownerId),
+          inArray(memories.id, plan.memoryIds),
+        ),
+      );
+  }
+  if (plan.actionIds.length) {
+    await tx
+      .delete(actionOperations)
+      .where(
+        and(
+          eq(actionOperations.ownerId, ownerId),
+          inArray(actionOperations.targetId, plan.actionIds),
+        ),
+      );
+    await tx
+      .delete(actions)
+      .where(
+        and(eq(actions.ownerId, ownerId), inArray(actions.id, plan.actionIds)),
+      );
+  }
+  await tx
+    .delete(conversations)
+    .where(
+      and(
+        eq(conversations.ownerId, ownerId),
+        eq(conversations.id, plan.conversationId),
+      ),
+    );
 }

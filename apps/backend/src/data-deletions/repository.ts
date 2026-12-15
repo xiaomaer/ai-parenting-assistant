@@ -24,10 +24,15 @@ import {
 import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
 import { terminalActivity } from '../runs/activity.js';
 import { actionDeletionScope, deleteActionScope } from './action-scope.js';
-import { conversationDeletionScope } from './conversation-scope.js';
+import {
+  conversationDeletionScope,
+  deleteConversationScope,
+  lockConversationDeletionScope,
+} from './conversation-scope.js';
 import { deletionFingerprint, deletionPreviewTokens } from './preview-token.js';
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0];
+const conversationDeletionTimeout = sql`set local statement_timeout = '8s'`;
 
 export class DataDeletionError extends Error {
   constructor(
@@ -271,6 +276,7 @@ export function dataDeletionRepository(db: Database, secret: string) {
     ): Promise<DataDeletionPreview> {
       return db.transaction(async (tx) => {
         if (target.targetType === 'conversation') {
+          await tx.execute(conversationDeletionTimeout);
           const plan = await conversationDeletionScope(
             tx,
             ownerId,
@@ -326,6 +332,8 @@ export function dataDeletionRepository(db: Database, secret: string) {
         previewToken,
       ]);
       return db.transaction(async (tx) => {
+        if (targetType === 'conversation')
+          await tx.execute(conversationDeletionTimeout);
         await lockKnowledgeMutation(tx);
         const [prior] = await tx
           .select()
@@ -347,8 +355,6 @@ export function dataDeletionRepository(db: Database, secret: string) {
         }
         const expected = tokens.read(ownerId, target, previewToken);
         if (!expected) throw changedScope();
-        if (targetType === 'conversation')
-          throw new DataDeletionError(409, 'CONFLICT', '会话删除暂不可确认');
         const { scope, expires } = expected;
 
         function verify(hash: string) {
@@ -363,7 +369,20 @@ export function dataDeletionRepository(db: Database, secret: string) {
         });
 
         let receipt: DataDeletionReceipt;
-        if (targetType === 'action') {
+        if (targetType === 'conversation') {
+          const initial = await conversationDeletionScope(
+            tx,
+            ownerId,
+            targetId,
+          );
+          if (!initial) throw changedScope();
+          await lockConversationDeletionScope(tx, ownerId, initial);
+          const plan = await conversationDeletionScope(tx, ownerId, targetId);
+          if (!plan) throw changedScope();
+          verify(plan.hash);
+          await deleteConversationScope(tx, ownerId, plan);
+          receipt = { ...receiptFields(), targetType, affected: plan.affected };
+        } else if (targetType === 'action') {
           const plan = await actionDeletionScope(tx, ownerId, targetId, true);
           if (!plan) throw changedScope();
           verify(plan.hash);

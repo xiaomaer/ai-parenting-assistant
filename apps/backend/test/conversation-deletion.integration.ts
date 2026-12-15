@@ -1,14 +1,25 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
 import {
   todayInShanghai,
   type ActionCard,
   type ConversationDeletionPreview,
+  type DataDeletionReceipt,
   type Memory,
 } from '@parenting/contracts';
 import { deletionPreviewTokens } from '../src/data-deletions/preview-token.js';
+import { knowledgeEmbeddingProfile } from '../src/knowledge/embedding-profile.js';
+import { manifestHash } from '../src/knowledge/manifest.js';
+import { createKnowledgeRepository } from '../src/knowledge/repository.js';
+import { createVectorRepository } from '../src/knowledge/vector-repository.js';
+import { runRepository } from '../src/runs/repository.js';
+import { createRunner } from '../src/runs/runner.js';
 import { createContextApp, type ContextActor } from './helpers/context-app.js';
+import { readFrames } from './helpers/excerpt-app.js';
+import { approvedKnowledge, testVector } from './helpers/knowledge-database.js';
+import { googleTextResponse } from './helpers/weather.js';
 
 process.env.KNOWLEDGE_ENABLED = 'false';
 
@@ -18,6 +29,7 @@ const previewUrl = '/api/data-deletions/preview';
 const confirmUrl = '/api/data-deletions/confirm';
 const origin = 'http://127.0.0.1:5173';
 const marker = '虚构长期偏好：一起读十分钟。';
+const priorTopic = '旧会话独有话题标记：共读之前先排好木块。';
 const tokenSecret = 'synthetic-context-secret-at-least-32-characters';
 
 const targetFor = (targetId: string) => ({
@@ -27,6 +39,12 @@ const targetFor = (targetId: string) => ({
 
 const receiptUrl = (targetId: string, targetType = 'conversation') =>
   `/api/data-deletions/receipts?targetType=${targetType}&targetId=${targetId}`;
+
+const confirmRequest = (plan: ConversationDeletionPreview) => ({
+  ...targetFor(plan.targetId),
+  previewToken: plan.previewToken,
+  operationId: randomUUID(),
+});
 
 async function preview(f: Fixture, owner: ContextActor, id: string) {
   const response = await f.call(owner, 'POST', previewUrl, targetFor(id));
@@ -90,6 +108,28 @@ async function saveAction(f: Fixture, owner: ContextActor, runId: string) {
   return response.json<ActionCard>();
 }
 
+async function seedActiveRun(f: Fixture, source: string, action?: ActionCard) {
+  const id = randomUUID();
+  const actionContext = action
+    ? {
+        actionId: action.id,
+        expectedVersion: action.version,
+        excerpt: action.steps,
+        feedbackFields: [],
+      }
+    : null;
+  await f.pool.query(
+    `insert into runs (
+       id, owner_id, conversation_id, origin_session_id, operation_id, request_hash, conversation_version,
+       context_version, scenario, input_text, mode, project, model, status, deadline, action_context, action_payload
+     ) select $2, owner_id, conversation_id, origin_session_id, $3, request_hash, conversation_version,
+       context_version, scenario, '独立的在途测试轮次', mode, project, model, 'streaming',
+       now() + interval '90 seconds', $4, $5 from runs where id = $1`,
+    [source, id, randomUUID(), actionContext, action?.steps ?? null],
+  );
+  return id;
+}
+
 test('T15 会话删除契约：临时会话、访问范围、签名与按类型隔离的回执', async (t) => {
   const f = await createContextApp(t, {
     knowledge: {
@@ -141,11 +181,7 @@ test('T15 会话删除契约：临时会话、访问范围、签名与按类型�
   assert.equal(tokens.read(owner.id, target, result.previewToken), null);
   clock.mock.restore();
 
-  const confirmation = {
-    ...target,
-    previewToken: result.previewToken,
-    operationId: randomUUID(),
-  };
+  const confirmation = confirmRequest(result);
   for (const [url, payload] of [
     [previewUrl, target],
     [confirmUrl, confirmation],
@@ -206,10 +242,6 @@ test('T15 会话删除契约：临时会话、访问范围、签名与按类型�
     409,
   );
   assert.equal(
-    (await f.call(owner, 'POST', confirmUrl, confirmation)).statusCode,
-    409,
-  );
-  assert.equal(
     (await f.call(owner, 'GET', `/api/conversations/${id}`)).statusCode,
     200,
   );
@@ -231,35 +263,34 @@ test('T15 会话删除契约：临时会话、访问范围、签名与按类型�
     0,
   );
 
-  // 第 1 组独立验证已提交回执的契约，实际清理与同事务写入由第 2 组验收。
-  const deletedId = randomUUID();
-  const receipt = {
-    ...targetFor(deletedId),
-    operationId: randomUUID(),
-    status: 'completed',
-    completedAt: new Date().toISOString(),
-    affected: result.affected,
-  };
-  await f.pool.query(
-    'insert into data_deletion_operations (owner_id, operation_id, request_hash, receipt) values ($1, $2, $3, $4)',
-    [owner.id, receipt.operationId, 'synthetic-receipt-contract', receipt],
+  const applied = await f.call(owner, 'POST', confirmUrl, confirmation);
+  assert.equal(applied.statusCode, 200, applied.body);
+  const receipt = applied.json<DataDeletionReceipt>();
+  assert.equal(receipt.status, 'completed');
+  assert.equal(receipt.targetId, id);
+  assert.equal(receipt.operationId, confirmation.operationId);
+  assert.deepEqual(receipt.affected, result.affected);
+  assert.doesNotMatch(
+    applied.body,
+    /question|subjectName|previewToken|requestHash/,
   );
-  const recovered = await f.call(owner, 'GET', receiptUrl(deletedId));
+  assert.equal(
+    (await f.call(owner, 'GET', `/api/conversations/${id}`)).statusCode,
+    404,
+  );
+  const recovered = await f.call(owner, 'GET', receiptUrl(id));
   assert.equal(recovered.statusCode, 200, recovered.body);
   assert.equal(recovered.headers['cache-control'], 'no-store');
   assert.deepEqual(recovered.json(), receipt);
+  assert.equal((await f.call(other, 'GET', receiptUrl(id))).statusCode, 404);
   assert.equal(
-    (await f.call(other, 'GET', receiptUrl(deletedId))).statusCode,
-    404,
-  );
-  assert.equal(
-    (await f.call(owner, 'GET', receiptUrl(deletedId, 'action'))).statusCode,
+    (await f.call(owner, 'GET', receiptUrl(id, 'action'))).statusCode,
     404,
   );
   assert.deepEqual(f.counts, { summaries: 0, answers: 0 });
 });
 
-test('T15 会话只读预览：全部消息版本、来源图、独立资料与关联会话', async (t) => {
+test('T15 会话预览与确认：全部消息版本、来源图、独立资料与关联会话', async (t) => {
   const f = await createContextApp(t);
   const owner = await f.actor();
   const other = await f.actor();
@@ -293,17 +324,6 @@ test('T15 会话只读预览：全部消息版本、来源图、独立资料与�
     },
   });
   assert.equal(feedback.statusCode, 200, feedback.body);
-  const attachedTarget = (
-    await f.run(owner, target, {
-      ...f.payload(),
-      actionContext: {
-        actionId: root.id,
-        expectedVersion: feedback.json<ActionCard>().version,
-        excerpt: root.steps,
-        feedbackFields: [],
-      },
-    })
-  ).events[0]!.runId;
   const attachMemory = {
     ...f.payload(),
     memoryContext: { memoryId: memory.id, expectedVersion: memory.version },
@@ -348,12 +368,10 @@ test('T15 会话只读预览：全部消息版本、来源图、独立资料与�
     await saveAction(f, actor, runId);
   }
 
-  const linkedActive = (await f.run(owner, linkedChat)).events[0]!.runId;
-  const archivedUnrelated = (await f.run(owner, archivedChat)).events[0]!.runId;
-  await f.pool.query(
-    "update runs set status = 'streaming', reason = null, result = null where id = any($1::text[])",
-    [[attachedTarget, linkedActive, archivedUnrelated]],
-  );
+  // 独立种入在途行，避免已结束的 HTTP 流仍有迟到的连接清理。
+  await seedActiveRun(f, source, feedback.json<ActionCard>());
+  const linkedActive = await seedActiveRun(f, linked);
+  const archivedUnrelated = await seedActiveRun(f, archived);
   await f.pool.query(
     `insert into conversation_backgrounds (owner_id, conversation_id, version, subject_name, age, started_at)
      select owner_id, id, version, subject_name, age, created_at from conversations where id = $1`,
@@ -457,6 +475,7 @@ test('T15 会话只读预览：全部消息版本、来源图、独立资料与�
   assert.notEqual(readScope(next), readScope(first));
   assert.deepEqual(f.counts, calls);
 
+  const addedHistoryId = randomUUID();
   await f.pool.query(
     `insert into runs (
        id, owner_id, conversation_id, origin_session_id, operation_id, request_hash, conversation_version,
@@ -464,10 +483,660 @@ test('T15 会话只读预览：全部消息版本、来源图、独立资料与�
      ) select $2, owner_id, conversation_id, origin_session_id, $3, request_hash, conversation_version,
        context_version, scenario, '新增的独立轮次', mode, project, model, 'cancelled', 'USER_CANCELLED', deadline
        from runs where id = $1`,
-    [linked, randomUUID(), randomUUID()],
+    [linked, addedHistoryId, randomUUID()],
   );
   const changedHistory = await preview(f, owner, target);
   assert.deepEqual(changedHistory.affected, next.affected);
   assert.notEqual(readScope(changedHistory), readScope(next));
   assert.deepEqual(f.counts, calls);
+
+  const preConfirm = await snapshot();
+  for (const old of [first, next]) {
+    const stale = await f.call(owner, 'POST', confirmUrl, confirmRequest(old));
+    assert.equal(stale.statusCode, 409);
+  }
+  assert.deepEqual(await snapshot(), preConfirm);
+
+  await f.pool.query('update runs set id = $2 where id = $1', [
+    addedHistoryId,
+    randomUUID(),
+  ]);
+  const sameCount = await preview(f, owner, target);
+  assert.deepEqual(sameCount.affected, changedHistory.affected);
+  assert.equal(
+    (await f.call(owner, 'POST', confirmUrl, confirmRequest(changedHistory)))
+      .statusCode,
+    409,
+  );
+  const replacement = randomUUID();
+  await f.pool.query('update runs set id = $2 where id = $1', [
+    archivedUnrelated,
+    replacement,
+  ]);
+  assert.equal(
+    (await f.call(owner, 'POST', confirmUrl, confirmRequest(sameCount)))
+      .statusCode,
+    200,
+    '只更换未被纳入范围的运行不影响确认',
+  );
+  const after = await snapshot();
+  for (const row of preConfirm.chats) {
+    const saved = after.chats.find(
+      (chat: { id: string }) => chat.id === row.id,
+    );
+    if (row.id === target) assert.equal(saved, undefined);
+    else if (row.id === linkedChat) {
+      assert.equal(saved.version, row.version + 1);
+      assert.equal(saved.deletion_reset_version, saved.version);
+      assert.equal(saved.summary_revision, row.summary_revision + 1);
+      assert.ok(saved.history_start_at > row.history_start_at);
+    } else assert.deepEqual(saved, row);
+  }
+  const deleted = new Set([root.id, derived.id]);
+  const expectedRemainingActions = preConfirm.actions.filter(
+    (card: { id: string; conversation_id: string }) =>
+      !deleted.has(card.id) &&
+      card.conversation_id !== archivedChat &&
+      card.conversation_id !== linkedChat,
+  );
+  assert.deepEqual(after.actions, expectedRemainingActions);
+  assert.deepEqual(
+    after.action_writes,
+    preConfirm.action_writes.filter((write: { target_id: string }) =>
+      expectedRemainingActions.some(
+        (card: { id: string }) => card.id === write.target_id,
+      ),
+    ),
+  );
+  assert.deepEqual(
+    after.memories,
+    preConfirm.memories.filter((item: Memory) => item.id !== memory.id),
+  );
+  assert.deepEqual(
+    after.memory_writes,
+    preConfirm.memory_writes.filter(
+      (write: { memory_id: string }) => write.memory_id !== memory.id,
+    ),
+  );
+  assert.equal(after.summaries, null);
+  assert.equal(after.backgrounds, null);
+  assert.equal(after.knowledge, null);
+  assert.equal(after.receipts, 1);
+  assert.ok(
+    after.runs.every(
+      (run: { conversation_id: string }) => run.conversation_id !== target,
+    ),
+  );
+  for (const id of [linked, archived, descendant, linkedActive, replacement]) {
+    const row = after.runs.find((run: { id: string }) => run.id === id);
+    assert.ok(row);
+    assert.equal(row.action_context, null);
+    assert.equal(row.action_payload, null);
+    assert.equal(row.memory_context, null);
+    if (id === linked || id === archived)
+      assert.equal(row.memory_history_excluded, true);
+    if (id === linkedActive) {
+      assert.equal(row.status, 'rejected');
+      assert.equal(row.reason, 'CONTEXT_CHANGED');
+    }
+    if (id === replacement) assert.equal(row.status, 'streaming');
+  }
+  assert.equal(
+    (await f.call(owner, 'GET', `/api/children/${child.id}`)).statusCode,
+    200,
+  );
+  assert.equal(
+    (await f.call(owner, 'GET', `/api/runs/${linked}`)).json().status,
+    'completed',
+  );
+  assert.equal(
+    (await f.call(owner, 'GET', `/api/runs/${linked}/action-draft`)).statusCode,
+    409,
+  );
+  assert.deepEqual(f.counts, calls);
+});
+
+test('T15 会话清理和回执同事务：回滚、并发确认及旧发送入口关闭', async (t) => {
+  const f = await createContextApp(t);
+  const owner = await f.actor();
+  const other = await f.actor();
+  const target = await f.conversation(owner);
+  const run = (await f.run(owner, target)).events[0]!.runId;
+  const plan = await preview(f, owner, target);
+  const confirmation = confirmRequest(plan);
+  const counts = { ...f.counts };
+  const [before] = (
+    await f.pool.query('select to_jsonb(r) as row from runs r where id = $1', [
+      run,
+    ])
+  ).rows;
+  const tokens = deletionPreviewTokens(tokenSecret);
+  const scope = tokens.read(
+    owner.id,
+    targetFor(target),
+    plan.previewToken,
+  )!.scope;
+  const oldClock = t.mock.method(
+    Date,
+    'now',
+    () => Date.parse(plan.expiresAt) - 20 * 60_000,
+  );
+  const expired = tokens.issue(owner.id, targetFor(target), scope).previewToken;
+  oldClock.mock.restore();
+  const tooLate = await f.call(owner, 'POST', confirmUrl, {
+    ...confirmation,
+    previewToken: expired,
+  });
+  assert.equal(tooLate.statusCode, 409);
+
+  await f.pool.query(`
+    create function stage_conversation_receipt() returns trigger language plpgsql as $$
+    begin raise exception 'fixture rolled back'; end $$;
+    create trigger stage_conversation_receipt before insert on data_deletion_operations
+    for each row execute function stage_conversation_receipt()`);
+  const failed = await f.call(owner, 'POST', confirmUrl, confirmation);
+  assert.equal(failed.statusCode, 500);
+  assert.doesNotMatch(failed.body, /fixture rolled back/);
+  assert.equal(
+    (await f.call(owner, 'GET', receiptUrl(target))).statusCode,
+    404,
+  );
+  assert.equal(
+    (await f.call(owner, 'GET', `/api/conversations/${target}`)).statusCode,
+    200,
+  );
+  assert.deepEqual(
+    (
+      await f.pool.query(
+        'select to_jsonb(r) as row from runs r where id = $1',
+        [run],
+      )
+    ).rows[0],
+    before,
+  );
+
+  const gate = 916202605;
+  await f.pool.query(`
+    create or replace function stage_conversation_receipt() returns trigger language plpgsql as $$
+    begin perform pg_advisory_xact_lock(${gate}); return new; end $$`);
+  const client = await f.pool.connect();
+  await client.query('select pg_advisory_lock($1)', [gate]);
+  const pending = f.call(owner, 'POST', confirmUrl, confirmation);
+  let duplicate: typeof pending | undefined;
+  let competing: typeof pending | undefined;
+  let staleSend: typeof pending | undefined;
+  let staleEdit: typeof pending | undefined;
+  const runPath = `/api/conversations/${target}/runs`;
+  try {
+    const signal = AbortSignal.timeout(6000);
+    while (
+      !(
+        await f.pool.query(
+          "select 1 from pg_locks where locktype = 'advisory' and objid = $1::oid and not granted",
+          [gate],
+        )
+      ).rowCount
+    )
+      await delay(25, undefined, { signal });
+    assert.equal(
+      (await f.call(owner, 'GET', receiptUrl(target))).statusCode,
+      404,
+    );
+    assert.equal(
+      (await f.call(owner, 'GET', `/api/conversations/${target}`)).statusCode,
+      200,
+    );
+    duplicate = f.call(owner, 'POST', confirmUrl, confirmation);
+    competing = f.call(owner, 'POST', confirmUrl, {
+      ...confirmation,
+      operationId: randomUUID(),
+    });
+    staleSend = f.call(
+      owner,
+      'POST',
+      runPath,
+      f.payload('不应经过模型的旧会话发送'),
+    );
+    staleEdit = f.call(owner, 'POST', runPath, {
+      ...f.payload('不应恢复的旧版本编辑'),
+      replacesRunId: run,
+      expectedHeadId: run,
+    });
+    assert.equal(
+      await Promise.race([staleSend.then(() => true), delay(50, false)]),
+      false,
+    );
+  } finally {
+    await client.query('select pg_advisory_unlock($1)', [gate]);
+    client.release();
+  }
+  // 模拟确认响应未被客户端读取，只按目标恢复实际结果。
+  assert.equal((await pending).statusCode, 200);
+  const recovered = await f.call(owner, 'GET', receiptUrl(target));
+  assert.equal(recovered.statusCode, 200);
+  const receipt = recovered.json<DataDeletionReceipt>();
+  assert.equal(receipt.operationId, confirmation.operationId);
+  assert.deepEqual(receipt.affected, plan.affected);
+  assert.deepEqual((await duplicate)?.json(), receipt);
+  assert.equal((await competing)?.statusCode, 409);
+  assert.equal((await staleSend)?.statusCode, 404);
+  assert.equal((await staleEdit)?.statusCode, 404);
+  assert.equal(
+    (
+      await f.call(owner, 'POST', confirmUrl, {
+        ...confirmation,
+        targetId: randomUUID(),
+      })
+    ).statusCode,
+    409,
+  );
+  assert.equal(
+    (await f.pool.query('select 1 from data_deletion_operations')).rowCount,
+    1,
+  );
+  for (const path of [
+    `/api/conversations/${target}`,
+    `/api/conversations/${target}/messages`,
+    `/api/conversations/${target}/messages/versions`,
+    `/api/conversations/${target}/runs/latest`,
+    `/api/runs/${run}`,
+    `/api/runs/${run}/action-draft`,
+  ])
+    assert.equal((await f.call(owner, 'GET', path)).statusCode, 404, path);
+  assert.equal(
+    (await f.call(owner, 'POST', `/api/runs/${run}/cancel`, {})).statusCode,
+    404,
+  );
+  assert.doesNotMatch(
+    (await f.call(owner, 'GET', '/api/conversations')).body,
+    new RegExp(target),
+  );
+  assert.equal(
+    (await f.call(other, 'GET', receiptUrl(target))).statusCode,
+    404,
+  );
+  assert.deepEqual(f.counts, counts);
+  assert.equal(
+    (await f.call(owner, 'POST', '/api/auth/sign-out', {})).statusCode,
+    200,
+  );
+  assert.equal(
+    (await f.call(owner, 'GET', receiptUrl(target))).statusCode,
+    401,
+  );
+});
+
+test('T15 会话确认：等待运行锁后重算范围，锁超时可安全重试', async (t) => {
+  const f = await createContextApp(t);
+  const owner = await f.actor();
+  const target = await f.conversation(owner);
+  const [source] = await f.seed(owner, target, [priorTopic]);
+  const active = await seedActiveRun(f, source!.id);
+  const input = confirmRequest(await preview(f, owner, target));
+
+  const blocker = await f.pool.connect();
+  try {
+    await blocker.query('begin');
+    await blocker.query('select id from runs where id = $1 for update', [
+      active,
+    ]);
+    const [backend] = (await blocker.query('select pg_backend_pid() as pid'))
+      .rows;
+    const started = f.call(owner, 'POST', confirmUrl, input);
+    const wait = AbortSignal.timeout(5000);
+    while (
+      !(
+        await f.pool.query(
+          'select pid from pg_stat_activity where $1::int = any(pg_blocking_pids(pid))',
+          [backend.pid],
+        )
+      ).rowCount
+    )
+      await delay(20, undefined, { signal: wait });
+    await blocker.query(
+      "update runs set status = 'cancelled', reason = 'USER_CANCELLED' where id = $1",
+      [active],
+    );
+    await blocker.query('commit');
+    const response = await started;
+    assert.equal(response.statusCode, 409, response.body);
+    assert.equal(
+      (await f.call(owner, 'GET', receiptUrl(target))).statusCode,
+      404,
+    );
+
+    const fresh = confirmRequest(await preview(f, owner, target));
+    await blocker.query('begin');
+    await blocker.query('select id from runs where id = $1 for update', [
+      active,
+    ]);
+    const overdue = await f.call(owner, 'POST', confirmUrl, fresh);
+    assert.equal(overdue.statusCode, 500, overdue.body);
+    assert.doesNotMatch(overdue.body, /timeout|select|statement|runs/);
+    assert.equal(
+      (await f.call(owner, 'GET', receiptUrl(target))).statusCode,
+      404,
+    );
+    assert.equal(
+      (await f.call(owner, 'GET', `/api/conversations/${target}`)).statusCode,
+      200,
+    );
+    await blocker.query('commit');
+
+    const retried = await f.call(owner, 'POST', confirmUrl, fresh);
+    assert.equal(retried.statusCode, 200, retried.body);
+    assert.deepEqual(
+      (await f.call(owner, 'GET', receiptUrl(target))).json(),
+      retried.json(),
+    );
+    assert.deepEqual(f.counts, { summaries: 0, answers: 0 });
+  } finally {
+    await blocker.query('rollback');
+    blocker.release();
+  }
+});
+
+for (const stage of ['answer', 'summary'] as const) {
+  test(`T15 会话清理中断等待中的${stage === 'answer' ? '目标回答' : '保留会话摘要'}`, async (t) => {
+    const f = await createContextApp(t);
+    const owner = await f.actor();
+    const child = await createChild(f, owner);
+    const target = await childChat(f, owner, child);
+    const survivor = await childChat(f, owner, child);
+    const [source] = await f.seed(owner, target, [priorTopic]);
+    const memory = await saveMemory(f, owner, target, source!.id);
+    const memoryContext = {
+      memoryId: memory.id,
+      expectedVersion: memory.version,
+    };
+    const previous = await f.run(owner, survivor, {
+      ...f.payload(priorTopic),
+      memoryContext,
+    });
+    const linkedRun = previous.events[0]!.runId;
+    assert.ok(previous.events.some((event) => event.type === 'answer.final'));
+    assert.match(
+      JSON.stringify(f.bodies),
+      /本轮的记忆|本轮的长期记忆|虚构长期偏好/,
+    );
+    if (stage === 'summary')
+      await f.seed(
+        owner,
+        survivor,
+        Array.from({ length: 7 }, (_, i) => `重置前较早的约束 ${i}`),
+      );
+    const runningChat = stage === 'answer' ? target : survivor;
+    const entered = f.hold(stage);
+    const pending = f.run(owner, runningChat, f.payload('旧运行等待中的问题'));
+    try {
+      await Promise.race([
+        entered,
+        pending.then(() => assert.fail('需要先进入受控上游')),
+        delay(5000, false, { ref: false }).then(() =>
+          assert.fail('等待受控上游超时'),
+        ),
+      ]);
+      const plan = await preview(f, owner, target);
+      assert.equal(plan.affected.activeRuns, 1);
+      assert.equal(plan.affected.resetConversations, 1);
+      const before = { ...f.counts };
+      const confirmation = await f.call(
+        owner,
+        'POST',
+        confirmUrl,
+        confirmRequest(plan),
+      );
+      assert.equal(confirmation.statusCode, 200, confirmation.body);
+      assert.deepEqual(f.counts, before);
+    } finally {
+      f.behavior('normal');
+      f.release();
+    }
+    const { events } = await pending;
+    assert.ok(
+      events.some(
+        (event) =>
+          event.type === 'run.ended' &&
+          event.status === 'rejected' &&
+          event.reason === 'CONTEXT_CHANGED',
+      ),
+    );
+    assert.ok(!events.some((event) => event.type === 'answer.final'));
+    assert.equal(
+      (
+        await f.pool.query(
+          'select 1 from conversation_summaries where conversation_id = $1',
+          [survivor],
+        )
+      ).rowCount,
+      0,
+    );
+    const history = await f.call(
+      owner,
+      'GET',
+      `/api/conversations/${survivor}/messages`,
+    );
+    const recorded = history
+      .json()
+      .items.find((item: { id: string }) => item.id === linkedRun);
+    assert.ok(recorded.result);
+    assert.equal(recorded.background.readOnly, true);
+    assert.equal(
+      (await f.call(owner, 'GET', `/api/memories/${memory.id}`)).statusCode,
+      404,
+    );
+
+    const withStaleMemory = await f.call(
+      owner,
+      'POST',
+      `/api/conversations/${survivor}/runs`,
+      {
+        ...f.payload('旧附件一并被拒绝'),
+        expectedVersion: 2,
+        memoryContext,
+      },
+    );
+    assert.equal(withStaleMemory.statusCode, 404);
+
+    f.bodies.length = 0;
+    const after = { ...f.counts };
+    const turns = stage === 'summary' ? 8 : 1;
+    for (let index = 1; index <= turns; index++) {
+      const fresh = await f.run(owner, survivor, {
+        ...f.payload(`新会话背景第 ${index} 轮，讨论不同的图画。`),
+        expectedVersion: 2,
+      });
+      assert.ok(fresh.events.some((event) => event.type === 'answer.final'));
+    }
+    assert.equal(f.counts.answers - after.answers, turns);
+    assert.equal(
+      f.counts.summaries - after.summaries,
+      stage === 'summary' ? 1 : 0,
+    );
+    assert.doesNotMatch(
+      JSON.stringify(f.bodies),
+      /旧会话独有话题|虚构长期偏好|重置前较早的约束|旧运行等待中的问题/,
+    );
+    assert.match(JSON.stringify(f.bodies), /新会话背景第 1 轮/);
+  });
+}
+
+for (const archived of [false, true]) {
+  test(`T15 会话删除撤回缓冲的成功事件（${archived ? '保留会话旧版本' : '删除目标会话'}）`, async (t) => {
+    const f = await createContextApp(t);
+    const owner = await f.actor();
+    const child = await createChild(f, owner);
+    const target = await childChat(f, owner, child);
+    const chat = archived ? await childChat(f, owner, child) : target;
+    const [source] = await f.seed(owner, target, [priorTopic]);
+    const memory = await saveMemory(f, owner, target, source!.id);
+    const repository = runRepository(f.db, f.config);
+    const runner = createRunner(repository, {
+      async *generate() {
+        yield { delta: '缓冲中的虚构晚到正文。' };
+      },
+    });
+    t.after(() => runner.close());
+    const [session] = (
+      await f.pool.query('select id from session where user_id = $1', [
+        owner.id,
+      ])
+    ).rows;
+    const { row } = await repository.create(owner.id, session.id, chat, {
+      ...f.payload(),
+      memoryContext: { memoryId: memory.id, expectedVersion: memory.version },
+    });
+    const stream = runner.stream(row);
+    try {
+      let item = await stream.next();
+      while (
+        !item.done &&
+        !readFrames(item.value).some((event) =>
+          archived
+            ? event.type === 'answer.final'
+            : event.type === 'run.activity' &&
+              event.activity.kind === 'generating' &&
+              event.activity.status === 'succeeded',
+        )
+      )
+        item = await stream.next();
+      assert.equal(item.done, false);
+      assert.equal(
+        (await repository.get(owner.id, row.id)).status,
+        'completed',
+      );
+      if (archived)
+        await f.pool.query(
+          'update conversations set version = version + 1 where id = $1',
+          [chat],
+        );
+      const plan = await preview(f, owner, target);
+      assert.equal(plan.affected.resetConversations, 0);
+      const response = await f.call(
+        owner,
+        'POST',
+        confirmUrl,
+        confirmRequest(plan),
+      );
+      assert.equal(response.statusCode, 200, response.body);
+      const late = [];
+      for await (const part of stream) late.push(...readFrames(part));
+      assert.ok(!late.some((event) => event.type === 'answer.final'));
+      assert.ok(
+        late.some(
+          (event) =>
+            event.type === 'answer.retract' &&
+            event.reason === 'CONTEXT_CHANGED',
+        ),
+      );
+      assert.ok(
+        late.some(
+          (event) => event.type === 'run.ended' && event.status === 'rejected',
+        ),
+      );
+      const persisted = await f.call(owner, 'GET', `/api/runs/${row.id}`);
+      if (archived) {
+        assert.equal(persisted.json().status, 'completed');
+        assert.ok(persisted.json().result);
+        const [version] = (
+          await f.pool.query(
+            'select version, deletion_reset_version from conversations where id = $1',
+            [chat],
+          )
+        ).rows;
+        assert.deepEqual(version, { version: 2, deletion_reset_version: 1 });
+      } else assert.equal(persisted.statusCode, 404);
+    } finally {
+      await stream.return(undefined);
+    }
+  });
+}
+
+test('T15 会话清理后有限知识追问不外发旧主题，公开依据仍可回看', async (t) => {
+  const queries: string[] = [];
+  const generated: unknown[] = [];
+  const card = approvedKnowledge(
+    'CONVERSATION-DELETION-READING',
+    '共读时，邀请孩子说说画面。',
+  );
+  const f = await createContextApp(t, {
+    knowledge: {
+      minimumScore: 0.65,
+      embed: async (query) => {
+        queries.push(query);
+        return testVector();
+      },
+      rerank: null,
+    },
+    transport: async (_url, init) => {
+      generated.push(JSON.parse(String(init?.body)));
+      return googleTextResponse(`${card.originalText}[cite:K1]`);
+    },
+  });
+  await createKnowledgeRepository(f.db).import(card, 0);
+  await createVectorRepository(f.db).index(
+    card.sourceId,
+    manifestHash(card),
+    knowledgeEmbeddingProfile,
+    [testVector()],
+  );
+  const owner = await f.actor();
+  const child = await createChild(f, owner);
+  const target = await childChat(f, owner, child);
+  const survivor = await childChat(f, owner, child);
+  const [source] = await f.seed(owner, target, [priorTopic]);
+  const memory = await saveMemory(f, owner, target, source!.id);
+  const anchor = (await f.run(owner, survivor, f.payload(priorTopic)))
+    .events[0]!.runId;
+  const linked = (
+    await f.run(owner, survivor, {
+      ...f.payload('读图画的时候我该怎么引导？'),
+      memoryContext: { memoryId: memory.id, expectedVersion: memory.version },
+    })
+  ).events[0]!.runId;
+  const base = (await f.call(owner, 'GET', `/api/runs/${anchor}`)).json();
+  assert.equal(base.result.answerType, 'knowledge-chat');
+  assert.equal(base.references.length, 1);
+  assert.equal(
+    (await f.call(owner, 'GET', `/api/runs/${linked}`)).json().references
+      .length,
+    1,
+  );
+  assert.ok(queries.some((query) => query.includes('旧会话独有话题')));
+  assert.match(JSON.stringify(generated), /虚构长期偏好/);
+
+  queries.length = 0;
+  generated.length = 0;
+  const plan = await preview(f, owner, target);
+  const confirmation = await f.call(
+    owner,
+    'POST',
+    confirmUrl,
+    confirmRequest(plan),
+  );
+  assert.equal(confirmation.statusCode, 200, confirmation.body);
+  const short = await f.run(owner, survivor, {
+    ...f.payload('那怎么办？'),
+    expectedVersion: 2,
+  });
+  assert.ok(
+    short.events.some(
+      (event) =>
+        event.type === 'run.ended' &&
+        event.reason === 'KNOWLEDGE_NEEDS_CONTEXT',
+    ),
+  );
+  assert.deepEqual(queries, []);
+  assert.deepEqual(generated, []);
+  const historical = (await f.call(owner, 'GET', `/api/runs/${anchor}`)).json();
+  assert.deepEqual(historical.result, base.result);
+  assert.deepEqual(historical.references, base.references);
+  const next = await f.run(owner, survivor, {
+    ...f.payload('今天怎样一起看图画？'),
+    expectedVersion: 2,
+  });
+  assert.ok(next.events.some((event) => event.type === 'answer.final'));
+  assert.deepEqual(queries, ['今天怎样一起看图画?']);
+  assert.equal(generated.length, 1);
+  assert.doesNotMatch(JSON.stringify(generated), /旧会话独有话题|虚构长期偏好/);
 });
