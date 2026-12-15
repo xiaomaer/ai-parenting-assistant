@@ -5,6 +5,7 @@ import {
   timestamp,
   boolean,
   integer,
+  uuid,
   jsonb,
   uniqueIndex,
   foreignKey,
@@ -461,6 +462,16 @@ export const accountDeletionReceipts = pgTable('account_deletion_receipts', {
     .notNull()
     .defaultNow(),
 });
+
+export const accountRecoveryCheckpoint = pgTable(
+  'account_recovery_checkpoint',
+  {
+    singleton: boolean('singleton').primaryKey().default(true),
+    journalId: uuid('journal_id').notNull(),
+    lastDeletionId: uuid('last_deletion_id'),
+  },
+  (table) => [check('account_recovery_singleton', sql`${table.singleton}`)],
+);
 
 export const conversationBackgrounds = pgTable(
   'conversation_backgrounds',
