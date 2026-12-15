@@ -1,0 +1,4 @@
+CREATE TABLE "account_deletion_receipts" (
+	"token_hash" text PRIMARY KEY NOT NULL,
+	"completed_at" timestamp with time zone DEFAULT now() NOT NULL
+);

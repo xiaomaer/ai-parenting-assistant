@@ -17,6 +17,7 @@ import { checkBusinessCsrf, checkWriteOrigin } from './security.js';
 import { profileRepository } from '../profiles/repository.js';
 import { registerContextRoutes } from '../children/routes.js';
 import { registerMemoryRoutes } from '../memories/routes.js';
+import { accountDeletionRoutes } from '../data-deletions/account-routes.js';
 import { registerDataDeletionRoutes } from '../data-deletions/routes.js';
 import { registerRunRoutes, type ModelServices } from '../runs/routes.js';
 import {
@@ -127,6 +128,9 @@ export function registerIdentity(
       },
     });
 
+    const accountDeletion = accountDeletionRoutes(db, auth, config.secret);
+    accountDeletion.registerReceipt(scope);
+
     scope.register(async (privateApi) => {
       privateApi.decorateRequest('accountId', '');
       privateApi.decorateRequest('loginSessionId', '');
@@ -167,6 +171,7 @@ export function registerIdentity(
       registerActionRoutes(privateApi, db);
       registerMemoryRoutes(privateApi, db);
       registerDataDeletionRoutes(privateApi, db, config.secret);
+      accountDeletion.registerPrivate(privateApi);
       registerRunRoutes(privateApi, db, models);
       registerKnowledgeAdmin(privateApi, db, knowledgeAdmin);
       const idSchema = {

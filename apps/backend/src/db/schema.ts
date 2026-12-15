@@ -455,6 +455,13 @@ export const dataDeletionOperations = pgTable(
   ],
 );
 
+export const accountDeletionReceipts = pgTable('account_deletion_receipts', {
+  tokenHash: text('token_hash').primaryKey(),
+  completedAt: timestamp('completed_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export const conversationBackgrounds = pgTable(
   'conversation_backgrounds',
   {

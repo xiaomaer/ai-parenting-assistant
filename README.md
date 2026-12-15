@@ -103,7 +103,7 @@ knowledge/sources/    待核查的公开资料候选
 ## 前端开发
 
 - 路由入口位于 `apps/frontend/src/app.tsx`，认证与业务布局位于 `features/navigation`；`/login` / `/register` 独立于受保护业务页，不在一个工作区内按布尔状态切换所有页面。
-- `/ask` 发送问题后直接进入 `/conversations/:id` 生成回答；会话内可继续输入，刷新和历史导航不重发；`/conversations` 浏览历史；`/children` 管理档案，创建 / 编辑使用有独立地址的弹窗；`/account` 集中处理退出。深链接在开发与构建预览通过，Linux 的 SPA fallback 需随部署验收。
+- `/ask` 发送问题后直接进入 `/conversations/:id` 生成回答；会话内可继续输入，刷新和历史导航不重发；`/conversations` 浏览历史；`/children` 管理档案，创建 / 编辑使用有独立地址的弹窗；侧栏头像菜单提供退出及注销操作。深链接在开发与构建预览通过，Linux 的 SPA fallback 需随部署验收。
 
 - 当前主题采用用户确认的蓝紫极光配色，新问题展示 CSS 珠光光球、组合提问区及五类话题示例；示例只填入草稿，保存仍使用真实档案和会话接口。登录 / 注册继续保留亲子共读插画双栏与手机表单结构，主题色统一调整，历史记录见 [登录页视觉记录](./docs/implementation/T02认证与数据库.md#登录页视觉更新2026-12-04)。
 - 通用组件位于 `apps/frontend/src/components/ui`，优先使用 shadcn/ui 默认样式，通过 `apps/frontend/src/globals.css` 的主题 token 调整配色。

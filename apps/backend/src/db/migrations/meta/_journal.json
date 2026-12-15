@@ -127,6 +127,13 @@
       "when": 1797330772938,
       "tag": "0017_child_deletion_create_replay",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797347177566,
+      "tag": "0018_account_deletion_receipt",
+      "breakpoints": true
     }
   ]
 }

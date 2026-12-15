@@ -1,6 +1,9 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import type { DataDeletionTarget } from '@parenting/contracts';
 
+type PreviewTarget =
+  DataDeletionTarget | { targetType: 'account'; targetId: string };
+
 const lifetimeMs = 10 * 60 * 1000;
 
 export function deletionFingerprint(value: unknown) {
@@ -10,7 +13,7 @@ export function deletionFingerprint(value: unknown) {
 export function deletionPreviewTokens(secret: string) {
   function signature(
     ownerId: string,
-    target: DataDeletionTarget,
+    target: PreviewTarget,
     expires: string,
     scope: string,
   ) {
@@ -29,7 +32,7 @@ export function deletionPreviewTokens(secret: string) {
   }
 
   return {
-    issue(ownerId: string, target: DataDeletionTarget, scope: string) {
+    issue(ownerId: string, target: PreviewTarget, scope: string) {
       const expires = String(Date.now() + lifetimeMs);
       const mac = signature(ownerId, target, expires, scope).toString('hex');
       return {
@@ -37,7 +40,7 @@ export function deletionPreviewTokens(secret: string) {
         expiresAt: new Date(Number(expires)).toISOString(),
       };
     },
-    read(ownerId: string, target: DataDeletionTarget, token: string) {
+    read(ownerId: string, target: PreviewTarget, token: string) {
       const parts = /^(\d{13})\.([0-9a-f]{64})\.([0-9a-f]{64})$/u.exec(token);
       if (!parts || Number(parts[1]) <= Date.now()) return null;
       const [, expires, scope, mac] = parts;

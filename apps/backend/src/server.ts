@@ -50,6 +50,9 @@ async function start() {
       await pool.query('SELECT id FROM knowledge_jobs LIMIT 0');
     await pool.query('SELECT summary_revision FROM conversations LIMIT 0');
     await pool.query('SELECT items FROM conversation_summaries LIMIT 0');
+    await pool.query(
+      'SELECT token_hash FROM account_deletion_receipts LIMIT 0',
+    );
     await app.listen(config);
   } catch {
     await app.close();

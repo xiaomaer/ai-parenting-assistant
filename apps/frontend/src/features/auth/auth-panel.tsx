@@ -16,6 +16,10 @@ import {
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { useAccount } from '@/features/auth/auth-context';
+import {
+  accountDeletionReceiptPath,
+  readAccountDeletionToken,
+} from '@/features/data-deletions/account-receipt-storage';
 import { safeReturnTo } from '@/lib/routes';
 
 function AuthHeading({
@@ -229,6 +233,13 @@ export function AuthPanel({ mode }: { mode: 'login' | 'register' }) {
           </span>
         )}
       </div>
+      {mode === 'login' && readAccountDeletionToken() ? (
+        <div className="text-center">
+          <Button asChild variant="link">
+            <Link to={accountDeletionReceiptPath}>核对注销回执</Link>
+          </Button>
+        </div>
+      ) : null}
     </section>
   );
 }
