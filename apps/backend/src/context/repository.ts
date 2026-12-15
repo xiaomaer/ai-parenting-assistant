@@ -16,6 +16,7 @@ import {
   runs,
 } from '../db/schema.js';
 import { getChatInputError } from '@parenting/contracts';
+import { usableMemoryHistory } from '../memories/context.js';
 import {
   SummaryError,
   summaryFormat,
@@ -37,6 +38,7 @@ function eligible(run: Run, conversation: Conversation) {
     eq(runs.status, 'completed'),
     isNull(runs.supersededAt),
     isNotNull(runs.inputText),
+    usableMemoryHistory,
     gte(runs.createdAt, conversation.historyStartAt),
     sql`(
       ${runs.result}->>'answerType' in ('prototype', 'chat')

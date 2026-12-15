@@ -16,6 +16,8 @@ import type { Database } from '../db/client.js';
 import { checkBusinessCsrf, checkWriteOrigin } from './security.js';
 import { profileRepository } from '../profiles/repository.js';
 import { registerContextRoutes } from '../children/routes.js';
+import { registerMemoryRoutes } from '../memories/routes.js';
+import { registerDataDeletionRoutes } from '../data-deletions/routes.js';
 import { registerRunRoutes, type ModelServices } from '../runs/routes.js';
 import {
   registerKnowledgeAdmin,
@@ -163,6 +165,8 @@ export function registerIdentity(
       const repository = profileRepository(db);
       registerContextRoutes(privateApi, db);
       registerActionRoutes(privateApi, db);
+      registerMemoryRoutes(privateApi, db);
+      registerDataDeletionRoutes(privateApi, db, config.secret);
       registerRunRoutes(privateApi, db, models);
       registerKnowledgeAdmin(privateApi, db, knowledgeAdmin);
       const idSchema = {

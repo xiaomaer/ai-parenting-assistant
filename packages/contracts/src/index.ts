@@ -61,3 +61,5 @@ export * from './knowledge-chat.js';
 export * from './activity.js';
 
 export * from './actions.js';
+export * from './memories.js';
+export * from './data-deletions.js';

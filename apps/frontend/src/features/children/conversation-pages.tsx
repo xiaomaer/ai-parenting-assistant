@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 import type { Conversation, ConversationDetail } from '@parenting/contracts';
 import { Button } from '@/components/ui/button';
 import {
@@ -7,6 +7,7 @@ import {
   RequestState,
 } from '@/features/navigation/page';
 import { ConversationView } from './conversation-view';
+import { useInitialQuestion } from './initial-question';
 import { usePageData, usePageList } from './use-page-data';
 
 export function HistoryPage() {
@@ -82,7 +83,12 @@ export function HistoryPage() {
 export function ConversationPage() {
   const { id } = useParams();
   const location = useLocation();
-  const navigate = useNavigate();
+  const { initialQuestion, setInitialQuestion } = useInitialQuestion();
+  const initial =
+    location.state?.sendInitial === true &&
+    initialQuestion?.conversationId === id
+      ? initialQuestion
+      : null;
   const page = usePageData<ConversationDetail>(
     `/conversations/${id}`,
     'parenting:children-changed',
@@ -99,9 +105,9 @@ export function ConversationPage() {
         <ConversationView
           key={page.data.id}
           detail={page.data}
-          autoSend={location.state?.sendInitial === true}
+          initial={initial}
           onInitialHandled={() => {
-            void navigate(location.pathname, { replace: true, state: null });
+            setInitialQuestion(null);
           }}
         />
       ) : null}

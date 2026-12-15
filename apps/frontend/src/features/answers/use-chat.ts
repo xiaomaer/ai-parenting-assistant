@@ -8,6 +8,7 @@ import {
   type ChatTurn,
   type ActionContext,
   type ConversationDetail,
+  type MemoryContext,
   type ModelInfo,
   type RunView,
   type SafetyNoticeCode,
@@ -54,6 +55,7 @@ export function useChat(conversationId: string, version: number) {
   const live = useRef(false);
   const busy = useRef(false);
   const failure = useRef(false);
+  const sendingMemory = useRef(false);
   const transport = useMemo(
     () =>
       createChatTransport(
@@ -88,8 +90,14 @@ export function useChat(conversationId: string, version: number) {
       if (live.current)
         setError(
           cause instanceof ContextRequestError && cause.status === 409
-            ? '会话已变化，输入已保留。请核对历史后再次发送。'
-            : cause.message,
+            ? sendingMemory.current
+              ? `${cause.message}。输入已保留，请重新检查并选用记忆。`
+              : '会话已变化，输入已保留。请核对历史后再次发送。'
+            : cause instanceof ContextRequestError &&
+                cause.status === 404 &&
+                sendingMemory.current
+              ? '选用的记忆已不可用。输入已保留，请移除或重新选择记忆。'
+              : cause.message,
         );
     },
   });
@@ -188,6 +196,7 @@ export function useChat(conversationId: string, version: number) {
     initialOperationId?: string,
     replacesRunId?: string,
     actionContext?: ActionContext,
+    memoryContext?: MemoryContext,
   ) {
     if (
       busy.current ||
@@ -205,7 +214,11 @@ export function useChat(conversationId: string, version: number) {
       return false;
     }
     if (!info || info.mode === 'disabled') {
-      setError('模型尚未开启，请完成本地模型配置后重试');
+      setError(
+        memoryContext
+          ? '当前模式无法带入记忆，输入已保留。请移除记忆或改用支持文字生成的模式。'
+          : '模型尚未开启，请完成本地模型配置后重试',
+      );
       return false;
     }
     const editedMessage = replacesRunId
@@ -227,12 +240,14 @@ export function useChat(conversationId: string, version: number) {
       message: inputText,
       expectedVersion: currentVersion,
       ...(actionContext ? { actionContext } : {}),
+      ...(memoryContext ? { memoryContext } : {}),
       ...(replacesRunId ? { replacesRunId, expectedHeadId } : {}),
     };
     const operationId = initialOperationId ?? operation.current(input);
     const previous = sdk.messages;
     busy.current = true;
     failure.current = false;
+    sendingMemory.current = !!memoryContext;
     currentRef.current = null;
     setCurrent(null);
     setError('');
@@ -255,9 +270,11 @@ export function useChat(conversationId: string, version: number) {
       const accepted = !!currentRef.current;
       if (!accepted) sdk.setMessages(previous);
       else operation.current = createOperation();
-      return accepted && !failure.current;
+      // 已准入的记忆仅属于该轮，串流中断后也不带到后续提交。
+      return accepted && (!failure.current || !!memoryContext);
     } finally {
       busy.current = false;
+      sendingMemory.current = false;
       if (live.current) refresh();
     }
   }
@@ -302,6 +319,7 @@ export function useChat(conversationId: string, version: number) {
   return {
     history,
     info,
+    currentVersion,
     messages: sdk.messages,
     current,
     generating,

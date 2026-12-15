@@ -23,6 +23,7 @@ import { UpstreamError, upstreamReason } from '../models/upstream.js';
 import type { runs } from '../db/schema.js';
 import { needsWeather } from '../agent/weather-loop.js';
 import { isWeatherOnly } from '../weather/request-scope.js';
+import { MemoryInputLimitError } from '../memories/context.js';
 import {
   SummaryError,
   buildSummaryRequest,
@@ -96,6 +97,19 @@ export function createRunner(
     },
     async *stream(initial: RunRow): AsyncGenerator<string> {
       const { id, ownerId } = initial;
+
+      async function guardFinalPublication() {
+        if (
+          !(await repository.canPublishFinal(
+            ownerId,
+            initial.conversationId,
+            initial.conversationVersion,
+            initial.actionContext?.actionId,
+          ))
+        )
+          throw new RunStopped('CONTEXT_CHANGED', 'rejected');
+      }
+
       const controller = new AbortController();
       controllers.set(id, { controller, ownerId });
       const signal = controller.signal;
@@ -229,6 +243,9 @@ export function createRunner(
           repository.context(ownerId, id, false, signal, tracker),
         );
         await guard();
+        const safety = getChatInputNotices(initial.inputText ?? '').some(
+          (notice) => notice.kind === 'safety',
+        );
         const subtopics =
           typeof context === 'string' ? undefined : context.knowledgeSubtopics;
         const localAnswer =
@@ -256,9 +273,7 @@ export function createRunner(
           !subtopics &&
           initial.inputText !== null &&
           typeof context !== 'string' &&
-          !getChatInputNotices(initial.inputText ?? '').some(
-            (notice) => notice.kind === 'safety',
-          )
+          !safety
         ) {
           const prepared = await waitWithAbort(
             () => repository.summaryContext(ownerId, id),
@@ -353,18 +368,32 @@ export function createRunner(
                   ],
                 }
               : context;
+          const memoryText =
+            typeof input !== 'string' && initial.memoryContext && !safety
+              ? await repository.answerMemory(ownerId, id)
+              : undefined;
+          if (initial.memoryContext) await guard();
           iterator = model
-            .generate(input, signal, recordUsage, {
-              runId: id,
-              guard,
-              beforeRetry: async () => {
-                if (subtopics && modelStarted)
-                  throw new RunStopped('UPSTREAM_ERROR', 'failed');
-                await reserveAdditional();
+            .generate(
+              typeof input !== 'string' && memoryText
+                ? { ...input, memoryText }
+                : input,
+              signal,
+              recordUsage,
+              {
+                runId: id,
+                guard,
+                beforeRetry: async () => {
+                  if (subtopics && modelStarted)
+                    throw new RunStopped('UPSTREAM_ERROR', 'failed');
+                  await reserveAdditional();
+                },
+                activity: tracker,
+                ...(weather && {
+                  weatherPlanningLimit: requestLimit - requests,
+                }),
               },
-              activity: tracker,
-              ...(weather && { weatherPlanningLimit: requestLimit - requests }),
-            })
+            )
             [Symbol.asyncIterator]();
         }
         while (iterator) {
@@ -579,11 +608,13 @@ export function createRunner(
         );
         if (finishedGenerating)
           yield event({ type: 'run.activity', activity: finishedGenerating });
+        await guardFinalPublication();
         yield event({
           type: 'answer.final',
           answerVersion: 1,
           result: completed.result,
         });
+        await guardFinalPublication();
         yield event({
           type: 'run.ended',
           status: 'completed',
@@ -595,30 +626,38 @@ export function createRunner(
         const stopped =
           cause instanceof RunStopped
             ? cause
-            : cause instanceof SummaryError
-              ? new RunStopped(
-                  cause.reason,
-                  cause.reason === 'CONTEXT_NEEDS_INPUT'
-                    ? 'rejected'
-                    : 'failed',
-                )
-              : cause instanceof UpstreamError
+            : cause instanceof MemoryInputLimitError
+              ? new RunStopped('MEMORY_CONTEXT_TOO_LONG', 'rejected')
+              : cause instanceof SummaryError
                 ? new RunStopped(
-                    upstreamReason(cause),
-                    cause.category === 'limited' ? 'limited' : 'failed',
+                    cause.reason,
+                    cause.reason === 'CONTEXT_NEEDS_INPUT'
+                      ? 'rejected'
+                      : 'failed',
                   )
-                : (cause instanceof RunError && cause.statusCode === 429) ||
-                    (APICallError.isInstance(cause) && cause.statusCode === 429)
-                  ? new RunStopped('UPSTREAM_LIMITED', 'limited')
-                  : new RunStopped('UPSTREAM_ERROR', 'failed');
+                : cause instanceof UpstreamError
+                  ? new RunStopped(
+                      upstreamReason(cause),
+                      cause.category === 'limited' ? 'limited' : 'failed',
+                    )
+                  : (cause instanceof RunError && cause.statusCode === 429) ||
+                      (APICallError.isInstance(cause) &&
+                        cause.statusCode === 429)
+                    ? new RunStopped('UPSTREAM_LIMITED', 'limited')
+                    : new RunStopped('UPSTREAM_ERROR', 'failed');
         controller.abort(stopped);
         // 存储中断时不把含 SQL / 参数的原始异常交给流框架记录。
-        const terminal = await repository
+        const stored = await repository
           .stop(ownerId, id, stopped.reason, stopped.status)
           .catch(() => ({
             status: 'failed' as const,
             reason: 'INTERRUPTED' as const,
           }));
+        // 删除前已落库的回答仍供本地回看，旧流的公开终态独立撤回。
+        const terminal =
+          stored.status === 'completed'
+            ? { status: stopped.status, reason: stopped.reason }
+            : stored;
         if ('activity' in terminal)
           for (const item of terminal.activity ?? [])
             yield event({ type: 'run.activity', activity: item });

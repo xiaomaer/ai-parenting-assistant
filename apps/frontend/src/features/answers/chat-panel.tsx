@@ -3,6 +3,8 @@ import {
   selectedActionContext,
 } from '@/features/action-cards/workspace';
 import { SelectionPreview } from '@/features/action-cards/continue-dialog';
+import type { InitialQuestion } from '@/features/children/initial-question';
+import { MemoryPicker, memoryContext } from '@/features/memories/memory-picker';
 import {
   useEffect,
   useRef,
@@ -15,6 +17,7 @@ import {
   getChatInputError,
   normalizeChatInput,
   type ConversationDetail,
+  type Memory,
 } from '@parenting/contracts';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -66,11 +69,11 @@ function MessageList({ children }: { children: ReactNode }) {
 
 export function ChatPanel({
   detail,
-  autoSend,
+  initial,
   onInitialHandled,
 }: {
   detail: ConversationDetail;
-  autoSend: boolean;
+  initial: InitialQuestion | null;
   onInitialHandled: () => void;
 }) {
   const chat = useChat(detail.id, detail.version);
@@ -80,19 +83,31 @@ export function ChatPanel({
   const setDraft = (value: import('react').SetStateAction<string>) =>
     workspace.setDraft(detail.id, value);
 
-  const selection = workspace.selections[detail.id];
+  const savedSelection = workspace.selections[detail.id];
+  const selection =
+    savedSelection?.continuation.expectedConversationVersion ===
+    chat.currentVersion
+      ? savedSelection
+      : undefined;
   const pendingAction =
-    workspace.pending?.continuation.conversationId === detail.id
+    workspace.pending?.continuation.conversationId === detail.id &&
+    workspace.pending.continuation.expectedConversationVersion ===
+      chat.currentVersion
       ? workspace.pending
       : null;
   const [validation, setValidation] = useState('');
-  const [editing, setEditing] = useState<{ id: string; text: string } | null>(
-    null,
-  );
+  const [memory, setMemory] = useState<Memory | null>(null);
+  const [editing, setEditing] = useState<{
+    id: string;
+    text: string;
+    memory: Memory | null;
+  } | null>(null);
   const initialHandled = useRef(false);
+  const child = detail.currentChild;
+  const canChooseMemory = !!chat.info && chat.info.mode !== 'disabled';
   useEffect(() => {
     if (
-      !autoSend ||
+      !initial ||
       initialHandled.current ||
       chat.history.loading ||
       chat.reviewing ||
@@ -102,11 +117,23 @@ export function ChatPanel({
     const timer = setTimeout(() => {
       initialHandled.current = true;
       onInitialHandled();
-      if (!chat.history.items.some((turn) => turn.operationId === detail.id))
-        void chat.send(detail.question, detail.id);
+      if (!chat.history.items.some((turn) => turn.operationId === detail.id)) {
+        void chat
+          .send(
+            detail.question,
+            detail.id,
+            undefined,
+            undefined,
+            initial.memory,
+          )
+          .then((accepted) => {
+            if (!accepted && initial.memory)
+              setDraft((previous) => previous || detail.question);
+          });
+      }
     }, 0);
     return () => clearTimeout(timer);
-  }, [autoSend, chat.history.loading, chat.reviewing, chat.info]);
+  }, [initial, chat.history.loading, chat.reviewing, chat.info]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -121,10 +148,14 @@ export function ChatPanel({
         undefined,
         undefined,
         selectedActionContext(selection),
+        memoryContext(memory),
       ))
     )
       setDraft((previous) => previous || text);
-    else workspace.select(detail.id, undefined);
+    else {
+      workspace.select(detail.id, undefined);
+      setMemory(null);
+    }
   }
 
   async function submitEdit(event: FormEvent) {
@@ -135,7 +166,15 @@ export function ChatPanel({
     if (error) return;
     const previous = editing;
     setEditing(null);
-    if (!(await chat.send(previous.text, undefined, previous.id)))
+    if (
+      !(await chat.send(
+        previous.text,
+        undefined,
+        previous.id,
+        undefined,
+        memoryContext(previous.memory),
+      ))
+    )
       setEditing(previous);
   }
 
@@ -165,7 +204,7 @@ export function ChatPanel({
           value={editing!.text}
           maxLength={1000}
           onChange={(event) =>
-            setEditing({ id: editing!.id, text: event.target.value })
+            setEditing({ ...editing, text: event.target.value })
           }
         />
         <InputGroupAddon align="block-end">
@@ -204,6 +243,17 @@ export function ChatPanel({
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
+      {child && canChooseMemory && !missingEditTarget ? (
+        <div className="mt-2">
+          <MemoryPicker
+            childId={child.id}
+            childName={child.displayName}
+            value={editing.memory}
+            onChange={(value) => setEditing({ ...editing, memory: value })}
+            disabled={chat.generating || chat.reviewing}
+          />
+        </div>
+      ) : null}
       <p className="mt-2 text-xs text-muted-foreground">
         这条消息及后续内容会保留为旧版本。
       </p>
@@ -211,9 +261,10 @@ export function ChatPanel({
   ) : null;
 
   const localOnly =
-    !autoSend &&
+    !initial &&
     !chat.history.loading &&
     !chat.history.hasMore &&
+    !draft &&
     !chat.messages.length;
   return (
     <TooltipProvider>
@@ -240,9 +291,21 @@ export function ChatPanel({
                 role: 'user',
                 parts: [{ type: 'text', text: detail.question }],
               }}
-              busy={chat.generating}
+              busy={chat.generating || chat.reviewing}
               send={() => {
-                void chat.send(detail.question);
+                void chat
+                  .send(
+                    detail.question,
+                    undefined,
+                    undefined,
+                    undefined,
+                    memoryContext(memory),
+                  )
+                  .then((accepted) => {
+                    if (accepted) setMemory(null);
+                    else if (memory)
+                      setDraft((previous) => previous || detail.question);
+                  });
               }}
             />
           ) : null}
@@ -258,9 +321,17 @@ export function ChatPanel({
                 busy={chat.generating || chat.history.loading}
                 mode={chat.info?.mode}
                 checking={chat.reviewing}
+                memorySource={
+                  child
+                    ? {
+                        conversationId: detail.id,
+                        childName: child.displayName,
+                      }
+                    : undefined
+                }
                 retry={chat.reload}
                 edit={(id, text) => {
-                  setEditing({ id, text });
+                  setEditing({ id, text, memory: null });
                   setValidation('');
                 }}
                 editor={
@@ -368,6 +439,17 @@ export function ChatPanel({
             text={draft}
             notice={editing ? null : chat.safetyNotice}
           />
+          {child && !editing && (canChooseMemory || memory) ? (
+            <div className="mb-2">
+              <MemoryPicker
+                childId={child.id}
+                childName={child.displayName}
+                value={memory}
+                onChange={setMemory}
+                disabled={chat.generating || chat.reviewing}
+              />
+            </div>
+          ) : null}
           <form
             onSubmit={(event) => {
               void submit(event);

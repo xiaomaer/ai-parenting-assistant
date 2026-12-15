@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useState,
   type ReactNode,
@@ -19,6 +20,7 @@ type Workspace = {
   setDraft: (id: string, value: SetStateAction<string>) => void;
   stage: (value: Pending | null) => void;
   select: (id: string, value: Pending | undefined) => void;
+  discardDeletedAction: (id: string, conversationId?: string) => void;
 };
 const Context = createContext<Workspace | null>(null);
 
@@ -27,6 +29,27 @@ export function ActionWorkspaceProvider({ children }: { children: ReactNode }) {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [selections, setSelections] = useState<Workspace['selections']>({});
   const [pending, stage] = useState<Pending | null>(null);
+  const discardDeletedAction = useCallback(
+    (id: string, conversationId?: string) => {
+      function affected(value: Pending | null | undefined) {
+        return (
+          value?.card.id === id ||
+          (conversationId !== undefined &&
+            value?.continuation.conversationId === conversationId)
+        );
+      }
+
+      setSelections((prior) => {
+        const entries = Object.entries(prior);
+        const remaining = entries.filter(([, value]) => !affected(value));
+        return remaining.length === entries.length
+          ? prior
+          : Object.fromEntries(remaining);
+      });
+      stage((prior) => (affected(prior) ? null : prior));
+    },
+    [],
+  );
   return (
     <Context
       value={{
@@ -34,6 +57,7 @@ export function ActionWorkspaceProvider({ children }: { children: ReactNode }) {
         selections,
         pending,
         stage,
+        discardDeletedAction,
         setDraft: (id, value) =>
           setDrafts((prior) => ({
             ...prior,

@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import {
   ArrowUpRight,
@@ -14,6 +14,9 @@ import {
   todayInShanghai,
   type Child,
   type Conversation,
+  type Memory,
+  type MemoryContext,
+  type ModelInfo,
 } from '@parenting/contracts';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -25,6 +28,8 @@ import { AgeFields, emptyAge, readAge } from './age-fields';
 import { QuestionTopics } from './question-topics';
 import { QuestionSubjectMenu } from './question-subject-menu';
 import { ChatInputNotices } from '@/features/answers/chat-input-notices';
+import { MemoryPicker, memoryContext } from '@/features/memories/memory-picker';
+import { usePageData } from './use-page-data';
 
 export function NewQuestion({
   children,
@@ -39,17 +44,21 @@ export function NewQuestion({
   onSelect: (id: string) => void;
   pending: boolean;
   perform: <T>(action: () => Promise<T>) => Promise<T | null>;
-  onCreated: (row: Conversation) => void;
+  onCreated: (row: Conversation, memory?: MemoryContext) => void;
 }) {
   const [draft, setDraft] = useState(emptyAge);
   const [question, setQuestion] = useState('');
   const [error, setError] = useState('');
   const [confirmed, setConfirmed] = useState('');
+  const [memory, setMemory] = useState<Memory | null>(null);
   const questionInput = useRef<HTMLTextAreaElement>(null);
   const operation = useRef(createOperation());
   const location = useLocation();
   const navigate = useNavigate();
   const child = children.find((row) => row.id === selected);
+  const model = usePageData<ModelInfo>(child ? '/model-config' : null);
+  const chosen = child && memory?.childId === child.id ? memory : null;
+  useEffect(() => setMemory(null), [selected]);
   const confirmationKey = `${child?.id}:${child?.version}:${todayInShanghai()}`;
   const needsConfirmation = !!child && needsAgeConfirmation(child.age);
   const awaitingConfirmation =
@@ -62,6 +71,9 @@ export function NewQuestion({
       selected && !child
         ? '当前档案未加载，请重新选择对象'
         : getChatInputError(question) ||
+          (chosen && (!model.data || model.data.mode === 'disabled')
+            ? '当前模式无法带入记忆，请先移除记忆再发送'
+            : '') ||
           getAgeError(age) ||
           (needsConfirmation && confirmed !== confirmationKey
             ? '请先确认本次使用的年龄，或编辑档案更新月龄'
@@ -88,7 +100,7 @@ export function NewQuestion({
     if (created) {
       setQuestion('');
       operation.current = createOperation();
-      onCreated(created);
+      onCreated(created, memoryContext(chosen));
     }
   }
 
@@ -136,6 +148,7 @@ export function NewQuestion({
                 selected={selected}
                 disabled={pending}
                 onSelect={(id) => {
+                  if (id !== selected) setMemory(null);
                   onSelect(id);
                   setError('');
                 }}
@@ -182,6 +195,19 @@ export function NewQuestion({
               <ArrowUpRight aria-hidden="true" />
             </Button>
           </div>
+          {child &&
+          (chosen || (model.data && model.data.mode !== 'disabled')) ? (
+            <div className="mt-3">
+              <MemoryPicker
+                key={child.id}
+                childId={child.id}
+                childName={child.displayName}
+                value={chosen}
+                onChange={setMemory}
+                disabled={pending}
+              />
+            </div>
+          ) : null}
           {child && (!child.age || awaitingConfirmation) ? (
             <div className="mt-3 flex flex-col items-start gap-2">
               <p className="text-xs leading-5 text-muted-foreground">

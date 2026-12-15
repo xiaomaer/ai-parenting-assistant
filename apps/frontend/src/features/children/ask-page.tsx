@@ -3,6 +3,7 @@ import type { Child } from '@parenting/contracts';
 import { Button } from '@/components/ui/button';
 import { MutationError, RequestState } from '@/features/navigation/page';
 import { AuroraOrb } from './aurora-orb';
+import { useInitialQuestion } from './initial-question';
 import { NewQuestion } from './new-question';
 import { useMutation, usePageData, usePageList } from './use-page-data';
 
@@ -23,6 +24,7 @@ export function AskPage() {
   );
   const mutation = useMutation();
   const navigate = useNavigate();
+  const { setInitialQuestion } = useInitialQuestion();
   const error = children.error || selectedChild.error;
   const loading = children.loading || selectedChild.loading;
   const options =
@@ -96,7 +98,11 @@ export function AskPage() {
             }}
             pending={mutation.pending || loading}
             perform={mutation.perform}
-            onCreated={(row) => {
+            onCreated={(row, memory) => {
+              setInitialQuestion({
+                conversationId: row.id,
+                ...(memory ? { memory } : {}),
+              });
               window.dispatchEvent(
                 new Event('parenting:conversations-changed'),
               );

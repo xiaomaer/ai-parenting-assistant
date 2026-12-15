@@ -137,6 +137,7 @@ test('T12 详情可独立渲染提示与页签，来源回看在页签前且异�
           children: createElement(ActionDetail, {
             card: detailCard,
             reload: () => {},
+            onDeleted: () => {},
           }),
         }),
       ),

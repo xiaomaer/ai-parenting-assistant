@@ -5,7 +5,8 @@ import { todayInShanghai, type RunCreate } from '@parenting/contracts';
 import { buildApp } from '../../src/app.js';
 import { createAuth } from '../../src/auth/auth.js';
 import { readAuthConfig } from '../../src/config.js';
-import { createModels } from '../../src/models/models.js';
+import { createModels, type ModelAdapter } from '../../src/models/models.js';
+import type { KnowledgeServices } from '../../src/knowledge/clients.js';
 import { readModelConfig, type ModelConfig } from '../../src/models/config.js';
 import { runs } from '../../src/db/schema.js';
 import { createKnowledgeDatabase } from './knowledge-database.js';
@@ -19,12 +20,16 @@ export async function createContextApp(
   supplied?: {
     config?: ModelConfig;
     transport?: typeof fetch;
+    weatherTransport?: typeof fetch;
+    knowledge?: KnowledgeServices;
+    adapter?: Partial<ModelAdapter>;
     noRetries?: boolean;
     baseURL?: string;
     previewOrigin?: string;
+    migrationsFolder?: string;
   },
 ) {
-  const database = await createKnowledgeDatabase(t);
+  const database = await createKnowledgeDatabase(t, supplied?.migrationsFolder);
   const { db, pool, cleanup } = database;
   const authConfig = readAuthConfig({
     BETTER_AUTH_SECRET: 'synthetic-context-secret-at-least-32-characters',
@@ -101,7 +106,10 @@ export async function createContextApp(
             headers: { 'content-type': 'text/event-stream' },
           });
     });
-  const adapter = createModels(config, transport);
+  const adapter = {
+    ...createModels(config, transport, supplied?.weatherTransport),
+    ...supplied?.adapter,
+  };
   const generate = adapter.generate;
   if (supplied?.noRetries)
     adapter.generate = (input, signal, usage, attempts) =>
@@ -117,7 +125,11 @@ export async function createContextApp(
       db,
       auth: createAuth(db, authConfig),
       config: authConfig,
-      models: { config, adapter },
+      models: {
+        config,
+        adapter,
+        ...(supplied?.knowledge && { knowledge: supplied.knowledge }),
+      },
     },
   );
   cleanup.push(() => app.close());

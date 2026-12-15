@@ -1,6 +1,12 @@
 import { useState } from 'react';
-import { BookOpen, ExternalLink, Monitor, MonitorX } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import {
+  Bookmark,
+  BookOpen,
+  ExternalLink,
+  Monitor,
+  MonitorX,
+} from 'lucide-react';
+import { Link, useNavigate } from 'react-router';
 import { FeedbackAlert } from '@/components/feedback-alert';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,10 +29,12 @@ export function AccountMenu({
   accountInitial,
   side = 'right',
   canManageKnowledge = false,
+  onNavigate,
 }: {
   accountInitial: string;
   side?: 'right' | 'top';
   canManageKnowledge?: boolean;
+  onNavigate?: () => void;
 }) {
   const auth = useAccount();
   const navigate = useNavigate();
@@ -80,6 +88,15 @@ export function AccountMenu({
         <DropdownMenuLabel className="break-all whitespace-normal">
           {accountName}
         </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem asChild disabled={auth.pending}>
+            <Link to="/memories" onClick={onNavigate}>
+              <Bookmark aria-hidden="true" />
+              长期记忆
+            </Link>
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         {canManageKnowledge ? (
           <>

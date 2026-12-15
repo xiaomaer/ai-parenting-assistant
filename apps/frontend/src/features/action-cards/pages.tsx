@@ -1,5 +1,5 @@
 import { useActionVersion, VersionRecovery } from './version-recovery';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import {
   ArrowUpRight,
@@ -38,10 +38,17 @@ import {
 } from '@/features/children/use-page-data';
 import { KnowledgeReferences } from '@/features/answers/knowledge-references';
 import { createOperation } from '@/lib/context-api';
-import { actionsApi, actionsChanged } from './api';
+import {
+  actionReceiptPath,
+  actionsApi,
+  actionsChanged,
+  type ActionDeletionReceipt,
+} from './api';
 import { ActionFields } from './action-fields';
 import { FeedbackForm } from './feedback-form';
 import { ContinueDialog } from './continue-dialog';
+import { DeleteAction, DeletedActionReceipt } from './delete-action';
+import { useActionWorkspace } from './workspace';
 
 export function ActionListItem({ card }: { card: ActionCard }) {
   return (
@@ -210,9 +217,11 @@ function EditAction({
 export function ActionDetail({
   card,
   reload,
+  onDeleted,
 }: {
   card: ActionCard;
   reload: () => void;
+  onDeleted: (receipt: ActionDeletionReceipt) => void;
 }) {
   const [editing, setEditing] = useState(false);
   const available = card.sourceState === 'available';
@@ -254,7 +263,10 @@ export function ActionDetail({
               <ArrowUpRight aria-hidden="true" className="size-3.5" />
             </Link>
           </div>
-          <ContinueDialog key={`${card.id}:${card.version}`} card={card} />
+          <div className="flex flex-wrap items-center gap-2">
+            <ContinueDialog key={`${card.id}:${card.version}`} card={card} />
+            <DeleteAction id={card.id} onDeleted={onDeleted} />
+          </div>
         </div>
       </header>
       {!available ? (
@@ -394,10 +406,55 @@ export function ActionDetail({
 
 export function ActionPage() {
   const { id } = useParams();
+  return id ? <ActionPageContent key={id} id={id} /> : null;
+}
+
+function ActionPageContent({ id }: { id: string }) {
+  const [confirmed, setConfirmed] = useState<ActionDeletionReceipt | null>(
+    null,
+  );
+  const { discardDeletedAction } = useActionWorkspace();
   const page = usePageData<ActionCard>(
-    `/actions/${id}`,
+    confirmed ? null : `/actions/${id}`,
     'parenting:actions-changed',
   );
+  const lookup = !confirmed && !page.loading && page.status === 404;
+  const recovery = usePageData<ActionDeletionReceipt>(
+    lookup ? actionReceiptPath(id) : null,
+  );
+  const conversationId = page.data?.source.conversationId;
+
+  useEffect(() => {
+    if (recovery.data)
+      discardDeletedAction(
+        id,
+        recovery.data.affected.conversations > 0 ? conversationId : undefined,
+      );
+  }, [recovery.data, discardDeletedAction, id, conversationId]);
+
+  const receipt = confirmed ?? recovery.data;
+  if (receipt) return <DeletedActionReceipt receipt={receipt} />;
+  if (lookup)
+    return (
+      <>
+        <PageHeader
+          title="行动详情"
+          back={{ to: '/actions', label: '我的行动' }}
+        />
+        <RequestState
+          loading={recovery.loading}
+          error={recovery.error}
+          status={recovery.status}
+          retry={recovery.reload}
+        />
+        {!recovery.loading && recovery.status === 404 ? (
+          <Button variant="outline" onClick={page.reload}>
+            重新核对删除结果
+          </Button>
+        ) : null}
+      </>
+    );
+
   return (
     <>
       <RequestState
@@ -408,9 +465,16 @@ export function ActionPage() {
       />
       {!page.error && page.data ? (
         <ActionDetail
-          key={page.data.id}
           card={page.data}
           reload={page.reload}
+          onDeleted={(result) => {
+            discardDeletedAction(
+              id,
+              result.affected.conversations > 0 ? conversationId : undefined,
+            );
+            setConfirmed(result);
+            actionsChanged();
+          }}
         />
       ) : null}
     </>

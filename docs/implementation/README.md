@@ -1,5 +1,9 @@
 # 实施记录与 OpenSpec 追溯
 
+2026-12-15 T15 首批已归档，单张行动卡的预览、确认、派生清理、历史隔离和原地址回执恢复共 8 项任务通过本地验收。其余删除对象另行推进。 [实施与验收](./T15行动卡删除与回执恢复.md) · [data-deletion 主规格](../../openspec/specs/data-deletion/spec.md) · [归档任务](../../openspec/changes/archive/2026-12-15-add-action-deletion-and-receipts/tasks.md)
+
+2026-12-15 T13：本地长期记忆的确认、按轮选用、纠正、删除和历史隔离已验收并归档，共 11 项任务。普通和知识增强的两条选用轮均只采用部分约束，详见[实施记录](./T13长期记忆私有接口.md)、[真实验收](../acceptance/T13长期记忆真实验收.json)及[归档任务](../../openspec/changes/archive/2026-12-15-add-local-long-term-memory/tasks.md)。
+
 2026-12-14：[T05 / T06 三组模型配置](./T05T06三组模型配置.md)，对应 `configure-model-providers`，覆盖七场景三组环境配置、`remote` 协议迁移和索引身份；真实服务及 Linux 验证另列。
 
 2026-12-11 紧凑侧栏完成：底部一行、48px历史行、短日期与完整标题提示已实现；工程65/109单元及开发 / 构建预览检查通过。当前19/23，摘要接口仍待定，见[第14节](./T12行动保存反馈与继续讨论.md#14-底部一行紧凑侧栏2026-12-11)、[侧栏证据](../acceptance/T12侧栏紧凑化验收.json)。

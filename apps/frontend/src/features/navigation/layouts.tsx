@@ -1,5 +1,5 @@
 import { ActionWorkspaceProvider } from '@/features/action-cards/workspace';
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { Link, Navigate, Outlet, useLocation } from 'react-router';
 import { Brand } from '@/components/brand';
@@ -7,6 +7,7 @@ import { FeedbackAlert } from '@/components/feedback-alert';
 import { Button } from '@/components/ui/button';
 import { GrowthIllustration } from '@/features/auth/growth-illustration';
 import { useAccount } from '@/features/auth/auth-context';
+import type { InitialQuestion } from '@/features/children/initial-question';
 import { safeReturnTo } from '@/lib/routes';
 import { AppSidebar } from './app-sidebar';
 
@@ -69,6 +70,9 @@ export function AccountLayout() {
 export function ProtectedLayout() {
   const auth = useAccount();
   const location = useLocation();
+  // 首问交接只保留在当前登录页面中，刷新或退出后需手动发送。
+  const [initialQuestion, setInitialQuestion] =
+    useState<InitialQuestion | null>(null);
   const asking = location.pathname === '/ask';
   const chatting = /^\/conversations\/[^/]+$/.test(location.pathname);
   return (
@@ -86,7 +90,7 @@ export function ProtectedLayout() {
             id="main-content"
             className={`mx-auto w-full min-w-0 flex-1 ${chatting ? 'flex min-h-0 flex-col' : asking ? 'max-w-[824px] px-5 pt-2 pb-10 sm:px-8 sm:pt-4 xl:pt-7' : 'max-w-5xl px-5 py-10 sm:px-10 sm:py-16'}`}
           >
-            <Outlet />
+            <Outlet context={{ initialQuestion, setInitialQuestion }} />
           </main>
           {!chatting ? (
             <footer className="mx-5 flex flex-wrap items-center justify-center gap-3 border-t py-5 text-center text-[11px] text-muted-foreground sm:mx-8">

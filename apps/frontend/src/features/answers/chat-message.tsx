@@ -1,4 +1,5 @@
 import { SaveActionButton } from '@/features/action-cards/save-dialog';
+import { MemoryEditor } from '@/features/memories/memory-editor';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, Copy, Pencil, Send } from 'lucide-react';
 import { runReasonMessages, type RunView } from '@parenting/contracts';
@@ -93,6 +94,7 @@ export function ChatMessageRow({
   send,
   checking = false,
   retry,
+  memorySource,
 }: {
   message: ChatMessage;
   current?: AnswerState | null;
@@ -103,6 +105,7 @@ export function ChatMessageRow({
   send?: () => void;
   checking?: boolean;
   retry?: () => void;
+  memorySource?: { conversationId: string; childName: string } | undefined;
 }) {
   const user = message.role === 'user';
   const run: RunView | AnswerState | undefined =
@@ -287,6 +290,20 @@ export function ChatMessageRow({
                 </TooltipTrigger>
                 <TooltipContent>发送给 AI</TooltipContent>
               </Tooltip>
+            ) : null}
+            {user &&
+            memorySource &&
+            message.metadata?.run &&
+            !message.metadata.run.background?.readOnly ? (
+              <MemoryEditor
+                source={{
+                  conversationId: memorySource.conversationId,
+                  runId: message.metadata.run.id,
+                }}
+                text={text}
+                childName={memorySource.childName}
+                disabled={busy || checking}
+              />
             ) : null}
             {user &&
             edit &&

@@ -84,7 +84,7 @@ export function useMutation() {
     }
   }
 
-  return { pending, error, perform };
+  return { pending, error, perform, clearError: () => setError('') };
 }
 
 export function usePageList<T>(path: string, refreshEvent?: string) {
@@ -125,7 +125,7 @@ export function usePageList<T>(path: string, refreshEvent?: string) {
     setMoreError('');
     try {
       const page = await contextRequest<Page<T>>(
-        `${path}?offset=${items.length}`,
+        `${path}${path.includes('?') ? '&' : '?'}offset=${items.length}`,
         { signal: controller.signal },
       );
       if (!controller.signal.aborted) {

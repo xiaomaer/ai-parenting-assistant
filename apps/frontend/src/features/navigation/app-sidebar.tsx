@@ -168,6 +168,7 @@ function SidebarContents({
             accountInitial={accountInitial}
             side={menuSide}
             canManageKnowledge={canManage}
+            onNavigate={onNavigate}
           />
         </nav>
       </div>

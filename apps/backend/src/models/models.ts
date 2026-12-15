@@ -34,6 +34,7 @@ export type ChatModelInput = {
   weatherContext?: string;
   clothingFollowup?: boolean;
   contextSummary?: Pick<SummaryItem, 'kind' | 'text'>[];
+  memoryText?: string;
 };
 export type ModelAdapter = {
   summarize?: SummaryAdapter;

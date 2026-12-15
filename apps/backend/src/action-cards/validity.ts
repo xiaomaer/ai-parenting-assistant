@@ -19,6 +19,7 @@ import {
 } from '../db/schema.js';
 import { readRunReferences } from '../knowledge/run-references.js';
 import { readBackground } from '../children/backgrounds.js';
+import { readRunMemory } from '../memories/context.js';
 import { actionConflict, actionNotFound, ActionError } from './errors.js';
 
 export type ActionTransaction = Parameters<
@@ -65,6 +66,18 @@ export async function actionSource(
       ),
     );
   if (!conversation) throw actionNotFound();
+  if (run.memoryHistoryExcluded)
+    throw actionConflict('记忆来源已纠正或失效，请重新提问');
+  if (run.memoryContext) {
+    const memory = await readRunMemory(
+      tx,
+      ownerId,
+      conversation.childId,
+      run.memoryContext,
+    );
+    if (memory?.version !== run.memoryContext.expectedVersion)
+      throw actionConflict('记忆已变化，请重新提问');
+  }
   if (
     run.status !== 'completed' ||
     run.reason !== 'OK' ||
@@ -172,6 +185,21 @@ export async function validateActionContext(
   const card = await projectAction(tx, row);
   if (card.sourceState !== 'available')
     throw actionConflict('行动来源待复核，暂时不能带入讨论');
+  const [source] = await tx
+    .select({
+      memoryContext: runs.memoryContext,
+      sourceVersion: runs.conversationVersion,
+      resetVersion: conversations.deletionResetVersion,
+    })
+    .from(runs)
+    .innerJoin(conversations, eq(conversations.id, runs.conversationId))
+    .where(and(eq(runs.id, row.sourceRunId), eq(runs.ownerId, ownerId)));
+  if (!source || source.sourceVersion < source.resetVersion)
+    throw actionConflict('会话历史已重置，旧行动只供回看，请重新提问');
+  if (source?.memoryContext)
+    throw actionConflict(
+      '该行动来自带记忆的回答，请在本轮直接选择需要引用的记忆',
+    );
   if (!context.excerpt.trim())
     throw new ActionError(400, 'BAD_REQUEST', '请选择本次带入的步骤');
   const textError = getActionTextError(context.excerpt);

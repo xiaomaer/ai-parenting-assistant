@@ -4,14 +4,15 @@ import {
   type ConversationDetail,
 } from '@parenting/contracts';
 import { ChatPanel } from '@/features/answers/chat-panel';
+import type { InitialQuestion } from './initial-question';
 
 export function ConversationView({
   detail,
-  autoSend,
+  initial,
   onInitialHandled,
 }: {
   detail: ConversationDetail;
-  autoSend: boolean;
+  initial: InitialQuestion | null;
   onInitialHandled: () => void;
 }) {
   return (
@@ -37,7 +38,7 @@ export function ConversationView({
       </header>
       <ChatPanel
         detail={detail}
-        autoSend={autoSend}
+        initial={initial}
         onInitialHandled={onInitialHandled}
       />
     </div>

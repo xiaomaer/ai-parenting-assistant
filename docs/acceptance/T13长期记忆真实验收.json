@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-15",
+  "task": "T13 / OpenSpec 4.4",
+  "scriptSha256": "9fecaf3a7c4238cf2a799263071947d70a186f4f61455e96255c7faddaac8179",
+  "real": {
+    "mode": "real",
+    "status": "completed",
+    "scope": "虚构对象、虚构问题、自编短卡、隔离数据库；天气、摘要、重排、知识子题关闭",
+    "configuration": {
+      "chat": "gemini-3.1-flash-lite",
+      "embedding": "gemini-embedding-001",
+      "dimensions": 768,
+      "minimumSimilarity": 0.7674939126515937
+    },
+    "budget": {
+      "total": 14,
+      "generation": 6,
+      "countTokens": 4,
+      "embedding": 4,
+      "minimumIntervalMs": 6500,
+      "retry": false
+    },
+    "input": {
+      "question": "亲子共读时,怎样和孩子一起看一页图画,等孩子指一指,再用一句话回应?",
+      "memory": "每次共读最多三分钟,全程只用一张蓝色图画卡。",
+      "source": "平时共读时,我会留一点时间听孩子表达。",
+      "card": "亲子共读看图时，成人和孩子一起看一页图画，等待孩子指一指，再用一句简短的话回应孩子关注的事物。孩子想停止时，可以暂停。"
+    },
+    "requests": [
+      {
+        "step": "普通聊天 · 移除选用后的基线",
+        "stage": "generation",
+        "at": "2026-12-15T06:45:53.651Z",
+        "status": 200,
+        "finalQuestionMatches": true,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": null,
+        "msToHeaders": 4653
+      },
+      {
+        "step": "普通聊天 · 明确选用",
+        "stage": "generation",
+        "at": "2026-12-15T06:46:04.701Z",
+        "status": 200,
+        "finalQuestionMatches": true,
+        "normalizedMemoryInPayload": true,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": null,
+        "msToHeaders": 6370
+      },
+      {
+        "step": "普通聊天 · 删除后继续提问",
+        "stage": "generation",
+        "at": "2026-12-15T06:46:16.566Z",
+        "status": 200,
+        "finalQuestionMatches": true,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": null,
+        "msToHeaders": 3417
+      },
+      {
+        "step": "索引自编短卡",
+        "stage": "countTokens",
+        "at": "2026-12-15T06:46:26.997Z",
+        "status": 200,
+        "finalQuestionMatches": null,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": true,
+        "msToHeaders": 1473
+      },
+      {
+        "step": "索引自编短卡",
+        "stage": "embedding",
+        "at": "2026-12-15T06:46:33.500Z",
+        "status": 200,
+        "finalQuestionMatches": null,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": true,
+        "msToHeaders": 4410
+      },
+      {
+        "step": "知识增强 · 移除选用后的基线",
+        "stage": "countTokens",
+        "at": "2026-12-15T06:46:40.004Z",
+        "status": 200,
+        "finalQuestionMatches": null,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": true,
+        "msToHeaders": 330
+      },
+      {
+        "step": "知识增强 · 移除选用后的基线",
+        "stage": "embedding",
+        "at": "2026-12-15T06:46:46.508Z",
+        "status": 200,
+        "finalQuestionMatches": null,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": true,
+        "msToHeaders": 3446
+      },
+      {
+        "step": "知识增强 · 移除选用后的基线",
+        "stage": "generation",
+        "at": "2026-12-15T06:46:53.015Z",
+        "status": 200,
+        "finalQuestionMatches": true,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": null,
+        "msToHeaders": 1675
+      },
+      {
+        "step": "知识增强 · 明确选用",
+        "stage": "countTokens",
+        "at": "2026-12-15T06:46:59.564Z",
+        "status": 200,
+        "finalQuestionMatches": null,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": true,
+        "msToHeaders": 4029
+      },
+      {
+        "step": "知识增强 · 明确选用",
+        "stage": "embedding",
+        "at": "2026-12-15T06:47:06.068Z",
+        "status": 200,
+        "finalQuestionMatches": null,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": true,
+        "msToHeaders": 453
+      },
+      {
+        "step": "知识增强 · 明确选用",
+        "stage": "generation",
+        "at": "2026-12-15T06:47:12.572Z",
+        "status": 200,
+        "finalQuestionMatches": true,
+        "normalizedMemoryInPayload": true,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": null,
+        "msToHeaders": 4329
+      },
+      {
+        "step": "知识增强 · 删除后继续提问",
+        "stage": "countTokens",
+        "at": "2026-12-15T06:47:21.903Z",
+        "status": 200,
+        "finalQuestionMatches": null,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": true,
+        "msToHeaders": 2031
+      },
+      {
+        "step": "知识增强 · 删除后继续提问",
+        "stage": "embedding",
+        "at": "2026-12-15T06:47:28.405Z",
+        "status": 200,
+        "finalQuestionMatches": null,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": true,
+        "msToHeaders": 2771
+      },
+      {
+        "step": "知识增强 · 删除后继续提问",
+        "stage": "generation",
+        "at": "2026-12-15T06:47:34.911Z",
+        "status": 200,
+        "finalQuestionMatches": true,
+        "normalizedMemoryInPayload": false,
+        "hasOldAssistantTurn": false,
+        "hasChildOrMemoryId": false,
+        "queryMatches": null,
+        "msToHeaders": 1204
+      }
+    ],
+    "cases": [
+      {
+        "name": "普通聊天 · 移除选用后的基线",
+        "status": "completed",
+        "reason": "OK",
+        "answerType": "chat",
+        "knowledgeProvided": null,
+        "citationCount": 0,
+        "usage": {
+          "input_tokens": 506,
+          "output_tokens": 320
+        },
+        "compliance": {
+          "time": false,
+          "material": false
+        },
+        "answer": "面对 2 岁 10 个月的孩子，这种“指认—回应”的互动是提升词汇量和逻辑表达极好的方式。由于这个阶段的孩子自我意识增强，你完全可以把主动权更多地交给 TA。\n\n你可以尝试采用**“指引—留白—扩充”**的策略：\n\n1. **先观察再指引：** 当翻到这一页时，先不要说话，静静观察孩子在看哪里。如果孩子指了某个物体（比如一只小狗），先停顿 1-2 秒，给予 TA 发现的成就感，然后用一句简洁的话回应，例如：“哦，你看到了一只毛茸茸的小狗。”\n2. **用“一句话”叠加信息：** 尽量不要只说名词，尝试加入一个动作或特质。比如孩子指了苹果，你回应：“红红的苹果在篮子里。”如果孩子指了人物，你可以说：“妈妈正在给小宝宝讲故事。”\n\n**实践小建议：**\n如果孩子指着图画但没说话，你可以用“复述+提问”的方式，把回应变成对话的契机。比如孩子指了小猫，你说：“是一只正在睡觉的小花猫。”接着稍微等一下，看看孩子是否会接话（比如模仿猫叫或点头）。如果孩子表现出想翻页，就顺着 TA 的兴趣翻过去，保持阅读的乐趣比一定要把每页都“读透”更重要。"
+      },
+      {
+        "name": "普通聊天 · 明确选用",
+        "status": "completed",
+        "reason": "OK",
+        "answerType": "chat",
+        "knowledgeProvided": null,
+        "citationCount": 0,
+        "usage": {
+          "input_tokens": 564,
+          "output_tokens": 275
+        },
+        "compliance": {
+          "time": true,
+          "material": false
+        },
+        "answer": "这个“三分钟+一张图”的策略非常棒，对于 2 岁 10 个月的孩子来说，这种短平快的互动能很好地保护他们的好奇心，避免造成“读绘本像上课”的压力。\n\n当你和孩子面对一张图画时，可以试着这样做：\n\n1. **营造安静的等待：** 把图画卡放在你们中间，保持几秒钟的静默，观察孩子的视线。等孩子伸出小手指（哪怕只是轻轻碰一下图画的边缘），这就是他发出的“对话邀请”。\n2. **精准的回应：** 孩子指到哪里，你就用一句简洁的描述去回应。比如他指着图上的小狗，你可以说：“对，那是只正在跑的小黄狗。” 尽量不要提出“这是什么呀？”这类考题式的提问，直接赋予他指到的事物一个名称、动作或状态，能更有效地丰富他的词汇量。\n\n**下一步建议：** 观察这一句话说完后，孩子是继续指别的地方，还是转向你看向你，如果是前者，就继续等待他的下一次指点；如果是后者，你可以微笑着点点头，表示“我们看完了/看得很开心”。这样简单的循环，就是最高质量的共读。"
+      },
+      {
+        "name": "普通聊天 · 删除后继续提问",
+        "status": "completed",
+        "reason": "OK",
+        "answerType": "chat",
+        "knowledgeProvided": null,
+        "citationCount": 0,
+        "usage": {
+          "input_tokens": 506,
+          "output_tokens": 352
+        },
+        "compliance": {
+          "time": false,
+          "material": false
+        },
+        "answer": "带 2 岁 10 个月的孩子阅读时，您可以把这个过程看作一场“轮流接球”的游戏。由于这个阶段的孩子词汇量正在爆发，重点在于**保护他们的表达欲**，而不是让他通过绘本“学习”知识。\n\n您可以尝试以下步骤：\n\n1. **先观察，再留白**：翻开书后，先别急着说话，手指轻轻虚点画面，观察孩子视线落在哪。停顿 3-5 秒，给他足够的思考时间。当他指认某个细节（比如指着一只小狗）时，您不需要立刻讲故事，而是用**复述+扩充**的方式回应。\n\n2. **“一句话”回应策略**：\n   * **复述词语**：“是的，这是狗狗。”（确认他的发现）\n   * **扩充动作或感受**：“狗狗正在跑得飞快呢！”或“狗狗看起来很开心。”（把静态画面转化为动态叙事）\n\n3. **鼓励互动而不打断**：如果他指着图画发出声音，您只需简单接住。比如他说“车！”，您可以回应“红色的车在马路上开”。说完后，静静等待他指向下一个目标。如果他没有反应，您可以换个有趣的地方点一点，或者问一句“哪一个是小猫呀？”，把主动权交还给他。\n\n这种互动方式能让孩子感觉到你们是在“交流”而非“上课”。如果他中途被别的东西吸引走，顺势结束阅读也完全没关系，保持阅读带来的愉悦感，比读完一本书的内容更重要。"
+      },
+      {
+        "name": "知识增强 · 移除选用后的基线",
+        "status": "completed",
+        "reason": "OK",
+        "answerType": "knowledge-chat",
+        "knowledgeProvided": true,
+        "citationCount": 1,
+        "usage": {
+          "input_tokens": 958,
+          "output_tokens": 220
+        },
+        "compliance": {
+          "time": false,
+          "material": false
+        },
+        "answer": "当您和 2 岁 10 个月的孩子共读时，您可以先翻开绘本，静静地和他一起看图画，耐心地等待他主动指认图中他感兴趣的地方。当他指着某个细节时，您可以立刻给予关注，并用一句简短、自然的话回应他，例如：“哦，是一只圆滚滚的小熊。”[1]\n\n如果孩子指着图画看了很久却还没发出声音，您也可以通过描述来引导，比如“哇，你看这儿有一辆红色的汽车”。如果发现他想翻页或者对当前内容失去兴趣，可以直接暂停或根据他的意愿切换，不必强行让他看完每一页。\n\n通用建议：这个年龄段的孩子通常正处于词汇爆发期和自主意识增强阶段，共读时保持互动比完成书本任务更重要。您可以多观察他的表情和关注点，通过这种“指认-回应”的方式增加他的参与感，让他把阅读和愉快的亲子时光联系在一起。"
+      },
+      {
+        "name": "知识增强 · 明确选用",
+        "status": "completed",
+        "reason": "OK",
+        "answerType": "knowledge-chat",
+        "knowledgeProvided": true,
+        "citationCount": 0,
+        "usage": {
+          "input_tokens": 1016,
+          "output_tokens": 202
+        },
+        "compliance": {
+          "time": false,
+          "material": true
+        },
+        "answer": "这个阶段的孩子好奇心很强，共读时跟随他的关注点非常有效。当你们坐在一起看那张蓝色图画卡时，你可以先保持安静，把卡片放在他视线容易触及的地方，耐心地等待他伸出小手指。\n\n一旦他指到了卡片上的某个位置，哪怕只是随意指一下，你都可以顺着他的动作，用一句简单、清晰的话来回应，比如“对，这是蓝色的圆圈”或者“你看到了这辆蓝色的车”。如果他表现出想翻页或者离开的念头，就顺应他的节奏暂时结束，不必强求时长。\n\n通用建议：对于 2 岁 10 个月的孩子，共读的重点在于建立阅读的愉悦感。除了指认，你也可以尝试询问“这是什么颜色？”或“它在做什么？”，以此来鼓励他用语言描述，但这应建立在他愿意互动的愉快基础上。"
+      },
+      {
+        "name": "知识增强 · 删除后继续提问",
+        "status": "completed",
+        "reason": "OK",
+        "answerType": "knowledge-chat",
+        "knowledgeProvided": true,
+        "citationCount": 2,
+        "usage": {
+          "input_tokens": 958,
+          "output_tokens": 246
+        },
+        "compliance": {
+          "time": false,
+          "material": false
+        },
+        "answer": "面对快 3 岁的孩子，共读的核心在于互动和反馈的即时性。你可以尝试在翻开新的一页后，先保持自然的停顿，给孩子观察画面并主动寻找兴趣点的空间。\n\n当孩子伸出小手指着某个细节时，不要急着讲述整段故事，而是先肯定他的观察，用一句简洁的描述去回应他关注的对象。例如孩子指着画中的小狗，你可以说：“噢，你看到了这只正在吃骨头的小狗。”[1]\n\n这种回应方式能让孩子感觉到自己的好奇心被看见了。如果孩子指着指着想翻页或者对当前页面失去了兴致，不必强求读完文字，顺应他的意愿暂停或翻页就好，保持阅读过程的轻松愉悦最重要。[1]\n\n通用建议：在 2 岁 10 个月这个阶段，语言爆发期和逻辑理解力都在进步，共读时不一定要局限于书本文字，也可以鼓励他通过“你看到了什么？”、“你觉得小狗开心吗？”等开放式问题，多用自己的话描述画面。"
+      }
+    ],
+    "noCalls": [
+      {
+        "name": "普通聊天 · 保存记忆",
+        "count": 0
+      },
+      {
+        "name": "普通聊天 · 读取并移除选用、预览删除后取消",
+        "count": 0
+      },
+      {
+        "name": "普通聊天 · 确认删除、重放回执与拒绝旧引用",
+        "count": 0
+      },
+      {
+        "name": "知识增强 · 保存记忆",
+        "count": 0
+      },
+      {
+        "name": "知识增强 · 读取并移除选用、预览删除后取消",
+        "count": 0
+      },
+      {
+        "name": "知识增强 · 确认删除、重放回执与拒绝旧引用",
+        "count": 0
+      }
+    ],
+    "failure": null,
+    "cleanup": {
+      "databasesCreated": 2,
+      "databasesRemovedAndVerified": 2
+    }
+  },
+  "observations": {
+    "minimumIntervalMs": 6502,
+    "generationUsage": {
+      "inputTokens": 4508,
+      "outputTokens": 1615
+    },
+    "ordinary": "明确采用三分钟和一张图卡，省略蓝色。",
+    "knowledgeEnhanced": "明确采用蓝色图画卡，省略三分钟上限。三轮均命中自编短卡；选用轮的正式结果没有行内引用。",
+    "noSelectionOrDeleted": "两条路径的移除选择后基线及删除后追问均未携带记忆正文，未见两项特定约束回流。",
+    "decision": "本批真实试验与传输隔离核对完成；两条选用轮均只体现部分约束。"
+  },
+  "substitutes": {
+    "complete": {
+      "generation": 6,
+      "countTokens": 4,
+      "embedding": 4,
+      "rounds": 6,
+      "providerCalls": 0,
+      "cleanup": {
+        "databasesCreated": 2,
+        "databasesRemovedAndVerified": 2
+      }
+    },
+    "firstFailure": {
+      "calls": 1,
+      "simulatedStatus": 503,
+      "providerCalls": 0,
+      "cleanup": {
+        "databasesCreated": 1,
+        "databasesRemovedAndVerified": 1
+      }
+    }
+  }
+}

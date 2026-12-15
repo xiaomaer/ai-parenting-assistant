@@ -23,7 +23,10 @@ const fixture = JSON.parse(
   ),
 );
 
-export async function createKnowledgeDatabase(t: TestContext) {
+export async function createKnowledgeDatabase(
+  t: TestContext,
+  migrationsFolder = knowledgeMigrations,
+) {
   const adminUrl = new URL(
     readDatabaseUrl({ DATABASE_URL: process.env.TEST_DATABASE_URL }),
   );
@@ -58,7 +61,7 @@ export async function createKnowledgeDatabase(t: TestContext) {
       }
     }
   });
-  await migrate(connection.db, { migrationsFolder: knowledgeMigrations });
+  await migrate(connection.db, { migrationsFolder });
   return { ...connection, url, cleanup };
 }
 

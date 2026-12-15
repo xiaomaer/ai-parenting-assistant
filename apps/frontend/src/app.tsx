@@ -24,6 +24,7 @@ import {
   HistoryPage,
 } from '@/features/children/conversation-pages';
 import { AccountPage } from '@/features/auth/account-page';
+import { MemoriesPage } from '@/features/memories/memories-page';
 import { NotFoundPage } from '@/features/navigation/page';
 import { childDialogBackground } from '@/lib/child-dialog-routes';
 import { lazy, Suspense } from 'react';
@@ -62,6 +63,7 @@ function AppRoutes() {
             <Route path="/ask" element={<AskPage />} />
             <Route path="/actions" element={<ActionsPage />} />
             <Route path="/actions/:id" element={<ActionPage />} />
+            <Route path="/memories" element={<MemoriesPage />} />
             <Route path="/children" element={<ChildrenPage />} />
             <Route
               path="/children/new"

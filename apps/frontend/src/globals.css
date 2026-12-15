@@ -34,6 +34,11 @@
   --color-popover: var(--card);
   --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
+  --color-primary-emphasis: color-mix(
+    in srgb,
+    var(--primary) 74%,
+    var(--foreground)
+  );
   --color-primary-foreground: var(--card);
   --color-secondary: var(--auth-surface);
   --color-secondary-foreground: var(--primary);

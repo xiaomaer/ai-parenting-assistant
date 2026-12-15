@@ -1,4 +1,5 @@
 import { actionContextSchema, type ActionContext } from './actions.js';
+import { memoryContextSchema, type MemoryContext } from './memories.js';
 import {
   knowledgeChatSchema,
   knowledgeChatV2Schema,
@@ -63,6 +64,7 @@ export const runCreateSchema = {
           pattern: '\\S',
         },
         actionContext: actionContextSchema,
+        memoryContext: memoryContextSchema,
         replacesRunId: { type: 'string', format: 'uuid' },
         expectedHeadId: { type: 'string', format: 'uuid' },
       },
@@ -75,6 +77,7 @@ export type RunCreate = { operationId: string; expectedVersion: number } & (
       message: string;
       scenario?: never;
       actionContext?: ActionContext;
+      memoryContext?: MemoryContext;
       replacesRunId?: string;
       expectedHeadId?: string;
     }
@@ -113,6 +116,7 @@ export const runReasons = [
   'KNOWLEDGE_NEEDS_CONTEXT',
   'CONTEXT_SUMMARY_UNAVAILABLE',
   'CONTEXT_NEEDS_INPUT',
+  'MEMORY_CONTEXT_TOO_LONG',
   'ANSWER_UNSUPPORTED',
   'ANSWER_REVIEW_UNAVAILABLE',
   'INTERRUPTED',
@@ -122,6 +126,8 @@ export const runReasonMessages: Record<RunReason, string> = {
   CONTEXT_SUMMARY_UNAVAILABLE:
     '较早对话整理未完成，本次未生成回答。请稍后重新发送，或新建对话并补充关键信息。',
   CONTEXT_NEEDS_INPUT: '较早对话超出本次整理范围，请新建对话并补充关键信息。',
+  MEMORY_CONTEXT_TOO_LONG:
+    '加入记忆后超过本轮输入上限，请缩短问题或移除记忆后重试。',
   KNOWLEDGE_NEEDS_CONTEXT: '请补充你想继续讨论的问题主题，再试一次。',
   ANSWER_UNSUPPORTED:
     '回答存在依据不足或冲突处理问题，已撤回；请补充必要信息后重新提问。',

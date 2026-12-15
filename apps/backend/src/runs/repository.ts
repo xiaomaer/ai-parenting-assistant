@@ -1,4 +1,5 @@
 import { readBackground } from '../children/backgrounds.js';
+import { readRunMemory, usableMemoryHistory } from '../memories/context.js';
 import {
   validateActionContext,
   reconcileActionContexts,
@@ -8,6 +9,7 @@ import {
   and,
   desc,
   eq,
+  exists,
   gt,
   gte,
   inArray,
@@ -44,6 +46,7 @@ import {
 } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
 import {
+  actions,
   conversations,
   conversationSummaries,
   modelQuotaBuckets,
@@ -204,6 +207,16 @@ export function runRepository(
       } catch {
         reason = 'CONTEXT_CHANGED';
       }
+    }
+    if (!reason && row.memoryContext) {
+      const memory = await readRunMemory(
+        tx,
+        ownerId,
+        child?.id ?? null,
+        row.memoryContext,
+      );
+      if (memory?.version !== row.memoryContext.expectedVersion)
+        reason = 'CONTEXT_CHANGED';
     }
     if (
       change &&
@@ -408,6 +421,7 @@ export function runRepository(
           eq(runs.ownerId, row.ownerId),
           eq(runs.conversationId, row.conversationId),
           eq(runs.status, 'completed'),
+          usableMemoryHistory,
           sql`(${runs.createdAt}, ${runs.id}) < (select created_at, id from runs where id = ${row.id})`,
           eq(runs.mode, row.mode),
           isNotNull(runs.inputText),
@@ -515,6 +529,14 @@ export function runRepository(
       ];
       if ('actionContext' in input && input.actionContext)
         requestParts.push(input.actionContext);
+      const memoryContext =
+        'memoryContext' in input ? input.memoryContext : undefined;
+      if (memoryContext)
+        requestParts.push([
+          'memory',
+          memoryContext.memoryId,
+          memoryContext.expectedVersion,
+        ]);
       // 普通请求沿用既有摘要，升级后重试仍返回旧 run；只有编辑追加分支参数。
       if ('replacesRunId' in input || 'expectedHeadId' in input)
         requestParts.push(
@@ -561,6 +583,19 @@ export function runRepository(
         }
         if (conversation.version !== input.expectedVersion)
           throw new RunError(409, 'CONFLICT', '会话背景已变化，请重新加载');
+        if (memoryContext) {
+          if (!conversation.childId)
+            throw new RunError(409, 'CONFLICT', '请从同一孩子的会话选用记忆');
+          const memory = await readRunMemory(
+            tx,
+            ownerId,
+            conversation.childId,
+            memoryContext,
+          );
+          if (!memory) throw notFound();
+          if (memory.version !== memoryContext.expectedVersion)
+            throw new RunError(409, 'CONFLICT', '记忆已变化，请重新选择后发送');
+        }
         if (inputText !== null && getChatInputError(inputText))
           throw new RunError(400, 'BAD_REQUEST', getChatInputError(inputText));
         const replaces =
@@ -731,10 +766,12 @@ export function runRepository(
             inputText,
             actionContext: actionContext ?? null,
             actionPayload,
+            memoryContext: memoryContext ?? null,
             mode: config.mode,
             project: config.project,
             model: config.model,
             status: 'running',
+            createdAt: sql`clock_timestamp()`,
             deadline: new Date(now.getTime() + config.timeoutMs),
           })
           .returning();
@@ -743,6 +780,38 @@ export function runRepository(
     },
     async get(ownerId: string, id: string) {
       return view(await check(ownerId, id));
+    },
+    async canPublishFinal(
+      ownerId: string,
+      conversationId: string,
+      version: number,
+      actionId?: string,
+    ) {
+      const [conversation] = await db
+        .select({ id: conversations.id })
+        .from(conversations)
+        .where(
+          and(
+            eq(conversations.id, conversationId),
+            eq(conversations.ownerId, ownerId),
+            lte(conversations.deletionResetVersion, version),
+            // 已进入旧背景的运行也可能还有成功事件在缓冲。
+            actionId
+              ? exists(
+                  db
+                    .select({ id: actions.id })
+                    .from(actions)
+                    .where(
+                      and(
+                        eq(actions.id, actionId),
+                        eq(actions.ownerId, ownerId),
+                      ),
+                    ),
+                )
+              : undefined,
+          ),
+        );
+      return !!conversation;
     },
     async history(
       ownerId: string,
@@ -845,6 +914,7 @@ export function runRepository(
               result: sql<unknown>`case when ${runs.result}->>'answerType' = 'knowledge-excerpts' then ${runs.result} when ${runs.result}->>'answerType' = 'knowledge-chat' then ${runs.result} else null end`,
               snapshot: runKnowledge.snapshot,
               invalidatedAt: runKnowledge.invalidatedAt,
+              usableMemory: usableMemoryHistory,
             })
             .from(runs)
             .leftJoin(runKnowledge, eq(runKnowledge.runId, runs.id))
@@ -863,6 +933,7 @@ export function runRepository(
             .limit(6);
           for (const turn of prior) {
             let usable =
+              turn.usableMemory &&
               turn.status === 'completed' &&
               turn.mode === row.mode &&
               (isKnowledgeExcerptsAnswer(turn.result) ||
@@ -983,6 +1054,29 @@ export function runRepository(
         state: await readSummaryState(db, row, conversation, ids),
         recentIds: ids,
       };
+    },
+    async answerMemory(ownerId: string, id: string) {
+      return db.transaction(async (tx) => {
+        const row = await checkInTransaction(tx, ownerId, id);
+        if (!active(row) || !row.memoryContext) return undefined;
+        const [conversation] = await tx
+          .select({ childId: conversations.childId })
+          .from(conversations)
+          .where(
+            and(
+              eq(conversations.id, row.conversationId),
+              eq(conversations.ownerId, ownerId),
+            ),
+          );
+        return (
+          await readRunMemory(
+            tx,
+            ownerId,
+            conversation?.childId ?? null,
+            row.memoryContext,
+          )
+        )?.text;
+      });
     },
     async latest(ownerId: string, conversationId: string) {
       const [conversation] = await db

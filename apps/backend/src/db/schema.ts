@@ -25,6 +25,8 @@ import type {
   ActionContext,
   ActionSource,
   ActionFeedback,
+  MemoryContext,
+  DataDeletionReceipt,
   RunResult,
   RunActivity,
   RunReason,
@@ -203,6 +205,9 @@ export const conversations = pgTable(
     historyStartAt: timestamp('history_start_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
+    deletionResetVersion: integer('deletion_reset_version')
+      .notNull()
+      .default(1),
     version: integer('version').notNull().default(1),
     operationId: text('operation_id').notNull(),
     requestHash: text('request_hash').notNull(),
@@ -213,6 +218,11 @@ export const conversations = pgTable(
   },
   (table) => [
     unique('conversations_id_owner').on(table.id, table.ownerId),
+    unique('conversations_id_owner_child').on(
+      table.id,
+      table.ownerId,
+      table.childId,
+    ),
     index('conversations_owner_created_idx').on(table.ownerId, table.createdAt),
     uniqueIndex('conversations_owner_operation_idx').on(
       table.ownerId,
@@ -241,6 +251,10 @@ export const runs = pgTable(
     inputText: text('input_text'),
     actionContext: jsonb('action_context').$type<ActionContext>(),
     actionPayload: text('action_payload'),
+    memoryContext: jsonb('memory_context').$type<MemoryContext>(),
+    memoryHistoryExcluded: boolean('memory_history_excluded')
+      .notNull()
+      .default(false),
     supersededAt: timestamp('superseded_at', { withTimezone: true }),
     mode: text('mode').$type<'fixture' | 'google' | 'remote'>().notNull(),
     project: text('project').notNull(),
@@ -265,6 +279,9 @@ export const runs = pgTable(
     index('runs_action_context_idx').on(
       sql`(${table.actionContext}->>'actionId')`,
     ),
+    index('runs_memory_context_idx')
+      .on(sql`(${table.memoryContext}->>'memoryId')`)
+      .where(sql`${table.memoryContext} is not null`),
     uniqueIndex('runs_owner_operation_idx').on(
       table.ownerId,
       table.operationId,
@@ -354,6 +371,79 @@ export const actionOperations = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.ownerId, table.operationId] })],
+);
+
+export const memories = pgTable(
+  'memories',
+  {
+    id: text('id').primaryKey(),
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    childId: text('child_id').notNull(),
+    sourceConversationId: text('source_conversation_id').notNull(),
+    sourceRunId: text('source_run_id').notNull(),
+    text: text('text').notNull(),
+    version: integer('version').notNull().default(1),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    foreignKey({
+      name: 'memories_child_owner_fk',
+      columns: [table.childId, table.ownerId],
+      foreignColumns: [profiles.id, profiles.ownerId],
+    }),
+    foreignKey({
+      name: 'memories_source_conversation_fk',
+      columns: [table.sourceConversationId, table.ownerId, table.childId],
+      foreignColumns: [
+        conversations.id,
+        conversations.ownerId,
+        conversations.childId,
+      ],
+    }),
+    foreignKey({
+      name: 'memories_source_run_fk',
+      columns: [table.sourceRunId, table.ownerId, table.sourceConversationId],
+      foreignColumns: [runs.id, runs.ownerId, runs.conversationId],
+    }),
+    index('memories_owner_child_confirmed_idx').on(
+      table.ownerId,
+      table.childId,
+      table.confirmedAt,
+      table.id,
+    ),
+    check('memories_version_positive', sql`${table.version} > 0`),
+    check('memories_text_bound', sql`length(${table.text}) between 1 and 1000`),
+  ],
+);
+
+export const memoryOperations = pgTable(
+  'memory_operations',
+  {
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    operationId: text('operation_id').notNull(),
+    memoryId: text('memory_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.ownerId, table.operationId] })],
+);
+
+export const dataDeletionOperations = pgTable(
+  'data_deletion_operations',
+  {
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    operationId: text('operation_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    receipt: jsonb('receipt').$type<DataDeletionReceipt>().notNull(),
   },
   (table) => [primaryKey({ columns: [table.ownerId, table.operationId] })],
 );

@@ -15,5 +15,5 @@ export type ActivityReporter = {
 };
 
 export function terminalActivity(status: Exclude<ActivityStatus, 'running'>) {
-  return sql`coalesce((select jsonb_agg(case when item->>'status' = 'running' then item || jsonb_build_object('status', ${status}::text, 'endedAt', current_timestamp, 'durationMs', null) else item end order by position) from jsonb_array_elements(${runs.activity}) with ordinality as steps(item, position)), '[]'::jsonb)`;
+  return sql`coalesce((select jsonb_agg(case when item->>'status' = 'running' then item || jsonb_build_object('status', ${status}::text, 'endedAt', clock_timestamp(), 'durationMs', null) else item end order by position) from jsonb_array_elements(${runs.activity}) with ordinality as steps(item, position)), '[]'::jsonb)`;
 }

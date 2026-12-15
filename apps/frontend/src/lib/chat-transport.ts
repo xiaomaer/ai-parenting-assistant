@@ -2,6 +2,7 @@ import type { ChatTransport, UIMessage, UIMessageChunk } from 'ai';
 import {
   answerText,
   type ChatTurn,
+  type MemoryContext,
   type RunCreate,
   type RunView,
   type SafetyNoticeCode,
@@ -80,6 +81,9 @@ export function createChatTransport(
               actionContext:
                 request.actionContext as import('@parenting/contracts').ActionContext,
             }
+          : {}),
+        ...(request.memoryContext
+          ? { memoryContext: request.memoryContext as MemoryContext }
           : {}),
         ...(typeof request.replacesRunId === 'string' &&
         typeof request.expectedHeadId === 'string'
