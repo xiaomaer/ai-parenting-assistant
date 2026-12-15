@@ -13,7 +13,12 @@ import {
   type Pagination,
 } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
-import { conversations, profiles } from '../db/schema.js';
+import {
+  conversations,
+  dataDeletionOperations,
+  profiles,
+} from '../db/schema.js';
+import { lockChildCreateOperation } from './create-operation.js';
 
 const childFields = {
   id: profiles.id,
@@ -107,25 +112,43 @@ export function contextRepository(db: Database) {
     async createChild(ownerId: string, input: ChildCreate) {
       const body = { ...input, displayName: input.displayName.trim() };
       const requestHash = hash(body);
-      // 成功请求重试不因日期变化被拒绝；首次写入仍校验年龄。
-      const where = and(
-        eq(profiles.ownerId, ownerId),
-        eq(profiles.operationId, input.operationId),
-      );
-      const existing = (await db.select().from(profiles).where(where))[0];
-      if (!existing) {
+      return db.transaction(async (tx) => {
+        await lockChildCreateOperation(tx, ownerId, input.operationId);
+        const [deleted] = await tx
+          .select({ id: dataDeletionOperations.operationId })
+          .from(dataDeletionOperations)
+          .where(
+            and(
+              eq(dataDeletionOperations.ownerId, ownerId),
+              eq(
+                dataDeletionOperations.deletedChildCreateOperationId,
+                input.operationId,
+              ),
+            ),
+          );
+        if (deleted) throw conflict();
+        const [existing] = await tx
+          .select({ ...childFields, requestHash: profiles.requestHash })
+          .from(profiles)
+          .where(
+            and(
+              eq(profiles.ownerId, ownerId),
+              eq(profiles.operationId, input.operationId),
+            ),
+          );
+        // 成功请求重试不因日期变化被拒绝；首次写入仍校验年龄。
+        if (existing) {
+          const { requestHash: storedHash, ...child } = existing;
+          if (storedHash !== requestHash) throw conflict();
+          return child;
+        }
         validateAge(body.age);
-        await db
+        const [child] = await tx
           .insert(profiles)
           .values({ ...body, ownerId, id: randomUUID(), requestHash })
-          .onConflictDoNothing({
-            target: [profiles.ownerId, profiles.operationId],
-          });
-      }
-      const row =
-        existing ?? (await db.select().from(profiles).where(where))[0]!;
-      if (row.requestHash !== requestHash) throw conflict();
-      return (await getChild(ownerId, row.id))!;
+          .returning(childFields);
+        return child!;
+      });
     },
     async updateChild(ownerId: string, id: string, input: ChildUpdate) {
       if (!(await getChild(ownerId, id))) throw notFound();

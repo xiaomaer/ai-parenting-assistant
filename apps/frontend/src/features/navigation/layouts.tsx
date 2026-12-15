@@ -7,6 +7,7 @@ import { FeedbackAlert } from '@/components/feedback-alert';
 import { Button } from '@/components/ui/button';
 import { GrowthIllustration } from '@/features/auth/growth-illustration';
 import { useAccount } from '@/features/auth/auth-context';
+import { childDeleted } from '@/features/children/child-events';
 import type { InitialQuestion } from '@/features/children/initial-question';
 import { safeReturnTo } from '@/lib/routes';
 import { AppSidebar } from './app-sidebar';
@@ -73,6 +74,17 @@ export function ProtectedLayout() {
   // 首问交接只保留在当前登录页面中，刷新或退出后需手动发送。
   const [initialQuestion, setInitialQuestion] =
     useState<InitialQuestion | null>(null);
+  useEffect(() => {
+    const discard = (event: Event) => {
+      const { detail: id } = event as CustomEvent<string>;
+      setInitialQuestion((question) =>
+        question?.childId === id ? null : question,
+      );
+    };
+
+    window.addEventListener(childDeleted, discard);
+    return () => window.removeEventListener(childDeleted, discard);
+  }, []);
   const asking = location.pathname === '/ask';
   const chatting = /^\/conversations\/[^/]+$/.test(location.pathname);
   return (

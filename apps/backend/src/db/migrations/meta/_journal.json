@@ -120,6 +120,13 @@
       "when": 1797315547885,
       "tag": "0016_data_deletion_receipts",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797330772938,
+      "tag": "0017_child_deletion_create_replay",
+      "breakpoints": true
     }
   ]
 }

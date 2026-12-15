@@ -68,7 +68,7 @@ export function ChildrenList() {
                     {describeAge(child.age)}
                   </p>
                 </div>
-                <div className="flex shrink-0 gap-2">
+                <div className="flex max-w-full flex-wrap gap-2">
                   <Button asChild variant="ghost" size="sm">
                     <Link
                       to={`/children/${child.id}/edit`}
@@ -79,6 +79,19 @@ export function ChildrenList() {
                   </Button>
                   <Button asChild variant="outline" size="sm">
                     <Link to={`/ask?child=${child.id}`}>提问</Link>
+                  </Button>
+                  <Button
+                    asChild
+                    variant="ghost"
+                    size="sm"
+                    className="text-destructive hover:bg-destructive-background hover:text-destructive pointer-coarse:min-h-11"
+                  >
+                    <Link
+                      to={`/children/${child.id}/edit?delete=1`}
+                      {...childDialogNavigation(location)}
+                    >
+                      删除
+                    </Link>
                   </Button>
                 </div>
               </li>

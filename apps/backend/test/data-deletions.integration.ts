@@ -858,7 +858,7 @@ test('T13 删除预览：账号隔离、变化与到期、确认重放和取消�
     (
       await f.call(owner, 'POST', previewUrl, {
         ...target,
-        targetType: 'child',
+        targetType: 'account',
       })
     ).statusCode,
     400,

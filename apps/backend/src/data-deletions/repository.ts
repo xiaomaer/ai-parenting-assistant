@@ -25,6 +25,11 @@ import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
 import { terminalActivity } from '../runs/activity.js';
 import { actionDeletionScope, deleteActionScope } from './action-scope.js';
 import {
+  childDeletionScope,
+  deleteChildScope,
+  lockChildDeletionScope,
+} from './child-scope.js';
+import {
   conversationDeletionScope,
   deleteConversationScope,
   lockConversationDeletionScope,
@@ -32,7 +37,7 @@ import {
 import { deletionFingerprint, deletionPreviewTokens } from './preview-token.js';
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0];
-const conversationDeletionTimeout = sql`set local statement_timeout = '8s'`;
+const deletionScopeTimeout = sql`set local statement_timeout = '8s'`;
 
 export class DataDeletionError extends Error {
   constructor(
@@ -275,8 +280,22 @@ export function dataDeletionRepository(db: Database, secret: string) {
       target: DataDeletionTarget,
     ): Promise<DataDeletionPreview> {
       return db.transaction(async (tx) => {
+        if (target.targetType === 'child') {
+          await tx.execute(deletionScopeTimeout);
+          const plan = await childDeletionScope(tx, ownerId, target.targetId);
+          if (!plan)
+            throw new DataDeletionError(404, 'NOT_FOUND', '接口不存在');
+          return {
+            ...target,
+            child: plan.child,
+            affected: plan.affected,
+            keepsChatHistory: false,
+            resetsChatContext: false,
+            ...tokens.issue(ownerId, target, plan.hash),
+          };
+        }
         if (target.targetType === 'conversation') {
-          await tx.execute(conversationDeletionTimeout);
+          await tx.execute(deletionScopeTimeout);
           const plan = await conversationDeletionScope(
             tx,
             ownerId,
@@ -332,8 +351,8 @@ export function dataDeletionRepository(db: Database, secret: string) {
         previewToken,
       ]);
       return db.transaction(async (tx) => {
-        if (targetType === 'conversation')
-          await tx.execute(conversationDeletionTimeout);
+        if (targetType === 'conversation' || targetType === 'child')
+          await tx.execute(deletionScopeTimeout);
         await lockKnowledgeMutation(tx);
         const [prior] = await tx
           .select()
@@ -369,7 +388,17 @@ export function dataDeletionRepository(db: Database, secret: string) {
         });
 
         let receipt: DataDeletionReceipt;
-        if (targetType === 'conversation') {
+        let deletedChildCreateOperationId: string | null = null;
+        if (targetType === 'child') {
+          const locked = await lockChildDeletionScope(tx, ownerId, targetId);
+          if (!locked) throw changedScope();
+          const plan = await childDeletionScope(tx, ownerId, targetId);
+          if (!plan) throw changedScope();
+          verify(plan.hash);
+          await deleteChildScope(tx, ownerId, plan);
+          deletedChildCreateOperationId = locked.createOperationId;
+          receipt = { ...receiptFields(), targetType, affected: plan.affected };
+        } else if (targetType === 'conversation') {
           const initial = await conversationDeletionScope(
             tx,
             ownerId,
@@ -395,9 +424,13 @@ export function dataDeletionRepository(db: Database, secret: string) {
           await deleteMemoryScope(tx, ownerId, plan);
           receipt = { ...receiptFields(), targetType, affected: plan.affected };
         }
-        await tx
-          .insert(dataDeletionOperations)
-          .values({ ownerId, operationId, requestHash, receipt });
+        await tx.insert(dataDeletionOperations).values({
+          ownerId,
+          operationId,
+          requestHash,
+          receipt,
+          deletedChildCreateOperationId,
+        });
         return receipt;
       });
     },

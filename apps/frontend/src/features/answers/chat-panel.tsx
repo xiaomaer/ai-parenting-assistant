@@ -78,10 +78,10 @@ export function ChatPanel({
 }) {
   const chat = useChat(detail.id, detail.version);
   const workspace = useActionWorkspace();
-  const draft = workspace.drafts[detail.id] ?? '';
+  const draft = workspace.drafts[detail.id]?.text ?? '';
 
   const setDraft = (value: import('react').SetStateAction<string>) =>
-    workspace.setDraft(detail.id, value);
+    workspace.setDraft(detail.id, detail.childId, value);
 
   const savedSelection = workspace.selections[detail.id];
   const selection =

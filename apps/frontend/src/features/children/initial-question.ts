@@ -4,6 +4,7 @@ import { useOutletContext } from 'react-router';
 
 export type InitialQuestion = {
   conversationId: string;
+  childId: string | null;
   memory?: MemoryContext;
 };
 

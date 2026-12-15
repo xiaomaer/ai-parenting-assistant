@@ -2,7 +2,8 @@ import { objectIdSchema } from './children.js';
 import type { ActionCard } from './actions.js';
 
 const uuid = objectIdSchema.properties.id;
-const targetTypes = ['memory', 'action', 'conversation'] as const;
+const receiptTargetTypes = ['action', 'conversation', 'child'] as const;
+const targetTypes = ['memory', ...receiptTargetTypes] as const;
 const targetFields = {
   targetType: { type: 'string', enum: targetTypes },
   targetId: uuid,
@@ -38,11 +39,10 @@ const actionCounts = {
   properties: { ...counts.properties, feedbacks: count },
 } as const;
 
-const conversationCounts = {
+const conversationDataCounts = {
   ...actionCounts,
   required: [
     ...actionCounts.required,
-    'resetConversations',
     'messages',
     'backgrounds',
     'privateReferences',
@@ -50,11 +50,19 @@ const conversationCounts = {
   ],
   properties: {
     ...actionCounts.properties,
-    resetConversations: count,
     messages: count,
     backgrounds: count,
     privateReferences: count,
     memories: count,
+  },
+} as const;
+
+const conversationCounts = {
+  ...conversationDataCounts,
+  required: [...conversationDataCounts.required, 'resetConversations'],
+  properties: {
+    ...conversationDataCounts.properties,
+    resetConversations: count,
   },
 } as const;
 
@@ -64,8 +72,9 @@ export type ConversationDeletionTarget = {
   targetType: 'conversation';
   targetId: string;
 };
+export type ChildDeletionTarget = { targetType: 'child'; targetId: string };
 export type DataDeletionReceiptTarget =
-  ActionDeletionTarget | ConversationDeletionTarget;
+  ActionDeletionTarget | ConversationDeletionTarget | ChildDeletionTarget;
 export type DataDeletionTarget =
   MemoryDeletionTarget | DataDeletionReceiptTarget;
 export type DataDeletionConfirm = DataDeletionTarget & {
@@ -76,6 +85,10 @@ export type DataDeletionCounts = Record<keyof typeof counts.properties, number>;
 export type ActionDeletionCounts = DataDeletionCounts & { feedbacks: number };
 export type ConversationDeletionCounts = Record<
   keyof typeof conversationCounts.properties,
+  number
+>;
+export type ChildDeletionCounts = Record<
+  keyof typeof conversationDataCounts.properties,
   number
 >;
 type PreviewFields = {
@@ -109,8 +122,18 @@ export type ConversationDeletionPreview = ConversationDeletionTarget &
     keepsChatHistory: false;
     resetsChatContext: boolean;
   };
+export type ChildDeletionPreview = ChildDeletionTarget &
+  PreviewFields & {
+    child: { id: string; displayName: string };
+    affected: ChildDeletionCounts;
+    keepsChatHistory: false;
+    resetsChatContext: false;
+  };
 export type DataDeletionPreview =
-  MemoryDeletionPreview | ActionDeletionPreview | ConversationDeletionPreview;
+  | MemoryDeletionPreview
+  | ActionDeletionPreview
+  | ConversationDeletionPreview
+  | ChildDeletionPreview;
 type ReceiptFields = {
   operationId: string;
   status: 'completed';
@@ -121,6 +144,7 @@ export type DataDeletionReceipt = ReceiptFields &
     | (MemoryDeletionTarget & { affected: DataDeletionCounts })
     | (ActionDeletionTarget & { affected: ActionDeletionCounts })
     | (ConversationDeletionTarget & { affected: ConversationDeletionCounts })
+    | (ChildDeletionTarget & { affected: ChildDeletionCounts })
   );
 export type RecoverableDataDeletionReceipt = Extract<
   DataDeletionReceipt,
@@ -149,7 +173,7 @@ export const dataDeletionReceiptTargetSchema = {
   ...actionDeletionTargetSchema,
   properties: {
     ...actionDeletionTargetSchema.properties,
-    targetType: { type: 'string', enum: ['action', 'conversation'] },
+    targetType: { type: 'string', enum: receiptTargetTypes },
   },
 } as const;
 const previewFields = {
@@ -231,8 +255,26 @@ const conversationPreviewSchema = {
     resetsChatContext: { type: 'boolean' },
   },
 } as const;
+const childPreviewSchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: [...previewRequired, 'child'],
+  properties: {
+    ...previewFields,
+    targetType: { type: 'string', const: 'child' },
+    child: memoryPreviewSchema.properties.child,
+    affected: conversationDataCounts,
+    keepsChatHistory: { type: 'boolean', const: false },
+    resetsChatContext: { type: 'boolean', const: false },
+  },
+} as const;
 export const dataDeletionPreviewSchema = {
-  oneOf: [memoryPreviewSchema, actionPreviewSchema, conversationPreviewSchema],
+  oneOf: [
+    memoryPreviewSchema,
+    actionPreviewSchema,
+    conversationPreviewSchema,
+    childPreviewSchema,
+  ],
 } as const;
 
 const receiptSchema = {
@@ -269,8 +311,16 @@ const conversationReceiptSchema = {
     affected: conversationCounts,
   },
 } as const;
+const childReceiptSchema = {
+  ...receiptSchema,
+  properties: {
+    ...receiptSchema.properties,
+    targetType: { type: 'string', const: 'child' },
+    affected: conversationDataCounts,
+  },
+} as const;
 export const recoverableDataDeletionReceiptSchema = {
-  oneOf: [actionReceiptSchema, conversationReceiptSchema],
+  oneOf: [actionReceiptSchema, conversationReceiptSchema, childReceiptSchema],
 } as const;
 export const dataDeletionReceiptSchema = {
   oneOf: [

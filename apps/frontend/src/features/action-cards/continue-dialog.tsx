@@ -144,7 +144,7 @@ export function ContinueDialog({ card }: { card: ActionCard }) {
       setAge(result.proposed.age);
       return;
     }
-    workspace.stage({ continuation: result, card });
+    workspace.stage({ continuation: result, card, childId: page.data.childId });
     window.dispatchEvent(new Event('parenting:conversations-changed'));
     setOpen(false);
     navigate(`/conversations/${result.conversationId}`);

@@ -5,6 +5,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import {
   todayInShanghai,
   type ActionCard,
+  type ChildCreate,
+  type ChildDeletionPreview,
   type ConversationDeletionPreview,
   type DataDeletionReceipt,
   type Memory,
@@ -37,6 +39,11 @@ const targetFor = (targetId: string) => ({
   targetId,
 });
 
+const childTarget = (targetId: string) => ({
+  targetType: 'child' as const,
+  targetId,
+});
+
 const receiptUrl = (targetId: string, targetType = 'conversation') =>
   `/api/data-deletions/receipts?targetType=${targetType}&targetId=${targetId}`;
 
@@ -57,14 +64,39 @@ async function preview(f: Fixture, owner: ContextActor, id: string) {
   return result;
 }
 
+async function previewChild(f: Fixture, owner: ContextActor, id: string) {
+  const response = await f.call(owner, 'POST', previewUrl, childTarget(id));
+  assert.equal(response.statusCode, 200, response.body);
+  assert.equal(response.headers['cache-control'], 'no-store');
+  const result = response.json<ChildDeletionPreview>();
+  assert.equal(result.targetType, 'child');
+  assert.equal(result.targetId, id);
+  assert.deepEqual(result.child, { id, displayName: '同名虚构孩子' });
+  assert.equal(result.keepsChatHistory, false);
+  assert.equal(result.resetsChatContext, false);
+  return result;
+}
+
 async function createChild(f: Fixture, owner: ContextActor) {
-  const response = await f.call(owner, 'POST', '/api/children', {
+  const response = await f.call(owner, 'POST', '/api/children', childInput());
+  assert.equal(response.statusCode, 201, response.body);
+  return response.json<Child>();
+}
+
+function childInput(): ChildCreate {
+  return {
     operationId: randomUUID(),
     displayName: '同名虚构孩子',
     age: { kind: 'manual', months: 48, observedOn: todayInShanghai() },
-  });
-  assert.equal(response.statusCode, 201, response.body);
-  return response.json<Child>();
+  };
+}
+
+function confirmChild(plan: ChildDeletionPreview) {
+  return {
+    ...childTarget(plan.targetId),
+    previewToken: plan.previewToken,
+    operationId: randomUUID(),
+  };
 }
 
 async function childChat(f: Fixture, owner: ContextActor, child: Child) {
@@ -209,7 +241,7 @@ test('T15 会话删除契约：临时会话、访问范围、签名与按类型�
     }
   }
   for (const payload of [
-    { ...target, targetType: 'child' },
+    { ...target, targetType: 'account' },
     targetFor('bad-id'),
     { ...target, extra: true },
   ]) {
@@ -290,6 +322,376 @@ test('T15 会话删除契约：临时会话、访问范围、签名与按类型�
   assert.deepEqual(f.counts, { summaries: 0, answers: 0 });
 });
 
+test('T15 孩子档案只读预览：空档案、签名、授权及回执读取边界', async (t) => {
+  const f = await createContextApp(t, {
+    knowledge: {
+      minimumScore: 0.65,
+      embed: async () => assert.fail('档案预览发出了知识检索请求'),
+      rerank: null,
+    },
+  });
+  const owner = await f.actor();
+  const other = await f.actor();
+  const child = await createChild(f, owner);
+  const target = childTarget(child.id);
+  const result = await previewChild(f, owner, child.id);
+  assert.deepEqual(result.affected, {
+    conversations: 0,
+    messages: 0,
+    activeRuns: 0,
+    summaries: 0,
+    actions: 0,
+    feedbacks: 0,
+    memories: 0,
+    backgrounds: 0,
+    privateReferences: 0,
+    attachments: 0,
+  });
+  const tokens = deletionPreviewTokens(tokenSecret);
+  const signed = tokens.read(owner.id, target, result.previewToken);
+  assert.ok(signed);
+  assert.equal(signed.expires, Date.parse(result.expiresAt));
+  assert.equal(tokens.read(other.id, target, result.previewToken), null);
+  assert.equal(
+    tokens.read(owner.id, targetFor(child.id), result.previewToken),
+    null,
+  );
+  const clock = t.mock.method(Date, 'now', () => signed.expires);
+  assert.equal(tokens.read(owner.id, target, result.previewToken), null);
+  clock.mock.restore();
+
+  const missing = await f.call(
+    owner,
+    'POST',
+    previewUrl,
+    childTarget(randomUUID()),
+  );
+  const forbidden = await f.call(other, 'POST', previewUrl, target);
+  assert.equal(missing.statusCode, 404);
+  assert.equal(forbidden.statusCode, 404);
+  assert.deepEqual(forbidden.json(), missing.json());
+  for (const [headers, status] of [
+    [{ origin, 'x-csrf-protection': '1' }, 401],
+    [{ origin, cookie: owner.cookie }, 403],
+    [
+      {
+        origin: 'https://untrusted.example',
+        cookie: owner.cookie,
+        'x-csrf-protection': '1',
+      },
+      403,
+    ],
+  ] as const) {
+    const response = await f.app.inject({
+      method: 'POST',
+      url: previewUrl,
+      headers,
+      payload: target,
+    });
+    assert.equal(response.statusCode, status);
+    assert.doesNotMatch(response.body, /previewToken|displayName|affected/);
+  }
+  for (const invalid of [childTarget('bad-id'), { ...target, extra: true }]) {
+    assert.equal(
+      (await f.call(owner, 'POST', previewUrl, invalid)).statusCode,
+      400,
+    );
+  }
+  const confirmation = { ...confirmChild(result), previewToken: 'bad-token' };
+  assert.equal(
+    (await f.call(owner, 'POST', confirmUrl, confirmation)).statusCode,
+    400,
+  );
+  assert.equal(
+    (await f.call(owner, 'GET', receiptUrl(child.id, 'child'))).statusCode,
+    404,
+  );
+  assert.equal(
+    (await f.call(owner, 'GET', `/api/children/${child.id}`)).statusCode,
+    200,
+  );
+  assert.equal(
+    (await f.pool.query('select 1 from data_deletion_operations')).rowCount,
+    0,
+  );
+  assert.deepEqual(f.counts, { summaries: 0, answers: 0 });
+});
+
+test('T15 孩子档案原子清理：旧范围、回滚、并发重放和受保护的独立资料', async (t) => {
+  const f = await createContextApp(t);
+  const owner = await f.actor();
+  const other = await f.actor();
+  const input = childInput();
+  const created = await f.call(owner, 'POST', '/api/children', input);
+  assert.equal(created.statusCode, 201, created.body);
+  const child = created.json<Child>();
+  const chat = await childChat(f, owner, child);
+  const emptyChat = await childChat(f, owner, child);
+  const sameName = await createChild(f, owner);
+  const retainedChat = await childChat(f, owner, sameName);
+  const temporary = await f.conversation(owner);
+  const foreign = await childChat(f, other, await createChild(f, other));
+  const source = (await f.run(owner, chat, f.payload(priorTopic))).events[0]!
+    .runId;
+  const memory = await saveMemory(f, owner, chat, source);
+  const action = await saveAction(f, owner, source);
+  const retainedSource = (await f.run(owner, retainedChat)).events[0]!.runId;
+  const retainedAction = await saveAction(f, owner, retainedSource);
+  const retainedMemory = await saveMemory(
+    f,
+    owner,
+    retainedChat,
+    retainedSource,
+  );
+  await f.pool.query(
+    `insert into conversation_backgrounds (owner_id, conversation_id, version, subject_name, age, started_at)
+     select owner_id, id, version, subject_name, age, created_at from conversations where id = $1`,
+    [chat],
+  );
+  await f.pool.query(
+    'insert into run_knowledge (run_id, invalidated_at) values ($1, now()) on conflict do nothing',
+    [source],
+  );
+  const stale = await previewChild(f, owner, child.id);
+  const changedChat = randomUUID();
+  const blocker = await f.pool.connect();
+  let staleConfirm: ReturnType<typeof f.call>;
+
+  try {
+    await blocker.query('begin');
+    await blocker.query('select id from profiles where id = $1 for update', [
+      child.id,
+    ]);
+    const [backend] = (
+      await blocker.query<{ pid: number }>('select pg_backend_pid() as pid')
+    ).rows;
+    assert.ok(backend);
+    staleConfirm = f.call(owner, 'POST', confirmUrl, confirmChild(stale));
+    const signal = AbortSignal.timeout(6000);
+    while (
+      !(
+        await f.pool.query(
+          `select 1 from pg_stat_activity where datname = current_database()
+             and $1 = any(pg_blocking_pids(pid))`,
+          [backend.pid],
+        )
+      ).rowCount
+    )
+      await delay(25, undefined, { signal });
+    await blocker.query('update conversations set id = $2 where id = $1', [
+      emptyChat,
+      changedChat,
+    ]);
+    await blocker.query('commit');
+  } finally {
+    await blocker.query('rollback');
+    blocker.release();
+  }
+  const fresh = await previewChild(f, owner, child.id);
+  assert.deepEqual(fresh.affected, stale.affected);
+  assert.equal((await staleConfirm).statusCode, 409);
+  const expired = t.mock.method(Date, 'now', () => Date.parse(fresh.expiresAt));
+  try {
+    assert.equal(
+      (await f.call(owner, 'POST', confirmUrl, confirmChild(fresh))).statusCode,
+      409,
+    );
+  } finally {
+    expired.mock.restore();
+  }
+
+  const plan = await previewChild(f, owner, child.id);
+  const request = confirmChild(plan);
+  const childReceiptUrl = receiptUrl(child.id, 'child');
+  const countsBefore = { ...f.counts };
+  assert.equal(
+    (await f.call(other, 'POST', confirmUrl, request)).statusCode,
+    409,
+  );
+  await f.pool.query(`
+    create function stage_child_receipt() returns trigger language plpgsql as $$
+    begin raise exception 'synthetic rollback'; end $$;
+    create trigger stage_child_receipt before insert on data_deletion_operations
+      for each row execute function stage_child_receipt();
+  `);
+  const failed = await f.call(owner, 'POST', confirmUrl, request);
+  assert.equal(failed.statusCode, 500);
+  assert.doesNotMatch(
+    failed.body,
+    /synthetic rollback|insert|deleted_child_create_operation_id/,
+  );
+  assert.equal((await f.call(owner, 'GET', childReceiptUrl)).statusCode, 404);
+  assert.deepEqual(
+    (await previewChild(f, owner, child.id)).affected,
+    plan.affected,
+  );
+  assert.equal(
+    (await f.call(owner, 'POST', '/api/children', input)).json().id,
+    child.id,
+  );
+
+  const gate = 916202617;
+  await f.pool.query(`
+    create or replace function stage_child_receipt() returns trigger language plpgsql as $$
+    begin perform pg_advisory_xact_lock(${gate}); return new; end $$;
+  `);
+  const client = await f.pool.connect();
+  await client.query('select pg_advisory_lock($1)', [gate]);
+  const pending = f.call(owner, 'POST', confirmUrl, request);
+  let duplicate: typeof pending | undefined;
+  let competing: typeof pending | undefined;
+  let oldChild: typeof pending | undefined;
+  let oldSend: typeof pending | undefined;
+  let oldEdit: typeof pending | undefined;
+  let oldChat: typeof pending | undefined;
+  const runPath = `/api/conversations/${chat}/runs`;
+
+  try {
+    const signal = AbortSignal.timeout(6000);
+    while (
+      !(
+        await f.pool.query(
+          "select 1 from pg_locks where locktype = 'advisory' and objid = $1::oid and not granted",
+          [gate],
+        )
+      ).rowCount
+    )
+      await delay(25, undefined, { signal });
+    assert.equal((await f.call(owner, 'GET', childReceiptUrl)).statusCode, 404);
+    assert.equal(
+      (await f.call(owner, 'GET', `/api/children/${child.id}`)).statusCode,
+      200,
+    );
+    duplicate = f.call(owner, 'POST', confirmUrl, request);
+    competing = f.call(owner, 'POST', confirmUrl, {
+      ...request,
+      operationId: randomUUID(),
+    });
+    oldChild = f.call(owner, 'POST', '/api/children', input);
+    oldChat = f.call(owner, 'POST', '/api/conversations', {
+      kind: 'child',
+      childId: child.id,
+      childVersion: child.version,
+      question: priorTopic,
+      operationId: randomUUID(),
+    });
+    oldSend = f.call(owner, 'POST', runPath, f.payload(priorTopic));
+    oldEdit = f.call(owner, 'POST', runPath, {
+      ...f.payload(priorTopic),
+      replacesRunId: source,
+      expectedHeadId: source,
+    });
+    assert.equal(
+      await Promise.race([oldChild.then(() => true), delay(50, false)]),
+      false,
+    );
+  } finally {
+    await client.query('select pg_advisory_unlock($1)', [gate]);
+    client.release();
+  }
+
+  const response = await pending;
+  assert.equal(response.statusCode, 200, response.body);
+  const recovered = await f.call(owner, 'GET', childReceiptUrl);
+  assert.equal(recovered.statusCode, 200, recovered.body);
+  assert.equal(recovered.headers['cache-control'], 'no-store');
+  assert.deepEqual(recovered.json(), response.json());
+  assert.deepEqual((await duplicate)?.json(), response.json());
+  assert.equal((await competing)?.statusCode, 409);
+  assert.equal((await oldChild)?.statusCode, 409);
+  assert.equal((await oldChat)?.statusCode, 404);
+  assert.equal((await oldSend)?.statusCode, 404);
+  assert.equal((await oldEdit)?.statusCode, 404);
+  assert.equal(
+    (await f.call(owner, 'POST', '/api/children', input)).statusCode,
+    409,
+  );
+  assert.equal((await f.call(other, 'GET', childReceiptUrl)).statusCode, 404);
+  assert.equal(
+    (await f.app.inject({ method: 'GET', url: childReceiptUrl })).statusCode,
+    401,
+  );
+  assert.equal(
+    (await f.call(owner, 'GET', receiptUrl(child.id))).statusCode,
+    404,
+  );
+  assert.equal(
+    (
+      await f.call(owner, 'POST', confirmUrl, {
+        ...request,
+        previewToken: stale.previewToken,
+      })
+    ).statusCode,
+    409,
+  );
+  assert.deepEqual(Object.keys(recovered.json()).sort(), [
+    'affected',
+    'completedAt',
+    'operationId',
+    'status',
+    'targetId',
+    'targetType',
+  ]);
+  assert.deepEqual(recovered.json().affected, plan.affected);
+  assert.deepEqual(
+    (
+      await f.pool.query(
+        'select deleted_child_create_operation_id from data_deletion_operations',
+      )
+    ).rows,
+    [{ deleted_child_create_operation_id: input.operationId }],
+  );
+  for (const path of [
+    `/api/children/${child.id}`,
+    `/api/conversations/${chat}`,
+    `/api/conversations/${chat}/messages`,
+    `/api/conversations/${changedChat}`,
+    `/api/runs/${source}`,
+    `/api/actions/${action.id}`,
+    `/api/memories/${memory.id}`,
+  ])
+    assert.equal((await f.call(owner, 'GET', path)).statusCode, 404, path);
+  for (const path of [
+    `/api/children/${sameName.id}`,
+    `/api/conversations/${retainedChat}`,
+    `/api/conversations/${temporary}`,
+    `/api/actions/${retainedAction.id}`,
+    `/api/memories/${retainedMemory.id}`,
+  ])
+    assert.equal((await f.call(owner, 'GET', path)).statusCode, 200, path);
+  assert.equal(
+    (await f.call(other, 'GET', `/api/conversations/${foreign}`)).statusCode,
+    200,
+  );
+  assert.deepEqual(
+    (
+      await f.pool.query(
+        `select
+      (select count(*)::int from conversation_backgrounds where conversation_id = $1) as backgrounds,
+      (select count(*)::int from run_knowledge where run_id = $2) as references,
+      (select count(*)::int from action_operations where target_id = $3) as action_ops,
+      (select count(*)::int from memory_operations where memory_id = $4) as memory_ops`,
+        [chat, source, action.id, memory.id],
+      )
+    ).rows[0],
+    { backgrounds: 0, references: 0, action_ops: 0, memory_ops: 0 },
+  );
+  assert.deepEqual(f.counts, countsBefore);
+  assert.equal(
+    (
+      await f.call(owner, 'POST', '/api/children', {
+        ...input,
+        operationId: randomUUID(),
+      })
+    ).statusCode,
+    201,
+  );
+  assert.equal(
+    (await f.call(other, 'POST', '/api/children', input)).statusCode,
+    201,
+  );
+});
+
 test('T15 会话预览与确认：全部消息版本、来源图、独立资料与关联会话', async (t) => {
   const f = await createContextApp(t);
   const owner = await f.actor();
@@ -302,6 +704,12 @@ test('T15 会话预览与确认：全部消息版本、来源图、独立资料�
   const independentChat = await childChat(f, owner, child);
   const otherChildChat = await childChat(f, owner, sameName);
   const foreignChat = await childChat(f, other, await createChild(f, other));
+  const temporaryChat = await f.conversation(owner);
+  await saveAction(
+    f,
+    owner,
+    (await f.run(owner, temporaryChat)).events[0]!.runId,
+  );
 
   const [old] = await f.seed(owner, target, ['编辑前的虚构原文']);
   assert.ok(old);
@@ -407,6 +815,7 @@ test('T15 会话预览与确认：全部消息版本、来源图、独立资料�
     (
       await f.pool.query(`
     select
+      (select jsonb_agg(p order by id) from profiles p) as profiles,
       (select jsonb_agg(c order by id) from conversations c) as chats,
       (select jsonb_agg(r order by id) from runs r) as runs,
       (select jsonb_agg(a order by id) from actions a) as actions,
@@ -443,6 +852,32 @@ test('T15 会话预览与确认：全部消息版本、来源图、独立资料�
     attachments: 4,
   });
   const tokens = deletionPreviewTokens(tokenSecret);
+  const childPlan = await previewChild(f, owner, child.id);
+  assert.doesNotMatch(
+    JSON.stringify(childPlan),
+    /虚构反馈保密标记|编辑前的虚构原文|虚构长期偏好|observedOn/,
+  );
+  assert.deepEqual(childPlan.affected, {
+    conversations: 4,
+    messages: 15,
+    activeRuns: 3,
+    summaries: 3,
+    actions: 5,
+    feedbacks: 1,
+    memories: 2,
+    backgrounds: 1,
+    privateReferences: 1,
+    attachments: 4,
+  });
+
+  const childScope = (plan: ChildDeletionPreview) =>
+    tokens.read(owner.id, childTarget(child.id), plan.previewToken)?.scope;
+
+  assert.ok(childScope(childPlan));
+  assert.equal(
+    childScope(await previewChild(f, owner, child.id)),
+    childScope(childPlan),
+  );
 
   const readScope = ({ previewToken }: ConversationDeletionPreview) =>
     tokens.read(owner.id, targetFor(target), previewToken)?.scope;
@@ -473,6 +908,9 @@ test('T15 会话预览与确认：全部消息版本、来源图、独立资料�
   const next = await preview(f, owner, target);
   assert.deepEqual(next.affected, first.affected);
   assert.notEqual(readScope(next), readScope(first));
+  const updatedChildPlan = await previewChild(f, owner, child.id);
+  assert.deepEqual(updatedChildPlan.affected, childPlan.affected);
+  assert.notEqual(childScope(updatedChildPlan), childScope(childPlan));
   assert.deepEqual(f.counts, calls);
 
   const addedHistoryId = randomUUID();
@@ -961,8 +1399,13 @@ for (const stage of ['answer', 'summary'] as const) {
   });
 }
 
-for (const archived of [false, true]) {
-  test(`T15 会话删除撤回缓冲的成功事件（${archived ? '保留会话旧版本' : '删除目标会话'}）`, async (t) => {
+for (const audience of [
+  '删除目标会话',
+  '保留会话旧版本',
+  '删除孩子档案',
+] as const) {
+  test(`T15 删除撤回缓冲的成功事件（${audience}）`, async (t) => {
+    const archived = audience === '保留会话旧版本';
     const f = await createContextApp(t);
     const owner = await f.actor();
     const child = await createChild(f, owner);
@@ -1010,14 +1453,11 @@ for (const archived of [false, true]) {
           'update conversations set version = version + 1 where id = $1',
           [chat],
         );
-      const plan = await preview(f, owner, target);
-      assert.equal(plan.affected.resetConversations, 0);
-      const response = await f.call(
-        owner,
-        'POST',
-        confirmUrl,
-        confirmRequest(plan),
-      );
+      const deletion =
+        audience === '删除孩子档案'
+          ? confirmChild(await previewChild(f, owner, child.id))
+          : confirmRequest(await preview(f, owner, target));
+      const response = await f.call(owner, 'POST', confirmUrl, deletion);
       assert.equal(response.statusCode, 200, response.body);
       const late = [];
       for await (const part of stream) late.push(...readFrames(part));
@@ -1051,6 +1491,174 @@ for (const archived of [false, true]) {
     }
   });
 }
+
+for (const stage of ['answer', 'summary'] as const) {
+  test(`T15 档案删除中断等待中的${stage === 'answer' ? '回答' : '摘要'}`, async (t) => {
+    const f = await createContextApp(t);
+    const owner = await f.actor();
+    const child = await createChild(f, owner);
+    const target = await childChat(f, owner, child);
+    const survivor = await childChat(f, owner, await createChild(f, owner));
+    const history = Array.from(
+      { length: 7 },
+      (_, index) => `${priorTopic}${index}`,
+    );
+    const [source] = await f.seed(owner, target, history);
+    const memory = await saveMemory(f, owner, target, source!.id);
+    if (stage === 'summary')
+      await f.seed(
+        owner,
+        survivor,
+        Array.from({ length: 7 }, (_, index) => `新会话独有约束${index}`),
+      );
+
+    const entered = f.hold(stage);
+    const pending = f.run(owner, target, f.payload('等待删除前的私有提问'));
+    try {
+      await Promise.race([
+        entered,
+        pending.then(() => assert.fail('需要先进入受控上游')),
+        delay(5000, false, { ref: false }).then(() =>
+          assert.fail('等待受控上游超时'),
+        ),
+      ]);
+      assert.match(JSON.stringify(f.bodies), /旧会话独有话题/);
+      const plan = await previewChild(f, owner, child.id);
+      assert.equal(plan.affected.activeRuns, 1);
+      const before = { ...f.counts };
+      const response = await f.call(
+        owner,
+        'POST',
+        confirmUrl,
+        confirmChild(plan),
+      );
+      assert.equal(response.statusCode, 200, response.body);
+      assert.deepEqual(f.counts, before);
+    } finally {
+      f.behavior('normal');
+      f.release();
+    }
+    const { events } = await pending;
+    assert.ok(
+      events.some(
+        (event) =>
+          event.type === 'run.ended' &&
+          event.status === 'rejected' &&
+          event.reason === 'CONTEXT_CHANGED',
+      ),
+    );
+    assert.ok(!events.some((event) => event.type === 'answer.final'));
+    assert.equal(
+      (
+        await f.pool.query(
+          'select 1 from conversation_summaries where conversation_id = $1',
+          [target],
+        )
+      ).rowCount,
+      0,
+    );
+    assert.equal(
+      (
+        await f.pool.query('select 1 from runs where conversation_id = $1', [
+          target,
+        ])
+      ).rowCount,
+      0,
+    );
+
+    f.bodies.length = 0;
+    const stale = await f.call(
+      owner,
+      'POST',
+      `/api/conversations/${survivor}/runs`,
+      {
+        ...f.payload(),
+        memoryContext: { memoryId: memory.id, expectedVersion: memory.version },
+      },
+    );
+    assert.equal(stale.statusCode, 404);
+    assert.deepEqual(f.bodies, []);
+    const next = await f.run(
+      owner,
+      survivor,
+      f.payload('新会话如何一起画画？'),
+    );
+    assert.ok(next.events.some((event) => event.type === 'answer.final'));
+    assert.equal(f.bodies.length, stage === 'summary' ? 2 : 1);
+    assert.doesNotMatch(
+      JSON.stringify(f.bodies),
+      /旧会话独有话题|虚构长期偏好|等待删除前的私有提问/,
+    );
+    assert.match(JSON.stringify(f.bodies), /新会话如何一起画画/);
+  });
+}
+
+test('T15 档案删除后知识检索使用保留会话，且公开知识仍可引用', async (t) => {
+  const queries: string[] = [];
+  const generated: unknown[] = [];
+  const card = approvedKnowledge(
+    'CHILD-DELETION-READING',
+    '共读时，邀请孩子说说画面。',
+  );
+  const f = await createContextApp(t, {
+    knowledge: {
+      minimumScore: 0.65,
+      embed: async (query) => {
+        queries.push(query);
+        return testVector();
+      },
+      rerank: null,
+    },
+    transport: async (_url, init) => {
+      generated.push(JSON.parse(String(init?.body)));
+      return googleTextResponse(`${card.originalText}[cite:K1]`);
+    },
+  });
+  await createKnowledgeRepository(f.db).import(card, 0);
+  await createVectorRepository(f.db).index(
+    card.sourceId,
+    manifestHash(card),
+    knowledgeEmbeddingProfile,
+    [testVector()],
+  );
+  const owner = await f.actor();
+  const child = await createChild(f, owner);
+  const target = await childChat(f, owner, child);
+  const survivor = await childChat(f, owner, await createChild(f, owner));
+  const old = await f.run(owner, target, f.payload(priorTopic));
+  assert.ok(old.events.some((event) => event.type === 'answer.final'));
+  assert.ok(queries.some((query) => query.includes('旧会话独有话题')));
+  queries.length = 0;
+  generated.length = 0;
+
+  const response = await f.call(
+    owner,
+    'POST',
+    confirmUrl,
+    confirmChild(await previewChild(f, owner, child.id)),
+  );
+  assert.equal(response.statusCode, 200, response.body);
+  const short = await f.run(owner, survivor, f.payload('那怎么办？'));
+  assert.ok(
+    short.events.some(
+      (event) =>
+        event.type === 'run.ended' &&
+        event.reason === 'KNOWLEDGE_NEEDS_CONTEXT',
+    ),
+  );
+  assert.deepEqual(queries, []);
+  assert.deepEqual(generated, []);
+  const next = await f.run(owner, survivor, f.payload('今天怎样一起看图画？'));
+  assert.ok(next.events.some((event) => event.type === 'answer.final'));
+  assert.deepEqual(queries, ['今天怎样一起看图画?']);
+  assert.equal(generated.length, 1);
+  assert.doesNotMatch(JSON.stringify(generated), /旧会话独有话题/);
+  assert.equal(
+    (await f.call(owner, 'GET', `/api/runs/${next.events[0]!.runId}`)).json()
+      .references.length,
+    1,
+  );
+});
 
 test('T15 会话清理后有限知识追问不外发旧主题，公开依据仍可回看', async (t) => {
   const queries: string[] = [];

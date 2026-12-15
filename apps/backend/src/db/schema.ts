@@ -444,8 +444,15 @@ export const dataDeletionOperations = pgTable(
     operationId: text('operation_id').notNull(),
     requestHash: text('request_hash').notNull(),
     receipt: jsonb('receipt').$type<DataDeletionReceipt>().notNull(),
+    deletedChildCreateOperationId: text('deleted_child_create_operation_id'),
   },
-  (table) => [primaryKey({ columns: [table.ownerId, table.operationId] })],
+  (table) => [
+    primaryKey({ columns: [table.ownerId, table.operationId] }),
+    uniqueIndex('data_deletion_child_create_operation_idx').on(
+      table.ownerId,
+      table.deletedChildCreateOperationId,
+    ),
+  ],
 );
 
 export const conversationBackgrounds = pgTable(

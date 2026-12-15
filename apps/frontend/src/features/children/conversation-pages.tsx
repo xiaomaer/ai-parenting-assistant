@@ -21,12 +21,16 @@ import { useInitialQuestion } from './initial-question';
 import { usePageData, usePageList } from './use-page-data';
 
 export function HistoryPage() {
-  const { deletedConversations } = useActionWorkspace();
+  const { deletedChildren, deletedConversations } = useActionWorkspace();
   const page = usePageList<Conversation>(
     '/conversations',
     'parenting:conversations-changed',
   );
-  const items = page.items.filter((row) => !deletedConversations.has(row.id));
+  const items = page.items.filter(
+    (row) =>
+      !deletedConversations.has(row.id) &&
+      (!row.childId || !deletedChildren.has(row.childId)),
+  );
   return (
     <>
       <PageHeader

@@ -1,0 +1,2 @@
+ALTER TABLE "data_deletion_operations" ADD COLUMN "deleted_child_create_operation_id" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "data_deletion_child_create_operation_idx" ON "data_deletion_operations" USING btree ("owner_id","deleted_child_create_operation_id");

@@ -54,17 +54,35 @@ export function DeletionReceipt({
   return (
     <div ref={view}>
       <PageHeader title={title} back={back} />
-      <section
-        aria-label="删除回执"
-        className="flex max-w-lg flex-col gap-4 rounded-lg border p-4 sm:p-6"
-      >
-        <h2 className="font-display text-lg font-medium">删除回执</h2>
-        <p className="text-sm text-muted-foreground">
-          完成时间 · <DeletionTime value={completedAt} />
-        </p>
-        <DeletionImpact entries={entries} />
-        <p className="text-sm text-muted-foreground">{notice}</p>
-      </section>
+      <DeletionReceiptDetails
+        completedAt={completedAt}
+        notice={notice}
+        entries={entries}
+      />
     </div>
+  );
+}
+
+export function DeletionReceiptDetails({
+  completedAt,
+  notice,
+  entries,
+}: {
+  completedAt: string;
+  notice: string;
+  entries: ReadonlyArray<readonly [string, number]>;
+}) {
+  return (
+    <section
+      aria-label="删除回执"
+      className="flex max-w-lg flex-col gap-4 rounded-lg border p-4 sm:p-6"
+    >
+      <h2 className="font-display text-lg font-medium">删除回执</h2>
+      <p className="text-sm text-muted-foreground">
+        完成时间 · <DeletionTime value={completedAt} />
+      </p>
+      <DeletionImpact entries={entries} />
+      <p className="text-sm text-muted-foreground">{notice}</p>
+    </section>
   );
 }

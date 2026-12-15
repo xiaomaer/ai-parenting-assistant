@@ -179,7 +179,7 @@ function SidebarContents({
 
 export function AppSidebar({ accountInitial }: { accountInitial: string }) {
   const [open, setOpen] = useState(false);
-  const { deletedConversations } = useActionWorkspace();
+  const { deletedChildren, deletedConversations } = useActionWorkspace();
   const mobileSidebar = useRef<HTMLDivElement>(null);
   const access = usePageData<{ allowed: boolean }>('/admin/knowledge/access');
   useEffect(() => {
@@ -201,7 +201,11 @@ export function AppSidebar({ accountInitial }: { accountInitial: string }) {
     <SidebarContents
       history={{
         ...history,
-        items: history.items.filter((row) => !deletedConversations.has(row.id)),
+        items: history.items.filter(
+          (row) =>
+            !deletedConversations.has(row.id) &&
+            (!row.childId || !deletedChildren.has(row.childId)),
+        ),
       }}
       canManage={
         !access.loading && !access.error && access.data?.allowed === true

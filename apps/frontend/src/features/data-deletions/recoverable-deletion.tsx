@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -36,6 +42,7 @@ export function RecoverableDeletionDialog<
   renderPreview,
   onDeleted,
   onUncertainClose,
+  onDismiss,
 }: {
   title: string;
   description: string;
@@ -45,13 +52,21 @@ export function RecoverableDeletionDialog<
   renderPreview: (preview: Preview) => ReactNode;
   onDeleted: (receipt: Receipt) => void;
   onUncertainClose?: () => void;
+  onDismiss?: () => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const openedByRoute = !!onDismiss;
+  const [open, setOpen] = useState(openedByRoute);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [expired, setExpired] = useState(false);
   const [recovery, setRecovery] = useState<Recovery | null>(null);
   const mutation = useMutation();
   const operation = useRef(createOperation());
+  const opener = useRef<HTMLElement | null>(null);
+
+  const loadOnMount = useEffectEvent(loadPreview);
+  useEffect(() => {
+    if (openedByRoute) void loadOnMount();
+  }, [openedByRoute]);
 
   useEffect(() => {
     if (!preview) return;
@@ -61,6 +76,11 @@ export function RecoverableDeletionDialog<
     );
     return () => clearTimeout(timer);
   }, [preview]);
+
+  function showReceipt(receipt: Receipt) {
+    setOpen(false);
+    onDeleted(receipt);
+  }
 
   async function loadPreview() {
     const needsReceipt = recovery !== null || expired;
@@ -81,7 +101,7 @@ export function RecoverableDeletionDialog<
         throw error;
       }
     });
-    if (result?.receipt) onDeleted(result.receipt);
+    if (result?.receipt) showReceipt(result.receipt);
     else if (result?.preview) {
       setPreview(result.preview);
       setRecovery(null);
@@ -105,7 +125,7 @@ export function RecoverableDeletionDialog<
     const receipt = await mutation.perform(() =>
       readReceipt(recovery === 'conflict'),
     );
-    if (receipt) onDeleted(receipt);
+    if (receipt) showReceipt(receipt);
   }
 
   async function confirm() {
@@ -128,11 +148,16 @@ export function RecoverableDeletionDialog<
         );
       }
     });
-    if (receipt) onDeleted(receipt);
+    if (receipt) showReceipt(receipt);
   }
 
   function changeOpen(value: boolean) {
     if (mutation.pending) return;
+    if (!value && onDismiss) {
+      if (recovery && onUncertainClose) onUncertainClose();
+      else onDismiss();
+      return;
+    }
     setOpen(value);
     if (value) void loadPreview();
     else {
@@ -150,20 +175,32 @@ export function RecoverableDeletionDialog<
 
   return (
     <Dialog open={open} onOpenChange={changeOpen}>
-      <DialogTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="text-destructive hover:bg-destructive-background hover:text-destructive pointer-coarse:min-h-11"
-        >
-          <Trash2 aria-hidden="true" data-icon="inline-start" />
-          {title}
-        </Button>
-      </DialogTrigger>
+      {openedByRoute ? null : (
+        <DialogTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="text-destructive hover:bg-destructive-background hover:text-destructive pointer-coarse:min-h-11"
+          >
+            <Trash2 aria-hidden="true" data-icon="inline-start" />
+            {title}
+          </Button>
+        </DialogTrigger>
+      )}
       <DialogContent
         showCloseButton={!mutation.pending}
         className="flex max-h-[calc(100dvh-2rem)] min-h-0 flex-col"
+        onOpenAutoFocus={() => {
+          if (openedByRoute && document.activeElement instanceof HTMLElement)
+            opener.current = document.activeElement;
+        }}
+        onCloseAutoFocus={(event) => {
+          if (!openedByRoute) return;
+          event.preventDefault();
+          if (!document.querySelector('[data-slot="dialog-content"]'))
+            opener.current?.focus({ preventScroll: true });
+        }}
       >
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>

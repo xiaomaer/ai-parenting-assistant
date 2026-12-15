@@ -1,6 +1,7 @@
 import { useNavigate, useSearchParams } from 'react-router';
 import type { Child } from '@parenting/contracts';
 import { Button } from '@/components/ui/button';
+import { useActionWorkspace } from '@/features/action-cards/workspace';
 import { MutationError, RequestState } from '@/features/navigation/page';
 import { AuroraOrb } from './aurora-orb';
 import { useInitialQuestion } from './initial-question';
@@ -8,16 +9,20 @@ import { NewQuestion } from './new-question';
 import { useMutation, usePageData, usePageList } from './use-page-data';
 
 export function AskPage() {
+  const { deletedChildren } = useActionWorkspace();
   const children = usePageList<Child>(
     '/children',
     'parenting:children-changed',
   );
   const [params, setParams] = useSearchParams();
   const selected = params.get('child') ?? '';
+  const items = children.items.filter(
+    (child) => !deletedChildren.has(child.id),
+  );
   const outsideList =
     !!selected &&
     !!children.data &&
-    !children.items.some((child) => child.id === selected);
+    !items.some((child) => child.id === selected);
   const selectedChild = usePageData<Child>(
     outsideList ? `/children/${encodeURIComponent(selected)}` : null,
     'parenting:children-changed',
@@ -27,12 +32,15 @@ export function AskPage() {
   const { setInitialQuestion } = useInitialQuestion();
   const error = children.error || selectedChild.error;
   const loading = children.loading || selectedChild.loading;
+  const fromDetail =
+    !selectedChild.error && !deletedChildren.has(selected)
+      ? selectedChild.data
+      : null;
   const options =
-    selectedChild.data &&
-    !children.items.some((child) => child.id === selectedChild.data!.id)
-      ? [selectedChild.data, ...children.items]
-      : children.items;
-  const ready = !!children.data && (!outsideList || !!selectedChild.data);
+    fromDetail && !items.some((child) => child.id === fromDetail.id)
+      ? [fromDetail, ...items]
+      : items;
+  const ready = !!children.data && (!outsideList || !!fromDetail);
   return (
     <div>
       <header className="mb-7 text-center sm:mb-8 xl:mb-9">
@@ -101,6 +109,7 @@ export function AskPage() {
             onCreated={(row, memory) => {
               setInitialQuestion({
                 conversationId: row.id,
+                childId: row.childId,
                 ...(memory ? { memory } : {}),
               });
               window.dispatchEvent(
