@@ -5,6 +5,7 @@ import { todayInShanghai, type RunCreate } from '@parenting/contracts';
 import { buildApp } from '../../src/app.js';
 import { createAuth } from '../../src/auth/auth.js';
 import { readAuthConfig } from '../../src/config.js';
+import type { AccountRecoveryJournal } from '../../src/data-deletions/recovery-journal.js';
 import { createModels, type ModelAdapter } from '../../src/models/models.js';
 import type { KnowledgeServices } from '../../src/knowledge/clients.js';
 import { readModelConfig, type ModelConfig } from '../../src/models/config.js';
@@ -27,6 +28,7 @@ export async function createContextApp(
     baseURL?: string;
     previewOrigin?: string;
     migrationsFolder?: string;
+    accountRecovery?: AccountRecoveryJournal;
   },
 ) {
   const database = await createKnowledgeDatabase(t, supplied?.migrationsFolder);
@@ -125,6 +127,9 @@ export async function createContextApp(
       db,
       auth: createAuth(db, authConfig),
       config: authConfig,
+      ...(supplied?.accountRecovery
+        ? { accountRecovery: supplied.accountRecovery }
+        : {}),
       models: {
         config,
         adapter,

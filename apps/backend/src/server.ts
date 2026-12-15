@@ -2,6 +2,11 @@ import { buildApp } from './app.js';
 import { readAuthConfig, readDatabaseUrl, readServerConfig } from './config.js';
 import { createDatabase } from './db/client.js';
 import { createAuth } from './auth/auth.js';
+import { verifyAccountRecovery } from './data-deletions/account-recovery.js';
+import {
+  AccountRecoveryError,
+  readAccountRecoveryJournal,
+} from './data-deletions/recovery-journal.js';
 import { knowledgeAdminAccounts } from './knowledge/admin/config.js';
 import { readKnowledgeConfig } from './knowledge/config.js';
 import { createKnowledgeServices } from './knowledge/services.js';
@@ -9,6 +14,7 @@ import { createKnowledgeServices } from './knowledge/services.js';
 async function start() {
   const config = readServerConfig();
   const authConfig = readAuthConfig();
+  const accountRecovery = readAccountRecoveryJournal();
   const { db, pool } = createDatabase(readDatabaseUrl());
   const accounts = knowledgeAdminAccounts();
   const knowledgeConfig = accounts.size ? readKnowledgeConfig() : null;
@@ -26,6 +32,7 @@ async function start() {
       db,
       auth: createAuth(db, authConfig),
       config: authConfig,
+      ...(accountRecovery ? { accountRecovery } : {}),
       knowledgeAdmin: {
         accounts,
         knowledge: knowledgeConfig
@@ -53,9 +60,11 @@ async function start() {
     await pool.query(
       'SELECT token_hash FROM account_deletion_receipts LIMIT 0',
     );
+    await verifyAccountRecovery(db, accountRecovery);
     await app.listen(config);
-  } catch {
+  } catch (error) {
     await app.close();
+    if (error instanceof AccountRecoveryError) throw error;
     throw new Error('后端启动失败，请检查端口、数据库连接及迁移是否完成');
   }
 

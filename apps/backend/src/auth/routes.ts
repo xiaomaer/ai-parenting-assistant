@@ -18,6 +18,7 @@ import { profileRepository } from '../profiles/repository.js';
 import { registerContextRoutes } from '../children/routes.js';
 import { registerMemoryRoutes } from '../memories/routes.js';
 import { accountDeletionRoutes } from '../data-deletions/account-routes.js';
+import type { AccountRecoveryJournal } from '../data-deletions/recovery-journal.js';
 import { registerDataDeletionRoutes } from '../data-deletions/routes.js';
 import { registerRunRoutes, type ModelServices } from '../runs/routes.js';
 import {
@@ -31,6 +32,7 @@ export type IdentityServices = {
   db: Database;
   models?: ModelServices;
   knowledgeAdmin?: KnowledgeAdminServices;
+  accountRecovery?: AccountRecoveryJournal;
 };
 
 const authPaths = new Set([
@@ -55,7 +57,14 @@ const authMessages: Record<string, string> = {
 
 export function registerIdentity(
   app: FastifyInstance,
-  { auth, config, db, models, knowledgeAdmin }: IdentityServices,
+  {
+    auth,
+    config,
+    db,
+    models,
+    knowledgeAdmin,
+    accountRecovery,
+  }: IdentityServices,
 ) {
   app.register(async (scope) => {
     scope.addHook('onRequest', async (request, reply) => {
@@ -128,7 +137,12 @@ export function registerIdentity(
       },
     });
 
-    const accountDeletion = accountDeletionRoutes(db, auth, config.secret);
+    const accountDeletion = accountDeletionRoutes(
+      db,
+      auth,
+      config.secret,
+      accountRecovery,
+    );
     accountDeletion.registerReceipt(scope);
 
     scope.register(async (privateApi) => {

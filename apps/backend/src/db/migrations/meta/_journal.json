@@ -134,6 +134,13 @@
       "when": 1797347177566,
       "tag": "0018_account_deletion_receipt",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797350603706,
+      "tag": "0019_account_recovery_checkpoint",
+      "breakpoints": true
     }
   ]
 }

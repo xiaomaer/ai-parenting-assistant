@@ -14,6 +14,10 @@ import type { Auth } from '../auth/auth.js';
 import { checkBusinessCsrf } from '../auth/security.js';
 import type { Database } from '../db/client.js';
 import { accountDeletionRepository } from './account-repository.js';
+import {
+  AccountRecoveryError,
+  type AccountRecoveryJournal,
+} from './recovery-journal.js';
 
 const passwordWindowMs = 10 * 60 * 1000;
 const maxPasswordAttempts = 5;
@@ -29,8 +33,9 @@ export function accountDeletionRoutes(
   db: Database,
   auth: Auth,
   secret: string,
+  journal?: AccountRecoveryJournal,
 ) {
-  const repository = accountDeletionRepository(db, secret);
+  const repository = accountDeletionRepository(db, secret, journal);
   const attempts = new Map<string, { expiresAt: number; count: number }>();
 
   function reservePasswordAttempt(ownerId: string) {
@@ -109,10 +114,20 @@ export function accountDeletionRoutes(
               message: '密码验证未通过，请核对后重试',
             } satisfies ApiError);
 
-          const receipt = await repository.confirm(
-            { ownerId, sessionId: request.loginSessionId },
-            request.body,
-          );
+          let receipt: Awaited<ReturnType<typeof repository.confirm>>;
+          try {
+            receipt = await repository.confirm(
+              { ownerId, sessionId: request.loginSessionId },
+              request.body,
+            );
+          } catch (error) {
+            if (!(error instanceof AccountRecoveryError)) throw error;
+            request.log.warn({ requestId: request.id }, '账号恢复记录未就绪');
+            return reply.code(503).send({
+              code: 'INTERNAL_ERROR',
+              message: '暂时无法完成注销核对，请稍后重试',
+            } satisfies ApiError);
+          }
           if (!receipt) return changedPreview(reply);
           attempts.delete(ownerId);
           const signOut = await auth.api.signOut({ headers, asResponse: true });
