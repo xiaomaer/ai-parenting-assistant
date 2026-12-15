@@ -23,7 +23,8 @@ import {
   ConversationPage,
   HistoryPage,
 } from '@/features/children/conversation-pages';
-import { AccountPage } from '@/features/auth/account-page';
+import { AccountReceiptPage } from '@/features/data-deletions/account-receipt-page';
+import { accountDeletionReceiptPath } from '@/features/data-deletions/account-receipt-storage';
 import { MemoriesPage } from '@/features/memories/memories-page';
 import { NotFoundPage } from '@/features/navigation/page';
 import { childDialogBackground } from '@/lib/child-dialog-routes';
@@ -47,6 +48,10 @@ function AppRoutes() {
   return (
     <>
       <Routes location={background ?? location}>
+        <Route
+          path={accountDeletionReceiptPath}
+          element={<AccountReceiptPage />}
+        />
         <Route element={<AuthLayout />}>
           <Route
             path="/login"
@@ -75,7 +80,6 @@ function AppRoutes() {
             />
             <Route path="/conversations" element={<HistoryPage />} />
             <Route path="/conversations/:id" element={<ConversationPage />} />
-            <Route path="/account" element={<AccountPage />} />
           </Route>
           <Route
             path="/admin/knowledge/*"
