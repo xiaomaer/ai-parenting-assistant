@@ -5,7 +5,9 @@ import {
   type DataDeletionConfirm,
   type DataDeletionPreview,
   type DataDeletionReceipt,
+  type DataDeletionReceiptTarget,
   type DataDeletionTarget,
+  type RecoverableDataDeletionReceipt,
 } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
 import {
@@ -22,6 +24,7 @@ import {
 import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
 import { terminalActivity } from '../runs/activity.js';
 import { actionDeletionScope, deleteActionScope } from './action-scope.js';
+import { conversationDeletionScope } from './conversation-scope.js';
 import { deletionFingerprint, deletionPreviewTokens } from './preview-token.js';
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0];
@@ -267,6 +270,23 @@ export function dataDeletionRepository(db: Database, secret: string) {
       target: DataDeletionTarget,
     ): Promise<DataDeletionPreview> {
       return db.transaction(async (tx) => {
+        if (target.targetType === 'conversation') {
+          const plan = await conversationDeletionScope(
+            tx,
+            ownerId,
+            target.targetId,
+          );
+          if (!plan)
+            throw new DataDeletionError(404, 'NOT_FOUND', '接口不存在');
+          return {
+            ...target,
+            conversation: plan.conversation,
+            affected: plan.affected,
+            keepsChatHistory: false,
+            resetsChatContext: plan.affected.resetConversations > 0,
+            ...tokens.issue(ownerId, target, plan.hash),
+          };
+        }
         if (target.targetType === 'action') {
           const plan = await actionDeletionScope(tx, ownerId, target.targetId);
           if (!plan)
@@ -327,6 +347,8 @@ export function dataDeletionRepository(db: Database, secret: string) {
         }
         const expected = tokens.read(ownerId, target, previewToken);
         if (!expected) throw changedScope();
+        if (targetType === 'conversation')
+          throw new DataDeletionError(409, 'CONFLICT', '会话删除暂不可确认');
         const { scope, expires } = expected;
 
         function verify(hash: string) {
@@ -361,19 +383,22 @@ export function dataDeletionRepository(db: Database, secret: string) {
       });
     },
 
-    async actionReceipt(ownerId: string, targetId: string) {
+    async receipt(
+      ownerId: string,
+      target: DataDeletionReceiptTarget,
+    ): Promise<RecoverableDataDeletionReceipt> {
       const [row] = await db
         .select({ receipt: dataDeletionOperations.receipt })
         .from(dataDeletionOperations)
         .where(
           and(
             eq(dataDeletionOperations.ownerId, ownerId),
-            sql`${dataDeletionOperations.receipt}->>'targetType' = 'action'`,
-            sql`${dataDeletionOperations.receipt}->>'targetId' = ${targetId}`,
+            sql`${dataDeletionOperations.receipt}->>'targetType' = ${target.targetType}`,
+            sql`${dataDeletionOperations.receipt}->>'targetId' = ${target.targetId}`,
           ),
         )
         .limit(1);
-      if (!row || row.receipt.targetType !== 'action')
+      if (!row || row.receipt.targetType !== target.targetType)
         throw new DataDeletionError(404, 'NOT_FOUND', '接口不存在');
       return row.receipt;
     },

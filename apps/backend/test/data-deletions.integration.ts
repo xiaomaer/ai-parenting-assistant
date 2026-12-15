@@ -195,7 +195,7 @@ test('T15 行动删除预览：临时对象、同源卡片、账号边界及取�
     [other, target, 404],
     [owner, { ...target, targetId: randomUUID() }, 404],
     [owner, { ...target, targetType: 'memory' }, 404],
-    [owner, { ...target, targetType: 'conversation' }, 400],
+    [owner, { ...target, targetType: 'conversation' }, 404],
     [owner, { ...target, targetId: 'invalid' }, 400],
   ] as const) {
     assert.equal(

@@ -1,12 +1,13 @@
 import type { FastifyInstance } from 'fastify';
 import {
-  actionDeletionTargetSchema,
   dataDeletionConfirmSchema,
   dataDeletionPreviewSchema,
   dataDeletionReceiptSchema,
+  dataDeletionReceiptTargetSchema,
   dataDeletionTargetSchema,
-  type ActionDeletionTarget,
+  recoverableDataDeletionReceiptSchema,
   type DataDeletionConfirm,
+  type DataDeletionReceiptTarget,
   type DataDeletionTarget,
 } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
@@ -46,16 +47,15 @@ export function registerDataDeletionRoutes(
       },
       (request) => repository.confirm(request.accountId, request.body),
     );
-    scope.get<{ Querystring: ActionDeletionTarget }>(
+    scope.get<{ Querystring: DataDeletionReceiptTarget }>(
       '/api/data-deletions/receipts',
       {
         schema: {
-          querystring: actionDeletionTargetSchema,
-          response: { 200: dataDeletionReceiptSchema },
+          querystring: dataDeletionReceiptTargetSchema,
+          response: { 200: recoverableDataDeletionReceiptSchema },
         },
       },
-      (request) =>
-        repository.actionReceipt(request.accountId, request.query.targetId),
+      (request) => repository.receipt(request.accountId, request.query),
     );
   });
 }
