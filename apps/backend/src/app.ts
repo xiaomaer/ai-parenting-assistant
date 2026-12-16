@@ -5,10 +5,16 @@ import {
   type HealthResponse,
 } from '@parenting/contracts';
 import { registerIdentity, type IdentityServices } from './auth/routes.js';
+import {
+  isFrontendPage,
+  registerFrontendAssets,
+  type Frontend,
+} from './frontend.js';
 
 export function buildApp(
   options: FastifyServerOptions = {},
   identity?: IdentityServices,
+  runtime: { frontend?: Frontend; ready?: () => Promise<boolean> } = {},
 ) {
   const app = Fastify({
     ...options,
@@ -25,7 +31,23 @@ export function buildApp(
     async () => ({ status: 'ok' }),
   );
 
-  app.setNotFoundHandler(async (_request, reply) => {
+  const { frontend, ready } = runtime;
+  if (frontend) registerFrontendAssets(app, frontend);
+  if (ready)
+    app.get('/api/health/ready', async (_request, reply) => {
+      const available = await ready();
+      return reply
+        .code(available ? 200 : 503)
+        .header('Cache-Control', 'no-store')
+        .send({ status: available ? 'ready' : 'unavailable' });
+    });
+
+  app.setNotFoundHandler(async (request, reply) => {
+    if (frontend && isFrontendPage(request))
+      return reply
+        .type('text/html; charset=utf-8')
+        .header('Cache-Control', 'no-cache')
+        .send(frontend.index);
     return reply
       .code(404)
       .send({ code: 'NOT_FOUND', message: '接口不存在' } satisfies ApiError);

@@ -1,6 +1,7 @@
 import { buildApp } from './app.js';
 import { readAuthConfig, readDatabaseUrl, readServerConfig } from './config.js';
 import { createDatabase } from './db/client.js';
+import { loadFrontend } from './frontend.js';
 import { createAuth } from './auth/auth.js';
 import { verifyAccountRecovery } from './data-deletions/account-recovery.js';
 import {
@@ -15,7 +16,25 @@ async function start() {
   const config = readServerConfig();
   const authConfig = readAuthConfig();
   const accountRecovery = readAccountRecoveryJournal();
+  const frontendDir = process.env.FRONTEND_DIST_DIR;
+  const frontend = frontendDir ? await loadFrontend(frontendDir) : undefined;
   const { db, pool } = createDatabase(readDatabaseUrl());
+  let closing = false;
+
+  const ready = async () => {
+    if (closing) return false;
+    try {
+      const query = {
+        text: 'SELECT journal_id FROM account_recovery_checkpoint LIMIT 0',
+        query_timeout: 1000,
+      };
+      await pool.query(query);
+      return !closing;
+    } catch {
+      return false;
+    }
+  };
+
   const accounts = knowledgeAdminAccounts();
   const knowledgeConfig = accounts.size ? readKnowledgeConfig() : null;
   const app = buildApp(
@@ -40,6 +59,7 @@ async function start() {
           : null,
       },
     },
+    { ...(frontend && { frontend }), ready },
   );
   app.addHook('onClose', async () => {
     await pool.end();
@@ -67,8 +87,6 @@ async function start() {
     if (error instanceof AccountRecoveryError) throw error;
     throw new Error('后端启动失败，请检查端口、数据库连接及迁移是否完成');
   }
-
-  let closing = false;
 
   const close = () => {
     if (closing) return;

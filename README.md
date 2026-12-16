@@ -33,6 +33,10 @@ pnpm dev
 
 `pnpm dev` 同时监听共享契约、前端和后端。需要分别调试时，在两个终端运行 `pnpm dev:backend` 和 `pnpm dev:frontend`；修改共享契约后需重启命令，或另开终端运行 `pnpm --filter @parenting/contracts dev`。
 
+## 本地应用镜像
+
+需要验证构建产物时，用 `compose.yaml` 与 `compose.local.yaml` 启动独立的容器项目。应用入口默认位于 `http://127.0.0.1:3300`，启动前单独迁移数据库。 [本地镜像启动与回退](./docs/implementation/T19本地应用镜像.md)
+
 ## 可选配置
 
 需要调整监听地址或端口时，参考 [.env.example](./.env.example) 编辑项目根目录的 `.env`，同步认证来源后重启服务。

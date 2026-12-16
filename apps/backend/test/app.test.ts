@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { isHealthResponse } from '@parenting/contracts';
 import { buildApp } from '../src/app.js';
 import { readServerConfig } from '../src/config.js';
+import { loadFrontend } from '../src/frontend.js';
 
 test('没有外部配置也能返回最小公开健康响应', async (t) => {
   const app = buildApp();
@@ -68,4 +72,57 @@ test('启动配置默认回环监听，拒绝无效端口', () => {
       /BACKEND_PORT/,
     );
   }
+});
+
+test('同源入口支持页面刷新和缓存，API 与缺失资源仍返回 JSON 404', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'parenting-frontend-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const assets = join(directory, 'assets');
+  await mkdir(assets);
+  await writeFile(join(directory, 'index.html'), '<main>虚构前端</main>');
+  await writeFile(join(assets, 'index-abcdefgh.js'), 'export {};');
+  const app = buildApp({}, undefined, {
+    frontend: await loadFrontend(directory),
+  });
+  t.after(() => app.close());
+  const page = await app.inject('/conversations/sample?mode=fixture');
+  assert.equal(page.statusCode, 200);
+  assert.match(page.headers['content-type'] ?? '', /^text\/html/);
+  assert.equal(page.headers['cache-control'], 'no-cache');
+  const script = await app.inject('/assets/index-abcdefgh.js');
+  assert.equal(script.statusCode, 200);
+  assert.match(script.headers['content-type'] ?? '', /^text\/javascript/);
+  assert.match(script.headers['cache-control'] ?? '', /immutable/);
+  assert.equal(script.body, 'export {};');
+  for (const path of [
+    '/api',
+    '/api/missing',
+    '/assets',
+    '/assets/missing.js',
+    '/favicon.ico',
+    '/.env',
+  ]) {
+    const missing = await app.inject(path);
+    assert.equal(missing.statusCode, 404, path);
+    assert.equal(missing.json().code, 'NOT_FOUND');
+  }
+  const write = await app.inject({
+    method: 'POST',
+    url: '/conversations/sample',
+  });
+  assert.equal(write.statusCode, 404);
+});
+
+test('就绪检查独立报告可用状态，存活检查保持成功', async (t) => {
+  let available = true;
+  const app = buildApp({}, undefined, { ready: async () => available });
+  t.after(() => app.close());
+  assert.deepEqual((await app.inject('/api/health/ready')).json(), {
+    status: 'ready',
+  });
+  available = false;
+  const failed = await app.inject('/api/health/ready');
+  assert.equal(failed.statusCode, 503);
+  assert.deepEqual(failed.json(), { status: 'unavailable' });
+  assert.equal((await app.inject('/api/health/live')).statusCode, 200);
 });

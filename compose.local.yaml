@@ -1,0 +1,48 @@
+name: parenting-assistant-local
+
+services:
+  db:
+    ports: !reset []
+
+  app:
+    image: ${PARENTING_APP_IMAGE:?请在本地容器环境文件中指定应用镜像}
+    build:
+      context: .
+      args:
+        RELEASE_VERSION: ${PARENTING_APP_VERSION:-local}
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: ${PARENTING_LOCAL_DATABASE_URL:?请配置容器数据库连接}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?请配置独立本地认证密钥}
+      AUTH_BASE_URL: http://127.0.0.1:${PARENTING_LOCAL_PORT:-3300}
+      AUTH_TRUSTED_ORIGINS: http://127.0.0.1:${PARENTING_LOCAL_PORT:-3300}
+      AUTH_ALLOW_REGISTRATION: 'true'
+      MODEL_MODE: ${PARENTING_LOCAL_MODEL_MODE:-disabled}
+      KNOWLEDGE_ENABLED: 'false'
+      WEATHER_ENABLED: 'false'
+      ACCOUNT_RECOVERY_JOURNAL: ${PARENTING_LOCAL_RECOVERY_JOURNAL:-}
+      ACCOUNT_RECOVERY_KEY: ${PARENTING_LOCAL_RECOVERY_KEY:-}
+    ports:
+      - '127.0.0.1:${PARENTING_LOCAL_PORT:-3300}:3000'
+    volumes:
+      - recovery-data:/var/lib/parenting/recovery
+    read_only: true
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          fetch('http://127.0.0.1:3000/api/health/ready', { signal: AbortSignal.timeout(2000) })
+          .then((response) => { if (!response.ok) process.exitCode = 1; })
+          .catch(() => { process.exitCode = 1; })
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    stop_grace_period: 110s
+
+volumes:
+  recovery-data:
