@@ -37,6 +37,7 @@ export function createKnowledgeServices(
         service === 'embedding' && String(input).endsWith(':countTokens')
           ? 'countTokens'
           : service;
+      let requestAttempt = 1;
       try {
         const counted: typeof fetch = (input, init) => {
           attempt?.record();
@@ -59,7 +60,7 @@ export function createKnowledgeServices(
                   project: config.embedding.project,
                   purpose: 'embedding',
                 },
-          beforeAttempt: async () => {
+          beforeAttempt: async (attemptNumber) => {
             await attempt?.check(stage);
             init?.signal?.throwIfAborted();
             await reserveKnowledgeQuota(
@@ -69,6 +70,7 @@ export function createKnowledgeServices(
                 typeof init?.body === 'string' ? init.body : '',
               ),
             );
+            requestAttempt = attemptNumber;
           },
         });
         const body = await response.arrayBuffer();
@@ -87,7 +89,7 @@ export function createKnowledgeServices(
         if (error instanceof KnowledgeError || error instanceof UpstreamError)
           throw error;
         const failure = classifyUpstream(error, stage);
-        logUpstream(failure, 1, false);
+        logUpstream(failure, requestAttempt, false);
         throw failure;
       } finally {
         active--;

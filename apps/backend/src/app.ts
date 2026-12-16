@@ -1,4 +1,7 @@
-import Fastify, { type FastifyServerOptions } from 'fastify';
+import Fastify, {
+  type FastifyRequest,
+  type FastifyServerOptions,
+} from 'fastify';
 import {
   healthResponseSchema,
   type ApiError,
@@ -10,6 +13,28 @@ import {
   registerFrontendAssets,
   type Frontend,
 } from './frontend.js';
+
+export const serverLogger = {
+  serializers: {
+    req(request: FastifyRequest) {
+      const version = request.headers['accept-version']?.toString();
+      const remotePort = request.socket?.remotePort;
+      return {
+        method: request.method,
+        url: request.url.replace(/\?.*/s, ''),
+        host: request.host,
+        remoteAddress: request.ip,
+        ...(version !== undefined && { version }),
+        ...(remotePort !== undefined && { remotePort }),
+      };
+    },
+  },
+  redact: [
+    'req.headers.cookie',
+    'req.headers.authorization',
+    'res.headers.set-cookie',
+  ],
+};
 
 export function buildApp(
   options: FastifyServerOptions = {},

@@ -322,6 +322,91 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
     });
   }
 
+  await t.test(
+    '向量重试后读取响应体失败，记录第二次尝试且保留两次预留',
+    async (t) => {
+      const requestLogs: string[] = [];
+      t.mock.method(console, 'info', (value: string) => {
+        requestLogs.push(value);
+      });
+      let calls = 0;
+      let bytes = 0;
+      const services = createKnowledgeServices(
+        db,
+        {
+          ...knowledgeConfig,
+          embedding: {
+            ...knowledgeConfig.embedding,
+            protocol: 'openai',
+            baseURL: 'https://vector.example.invalid/v1',
+          },
+        },
+        async (_input, init) => {
+          calls++;
+          const body = init?.body;
+          assert.ok(typeof body === 'string');
+          bytes += Buffer.byteLength(body);
+          if (calls === 1)
+            return new Response('private-upstream-response', { status: 503 });
+          return new Response(
+            new ReadableStream({
+              start(controller) {
+                controller.error(
+                  new Error('private-stream-error', {
+                    cause: { code: 'UND_ERR_BODY_TIMEOUT' },
+                  }),
+                );
+              },
+            }),
+          );
+        },
+      );
+      await assert.rejects(
+        services.embed(
+          'private-query',
+          'RETRIEVAL_QUERY',
+          AbortSignal.timeout(6000),
+        ),
+        { stage: 'embedding', category: 'network' },
+      );
+      assert.equal(calls, 2);
+      assert.deepEqual(await reservations('embedding:google'), [
+        { dimension: 'rpd', n: 2 },
+        { dimension: 'rpm', n: 2 },
+        { dimension: 'tpm', n: bytes },
+      ]);
+      assert.deepEqual(
+        requestLogs.map((line) => JSON.parse(line).attempt),
+        [1, 2],
+      );
+      assert.doesNotMatch(
+        [...requestLogs, ...logs].join(''),
+        /private-|https:/,
+      );
+      assert.deepEqual(
+        logs.map((line) => JSON.parse(line)),
+        [
+          {
+            event: 'upstream.failure',
+            stage: 'embedding',
+            category: 'busy',
+            attempt: 1,
+            retry: true,
+            statusCode: 503,
+          },
+          {
+            event: 'upstream.failure',
+            stage: 'embedding',
+            category: 'network',
+            attempt: 2,
+            retry: false,
+            networkCode: 'UND_ERR_BODY_TIMEOUT',
+          },
+        ],
+      );
+    },
+  );
+
   await t.test('知识追加额度不足不重发，失败原因区分知识服务', async () => {
     let calls = 0;
     const services = createKnowledgeServices(

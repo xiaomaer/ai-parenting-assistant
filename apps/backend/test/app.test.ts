@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { Writable } from 'node:stream';
 import { test } from 'node:test';
 import { isHealthResponse } from '@parenting/contracts';
-import { buildApp } from '../src/app.js';
+import { buildApp, serverLogger } from '../src/app.js';
 import { readServerConfig } from '../src/config.js';
 import { loadFrontend } from '../src/frontend.js';
 
@@ -16,6 +17,53 @@ test('没有外部配置也能返回最小公开健康响应', async (t) => {
   assert.match(response.headers['content-type'] ?? '', /application\/json/);
   assert.deepEqual(response.json(), { status: 'ok' });
   assert.equal(isHealthResponse(response.json()), true);
+});
+
+test('HTTP 访问日志省略查询参数和认证信息，路由仍可读取查询参数', async (t) => {
+  const logs: string[] = [];
+  const app = buildApp({
+    logger: {
+      ...serverLogger,
+      stream: new Writable({
+        write(chunk, _encoding, callback) {
+          logs.push(String(chunk));
+          callback();
+        },
+      }),
+    },
+  });
+  t.after(() => app.close());
+  app.get<{ Querystring: { probe: string } }>(
+    '/api/test-log',
+    async (request, reply) => {
+      reply.header('set-cookie', 'probe=private-response-cookie');
+      return { received: request.query.probe === 'private-query-value' };
+    },
+  );
+  const headers = {
+    authorization: 'Bearer private-authorization',
+    cookie: 'probe=private-request-cookie',
+  };
+  const found = await app.inject({
+    url: '/api/test-log?probe=private-query-value',
+    headers,
+  });
+  const missing = await app.inject({
+    url: '/api/missing?probe=private-missing-value',
+    headers,
+  });
+  assert.equal(found.statusCode, 200);
+  assert.deepEqual(found.json(), { received: true });
+  assert.equal(missing.statusCode, 404);
+  assert.doesNotMatch(logs.join(''), /private-|\?probe=/);
+  const requests = logs
+    .map((line) => JSON.parse(line).req)
+    .filter(Boolean)
+    .map(({ method, url }) => ({ method, url }));
+  assert.deepEqual(requests, [
+    { method: 'GET', url: '/api/test-log' },
+    { method: 'GET', url: '/api/missing' },
+  ]);
 });
 
 for (const method of ['GET', 'POST'] as const) {

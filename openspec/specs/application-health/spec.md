@@ -49,3 +49,11 @@
 #### Scenario: 请求不存在的接口
 - **WHEN** 客户端向未知 `/api` 路径发送 GET 或 POST
 - **THEN** 返回 JSON `NOT_FOUND` 错误和 HTTP 404，可与前端页面路由明确区分。
+
+### Requirement: HTTP 访问日志省略查询参数
+
+后端 SHALL 在 HTTP 访问日志的请求 URL 字段中记录不带查询字符串的请求路径，并保持对 Cookie、Authorization 和 Set-Cookie 的脱敏（T16、A04）。
+
+#### Scenario: 带查询参数的 HTTP 请求
+- **WHEN** 客户端请求正常接口或未知 API，且 URL 带有查询参数
+- **THEN** 访问日志保留请求方法及路径，省略查询字符串。请求仍按原路由和查询参数处理。

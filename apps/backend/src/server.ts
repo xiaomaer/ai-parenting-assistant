@@ -1,4 +1,4 @@
-import { buildApp } from './app.js';
+import { buildApp, serverLogger } from './app.js';
 import { readAuthConfig, readDatabaseUrl, readServerConfig } from './config.js';
 import { createDatabase } from './db/client.js';
 import { loadFrontend } from './frontend.js';
@@ -38,15 +38,7 @@ async function start() {
   const accounts = knowledgeAdminAccounts();
   const knowledgeConfig = accounts.size ? readKnowledgeConfig() : null;
   const app = buildApp(
-    {
-      logger: {
-        redact: [
-          'req.headers.cookie',
-          'req.headers.authorization',
-          'res.headers.set-cookie',
-        ],
-      },
-    },
+    { logger: serverLogger },
     {
       db,
       auth: createAuth(db, authConfig),
