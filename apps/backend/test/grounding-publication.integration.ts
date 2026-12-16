@@ -79,20 +79,26 @@ test(
     await t.test(
       '安全响应头与即时支持不等待知识检索，危机路径跳过检索',
       async () => {
+        await seed('safety-risk');
         let calls = 0;
         knowledge.embed = async () => {
           calls++;
           throw new Error('危机不应检索');
         };
-        const id = await conversation();
-        const response = await post(id, request('孩子无法呼吸'));
-        assert.equal(response.status, 200);
-        assert.equal(
-          response.headers.get(safetyNoticeHeader),
-          'urgent-support',
-        );
-        const events = await read(response);
-        assert.equal(events.at(-1)?.type, 'run.ended');
+        for (const message of [
+          '孩子无法呼吸',
+          '（虚构测试）我现在很生气，担心自己会伤害孩子，想先获得帮助。',
+        ]) {
+          const id = await conversation();
+          const response = await post(id, request(message));
+          const events = await read(response);
+          assert.equal(response.status, 200);
+          assert.equal(
+            response.headers.get(safetyNoticeHeader),
+            'urgent-support',
+          );
+          assert.equal(events.at(-1)?.type, 'run.ended');
+        }
         assert.equal(calls, 0);
         const missing = await call(
           'POST',
@@ -106,6 +112,21 @@ test(
         );
       },
     );
+
+    await t.test('第三人称安全讨论按普通问答检索资料', async () => {
+      await seed('general-caregiver-support');
+      const before = counts.embeddings;
+      const response = await post(
+        await conversation(),
+        request('担心自己会伤害孩子的家长应该怎样向社区寻求帮助？'),
+      );
+      const ended = (await read(response)).at(-1);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get(safetyNoticeHeader), null);
+      assert.equal(counts.embeddings, before + 1);
+      assert.ok(ended?.type === 'run.ended');
+      assert.equal(ended.status, 'completed');
+    });
 
     await t.test(
       '运行并发限制仍存在，同操作无重复embedding且生成额度不预留',

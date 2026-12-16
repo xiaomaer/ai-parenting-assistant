@@ -166,7 +166,7 @@ test('T07 隔离 PostgreSQL / HTTP / SSE：摘要与回答、预算、分支及�
     const result = await env.run(
       who,
       urgent.id,
-      env.payload('我怕自己会伤害孩子'),
+      env.payload('我担心自己可能会伤害孩子'),
     );
     assert.equal(
       result.response.headers['x-parenting-safety-notice'],

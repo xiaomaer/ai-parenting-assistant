@@ -527,7 +527,11 @@ test('开关、普通聊天、危机优先与替身保持原路径，短天气�
     }),
     true,
   );
-  for (const value of ['怎么和孩子交流？', '我怕自己会伤害孩子，出门好吗？']) {
+  for (const value of [
+    '怎么和孩子交流？',
+    '我怕自己会伤害孩子，出门好吗？',
+    '我现在很生气，担心自己会伤害孩子，今天天气怎么样？',
+  ]) {
     let models = 0,
       tools = 0;
     const model = createModels(
