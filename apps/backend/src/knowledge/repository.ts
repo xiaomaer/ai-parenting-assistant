@@ -1,4 +1,6 @@
 import { and, eq, isNotNull, isNull, sql } from 'drizzle-orm';
+import { recordedRecoveryMutation } from '../data-deletions/account-recovery.js';
+import type { AccountRecoveryJournal } from '../data-deletions/recovery-journal.js';
 import type { Database } from '../db/client.js';
 import {
   knowledgeDocuments as documents,
@@ -8,6 +10,9 @@ import { KnowledgeError } from './errors.js';
 import { manifestHash, parseManifest, splitManifest } from './manifest.js';
 import { lockKnowledgeMutation, purgeSourceVectors } from './vector-cleanup.js';
 import { reconcileRunKnowledge } from './run-validity.js';
+
+type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0];
+type Document = typeof documents.$inferSelect;
 
 export function checkRevision(value: number) {
   if (!Number.isSafeInteger(value) || value < 0 || value >= 2147483647) {
@@ -21,7 +26,64 @@ export function checkSource(value: string) {
   }
 }
 
-export function createKnowledgeRepository(db: Database) {
+async function withdrawDocument(
+  tx: Transaction,
+  document: Document,
+  reason: string,
+) {
+  const { sourceId } = document;
+  let updated = document;
+  if (document.status !== 'withdrawn') {
+    const now = new Date();
+    await tx
+      .update(versions)
+      .set({ originalText: null, chineseText: null, purgedAt: now })
+      .where(
+        and(
+          eq(versions.sourceId, sourceId),
+          isNull(versions.purgedAt),
+          sql`${versions.metadata}->'permissions'->>'retention' = 'purge-on-withdrawal'`,
+        ),
+      );
+    const [row] = await tx
+      .update(documents)
+      .set({
+        currentVersion: null,
+        status: 'withdrawn',
+        revision: document.revision + 1,
+        withdrawalReason: reason,
+        withdrawnAt: now,
+      })
+      .where(eq(documents.sourceId, sourceId))
+      .returning();
+    updated = row!;
+  }
+  await reconcileRunKnowledge(tx);
+  return {
+    ...updated,
+    duplicate: document.status === 'withdrawn',
+    deletedVectors: await purgeSourceVectors(tx, sourceId),
+  };
+}
+
+export async function replayKnowledgeWithdrawal(
+  tx: Transaction,
+  sourceId: string,
+) {
+  const [document] = await tx
+    .select()
+    .from(documents)
+    .where(eq(documents.sourceId, sourceId))
+    .for('update');
+  if (!document) return false;
+  await withdrawDocument(tx, document, '按独立恢复记录撤下');
+  return document.status !== 'withdrawn';
+}
+
+export function createKnowledgeRepository(
+  db: Database,
+  journal?: AccountRecoveryJournal,
+) {
   return {
     async import(
       input: unknown,
@@ -156,68 +218,29 @@ export function createKnowledgeRepository(db: Database) {
           'INVALID_REASON',
           '撤下原因不能为空且不得超过 500 字',
         );
-      return db.transaction(
-        async (tx) => {
-          await lockKnowledgeMutation(tx);
-          const [document] = await tx
-            .select()
-            .from(documents)
-            .where(eq(documents.sourceId, sourceId))
-            .for('update');
-          if (!document) throw new KnowledgeError('NOT_FOUND', '来源不存在');
-          if (
-            document.status === 'withdrawn' &&
-            document.withdrawalReason === reason.trim() &&
-            document.revision === expectedRevision + 1
-          ) {
-            const deletedVectors = await purgeSourceVectors(tx, sourceId);
-            await reconcileRunKnowledge(tx);
-            await audit?.(tx, document.revision);
-            return { ...document, duplicate: true, deletedVectors };
-          }
-          if (document.revision !== expectedRevision)
-            throw new KnowledgeError(
-              'REVISION_CONFLICT',
-              '资料状态已变化，请先查询最新状态',
-            );
-          if (document.status === 'withdrawn') {
-            const deletedVectors = await purgeSourceVectors(tx, sourceId);
-            await reconcileRunKnowledge(tx);
-            await audit?.(tx, document.revision);
-            return { ...document, duplicate: true, deletedVectors };
-          }
-          const now = new Date();
-          await tx
-            .update(versions)
-            .set({ originalText: null, chineseText: null, purgedAt: now })
-            .where(
-              and(
-                eq(versions.sourceId, sourceId),
-                isNull(versions.purgedAt),
-                sql`${versions.metadata}->'permissions'->>'retention' = 'purge-on-withdrawal'`,
-              ),
-            );
-          const [updated] = await tx
-            .update(documents)
-            .set({
-              currentVersion: null,
-              status: 'withdrawn',
-              revision: expectedRevision + 1,
-              withdrawalReason: reason.trim(),
-              withdrawnAt: now,
-            })
-            .where(eq(documents.sourceId, sourceId))
-            .returning();
-          await reconcileRunKnowledge(tx);
-          await audit?.(tx, updated!.revision);
-          return {
-            ...updated!,
-            duplicate: false,
-            deletedVectors: await purgeSourceVectors(tx, sourceId),
-          };
-        },
-        { isolationLevel: 'read committed' },
-      );
+      return recordedRecoveryMutation(db, journal, async (tx, prepare) => {
+        await lockKnowledgeMutation(tx);
+        const [document] = await tx
+          .select()
+          .from(documents)
+          .where(eq(documents.sourceId, sourceId))
+          .for('update');
+        if (!document) throw new KnowledgeError('NOT_FOUND', '来源不存在');
+        const duplicate =
+          document.status === 'withdrawn' &&
+          document.withdrawalReason === reason.trim() &&
+          document.revision === expectedRevision + 1;
+        if (!duplicate && document.revision !== expectedRevision)
+          throw new KnowledgeError(
+            'REVISION_CONFLICT',
+            '资料状态已变化，请先查询最新状态',
+          );
+        if (document.status !== 'withdrawn')
+          await prepare({ kind: 'withdrawal', sourceId });
+        const result = await withdrawDocument(tx, document, reason.trim());
+        await audit?.(tx, result.revision);
+        return result;
+      });
     },
     async active() {
       return readActiveKnowledge(db);

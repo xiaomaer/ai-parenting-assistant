@@ -184,10 +184,15 @@ export function registerIdentity(
       registerContextRoutes(privateApi, db);
       registerActionRoutes(privateApi, db);
       registerMemoryRoutes(privateApi, db);
-      registerDataDeletionRoutes(privateApi, db, config.secret);
+      registerDataDeletionRoutes(
+        privateApi,
+        db,
+        config.secret,
+        accountRecovery,
+      );
       accountDeletion.registerPrivate(privateApi);
       registerRunRoutes(privateApi, db, models);
-      registerKnowledgeAdmin(privateApi, db, knowledgeAdmin);
+      registerKnowledgeAdmin(privateApi, db, knowledgeAdmin, accountRecovery);
       const idSchema = {
         type: 'object',
         required: ['id'],

@@ -17,7 +17,7 @@ import {
   user,
 } from '../db/schema.js';
 import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
-import { recordedAccountDeletion } from './account-recovery.js';
+import { recordedRecoveryMutation } from './account-recovery.js';
 import type { AccountRecoveryJournal } from './recovery-journal.js';
 import { deletionFingerprint, deletionPreviewTokens } from './preview-token.js';
 
@@ -90,51 +90,43 @@ export function accountDeletionRepository(
       { previewToken, receiptToken }: AccountDeletionConfirm,
     ) {
       const tokenHash = deletionFingerprint(receiptToken);
-      return recordedAccountDeletion(
-        db,
-        journal,
-        ownerId,
-        async (tx, prepare) => {
-          await tx.execute(sql`set local lock_timeout = '3s'`);
-          await tx.execute(sql`set local statement_timeout = '8s'`);
-          await lockKnowledgeMutation(tx);
-          const [identity] = await tx
-            .select({ id: user.id })
-            .from(user)
-            .where(eq(user.id, ownerId))
-            .for('update');
-          if (!identity) return null;
-          const [login] = await tx
-            .select({ expiresAt: session.expiresAt })
-            .from(session)
-            .where(and(eq(session.id, sessionId), eq(session.userId, ownerId)))
-            .for('update');
-          if (!login || login.expiresAt <= new Date()) return null;
+      return recordedRecoveryMutation(db, journal, async (tx, prepare) => {
+        await tx.execute(sql`set local lock_timeout = '3s'`);
+        await tx.execute(sql`set local statement_timeout = '8s'`);
+        await lockKnowledgeMutation(tx);
+        const [identity] = await tx
+          .select({ id: user.id })
+          .from(user)
+          .where(eq(user.id, ownerId))
+          .for('update');
+        if (!identity) return null;
+        const [login] = await tx
+          .select({ expiresAt: session.expiresAt })
+          .from(session)
+          .where(and(eq(session.id, sessionId), eq(session.userId, ownerId)))
+          .for('update');
+        if (!login || login.expiresAt <= new Date()) return null;
 
-          const preview = tokens.read(ownerId, target(ownerId), previewToken);
-          const counts = await affected(tx, ownerId);
-          if (
-            !preview ||
-            !counts ||
-            preview.scope !== scope(sessionId, counts, tokenHash)
-          )
-            return null;
+        const preview = tokens.read(ownerId, target(ownerId), previewToken);
+        const counts = await affected(tx, ownerId);
+        if (
+          !preview ||
+          !counts ||
+          preview.scope !== scope(sessionId, counts, tokenHash)
+        )
+          return null;
 
-          await prepare();
-          await tx.delete(user).where(eq(user.id, ownerId));
-          await tx
-            .delete(receipts)
-            .where(
-              lte(
-                receipts.completedAt,
-                new Date(Date.now() - receiptLifetimeMs),
-              ),
-            );
-          const completedAt = new Date();
-          await tx.insert(receipts).values({ tokenHash, completedAt });
-          return { completedAt: completedAt.toISOString() };
-        },
-      );
+        await prepare({ accountId: ownerId });
+        await tx.delete(user).where(eq(user.id, ownerId));
+        await tx
+          .delete(receipts)
+          .where(
+            lte(receipts.completedAt, new Date(Date.now() - receiptLifetimeMs)),
+          );
+        const completedAt = new Date();
+        await tx.insert(receipts).values({ tokenHash, completedAt });
+        return { completedAt: completedAt.toISOString() };
+      });
     },
 
     async receipt(receiptToken: string) {

@@ -20,9 +20,11 @@ import {
   memoryOperations,
   profiles,
   runs,
+  user,
 } from '../db/schema.js';
 import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
 import { terminalActivity } from '../runs/activity.js';
+import { recordedRecoveryMutation } from './account-recovery.js';
 import { actionDeletionScope, deleteActionScope } from './action-scope.js';
 import {
   childDeletionScope,
@@ -35,6 +37,10 @@ import {
   lockConversationDeletionScope,
 } from './conversation-scope.js';
 import { deletionFingerprint, deletionPreviewTokens } from './preview-token.js';
+import type {
+  AccountRecoveryJournal,
+  RecoveryObject,
+} from './recovery-journal.js';
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0];
 const deletionScopeTimeout = sql`set local statement_timeout = '8s'`;
@@ -268,7 +274,103 @@ async function deleteMemoryScope(
     .where(and(eq(memories.ownerId, ownerId), eq(memories.id, memory.id)));
 }
 
-export function dataDeletionRepository(db: Database, secret: string) {
+async function planDeletion(
+  tx: Transaction,
+  ownerId: string,
+  target: DataDeletionTarget,
+  operationId: string,
+): Promise<
+  | {
+      receipt: DataDeletionReceipt;
+      hash: string;
+      remove: () => Promise<void>;
+      deletedChildCreateOperationId?: string | null;
+    }
+  | undefined
+> {
+  const { targetId, targetType } = target;
+  const fields = {
+    targetId,
+    operationId,
+    status: 'completed' as const,
+    completedAt: new Date().toISOString(),
+  };
+  if (targetType === 'child') {
+    const locked = await lockChildDeletionScope(tx, ownerId, targetId);
+    if (!locked) return;
+    const plan = await childDeletionScope(tx, ownerId, targetId);
+    if (!plan) return;
+    return {
+      receipt: { ...fields, targetType, affected: plan.affected },
+      hash: plan.hash,
+      remove: () => deleteChildScope(tx, ownerId, plan),
+      deletedChildCreateOperationId: locked.createOperationId,
+    };
+  }
+  if (targetType === 'conversation') {
+    const initial = await conversationDeletionScope(tx, ownerId, targetId);
+    if (!initial) return;
+    await lockConversationDeletionScope(tx, ownerId, initial);
+    const plan = await conversationDeletionScope(tx, ownerId, targetId);
+    if (!plan) return;
+    return {
+      receipt: { ...fields, targetType, affected: plan.affected },
+      hash: plan.hash,
+      remove: () => deleteConversationScope(tx, ownerId, plan),
+    };
+  }
+  if (targetType === 'action') {
+    const plan = await actionDeletionScope(tx, ownerId, targetId, true);
+    if (!plan) return;
+    return {
+      receipt: { ...fields, targetType, affected: plan.affected },
+      hash: plan.hash,
+      remove: () => deleteActionScope(tx, ownerId, plan),
+    };
+  }
+  const plan = await memoryScope(tx, ownerId, targetId, true);
+  if (!plan) return;
+  return {
+    receipt: { ...fields, targetType, affected: plan.affected },
+    hash: plan.hash,
+    remove: () => deleteMemoryScope(tx, ownerId, plan),
+  };
+}
+
+export async function replayObjectDeletion(
+  tx: Transaction,
+  entry: RecoveryObject,
+) {
+  const { ownerId, requestHash, receipt, deletedChildCreateOperationId } =
+    entry;
+  const [owner] = await tx
+    .select({ id: user.id })
+    .from(user)
+    .where(eq(user.id, ownerId));
+  if (!owner) return false;
+  const { operationId, targetType, targetId } = receipt;
+  const plan = await planDeletion(
+    tx,
+    ownerId,
+    { targetType, targetId },
+    operationId,
+  );
+  await plan?.remove();
+  await tx.insert(dataDeletionOperations).values({
+    ownerId,
+    operationId,
+    requestHash,
+    receipt,
+    deletedChildCreateOperationId,
+  });
+  return plan !== undefined;
+}
+
+export function dataDeletionRepository(
+  db: Database,
+  secret: string,
+  journal?: AccountRecoveryJournal,
+) {
   const tokens = deletionPreviewTokens(secret);
   const readOnly = {
     isolationLevel: 'repeatable read',
@@ -350,7 +452,7 @@ export function dataDeletionRepository(db: Database, secret: string) {
         targetId,
         previewToken,
       ]);
-      return db.transaction(async (tx) => {
+      return recordedRecoveryMutation(db, journal, async (tx, prepare) => {
         if (targetType === 'conversation' || targetType === 'child')
           await tx.execute(deletionScopeTimeout);
         await lockKnowledgeMutation(tx);
@@ -374,56 +476,23 @@ export function dataDeletionRepository(db: Database, secret: string) {
         }
         const expected = tokens.read(ownerId, target, previewToken);
         if (!expected) throw changedScope();
-        const { scope, expires } = expected;
-
-        function verify(hash: string) {
-          if (hash !== scope || expires <= Date.now()) throw changedScope();
-        }
-
-        const receiptFields = () => ({
-          targetId,
-          operationId,
-          status: 'completed' as const,
-          completedAt: new Date().toISOString(),
+        const plan = await planDeletion(tx, ownerId, target, operationId);
+        if (
+          !plan ||
+          plan.hash !== expected.scope ||
+          expected.expires <= Date.now()
+        )
+          throw changedScope();
+        const { receipt, deletedChildCreateOperationId = null } = plan;
+        await prepare({
+          kind: 'object',
+          ownerId,
+          requestHash,
+          receipt,
+          deletedChildCreateOperationId,
         });
-
-        let receipt: DataDeletionReceipt;
-        let deletedChildCreateOperationId: string | null = null;
-        if (targetType === 'child') {
-          const locked = await lockChildDeletionScope(tx, ownerId, targetId);
-          if (!locked) throw changedScope();
-          const plan = await childDeletionScope(tx, ownerId, targetId);
-          if (!plan) throw changedScope();
-          verify(plan.hash);
-          await deleteChildScope(tx, ownerId, plan);
-          deletedChildCreateOperationId = locked.createOperationId;
-          receipt = { ...receiptFields(), targetType, affected: plan.affected };
-        } else if (targetType === 'conversation') {
-          const initial = await conversationDeletionScope(
-            tx,
-            ownerId,
-            targetId,
-          );
-          if (!initial) throw changedScope();
-          await lockConversationDeletionScope(tx, ownerId, initial);
-          const plan = await conversationDeletionScope(tx, ownerId, targetId);
-          if (!plan) throw changedScope();
-          verify(plan.hash);
-          await deleteConversationScope(tx, ownerId, plan);
-          receipt = { ...receiptFields(), targetType, affected: plan.affected };
-        } else if (targetType === 'action') {
-          const plan = await actionDeletionScope(tx, ownerId, targetId, true);
-          if (!plan) throw changedScope();
-          verify(plan.hash);
-          await deleteActionScope(tx, ownerId, plan);
-          receipt = { ...receiptFields(), targetType, affected: plan.affected };
-        } else {
-          const plan = await memoryScope(tx, ownerId, targetId, true);
-          if (!plan) throw changedScope();
-          verify(plan.hash);
-          await deleteMemoryScope(tx, ownerId, plan);
-          receipt = { ...receiptFields(), targetType, affected: plan.affected };
-        }
+        if (expected.expires <= Date.now()) throw changedScope();
+        await plan.remove();
         await tx.insert(dataDeletionOperations).values({
           ownerId,
           operationId,

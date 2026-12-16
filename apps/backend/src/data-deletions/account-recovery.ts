@@ -1,32 +1,20 @@
 import { randomUUID } from 'node:crypto';
-import { eq, inArray, sql } from 'drizzle-orm';
-import { activeRunStatuses } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
-import {
-  accountRecoveryCheckpoint as checkpoint,
-  conversations,
-  conversationSummaries,
-  runs,
-  session,
-  user,
-} from '../db/schema.js';
+import { accountRecoveryCheckpoint as checkpoint } from '../db/schema.js';
 import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
-import { terminalActivity } from '../runs/activity.js';
 import {
   AccountRecoveryError,
   type AccountRecoveryJournal,
   type AccountRecoveryState,
+  type RecoveryChange,
 } from './recovery-journal.js';
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0];
+type FullRecoveryState = Extract<AccountRecoveryState, { version: 2 }>;
 
 async function readCheckpoint(db: Pick<Database, 'select'>) {
   const [current] = await db.select().from(checkpoint);
   return current;
-}
-
-function lastDeletion(state: AccountRecoveryState) {
-  return state.completed.at(-1)?.id ?? null;
 }
 
 function checkedPosition(
@@ -34,7 +22,7 @@ function checkedPosition(
   state: AccountRecoveryState,
 ) {
   if (!current || current.journalId !== state.id)
-    throw new AccountRecoveryError('数据库未登记到这份账号恢复记录');
+    throw new AccountRecoveryError('数据库未登记到这份独立恢复记录');
   if (current.lastDeletionId === null) return 0;
   const position = state.completed.findIndex(
     ({ id }) => id === current.lastDeletionId,
@@ -45,7 +33,13 @@ function checkedPosition(
 
 function requireComplete(state: AccountRecoveryState) {
   if (state.pending)
-    throw new AccountRecoveryError('账号恢复记录存在未确认的注销');
+    throw new AccountRecoveryError('独立恢复记录存在未确认的变更');
+}
+
+function requireFullCoverage(state: AccountRecoveryState) {
+  if (state.version !== 2)
+    throw new AccountRecoveryError('请先在已核对的当前源库升级独立恢复记录');
+  return state;
 }
 
 async function requireCurrent(
@@ -56,7 +50,7 @@ async function requireCurrent(
   if (
     checkedPosition(await readCheckpoint(db), state) !== state.completed.length
   )
-    throw new AccountRecoveryError('数据库尚未应用最新账号注销记录');
+    throw new AccountRecoveryError('数据库尚未应用最新独立恢复记录');
 }
 
 export async function initializeAccountRecovery(
@@ -67,9 +61,9 @@ export async function initializeAccountRecovery(
     db.transaction(async (tx) => {
       await lockKnowledgeMutation(tx);
       if (await readCheckpoint(tx))
-        throw new AccountRecoveryError('数据库已登记账号恢复记录');
+        throw new AccountRecoveryError('数据库已登记独立恢复记录');
       const state: AccountRecoveryState = {
-        version: 1,
+        version: 2,
         id: randomUUID(),
         completed: [],
         pending: null,
@@ -85,56 +79,97 @@ export async function verifyAccountRecovery(
   journal?: AccountRecoveryJournal,
 ) {
   if (journal) {
-    await journal.withLock(async () =>
-      requireCurrent(db, await journal.read()),
-    );
+    await journal.withLock(async () => {
+      const state = await journal.read();
+      await requireCurrent(db, state);
+      requireFullCoverage(state);
+    });
   } else if (await readCheckpoint(db)) {
-    throw new AccountRecoveryError('已登记的数据库需要配置账号恢复记录');
+    throw new AccountRecoveryError('已登记的数据库需要配置独立恢复记录');
   }
 }
 
-export async function recordedAccountDeletion<T>(
+export async function upgradeAccountRecovery(
+  db: Database,
+  journal: AccountRecoveryJournal,
+) {
+  await recordedRecoveryMutation(db, journal, async (tx, prepare) => {
+    await lockKnowledgeMutation(tx);
+    await prepare({ kind: 'coverage' });
+  });
+}
+
+export async function recordedRecoveryMutation<T>(
   db: Database,
   journal: AccountRecoveryJournal | undefined,
-  accountId: string,
-  operation: (tx: Transaction, prepare: () => Promise<void>) => Promise<T>,
+  operation: (
+    tx: Transaction,
+    prepare: (change: RecoveryChange) => Promise<void>,
+  ) => Promise<T>,
 ) {
   if (!journal)
     return db.transaction((tx) =>
       operation(tx, async () => {
         if (await readCheckpoint(tx))
-          throw new AccountRecoveryError('已登记的数据库需要配置账号恢复记录');
+          throw new AccountRecoveryError('已登记的数据库需要配置独立恢复记录');
       }),
     );
+
   return journal.withLock(async () => {
     const state = await journal.read();
-    const deletion = { id: randomUUID(), accountId };
-    let prepared = false;
+    let prepared: FullRecoveryState | undefined;
     let committing = false;
     let result: T;
     try {
       result = await db.transaction(async (tx) => {
-        const receipt = await operation(tx, async () => {
+        const value = await operation(tx, async (change) => {
           await requireCurrent(tx, state);
-          await journal.write({ ...state, pending: deletion });
-          prepared = true;
-          await tx.update(checkpoint).set({ lastDeletionId: deletion.id });
+          if ('kind' in change && change.kind === 'coverage') {
+            if (state.version === 2)
+              throw new AccountRecoveryError(
+                '独立恢复记录已覆盖单对象删除和知识撤下',
+              );
+          } else {
+            requireFullCoverage(state);
+          }
+          const pending = { ...change, id: randomUUID() };
+          const next: FullRecoveryState = { ...state, version: 2, pending };
+          await journal.write(next);
+          prepared = next;
+          await tx.update(checkpoint).set({ lastDeletionId: pending.id });
         });
         committing = true;
-        return receipt;
+        return value;
       });
     } catch (error) {
-      // 如果已交给数据库提交，则单凭抛错不能判定事务回滚。
+      // 已交给数据库提交时，须通过检查点核实结果。
       if (prepared && !committing) await journal.write(state);
       throw error;
     }
-    if (prepared)
-      await journal.write({
-        ...state,
-        completed: [...state.completed, deletion],
-      });
+    if (prepared) await completePending(journal, prepared);
     return result;
   });
+}
+
+async function completePending(
+  journal: AccountRecoveryJournal,
+  state: AccountRecoveryState,
+) {
+  if (state.version === 1) {
+    if (!state.pending) throw new AccountRecoveryError('没有待确认的变更');
+    await journal.write({
+      ...state,
+      completed: [...state.completed, state.pending],
+      pending: null,
+    });
+  } else {
+    if (!state.pending) throw new AccountRecoveryError('没有待确认的变更');
+    await journal.write({
+      ...state,
+      completed: [...state.completed, state.pending],
+      pending: null,
+    });
+  }
 }
 
 export async function settleCommittedAccountDeletion(
@@ -149,51 +184,35 @@ export async function settleCommittedAccountDeletion(
       current?.journalId !== state.id ||
       current.lastDeletionId !== state.pending.id
     )
-      throw new AccountRecoveryError('数据库检查点无法证明待确认注销已提交');
-    await journal.write({
-      ...state,
-      completed: [...state.completed, state.pending],
-      pending: null,
-    });
+      throw new AccountRecoveryError('数据库检查点无法证明待确认变更已提交');
+    await completePending(journal, state);
   });
 }
 
-export async function replayAccountDeletions(
+export async function replayRecordedChanges<T>(
   db: Database,
   journal: AccountRecoveryJournal,
+  apply: (
+    tx: Transaction,
+    changes: FullRecoveryState['completed'],
+  ) => Promise<T>,
 ) {
   return journal.withLock(async () => {
-    const state = await journal.read();
+    const state = requireFullCoverage(await journal.read());
     requireComplete(state);
     return db.transaction(async (tx) => {
+      await lockKnowledgeMutation(tx);
       const position = checkedPosition(await readCheckpoint(tx), state);
-      let deletedAccounts = 0;
-      for (const { accountId } of state.completed.slice(position)) {
-        const result = await tx.delete(user).where(eq(user.id, accountId));
-        deletedAccounts += result.rowCount ?? 0;
-      }
-      await tx.delete(session);
-      await tx.delete(conversationSummaries);
+      const coverage = state.completed.findIndex(
+        (entry) => 'kind' in entry && entry.kind === 'coverage',
+      );
+      if (position <= coverage)
+        throw new AccountRecoveryError('恢复库早于完整覆盖起点，须保持隔离');
+      const result = await apply(tx, state.completed.slice(position));
       await tx
-        .update(runs)
-        .set({
-          status: 'failed',
-          reason: 'INTERRUPTED',
-          result: null,
-          activity: terminalActivity('interrupted'),
-        })
-        .where(inArray(runs.status, [...activeRunStatuses]));
-      await tx.update(conversations).set({
-        historyStartAt: sql`clock_timestamp()`,
-        version: sql`${conversations.version} + 1`,
-        deletionResetVersion: sql`${conversations.version} + 1`,
-        summaryRevision: sql`${conversations.summaryRevision} + 1`,
-      });
-      await tx.update(checkpoint).set({ lastDeletionId: lastDeletion(state) });
-      return {
-        checkedDeletions: state.completed.length - position,
-        deletedAccounts,
-      };
+        .update(checkpoint)
+        .set({ lastDeletionId: state.completed.at(-1)?.id ?? null });
+      return result;
     });
   });
 }

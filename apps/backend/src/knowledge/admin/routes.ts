@@ -2,6 +2,10 @@ import { desc, eq } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
+import {
+  AccountRecoveryError,
+  type AccountRecoveryJournal,
+} from '../../data-deletions/recovery-journal.js';
 import { knowledgeJobs, knowledgeOperations } from '../../db/schema.js';
 import type { KnowledgeServices } from '../clients.js';
 import { KnowledgeError } from '../errors.js';
@@ -47,6 +51,7 @@ export function registerKnowledgeAdmin(
   app: FastifyInstance,
   db: Database,
   services: KnowledgeAdminServices = { accounts: new Set(), knowledge: null },
+  journal?: AccountRecoveryJournal,
 ) {
   const allowed = (accountId: string) => services.accounts.has(accountId);
 
@@ -83,6 +88,11 @@ export function registerKnowledgeAdmin(
           .send({ code: 'FORBIDDEN', message: '当前账号没有知识库管理权限' });
     });
     scope.setErrorHandler((error, request, reply) => {
+      if (error instanceof AccountRecoveryError)
+        return reply.code(503).send({
+          code: 'UNAVAILABLE',
+          message: '撤下暂时无法确认，请检查资料状态或稍后重试',
+        });
       if (error instanceof z.ZodError)
         return reply.code(400).send({
           code: 'INVALID_ARGUMENTS',
@@ -194,7 +204,7 @@ export function registerKnowledgeAdmin(
         })
         .strict()
         .parse(request.body);
-      return createKnowledgeRepository(db).withdraw(
+      return createKnowledgeRepository(db, journal).withdraw(
         id,
         body.expectedRevision,
         body.reason,

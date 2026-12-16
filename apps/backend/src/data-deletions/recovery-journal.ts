@@ -7,18 +7,55 @@ import {
 import { constants } from 'node:fs';
 import { link, lstat, mkdir, open, rename, rm, rmdir } from 'node:fs/promises';
 import { dirname, isAbsolute, normalize } from 'node:path';
+import type { DataDeletionReceipt } from '@parenting/contracts';
 import { z } from 'zod';
 
 export class AccountRecoveryError extends Error {}
 
-const entry = z.strictObject({ id: z.uuid(), accountId: z.string().min(1) });
-const state = z.strictObject({
-  version: z.literal(1),
-  id: z.uuid(),
-  completed: z.array(entry),
-  pending: entry.nullable(),
+const id = z.uuid();
+const account = z.strictObject({ id, accountId: z.string().min(1) });
+const object = z.strictObject({
+  id,
+  kind: z.literal('object'),
+  ownerId: z.string().min(1),
+  requestHash: z.string().regex(/^[a-f0-9]{64}$/),
+  deletedChildCreateOperationId: z.string().nullable(),
+  receipt: z
+    .strictObject({
+      targetType: z.enum(['child', 'conversation', 'action', 'memory']),
+      targetId: id,
+      operationId: id,
+      status: z.literal('completed'),
+      completedAt: z.iso.datetime(),
+      affected: z.record(z.string(), z.int().nonnegative()),
+    })
+    .transform((value) => value as DataDeletionReceipt),
 });
+const withdrawal = z.strictObject({
+  id,
+  kind: z.literal('withdrawal'),
+  sourceId: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/),
+});
+const coverage = z.strictObject({ id, kind: z.literal('coverage') });
+const entry = z.union([account, object, withdrawal, coverage]);
+const state = z.discriminatedUnion('version', [
+  z.strictObject({
+    version: z.literal(1),
+    id,
+    completed: z.array(account),
+    pending: account.nullable(),
+  }),
+  z.strictObject({
+    version: z.literal(2),
+    id,
+    completed: z.array(entry),
+    pending: entry.nullable(),
+  }),
+]);
 export type AccountRecoveryState = z.infer<typeof state>;
+type WithoutId<T> = T extends { id: string } ? Omit<T, 'id'> : never;
+export type RecoveryChange = WithoutId<z.infer<typeof entry>>;
+export type RecoveryObject = z.infer<typeof object>;
 
 export function readAccountRecoveryJournal(
   env: NodeJS.ProcessEnv = process.env,

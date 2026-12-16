@@ -117,7 +117,12 @@ async function main() {
     if (command === 'status') return await repository.status(sourceId);
     if (command === 'import')
       return await repository.import(manifest, Number(revision));
-    return await repository.withdraw(sourceId, Number(revision), reason!);
+    const { readAccountRecoveryJournal } =
+      await import('../data-deletions/recovery-journal.js');
+    return await createKnowledgeRepository(
+      db,
+      readAccountRecoveryJournal(),
+    ).withdraw(sourceId, Number(revision), reason!);
   } finally {
     await pool.end();
   }

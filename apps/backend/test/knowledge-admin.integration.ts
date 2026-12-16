@@ -1,10 +1,18 @@
 import { eq, sql } from 'drizzle-orm';
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { buildApp } from '../src/app.js';
 import { createAuth } from '../src/auth/auth.js';
 import { readAuthConfig } from '../src/config.js';
+import { initializeAccountRecovery } from '../src/data-deletions/account-recovery.js';
+import {
+  AccountRecoveryError,
+  readAccountRecoveryJournal,
+} from '../src/data-deletions/recovery-journal.js';
 import {
   knowledgeChunks,
   knowledgeJobs,
@@ -30,6 +38,15 @@ test(
   { timeout: 60000 },
   async (t) => {
     const { db, pool, cleanup } = await createKnowledgeDatabase(t);
+    const storage = await mkdtemp(join(tmpdir(), 'parenting-admin-recovery-'));
+    t.after(() => rm(storage, { recursive: true, force: true }));
+    const journal = readAccountRecoveryJournal({
+      ACCOUNT_RECOVERY_JOURNAL: join(storage, 'journal'),
+      ACCOUNT_RECOVERY_KEY: randomBytes(32).toString('hex'),
+    });
+    assert.ok(journal);
+    await initializeAccountRecovery(db, journal);
+    let storageUnavailable = false;
     const accounts = new Set<string>();
     let embeddings = 0;
     const knowledge: KnowledgeServices = {
@@ -50,6 +67,14 @@ test(
         db,
         auth: createAuth(db, config),
         config,
+        accountRecovery: {
+          ...journal,
+          async write(state, create) {
+            if (storageUnavailable)
+              throw new AccountRecoveryError('虚构存储故障');
+            await journal.write(state, create);
+          },
+        },
         models: {
           config: readModelConfig({ MODEL_MODE: 'disabled' }),
           knowledge,
@@ -280,15 +305,24 @@ test(
       assert.equal(checked.json().valid, true);
       assert.equal(checked.json().readiness.completeCard, false);
       const detail = await call('GET', `/sources/${manifest.sourceId}`);
-      const removed = await call(
-        'POST',
-        `/sources/${manifest.sourceId}/withdraw`,
-        {
+
+      const withdraw = () =>
+        call('POST', `/sources/${manifest.sourceId}/withdraw`, {
           expectedRevision: detail.json().source.revision,
           reason: '虚构验收撤下',
-        },
-      );
+        });
+
+      storageUnavailable = true;
+      assert.equal((await withdraw()).statusCode, 503);
+      assert.equal((await db.select().from(knowledgeChunks)).length, 1);
+      storageUnavailable = false;
+      const removed = await withdraw();
       assert.equal(removed.statusCode, 200, removed.body);
+      assert.equal((await withdraw()).statusCode, 200);
+      const [entry, ...rest] = (await journal.read()).completed;
+      assert.ok(entry && 'kind' in entry && entry.kind === 'withdrawal');
+      assert.equal(entry.sourceId, manifest.sourceId);
+      assert.deepEqual(rest, []);
       assert.equal((await db.select().from(knowledgeChunks)).length, 0);
       assert.equal(
         (await call('GET', `/sources/${manifest.sourceId}`)).json().source

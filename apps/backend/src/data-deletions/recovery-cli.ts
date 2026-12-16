@@ -2,13 +2,14 @@ import { readDatabaseUrl } from '../config.js';
 import { createDatabase } from '../db/client.js';
 import {
   initializeAccountRecovery,
-  replayAccountDeletions,
   settleCommittedAccountDeletion,
+  upgradeAccountRecovery,
 } from './account-recovery.js';
 import {
   AccountRecoveryError,
   readAccountRecoveryJournal,
 } from './recovery-journal.js';
+import { replayDeletionsAndWithdrawals } from './replay-recovery.js';
 
 function isolatedTarget(name: string | undefined) {
   const target = new URL(
@@ -35,10 +36,13 @@ async function run() {
   if (
     extra.length ||
     (command !== 'replay' &&
-      !((command === 'init' || command === 'settle') && !target))
+      !(
+        (command === 'init' || command === 'settle' || command === 'upgrade') &&
+        !target
+      ))
   )
     throw new AccountRecoveryError(
-      '用法 db:account-recovery init | settle | replay <独立恢复库名>',
+      '用法 db:account-recovery init | upgrade | settle | replay <独立恢复库名>',
     );
   const journal = readAccountRecoveryJournal();
   if (!journal)
@@ -49,7 +53,10 @@ async function run() {
   try {
     if (command === 'init') {
       await initializeAccountRecovery(db, journal);
-      console.info('账号恢复记录已启用');
+      console.info('独立恢复记录已启用');
+    } else if (command === 'upgrade') {
+      await upgradeAccountRecovery(db, journal);
+      console.info('独立恢复记录已升级，请生成新的恢复基线备份');
     } else if (command === 'settle') {
       await settleCommittedAccountDeletion(db, journal);
       console.info('已核实并补全提交记录');
@@ -59,7 +66,7 @@ async function run() {
       } = await pool.query('select current_database() as name');
       if (current?.name !== target)
         throw new AccountRecoveryError('实际连接的数据库与恢复目标不一致');
-      const result = await replayAccountDeletions(db, journal);
+      const result = await replayDeletionsAndWithdrawals(db, journal);
       console.info(JSON.stringify(result));
     }
   } finally {

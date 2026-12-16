@@ -11,16 +11,26 @@ import {
   type DataDeletionTarget,
 } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
+import {
+  AccountRecoveryError,
+  type AccountRecoveryJournal,
+} from './recovery-journal.js';
 import { DataDeletionError, dataDeletionRepository } from './repository.js';
 
 export function registerDataDeletionRoutes(
   app: FastifyInstance,
   db: Database,
   secret: string,
+  journal?: AccountRecoveryJournal,
 ) {
-  const repository = dataDeletionRepository(db, secret);
+  const repository = dataDeletionRepository(db, secret, journal);
   app.register(async (scope) => {
     scope.setErrorHandler((error, _request, reply) => {
+      if (error instanceof AccountRecoveryError)
+        return reply.code(503).send({
+          code: 'UNAVAILABLE',
+          message: '删除暂时无法确认，请检查回执或稍后重试',
+        });
       if (error instanceof DataDeletionError)
         return reply
           .code(error.statusCode)

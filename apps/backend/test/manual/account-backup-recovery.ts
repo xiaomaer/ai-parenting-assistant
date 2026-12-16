@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { randomBytes, randomUUID } from 'node:crypto';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { copyFile, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { todayInShanghai, type DataDeletionTarget } from '@parenting/contracts';
 import { buildApp } from '../../src/app.js';
 import { createAuth } from '../../src/auth/auth.js';
 import { readAuthConfig, readDatabaseUrl } from '../../src/config.js';
@@ -15,9 +16,19 @@ import {
   verifyAccountRecovery,
 } from '../../src/data-deletions/account-recovery.js';
 import { readAccountRecoveryJournal } from '../../src/data-deletions/recovery-journal.js';
+import { replayDeletionsAndWithdrawals } from '../../src/data-deletions/replay-recovery.js';
+import { dataDeletionRepository } from '../../src/data-deletions/repository.js';
 import { createDatabase } from '../../src/db/client.js';
+import { knowledgeEmbeddingProfile as profile } from '../../src/knowledge/embedding-profile.js';
+import { manifestHash } from '../../src/knowledge/manifest.js';
+import { createKnowledgeRepository } from '../../src/knowledge/repository.js';
+import { createVectorRepository } from '../../src/knowledge/vector-repository.js';
 import { readModelConfig } from '../../src/models/config.js';
 import { createContextApp } from '../helpers/context-app.js';
+import {
+  approvedKnowledge,
+  testVector,
+} from '../helpers/knowledge-database.js';
 
 const exec = promisify(execFile);
 const origin = 'http://127.0.0.1:5173';
@@ -350,6 +361,10 @@ test('T21 原库销毁后从独立账号注销记录重放到旧备份', async (
     assert.deepEqual(JSON.parse(result.stdout), {
       checkedDeletions: 1,
       deletedAccounts: 1,
+      checkedObjectDeletions: 0,
+      deletedObjects: 0,
+      checkedWithdrawals: 0,
+      withdrawnSources: 0,
     });
     await verifyAccountRecovery(target.db, journal);
     assert.equal(
@@ -386,6 +401,10 @@ test('T21 原库销毁后从独立账号注销记录重放到旧备份', async (
     assert.deepEqual(JSON.parse((await replay()).stdout), {
       checkedDeletions: 0,
       deletedAccounts: 0,
+      checkedObjectDeletions: 0,
+      deletedObjects: 0,
+      checkedWithdrawals: 0,
+      withdrawnSources: 0,
     });
     assert.equal(fetch.mock.callCount(), 0);
   } finally {
@@ -393,6 +412,299 @@ test('T21 原库销毁后从独立账号注销记录重放到旧备份', async (
       await target.pool.end();
     } finally {
       await admin.pool.query(`DROP DATABASE "${name}"`);
+    }
+  }
+});
+
+test('T21 本地副本演练：核对旧快照中的单对象删除和知识撤下', async (t) => {
+  const network = t.mock.method(globalThis, 'fetch', () => {
+    throw new Error('隔离演练禁止真实外部请求');
+  });
+  const base = await mkdtemp(join(tmpdir(), 'parenting-object-recovery-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const journalEnv = {
+    ACCOUNT_RECOVERY_JOURNAL: join(base, 'account-journal'),
+    ACCOUNT_RECOVERY_KEY: randomBytes(32).toString('hex'),
+  };
+  const journal = readAccountRecoveryJournal(journalEnv);
+  assert.ok(journal);
+  const source = await createContextApp(t, { accountRecovery: journal });
+  await initializeAccountRecovery(source.db, journal);
+  const owner = await source.actor();
+  const other = await source.actor();
+  const deletedConversation = await source.conversation(owner);
+  const otherConversation = await source.conversation(other);
+  const createOperationId = randomUUID();
+  const child = await source.call(owner, 'POST', '/api/children', {
+    operationId: createOperationId,
+    displayName: '虚构待删除档案',
+    age: { kind: 'manual', months: 48, observedOn: todayInShanghai() },
+  });
+  assert.equal(child.statusCode, 201, child.body);
+  const chat = await source.call(owner, 'POST', '/api/conversations', {
+    operationId: randomUUID(),
+    kind: 'child',
+    childId: child.json().id,
+    childVersion: child.json().version,
+    question: '怎么一起共读？',
+  });
+  assert.equal(chat.statusCode, 201, chat.body);
+  const conversation = chat.json().id;
+  const { events } = await source.run(owner, conversation);
+  const runId = events[0]!.runId;
+  const draft = await source.call(
+    owner,
+    'GET',
+    `/api/runs/${runId}/action-draft`,
+  );
+  assert.equal(draft.statusCode, 200, draft.body);
+  const action = await source.call(owner, 'POST', '/api/actions', {
+    operationId: randomUUID(),
+    source: draft.json().source,
+    title: '虚构待删除行动',
+    steps: draft.json().steps,
+    conditions: '',
+  });
+  assert.equal(action.statusCode, 201, action.body);
+  const memory = await source.call(owner, 'POST', '/api/memories', {
+    operationId: randomUUID(),
+    source: { conversationId: conversation, runId },
+    text: '虚构待删除记忆：只用已有材料。',
+  });
+  assert.equal(memory.statusCode, 201, memory.body);
+  const deleted: DataDeletionTarget[] = [
+    { targetType: 'action', targetId: action.json().id },
+    { targetType: 'memory', targetId: memory.json().id },
+    { targetType: 'conversation', targetId: deletedConversation },
+    { targetType: 'child', targetId: child.json().id },
+  ];
+  const sources = createKnowledgeRepository(source.db);
+  const vectors = createVectorRepository(source.db);
+  const withdrawn = approvedKnowledge('withdrawn-fixture');
+  const dependent = {
+    ...approvedKnowledge('dependent-fixture'),
+    dependencies: [
+      {
+        sourceId: withdrawn.sourceId,
+        version: withdrawn.version,
+        hash: manifestHash(withdrawn),
+      },
+    ],
+  };
+  for (const card of [
+    withdrawn,
+    dependent,
+    approvedKnowledge('retained-fixture'),
+  ]) {
+    await sources.import(card, 0);
+    await vectors.index(card.sourceId, manifestHash(card), profile, [
+      testVector(),
+    ]);
+  }
+  const dump = join(base, 'snapshot.dump');
+  const copy = join(base, 'restore-copy.dump');
+  const backupStart = performance.now();
+  await runPostgresTool('pg_dump', source.url, ['-Fc', '--file', dump]);
+  const backupMs = Math.round(performance.now() - backupStart);
+  const recoveryPoint = new Date().toISOString();
+  await copyFile(dump, copy);
+
+  const sha256 = async (path: string) =>
+    createHash('sha256')
+      .update(await readFile(path))
+      .digest('hex');
+
+  assert.equal(await sha256(copy), await sha256(dump));
+  await rm(dump);
+
+  const lateCreateOperationId = randomUUID();
+  const lateChild = await source.call(owner, 'POST', '/api/children', {
+    operationId: lateCreateOperationId,
+    displayName: '备份后创建的虚构档案',
+    age: { kind: 'manual', months: 36, observedOn: todayInShanghai() },
+  });
+  assert.equal(lateChild.statusCode, 201, lateChild.body);
+  const lateTarget: DataDeletionTarget = {
+    targetType: 'child',
+    targetId: lateChild.json().id,
+  };
+
+  for (const object of [...deleted, lateTarget]) {
+    const preview = await source.call(
+      owner,
+      'POST',
+      '/api/data-deletions/preview',
+      object,
+    );
+    assert.equal(preview.statusCode, 200, preview.body);
+    const receipt = await source.call(
+      owner,
+      'POST',
+      '/api/data-deletions/confirm',
+      {
+        ...object,
+        operationId: randomUUID(),
+        previewToken: preview.json().previewToken,
+      },
+    );
+    assert.equal(receipt.statusCode, 200, receipt.body);
+  }
+  await assert.rejects(
+    sources.withdraw(withdrawn.sourceId, 1, '虚构撤下'),
+    /需要配置/,
+  );
+  const knowledgeCli = fileURLToPath(
+    new URL('../../src/knowledge/cli.ts', import.meta.url),
+  );
+  const withdrawal = await exec(
+    process.execPath,
+    [
+      '--import',
+      'tsx',
+      knowledgeCli,
+      'withdraw',
+      '--source',
+      withdrawn.sourceId,
+      '--expected-revision',
+      '1',
+      '--reason',
+      '虚构撤下',
+    ],
+    { timeout: 30000, env: { ...journalEnv, DATABASE_URL: source.url.href } },
+  );
+  assert.equal(JSON.parse(withdrawal.stdout).deletedVectors, 2);
+
+  const name = `parenting_journal_${randomUUID().replaceAll('-', '')}_recovery`;
+  const url = new URL(source.url);
+  url.pathname = `/${name}`;
+  await source.pool.query(`CREATE DATABASE "${name}" TEMPLATE template0`);
+  const restored = createDatabase(url.href);
+  try {
+    const restoreStart = performance.now();
+    await runPostgresTool('pg_restore', url, [
+      '--single-transaction',
+      '--no-owner',
+      '--no-privileges',
+      '--dbname',
+      name,
+      copy,
+    ]);
+    const restoreMs = Math.round(performance.now() - restoreStart);
+
+    const repository = dataDeletionRepository(
+      restored.db,
+      'synthetic-recovery-only',
+    );
+
+    const search = async () =>
+      (
+        await createVectorRepository(restored.db).search(
+          profile,
+          testVector(),
+          48,
+        )
+      )
+        .map(({ chunk }) => chunk.sourceId)
+        .sort();
+
+    assert.deepEqual(await search(), [
+      'dependent-fixture',
+      'retained-fixture',
+      'withdrawn-fixture',
+    ]);
+    for (const object of deleted) {
+      assert.equal(
+        (await repository.preview(owner.id, object)).targetId,
+        object.targetId,
+      );
+    }
+    await assert.rejects(
+      repository.preview(owner.id, lateTarget),
+      /接口不存在/,
+    );
+    await assert.rejects(
+      verifyAccountRecovery(restored.db, journal),
+      /尚未应用/,
+    );
+    await restored.pool.query(
+      "ALTER TABLE knowledge_documents ADD CONSTRAINT synthetic_withdrawal_failure CHECK (status = 'active')",
+    );
+    await assert.rejects(replayDeletionsAndWithdrawals(restored.db, journal));
+    assert.equal(
+      (await repository.preview(owner.id, deleted[0]!)).targetId,
+      deleted[0]!.targetId,
+    );
+    await restored.pool.query(
+      'ALTER TABLE knowledge_documents DROP CONSTRAINT synthetic_withdrawal_failure',
+    );
+
+    const replayStart = performance.now();
+    assert.deepEqual(
+      await replayDeletionsAndWithdrawals(restored.db, journal),
+      {
+        checkedDeletions: 0,
+        deletedAccounts: 0,
+        checkedObjectDeletions: 5,
+        deletedObjects: 4,
+        checkedWithdrawals: 1,
+        withdrawnSources: 1,
+      },
+    );
+    const replayMs = Math.round(performance.now() - replayStart);
+    await verifyAccountRecovery(restored.db, journal);
+    assert.equal(
+      (await restored.pool.query('SELECT 1 FROM session')).rowCount,
+      0,
+    );
+    for (const object of deleted) {
+      await assert.rejects(repository.preview(owner.id, object), /接口不存在/);
+    }
+    assert.equal(
+      (
+        await restored.pool.query(
+          'SELECT 1 FROM data_deletion_operations WHERE owner_id = $1 AND deleted_child_create_operation_id = ANY($2)',
+          [owner.id, [createOperationId, lateCreateOperationId]],
+        )
+      ).rowCount,
+      2,
+    );
+    assert.deepEqual(await search(), ['retained-fixture']);
+    assert.deepEqual(
+      (
+        await restored.pool.query(
+          'SELECT original_text, chinese_text FROM knowledge_document_versions WHERE source_id = $1',
+          [withdrawn.sourceId],
+        )
+      ).rows,
+      [{ original_text: null, chinese_text: null }],
+    );
+    const repeat = await replayDeletionsAndWithdrawals(restored.db, journal);
+    assert.equal(repeat.checkedObjectDeletions, 0);
+    assert.equal(repeat.checkedWithdrawals, 0);
+    assert.equal(
+      (
+        await repository.preview(other.id, {
+          targetType: 'conversation',
+          targetId: otherConversation,
+        })
+      ).targetId,
+      otherConversation,
+    );
+    assert.equal(network.mock.callCount(), 0);
+    t.diagnostic(
+      JSON.stringify({
+        backupMs,
+        restoreMs,
+        replayMs,
+        recoveryPoint,
+        copiedOnSameHost: true,
+      }),
+    );
+  } finally {
+    try {
+      await restored.pool.end();
+    } finally {
+      await source.pool.query(`DROP DATABASE "${name}"`);
     }
   }
 });
