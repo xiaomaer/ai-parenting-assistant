@@ -1,5 +1,9 @@
 # 实施记录与 OpenSpec 追溯
 
+2026-12-16 T17 已建立 37 个应用用例的首批本地记录。冻结求助输入和主动停止已复验，迟到普通回答块的冻结变体、真机与真实回答评阅仍待补。 [验收记录](./T17本地应用验收.md) · [B10 归档](../../openspec/changes/archive/2026-12-16-recognize-explicit-caregiver-harm-risk/tasks.md) · [主动停止归档](../../openspec/changes/archive/2026-12-16-fix-chat-stop-before-run-id/tasks.md)
+
+2026-12-16 T16 已验证本地计额与日志脱敏，保留单次真实生成证据。真实取消和重试待验。 [验收记录](./T16运行观测验收.md) · [单次真实生成脱敏证据](../acceptance/T16单次真实生成验收.json) · [日志修复归档](../../openspec/changes/archive/2026-12-16-harden-runtime-logging/tasks.md)
+
 2026-12-16 T19 / T21 完成本地 P02 应用容器与 P05 固定镜像切换和回退演练。 [镜像运行与验收](./T19本地应用镜像.md)
 
 2026-12-16 T21 已验证四类单对象删除和知识来源撤下的独立记录与本机副本重放，并验证构建后的迁移命令在旧库失败时保持应用未监听。 [运维及验收](./T21账号注销记录与独立恢复.md)
