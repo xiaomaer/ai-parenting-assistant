@@ -37,6 +37,10 @@ pnpm dev
 
 需要验证构建产物时，用 `compose.yaml` 与 `compose.local.yaml` 启动独立的容器项目。应用入口默认位于 `http://127.0.0.1:3300`，启动前单独迁移数据库。 [本地镜像启动与回退](./docs/implementation/T19本地应用镜像.md)
 
+## Linux 交付
+
+Linux 使用独立 Compose 配置，支持同源 HTTPS、一次性迁移、固定镜像回退、定时备份和隔离恢复。目标主机验收按 P03–P06 执行。 [Linux 操作与验收](<./docs/implementation/T20T21 Linux交付.md>)
+
 ## 可选配置
 
 需要调整监听地址或端口时，参考 [.env.example](./.env.example) 编辑项目根目录的 `.env`，同步认证来源后重启服务。

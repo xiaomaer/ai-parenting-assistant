@@ -9,6 +9,7 @@ import { link, lstat, mkdir, open, rename, rm, rmdir } from 'node:fs/promises';
 import { dirname, isAbsolute, normalize } from 'node:path';
 import type { DataDeletionReceipt } from '@parenting/contracts';
 import { z } from 'zod';
+import { readSecret } from '../config.js';
 
 export class AccountRecoveryError extends Error {}
 
@@ -61,7 +62,7 @@ export function readAccountRecoveryJournal(
   env: NodeJS.ProcessEnv = process.env,
 ) {
   const path = env.ACCOUNT_RECOVERY_JOURNAL;
-  const secret = env.ACCOUNT_RECOVERY_KEY;
+  const secret = readSecret(env, 'ACCOUNT_RECOVERY_KEY');
   if (!path && !secret) return undefined;
   if (
     !path ||

@@ -13,7 +13,7 @@ import { readKnowledgeConfig } from './knowledge/config.js';
 import { createKnowledgeServices } from './knowledge/services.js';
 
 async function start() {
-  const config = readServerConfig();
+  const { trustProxy, ...listen } = readServerConfig();
   const authConfig = readAuthConfig();
   const accountRecovery = readAccountRecoveryJournal();
   const frontendDir = process.env.FRONTEND_DIST_DIR;
@@ -38,7 +38,7 @@ async function start() {
   const accounts = knowledgeAdminAccounts();
   const knowledgeConfig = accounts.size ? readKnowledgeConfig() : null;
   const app = buildApp(
-    { logger: serverLogger },
+    { logger: serverLogger, trustProxy: trustProxy ?? false },
     {
       db,
       auth: createAuth(db, authConfig),
@@ -53,6 +53,10 @@ async function start() {
     },
     { ...(frontend && { frontend }), ready },
   );
+  app.addHook('onResponse', async () => {
+    // 关闭时，流式请求结束后及时释放刚变为空闲的代理连接。
+    if (closing) app.server.closeIdleConnections();
+  });
   app.addHook('onClose', async () => {
     await pool.end();
   });
@@ -74,7 +78,7 @@ async function start() {
       'SELECT token_hash FROM account_deletion_receipts LIMIT 0',
     );
     await verifyAccountRecovery(db, accountRecovery);
-    await app.listen(config);
+    await app.listen(listen);
   } catch (error) {
     await app.close();
     if (error instanceof AccountRecoveryError) throw error;

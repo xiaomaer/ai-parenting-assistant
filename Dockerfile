@@ -21,14 +21,13 @@ FROM workspace AS production-dependencies
 RUN --mount=type=cache,target=/pnpm/store,sharing=locked \
     pnpm --filter @parenting/backend... install --prod --frozen-lockfile
 
-FROM node AS runtime
+FROM node AS api
 ARG RELEASE_VERSION=local
 LABEL org.opencontainers.image.title="AI Parenting Assistant" \
       org.opencontainers.image.version="$RELEASE_VERSION"
 ENV NODE_ENV=production \
     BACKEND_HOST=0.0.0.0 \
-    BACKEND_PORT=3000 \
-    FRONTEND_DIST_DIR=/app/frontend
+    BACKEND_PORT=3000
 WORKDIR /app/apps/backend
 RUN install -d -m 0700 -o node -g node /var/lib/parenting/recovery
 COPY --from=production-dependencies /workspace/node_modules /app/node_modules
@@ -37,7 +36,17 @@ COPY --from=build /workspace/packages/contracts/package.json /app/packages/contr
 COPY --from=build /workspace/packages/contracts/dist /app/packages/contracts/dist
 COPY --from=build /workspace/apps/backend/package.json ./package.json
 COPY --from=build /workspace/apps/backend/dist ./dist
-COPY --from=build /workspace/apps/frontend/dist /app/frontend
 USER node
 EXPOSE 3000
 CMD ["node", "dist/server.js"]
+
+FROM nginx/nginx-unprivileged:1.30.9-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829 AS web
+ARG RELEASE_VERSION=local
+LABEL org.opencontainers.image.title="AI Parenting Assistant Web" \
+      org.opencontainers.image.version="$RELEASE_VERSION"
+COPY apps/frontend/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /workspace/apps/frontend/dist /usr/share/nginx/html
+
+FROM api AS runtime
+ENV FRONTEND_DIST_DIR=/app/frontend
+COPY --from=build /workspace/apps/frontend/dist /app/frontend

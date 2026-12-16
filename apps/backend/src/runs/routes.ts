@@ -18,6 +18,7 @@ import { withKnowledge } from './knowledge.js';
 import type { KnowledgeServices } from '../knowledge/clients.js';
 import { readKnowledgeConfig } from '../knowledge/config.js';
 import { createKnowledgeServices } from '../knowledge/services.js';
+import { withSseHeartbeat } from './sse-heartbeat.js';
 
 export type ModelServices = {
   config: ModelConfig;
@@ -133,7 +134,7 @@ export function registerRunRoutes(
             await repository.check(request.accountId, row.id),
           );
         // 单一 stream 发送路径，Readable.from 按下游需求拉取，避免无界积压。
-        const stream = Readable.from(runner.stream(row), {
+        const stream = Readable.from(withSseHeartbeat(runner.stream(row)), {
           highWaterMark: 1,
           objectMode: false,
         });

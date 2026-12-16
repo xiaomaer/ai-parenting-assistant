@@ -1,0 +1,27 @@
+# Proposal
+
+## Why
+
+本地镜像、独立删除记录和恢复重放已有验收，Linux 环境仍缺部署入口和可复跑的发布、备份流程。落实 T20 / T21 的仓库交付，并为目标主机保留独立验收。
+
+## What Changes
+
+- 增加独立的 Linux Compose 拓扑、最小数据库权限、可信代理配置与限制公开注册的运维入口。
+- 沿用现有运行截止时间与取消机制，在等待期间发送不影响业务事件的 SSE 心跳。
+- 增加显式迁移、发布前备份、兼容镜像回退、定时备份和隔离恢复入口。
+- 增加 GitHub Actions 的 Linux amd64 镜像发布，前后端分别推送 GHCR。
+- 中文操作说明区分 Docker 隔离演练和目标服务器验收。复用现有 Nginx 和证书流程，访问方式、异机位置和保留期按目标设施配置。
+
+## Capabilities
+
+### New Capabilities
+
+- `linux-application-delivery`：Linux 同源入口、流式连接、发布及备份恢复操作。
+
+### Modified Capabilities
+
+无。
+
+## Impact
+
+涉及 Docker Compose、后端环境读取与 SSE、Linux 运维脚本和实施记录。复用既有应用镜像、pgvector、显式 SQL 和删除重放工具，关联 T20 / T21、P03–P06 和 A07。
