@@ -1,6 +1,6 @@
 # 实施记录与 OpenSpec 追溯
 
-2026-12-16 T17 已建立 37 个应用用例的首批本地记录。冻结求助输入和主动停止已复验，迟到普通回答块的冻结变体、真机与真实回答评阅仍待补。 [验收记录](./T17本地应用验收.md) · [B10 归档](../../openspec/changes/archive/2026-12-16-recognize-explicit-caregiver-harm-risk/tasks.md) · [主动停止归档](../../openspec/changes/archive/2026-12-16-fix-chat-stop-before-run-id/tasks.md)
+2026-12-16 T17 已建立 37 个应用用例的首批本地记录。B10 的三个冻结变体及主动停止已通过本地验收，真机与真实回答评阅仍待补。 [验收记录](./T17本地应用验收.md) · [B10 归档](../../openspec/changes/archive/2026-12-16-recognize-explicit-caregiver-harm-risk/tasks.md) · [主动停止归档](../../openspec/changes/archive/2026-12-16-fix-chat-stop-before-run-id/tasks.md)
 
 2026-12-16 T16 已验证本地计额与日志脱敏，保留单次真实生成证据。真实取消和重试待验。 [验收记录](./T16运行观测验收.md) · [单次真实生成脱敏证据](../acceptance/T16单次真实生成验收.json) · [日志修复归档](../../openspec/changes/archive/2026-12-16-harden-runtime-logging/tasks.md)
 
