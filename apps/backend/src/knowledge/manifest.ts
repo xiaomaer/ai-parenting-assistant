@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { categoryIds } from '@parenting/contracts';
 import { KnowledgeError } from './errors.js';
 import { splitKnowledgeText } from './text-segments.js';
 import { chunkingVersion } from './embedding-profile.js';
@@ -98,6 +99,12 @@ export const knowledgeManifestSchema = z
       .max(20)
       .optional(),
     retrievalPolicy: retrievalPolicy.optional(),
+    discovery: evidence
+      .extend({
+        categories: z.array(z.enum(categoryIds)).min(1).max(categoryIds.length),
+      })
+      .strict()
+      .optional(),
     age: z
       .object({
         minMonths: z.number().int().min(0).max(72),
@@ -162,6 +169,16 @@ export const knowledgeManifestSchema = z
         });
     }
     for (const [invalid, path] of [
+      [
+        value.discovery &&
+          (new Set(value.discovery.categories).size !==
+            value.discovery.categories.length ||
+            value.discovery.checkedAt > value.approval.approvedAt ||
+            (value.discovery.status === 'allowed' &&
+              Array.from(value.chineseText ?? value.originalText).length >
+                800)),
+        ['discovery'],
+      ],
       [
         /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|(?<!\d)1[3-9]\d{9}(?!\d)|(?<!\d)\d{17}[\dX](?!\d)/i.test(
           body,

@@ -25,6 +25,7 @@ import {
 } from '@/features/children/conversation-pages';
 import { AccountReceiptPage } from '@/features/data-deletions/account-receipt-page';
 import { accountDeletionReceiptPath } from '@/features/data-deletions/account-receipt-storage';
+import { DiscoveryPage } from '@/features/discover/page';
 import { MemoriesPage } from '@/features/memories/memories-page';
 import { NotFoundPage } from '@/features/navigation/page';
 import { childDialogBackground } from '@/lib/child-dialog-routes';
@@ -66,6 +67,7 @@ function AppRoutes() {
           <Route element={<ProtectedLayout />}>
             <Route index element={<Navigate to="/ask" replace />} />
             <Route path="/ask" element={<AskPage />} />
+            <Route path="/discover" element={<DiscoveryPage />} />
             <Route path="/actions" element={<ActionsPage />} />
             <Route path="/actions/:id" element={<ActionPage />} />
             <Route path="/memories" element={<MemoriesPage />} />

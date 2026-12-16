@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Baby, BookmarkCheck, Menu, MessageSquarePlus } from 'lucide-react';
+import {
+  Baby,
+  BookmarkCheck,
+  Compass,
+  Menu,
+  MessageSquarePlus,
+} from 'lucide-react';
 import { Link, NavLink } from 'react-router';
 import type { Conversation } from '@parenting/contracts';
 import { Brand } from '@/components/brand';
@@ -41,11 +47,21 @@ function SidebarContents({
         <div className="shrink-0">
           <Brand />
         </div>
-        <nav aria-label="主要导航" className="shrink-0">
+        <nav aria-label="主要导航" className="grid shrink-0 gap-1">
           <Button asChild variant="secondary" className="w-full justify-start">
             <NavLink to="/ask" onClick={onNavigate}>
               <MessageSquarePlus aria-hidden="true" data-icon="inline-start" />
               记录新问题
+            </NavLink>
+          </Button>
+          <Button
+            asChild
+            variant="ghost"
+            className="w-full justify-start aria-[current=page]:bg-secondary aria-[current=page]:text-primary"
+          >
+            <NavLink to="/discover" onClick={onNavigate}>
+              <Compass aria-hidden="true" data-icon="inline-start" />
+              发现
             </NavLink>
           </Button>
         </nav>

@@ -141,6 +141,13 @@
       "when": 1797350603706,
       "tag": "0019_account_recovery_checkpoint",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797409709438,
+      "tag": "0020_category_follows",
+      "breakpoints": true
     }
   ]
 }
