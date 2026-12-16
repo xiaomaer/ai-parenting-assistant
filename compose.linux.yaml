@@ -1,0 +1,123 @@
+name: parenting-assistant-linux
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: '3'
+
+services:
+  db:
+    image: ${PARENTING_DB_IMAGE:?请指定固定的 PostgreSQL / pgvector 镜像}
+    pull_policy: never
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: parenting_admin
+      POSTGRES_DB: parenting
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets:
+      - db_admin_password
+      - db_migration_password
+      - db_app_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./scripts/linux/init-db.sh:/docker-entrypoint-initdb.d/10-parenting.sh:ro
+    networks:
+      - data
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, parenting_admin, -d, parenting]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    stop_grace_period: 60s
+
+  migrate:
+    profiles: [maintenance]
+    image: ${PARENTING_APP_IMAGE:?请指定固定的应用镜像}
+    pull_policy: never
+    logging: *logging
+    command: [node, dist/db/migrate.js]
+    environment:
+      DATABASE_URL: postgresql://parenting_migrator@db:5432/parenting
+      DATABASE_PASSWORD_FILE: /run/secrets/db_migration_password
+    secrets:
+      - db_migration_password
+    networks:
+      - data
+    read_only: true
+
+  app:
+    image: ${PARENTING_APP_IMAGE:?请指定固定的应用镜像}
+    pull_policy: never
+    restart: unless-stopped
+    logging: *logging
+    env_file: ${PARENTING_RUNTIME_ENV:?请指定独立的服务端运行环境文件}
+    environment:
+      NODE_ENV: production
+      BACKEND_HOST: 0.0.0.0
+      BACKEND_PORT: '3000'
+      BACKEND_TRUSTED_PROXY: ${PARENTING_TRUSTED_PROXY:-}
+      FRONTEND_DIST_DIR: /app/frontend
+      DATABASE_URL: postgresql://parenting_app@db:5432/parenting
+      DATABASE_PASSWORD_FILE: /run/secrets/db_app_password
+      AUTH_BASE_URL: ${PARENTING_HTTPS_ORIGIN:?请指定 HTTPS origin}
+      AUTH_TRUSTED_ORIGINS: ${PARENTING_HTTPS_ORIGIN:?请指定 HTTPS origin}
+      AUTH_ALLOW_REGISTRATION: 'false'
+      BETTER_AUTH_SECRET_FILE: /run/secrets/auth_secret
+      ACCOUNT_RECOVERY_JOURNAL: /var/lib/parenting/recovery/journal
+      ACCOUNT_RECOVERY_KEY_FILE: /run/secrets/recovery_key
+    secrets:
+      - db_app_password
+      - auth_secret
+      - recovery_key
+    volumes:
+      - type: bind
+        source: ${PARENTING_RECOVERY_DIRECTORY:?请指定独立恢复记录目录}
+        target: /var/lib/parenting/recovery
+        bind:
+          create_host_path: false
+    networks:
+      - edge
+      - data
+    read_only: true
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          fetch('http://127.0.0.1:3000/api/health/ready', { signal: AbortSignal.timeout(2000) })
+          .then((response) => { if (!response.ok) process.exitCode = 1; })
+          .catch(() => { process.exitCode = 1; })
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    stop_grace_period: 110s
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: ${PARENTING_EDGE_SUBNET:?请指定独立且不冲突的入口网段}
+          ip_range: ${PARENTING_EDGE_DYNAMIC_RANGE:?请指定入口网段内不包含代理地址的动态地址池}
+  data:
+    internal: true
+
+volumes:
+  postgres-data:
+
+secrets:
+  db_admin_password:
+    file: ${PARENTING_SECRET_DIRECTORY:?请指定 Linux 密钥目录}/db-admin-password
+  db_app_password:
+    file: ${PARENTING_SECRET_DIRECTORY:?请指定 Linux 密钥目录}/db-app-password
+  db_migration_password:
+    file: ${PARENTING_SECRET_DIRECTORY:?请指定 Linux 密钥目录}/db-migration-password
+  auth_secret:
+    file: ${PARENTING_SECRET_DIRECTORY:?请指定 Linux 密钥目录}/auth-secret
+  recovery_key:
+    file: ${PARENTING_SECRET_DIRECTORY:?请指定 Linux 密钥目录}/recovery-key

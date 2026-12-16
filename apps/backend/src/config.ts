@@ -1,3 +1,18 @@
+import { readFileSync } from 'node:fs';
+import { isIP } from 'node:net';
+
+export function readSecret(env: NodeJS.ProcessEnv, name: string) {
+  const file = env[`${name}_FILE`];
+  if (!file) return env[name];
+  if (env[name] !== undefined)
+    throw new Error(`${name} 与 ${name}_FILE 只能设置一个`);
+  try {
+    return readFileSync(file, 'utf8').replace(/\r?\n$/, '');
+  } catch {
+    throw new Error(`${name}_FILE 无法读取`);
+  }
+}
+
 export function readServerConfig(env: NodeJS.ProcessEnv = process.env) {
   const portText = env.BACKEND_PORT ?? '3000';
   const port = Number(portText);
@@ -11,18 +26,25 @@ export function readServerConfig(env: NodeJS.ProcessEnv = process.env) {
   }
   const host = env.BACKEND_HOST ?? '127.0.0.1';
   if (!host.trim()) throw new Error('BACKEND_HOST 不能为空');
-  return { host, port };
+  const proxy = env.BACKEND_TRUSTED_PROXY;
+  if (proxy && !isIP(proxy))
+    throw new Error('BACKEND_TRUSTED_PROXY 必须为入口代理的单个 IP');
+  return { host, port, ...(proxy && { trustProxy: proxy }) };
 }
 
 export function readDatabaseUrl(env: NodeJS.ProcessEnv = process.env) {
+  const password = readSecret(env, 'DATABASE_PASSWORD');
   try {
     const url = new URL(env.DATABASE_URL ?? '');
     if (
       !['postgres:', 'postgresql:'].includes(url.protocol) ||
       !url.hostname ||
-      !url.pathname.slice(1)
+      !url.pathname.slice(1) ||
+      (password !== undefined &&
+        (!password || url.password || url.searchParams.has('password')))
     )
       throw new Error();
+    if (password !== undefined) url.password = password;
     return url.href;
   } catch {
     throw new Error('DATABASE_URL 必须为有效 PostgreSQL 连接配置');
@@ -62,7 +84,7 @@ export function readAuthConfig(env: NodeJS.ProcessEnv = process.env) {
   ) {
     throw new Error('生产认证来源必须使用 HTTPS');
   }
-  const secret = env.BETTER_AUTH_SECRET;
+  const secret = readSecret(env, 'BETTER_AUTH_SECRET');
   if (!secret || secret.length < 32)
     throw new Error('BETTER_AUTH_SECRET 至少需要 32 个字符');
   const registration = env.AUTH_ALLOW_REGISTRATION;

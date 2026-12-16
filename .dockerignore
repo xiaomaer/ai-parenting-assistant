@@ -15,6 +15,7 @@
 !apps/frontend/tsconfig.json
 !apps/frontend/vite.config.ts
 !apps/frontend/index.html
+!apps/frontend/nginx.conf
 !apps/frontend/src/
 !apps/frontend/src/**
 !packages/

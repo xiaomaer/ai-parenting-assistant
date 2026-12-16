@@ -1,0 +1,13 @@
+[Unit]
+Description=Parenting Assistant verified offsite backup
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/parenting
+EnvironmentFile=/etc/parenting/backup.env
+ExecStart=/opt/parenting/scripts/linux/maintain.sh /etc/parenting/compose.env /srv/parenting-operations scheduled-backup
+TimeoutStartSec=30min
+UMask=0077

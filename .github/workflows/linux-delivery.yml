@@ -1,0 +1,71 @@
+name: 发布 Linux amd64 镜像
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publish:
+    name: 构建并发布前后端镜像
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: 获取源码
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 设置镜像名和版本
+        run: |
+          printf 'IMAGE_PREFIX=ghcr.io/%s\n' "${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+          printf 'IMAGE_TAG=sha-%s-%s-%s\n' "${GITHUB_SHA:0:12}" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+
+      - name: 构建并检查两个镜像
+        run: |
+          for target in api web; do
+            image="${IMAGE_PREFIX}-${target}:${IMAGE_TAG}"
+            docker buildx build --load --platform linux/amd64 --target "$target" \
+              --build-arg "RELEASE_VERSION=$IMAGE_TAG" \
+              --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+              --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+              --tag "$image" .
+            test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$image")" = linux/amd64
+          done
+          docker run --rm --network none --entrypoint /bin/sh "${IMAGE_PREFIX}-api:${IMAGE_TAG}" -ec \
+            'test -s dist/server.js && test -s dist/db/migrate.js && test ! -e /app/frontend'
+          docker run --rm --network none --entrypoint /bin/sh "${IMAGE_PREFIX}-web:${IMAGE_TAG}" -ec \
+            'test -s /usr/share/nginx/html/index.html && nginx -t'
+
+      - name: 发布至 GHCR 并记录部署 digest
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+
+          for target in api web; do
+            image="${IMAGE_PREFIX}-${target}"
+            docker push "${image}:${IMAGE_TAG}"
+            digest="$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' "${image}:${IMAGE_TAG}")"
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            printf '%s@%s\n' "$image" "$digest" > "$RUNNER_TEMP/parenting-${target}-image"
+          done
+
+          {
+            printf '### Linux amd64 镜像\n\n'
+            printf "版本 \`%s\`，源码提交 \`%s\`。\n\n" "$IMAGE_TAG" "$GITHUB_SHA"
+            printf -- "- 后端 \`%s\`\n" "$(cat "$RUNNER_TEMP/parenting-api-image")"
+            printf -- "- 前端 \`%s\`\n" "$(cat "$RUNNER_TEMP/parenting-web-image")"
+          } >> "$GITHUB_STEP_SUMMARY"

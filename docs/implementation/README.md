@@ -1,6 +1,7 @@
 # 实施记录与 OpenSpec 追溯
 
 2026-12-16 T14 已验证账号关注、适龄发现、原始依据与提问到行动保存。N18 获准资料与真实模型保存闭环已通过隔离验收，分类发现规格已同步归档。 [T14 实施记录](./T14分类关注与适龄发现.md)
+2026-12-16 T20 / T21 已提供 Linux Compose、Nginx HTTPS 配置及运维流程，目标环境 P03–P06 待验收。 [Linux 操作与验收](<./T20T21 Linux交付.md>)
 
 2026-12-16 T17 已建立 37 个应用用例的首批本地记录。B10 的三个冻结变体及主动停止已通过本地验收，真机与真实回答评阅仍待补。 [验收记录](./T17本地应用验收.md) · [B10 归档](../../openspec/changes/archive/2026-12-16-recognize-explicit-caregiver-harm-risk/tasks.md) · [主动停止归档](../../openspec/changes/archive/2026-12-16-fix-chat-stop-before-run-id/tasks.md)
 
