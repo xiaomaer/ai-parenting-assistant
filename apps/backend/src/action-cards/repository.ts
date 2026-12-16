@@ -40,6 +40,10 @@ import {
   type ActionTransaction,
 } from './validity.js';
 
+const stepPreviewSegmenter = new Intl.Segmenter('zh', {
+  granularity: 'grapheme',
+});
+
 export function actionRepository(db: Database) {
   async function transaction<T>(
     perform: (tx: ActionTransaction) => Promise<T>,
@@ -267,7 +271,16 @@ export function actionRepository(db: Database) {
         const items = [];
         for (const row of rows.slice(0, limit)) {
           const card = await projectAction(tx, row);
-          items.push({ ...card, steps: '', conditions: '', references: [] });
+          let steps = card.steps;
+          let count = 0;
+          for (const { index } of stepPreviewSegmenter.segment(steps)) {
+            if (count === 160) {
+              steps = steps.slice(0, index);
+              break;
+            }
+            count++;
+          }
+          items.push({ ...card, steps, conditions: '', references: [] });
         }
         return { items, hasMore: rows.length > limit };
       });

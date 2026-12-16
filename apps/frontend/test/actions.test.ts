@@ -112,6 +112,7 @@ test('T12 列表区分尚未记录、未尝试和暂不确定，不推断帮助�
   });
   assert.match(explicit, /未尝试/);
   assert.match(explicit, /暂不确定/);
+  assert.match(explicit, /line-clamp-2/);
   assert.match(explicit, /可见的行动步骤/);
 });
 
