@@ -59,6 +59,10 @@
   --color-app-background: var(--app-background);
   --color-composer-border: var(--composer-border);
   --color-brand-start: var(--brand-start);
+  --color-discovery-development: var(--discovery-development);
+  --color-discovery-communication: var(--discovery-communication);
+  --color-discovery-emotions: var(--discovery-emotions);
+  --color-discovery-caregiver: var(--discovery-caregiver);
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC',
     'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
@@ -90,6 +94,10 @@
   --composer-border: #ded9ef;
   --composer-shadow: 0 3px 7px #5e4b8f03, 0 17px 45px -25px #9080c153;
   --brand-start: #8bb9ee;
+  --discovery-development: #387364;
+  --discovery-communication: #426594;
+  --discovery-emotions: #a05846;
+  --discovery-caregiver: #8b527e;
   --aurora-blue: #b1d9ef;
   --aurora-lilac: #c4b2f3;
   --aurora-blush: #f3c3d0;
