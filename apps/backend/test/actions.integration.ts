@@ -159,7 +159,8 @@ test('T12 行动：资格、确认、独立反馈、幂等、越权和零额外�
   assert.ok(JSON.stringify(f.bodies.at(-1)).includes('先邀请再滚球'));
   assert.equal(JSON.stringify(f.bodies.at(-1)).includes('私有原因'), false);
   const list = await call('GET', '/api/actions?limit=1&offset=0');
-  assert.equal(list.json().items[0].steps, '');
+  assert.equal(list.statusCode, 200, list.body);
+  assert.equal(list.json().items[0].steps, '先邀请再滚球');
   assert.equal(list.json().items[0].feedback.helpfulness, null);
   const concurrent = await Promise.all(
     ['并发编辑甲', '并发编辑乙'].map((title) =>
@@ -344,15 +345,30 @@ test('T12 知识回答：附件不进入检索，未引用依赖撤下影响新�
   assert.ok(final?.result.answerType === 'knowledge-chat');
   assert.equal(final.result.policyVersion, 'knowledge-enhanced-v2');
   const draft = (await f.call('GET', `/api/runs/${runId}/action-draft`)).json();
+  const previewSteps = `${'步骤'.repeat(79)}先👩‍👧`;
+  const savedSteps = `${previewSteps}详情中的剩余步骤`;
   const cardResponse = await f.call('POST', '/api/actions', {
     operationId: randomUUID(),
     source: draft.source,
     title: '历史滚球',
-    steps: draft.steps,
-    conditions: '',
+    steps: savedSteps,
+    conditions: '仅在详情返回的条件',
   });
   assert.equal(cardResponse.statusCode, 201, cardResponse.body);
   const card = cardResponse.json();
+  const list = await f.call('GET', '/api/actions');
+  assert.equal(list.statusCode, 200, list.body);
+  const [preview] = list.json().items;
+  assert.equal(preview.sourceState, 'available');
+  assert.equal(preview.steps, previewSteps);
+  assert.equal(preview.conditions, '');
+  assert.deepEqual(preview.references, []);
+  const detailResponse = await f.call('GET', `/api/actions/${card.id}`);
+  assert.equal(detailResponse.statusCode, 200, detailResponse.body);
+  const detail = detailResponse.json();
+  assert.equal(detail.steps, savedSteps);
+  assert.equal(detail.conditions, '仅在详情返回的条件');
+  assert.ok(detail.references.length > 0);
   const selected = '本次特定行动摘录，不得进入知识查询';
   const context = {
     actionId: card.id,
@@ -396,6 +412,11 @@ test('T12 知识回答：附件不进入检索，未引用依赖撤下影响新�
   );
   assert.ok(uncited);
   await f.sources.withdraw(uncited.sourceId, 1, '虚构撤下测试');
+  const invalidList = await f.call('GET', '/api/actions');
+  assert.equal(invalidList.statusCode, 200, invalidList.body);
+  const [invalidPreview] = invalidList.json().items;
+  assert.equal(invalidPreview.sourceState, 'needs_review');
+  assert.equal(invalidPreview.steps, '');
   const invalid = (await f.call('GET', `/api/actions/${card.id}`)).json();
   assert.equal(invalid.sourceState, 'needs_review');
   assert.equal(invalid.steps, '');

@@ -1,0 +1,169 @@
+{
+  "executedOn": "2026-12-16",
+  "task": "T12 / add-action-feedback-loop 4.5",
+  "baseline": {
+    "commit": "b6aecd8",
+    "actionListProjectionSha256": "efa350056b0c4f7a4d0914cfb1659bc5414ebea1fa161b7b86172f43fbc9fd77",
+    "scope": "临时副本使用 main 基线和工作区 T12 列表摘要实现。未纳入并行 Linux 交付改动。"
+  },
+  "environment": {
+    "browser": "Chrome 159.0.8154.60",
+    "driver": "Playwright 1.62.1",
+    "devProxyPort": 5190,
+    "productionPreviewPort": 4190,
+    "backend": "真实本机 Fastify 与随机隔离 PostgreSQL，虚构账号与资料，生成和向量替身。",
+    "upstreamRealRequests": 0,
+    "feedbackFailure": "各组合均通过浏览器路由注入一次 HTTP 503，随后通过实际接口重试。"
+  },
+  "surfaces": [
+    {
+      "name": "dev-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "marks": [
+        "保护路由登录、键盘提交",
+        "减少动态浏览器偏好生效，光球与等候动画均实测，首轮完整",
+        "保存弹窗键盘进入与焦点返回，取消零新增，520px 输入、长文滚动和同排按钮可见，确认保存",
+        "页签方向键、两类草稿、反馈 503 重试和刷新恢复，帮助程度保留未知",
+        "继续讨论保留原输入，明确手动发送，主动停止不新增保存资格，旧行动不被覆盖",
+        "源回复改写后，列表隐藏摘要，详情保留反馈并禁止编辑或继续",
+        "退出后私有接口拒绝读取"
+      ],
+      "reducedMotion": {
+        "matchMedia": true,
+        "reducedOrb": "none",
+        "normalOrb": "aurora-hover",
+        "reduced": {
+          "halo": "none",
+          "breath": "none"
+        },
+        "normal": {
+          "halo": "block",
+          "breath": "chat-thinking-breathe"
+        }
+      },
+      "pageErrors": [],
+      "externalBrowserHostsAttempted": [],
+      "screenshots": [
+        "../screenshots/T12-4-5-dev-desktop-feedback.png"
+      ]
+    },
+    {
+      "name": "dev-mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "marks": [
+        "保护路由登录、键盘提交",
+        "减少动态浏览器偏好生效，光球与等候动画均实测，首轮完整",
+        "保存弹窗键盘进入与焦点返回，取消零新增，520px 输入、长文滚动和同排按钮可见，确认保存",
+        "页签方向键、两类草稿、反馈 503 重试和刷新恢复，帮助程度保留未知",
+        "继续讨论保留原输入，明确手动发送，主动停止不新增保存资格，旧行动不被覆盖",
+        "源回复改写后，列表隐藏摘要，详情保留反馈并禁止编辑或继续",
+        "退出后私有接口拒绝读取"
+      ],
+      "reducedMotion": {
+        "matchMedia": true,
+        "reducedOrb": "none",
+        "normalOrb": "aurora-hover",
+        "reduced": {
+          "halo": "none",
+          "breath": "none"
+        },
+        "normal": {
+          "halo": "block",
+          "breath": "chat-thinking-breathe"
+        }
+      },
+      "pageErrors": [],
+      "externalBrowserHostsAttempted": [],
+      "screenshots": [
+        "../screenshots/T12-4-5-dev-mobile-feedback.png"
+      ]
+    },
+    {
+      "name": "preview-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "marks": [
+        "保护路由登录、键盘提交",
+        "减少动态浏览器偏好生效，光球与等候动画均实测，首轮完整",
+        "保存弹窗键盘进入与焦点返回，取消零新增，520px 输入、长文滚动和同排按钮可见，确认保存",
+        "页签方向键、两类草稿、反馈 503 重试和刷新恢复，帮助程度保留未知",
+        "继续讨论保留原输入，明确手动发送，主动停止不新增保存资格，旧行动不被覆盖",
+        "源回复改写后，列表隐藏摘要，详情保留反馈并禁止编辑或继续",
+        "退出后私有接口拒绝读取"
+      ],
+      "reducedMotion": {
+        "matchMedia": true,
+        "reducedOrb": "none",
+        "normalOrb": "aurora-hover",
+        "reduced": {
+          "halo": "none",
+          "breath": "none"
+        },
+        "normal": {
+          "halo": "block",
+          "breath": "chat-thinking-breathe"
+        }
+      },
+      "pageErrors": [],
+      "externalBrowserHostsAttempted": [],
+      "screenshots": [
+        "../screenshots/T12-4-5-preview-desktop-feedback.png"
+      ]
+    },
+    {
+      "name": "preview-mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "marks": [
+        "保护路由登录、键盘提交",
+        "减少动态浏览器偏好生效，光球与等候动画均实测，首轮完整",
+        "保存弹窗键盘进入与焦点返回，取消零新增，520px 输入、长文滚动和同排按钮可见，确认保存",
+        "页签方向键、两类草稿、反馈 503 重试和刷新恢复，帮助程度保留未知",
+        "继续讨论保留原输入，明确手动发送，主动停止不新增保存资格，旧行动不被覆盖",
+        "源回复改写后，列表隐藏摘要，详情保留反馈并禁止编辑或继续",
+        "退出后私有接口拒绝读取"
+      ],
+      "reducedMotion": {
+        "matchMedia": true,
+        "reducedOrb": "none",
+        "normalOrb": "aurora-hover",
+        "reduced": {
+          "halo": "none",
+          "breath": "none"
+        },
+        "normal": {
+          "halo": "block",
+          "breath": "chat-thinking-breathe"
+        }
+      },
+      "pageErrors": [],
+      "externalBrowserHostsAttempted": [],
+      "screenshots": [
+        "../screenshots/T12-4-5-preview-mobile-520px.png",
+        "../screenshots/T12-4-5-preview-mobile-feedback.png"
+      ]
+    }
+  ],
+  "focusedInputCheck": "四个组合均降到 520px 高度，核对步骤输入、内部滚动和同排操作按钮。移动视口使用浏览器触控模拟提交保存。",
+  "excluded": [
+    "实体手机、系统软键盘与设备手势",
+    "操作系统全局动画偏好设置，仅通过浏览器媒体仿真比较实际样式",
+    "真实模型及向量服务的问答语义与成本"
+  ],
+  "cleanup": {
+    "remainingIsolatedDatabases": 0,
+    "verification": "退出后独立只读查询 pg_database，待验收随机库记录数为零。",
+    "listeningTemporaryPorts": []
+  },
+  "task4_5Complete": true
+}
