@@ -31,6 +31,31 @@ import { ChatInputNotices } from '@/features/answers/chat-input-notices';
 import { MemoryPicker, memoryContext } from '@/features/memories/memory-picker';
 import { usePageData } from './use-page-data';
 
+function readDiscoveryDraft(state: unknown) {
+  if (!state || typeof state !== 'object' || !('discoveryDraft' in state))
+    return null;
+  const draft = state.discoveryDraft;
+  if (
+    !draft ||
+    typeof draft !== 'object' ||
+    !('question' in draft) ||
+    typeof draft.question !== 'string' ||
+    draft.question.length > 1000
+  )
+    return null;
+  const months = 'months' in draft ? draft.months : undefined;
+  return {
+    question: draft.question,
+    age:
+      typeof months === 'number' &&
+      Number.isInteger(months) &&
+      months >= 0 &&
+      months <= 83
+        ? { ...emptyAge, mode: 'manual' as const, months: String(months) }
+        : emptyAge,
+  };
+}
+
 export function NewQuestion({
   children,
   selected,
@@ -46,14 +71,15 @@ export function NewQuestion({
   perform: <T>(action: () => Promise<T>) => Promise<T | null>;
   onCreated: (row: Conversation, memory?: MemoryContext) => void;
 }) {
-  const [draft, setDraft] = useState(emptyAge);
-  const [question, setQuestion] = useState('');
+  const location = useLocation();
+  const discoveryDraft = readDiscoveryDraft(location.state);
+  const [draft, setDraft] = useState(discoveryDraft?.age ?? emptyAge);
+  const [question, setQuestion] = useState(discoveryDraft?.question ?? '');
   const [error, setError] = useState('');
   const [confirmed, setConfirmed] = useState('');
   const [memory, setMemory] = useState<Memory | null>(null);
   const questionInput = useRef<HTMLTextAreaElement>(null);
   const operation = useRef(createOperation());
-  const location = useLocation();
   const navigate = useNavigate();
   const child = children.find((row) => row.id === selected);
   const model = usePageData<ModelInfo>(child ? '/model-config' : null);
@@ -171,7 +197,12 @@ export function NewQuestion({
                       aria-hidden="true"
                       className="hidden size-3.5 sm:block"
                     />
-                    补充本次年龄
+                    {discoveryDraft &&
+                    draft.mode === 'manual' &&
+                    draft.months &&
+                    !getAgeError(readAge(draft))
+                      ? `${draft.months} 月龄`
+                      : '补充本次年龄'}
                     <ChevronDown
                       aria-hidden="true"
                       className="size-3 transition-transform group-open:rotate-180"

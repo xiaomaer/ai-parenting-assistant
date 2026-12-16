@@ -64,3 +64,5 @@ export * from './actions.js';
 export * from './memories.js';
 export * from './data-deletions.js';
 export * from './account-deletion.js';
+
+export * from './discover.js';

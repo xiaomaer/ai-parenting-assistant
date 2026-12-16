@@ -148,6 +148,7 @@ export function AccountDeletionDialog({
               ['行动卡', affected.actions],
               ['长期记忆', affected.memories],
               ['将停止的回答', affected.activeRuns],
+              ['分类关注', affected.categoryFollows],
               ['将退出的登录', affected.sessions],
             ]}
           />

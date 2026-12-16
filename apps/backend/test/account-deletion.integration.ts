@@ -105,6 +105,15 @@ test('T15 注销清理档案、私有派生数据和全部登录，保留其他�
   await f.pool.query(
     `insert into model_quota_buckets values ('synthetic-shared', 'shared', 'fixture', 'rpm', 'synthetic', 1)`,
   );
+  for (const actor of [owner, other]) {
+    const follow = await f.app.inject({
+      method: 'PUT',
+      url: '/api/follows/communication',
+      headers: { ...headers, cookie: actor.cookie },
+      payload: {},
+    });
+    assert.equal(follow.statusCode, 200, follow.body);
+  }
   const plan = await preview(f, owner);
   assert.deepEqual(plan.affected, {
     profiles: 1,
@@ -112,6 +121,7 @@ test('T15 注销清理档案、私有派生数据和全部登录，保留其他�
     actions: 1,
     memories: 1,
     activeRuns: 0,
+    categoryFollows: 1,
     sessions: 2,
   });
   const responses = await Promise.all([
@@ -132,6 +142,9 @@ test('T15 注销清理档案、私有派生数据和全部登录，保留其他�
   assert.equal((await f.call(owner, 'GET', '/api/me')).statusCode, 401);
   assert.equal((await f.call(second, 'GET', '/api/me')).statusCode, 401);
   assert.equal((await login(f, owner)).statusCode, 401);
+  assert.deepEqual((await f.call(other, 'GET', '/api/follows')).json(), [
+    'communication',
+  ]);
   assert.equal(
     (await f.call(other, 'GET', `/api/conversations/${otherChat}`)).statusCode,
     200,
@@ -145,6 +158,7 @@ test('T15 注销清理档案、私有派生数据和全部登录，保留其他�
     'memories',
     'memory_operations',
     'conversation_backgrounds',
+    'category_follows',
   ])
     assert.equal(
       (

@@ -16,6 +16,7 @@ import type { Database } from '../db/client.js';
 import { checkBusinessCsrf, checkWriteOrigin } from './security.js';
 import { profileRepository } from '../profiles/repository.js';
 import { registerContextRoutes } from '../children/routes.js';
+import { registerDiscoveryRoutes } from '../discover/routes.js';
 import { registerMemoryRoutes } from '../memories/routes.js';
 import { accountDeletionRoutes } from '../data-deletions/account-routes.js';
 import type { AccountRecoveryJournal } from '../data-deletions/recovery-journal.js';
@@ -184,6 +185,7 @@ export function registerIdentity(
       registerContextRoutes(privateApi, db);
       registerActionRoutes(privateApi, db);
       registerMemoryRoutes(privateApi, db);
+      registerDiscoveryRoutes(privateApi, db);
       registerDataDeletionRoutes(
         privateApi,
         db,

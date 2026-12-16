@@ -9,6 +9,7 @@ import type { Database } from '../db/client.js';
 import {
   accountDeletionReceipts as receipts,
   actions,
+  categoryFollows,
   conversations,
   memories,
   profiles,
@@ -39,6 +40,7 @@ async function affected(db: Pick<Database, 'select'>, ownerId: string) {
     .select({
       profiles: sql<number>`(select count(*)::int from ${profiles} where owner_id = ${ownerId})`,
       conversations: sql<number>`(select count(*)::int from ${conversations} where owner_id = ${ownerId})`,
+      categoryFollows: sql<number>`(select count(*)::int from ${categoryFollows} where owner_id = ${ownerId})`,
       actions: sql<number>`(select count(*)::int from ${actions} where owner_id = ${ownerId})`,
       memories: sql<number>`(select count(*)::int from ${memories} where owner_id = ${ownerId})`,
       activeRuns: sql<number>`(select count(*)::int from ${runs} where owner_id = ${ownerId} and status in (${activeStatuses}))`,

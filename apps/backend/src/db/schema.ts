@@ -23,6 +23,7 @@ import type { RunKnowledgeSnapshot } from '../knowledge/run-validity.js';
 import type { SummaryItem } from '../context/summary.js';
 import type {
   Age,
+  CategoryId,
   ActionContext,
   ActionSource,
   ActionFeedback,
@@ -95,6 +96,23 @@ export const user = pgTable('user', {
     .notNull()
     .defaultNow(),
 });
+
+export const categoryFollows = pgTable(
+  'category_follows',
+  {
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    category: text('category').$type<CategoryId>().notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.ownerId, table.category] }),
+    check(
+      'category_follows_category',
+      sql`${table.category} IN ('daily-care', 'development', 'communication', 'emotions', 'caregiver')`,
+    ),
+  ],
+);
 
 export const session = pgTable(
   'session',

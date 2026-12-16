@@ -10,6 +10,7 @@ const counts = {
   profiles: count,
   conversations: count,
   actions: count,
+  categoryFollows: count,
   memories: count,
   activeRuns: count,
   sessions: count,
