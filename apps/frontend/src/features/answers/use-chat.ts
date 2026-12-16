@@ -27,6 +27,14 @@ import {
 } from '@/lib/chat-transport';
 import { usePageList } from '@/features/children/use-page-data';
 
+function waitForRun(operationId: string) {
+  let resolve!: (id: string | null) => void;
+  const runId = new Promise<string | null>((complete) => {
+    resolve = complete;
+  });
+  return { operationId, runId, resolve };
+}
+
 export function useChat(conversationId: string, version: number) {
   const history = usePageList<ChatTurn>(
     `/conversations/${conversationId}/messages`,
@@ -47,6 +55,7 @@ export function useChat(conversationId: string, version: number) {
     null,
   );
   const currentRef = useRef(current);
+  const admission = useRef<ReturnType<typeof waitForRun> | null>(null);
   const syncedHistory = useRef<{
     data: typeof history.data;
     length: number;
@@ -62,6 +71,8 @@ export function useChat(conversationId: string, version: number) {
         conversationId,
         currentVersion,
         (value) => {
+          if (admission.current?.operationId === value.operationId)
+            admission.current.resolve(value.runId);
           if (
             live.current &&
             !(
@@ -244,6 +255,8 @@ export function useChat(conversationId: string, version: number) {
       ...(replacesRunId ? { replacesRunId, expectedHeadId } : {}),
     };
     const operationId = initialOperationId ?? operation.current(input);
+    const submission = waitForRun(operationId);
+    admission.current = submission;
     const previous = sdk.messages;
     busy.current = true;
     failure.current = false;
@@ -273,6 +286,8 @@ export function useChat(conversationId: string, version: number) {
       // 已准入的记忆仅属于该轮，串流中断后也不带到后续提交。
       return accepted && (!failure.current || !!memoryContext);
     } finally {
+      submission.resolve(null);
+      admission.current = null;
       busy.current = false;
       sendingMemory.current = false;
       if (live.current) refresh();
@@ -281,19 +296,21 @@ export function useChat(conversationId: string, version: number) {
 
   async function stop() {
     if (stopping) return;
-    const id = currentRef.current?.runId ?? savedActive?.id;
+    const submission = admission.current;
+    const knownRunId = currentRef.current?.runId ?? savedActive?.id;
     setStopping(true);
     setError('');
     try {
-      if (id) {
-        const run = await contextRequest<RunView>(`/runs/${id}/cancel`, {
-          method: 'POST',
-          body: {},
-        });
-        if (live.current) {
-          currentRef.current = restoredAnswer(run);
-          setCurrent(currentRef.current);
-        }
+      // 首帧前停止也要等待本次提交确认，避免提前关流被记成断线。
+      const id = submission ? await submission.runId : knownRunId;
+      if (!id || !live.current) return;
+      const run = await contextRequest<RunView>(`/runs/${id}/cancel`, {
+        method: 'POST',
+        body: {},
+      });
+      if (live.current) {
+        currentRef.current = restoredAnswer(run);
+        setCurrent(currentRef.current);
       }
       await sdk.stop();
       operation.current = createOperation();

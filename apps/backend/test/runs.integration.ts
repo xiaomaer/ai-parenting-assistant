@@ -554,11 +554,13 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
           'SELECT sum(reserved) AS total FROM model_quota_buckets',
         )
       ).rows[0].total;
-      for (let count = 0; count < 2; count++)
-        assert.equal(
-          (await call('POST', `/api/runs/${runId}/cancel`, {})).json().status,
-          'cancelled',
-        );
+      for (let count = 0; count < 2; count++) {
+        const run = (
+          await call('POST', `/api/runs/${runId}/cancel`, {})
+        ).json();
+        assert.equal(run.status, 'cancelled');
+        assert.equal(run.reason, 'USER_CANCELLED');
+      }
       const stream = events((await pending).body);
       assert.equal(
         stream.some(
@@ -568,10 +570,10 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
         false,
       );
       await delay(650);
-      assert.equal(
-        (await call('GET', `/api/runs/${runId}`)).json().status,
-        'cancelled',
-      );
+      const run = (await call('GET', `/api/runs/${runId}`)).json();
+      assert.equal(run.status, 'cancelled');
+      assert.equal(run.reason, 'USER_CANCELLED');
+      assert.equal(run.result, null);
       assert.equal(
         (
           await pool.query(
