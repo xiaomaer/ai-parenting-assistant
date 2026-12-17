@@ -7,7 +7,20 @@ import {
 import { kbFeatures } from '../src/db/schema.js';
 
 import { randomUUID } from 'node:crypto';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { Readable } from 'node:stream';
+import { syncBuiltinESMExports } from 'node:module';
+import dns from 'node:dns/promises';
+import https from 'node:https';
+import { hash } from '../src/knowledge/admin/common.js';
+import { root, pathFor } from '../src/knowledge/admin/storage.js';
+import {
+  mkdtemp,
+  rm,
+  readdir,
+  readFile,
+  stat,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildApp } from '../src/app.js';
@@ -434,6 +447,111 @@ test('A07 B02 B03 UF02 UF07 隔离 HTTP、任务、检索与精选', async (t) =
     await processNext(db, knowledge);
     assert.equal((await api(key)).source.status, 'ready');
   });
+  await t.test(
+    '公开链接抓取中停用不留文件，恢复后重试复用私有快照',
+    async (t) => {
+      const { kbSources } = await import('../src/db/schema.js');
+      const { eq } = await import('drizzle-orm');
+      const origin = 'https://article.invalid/start';
+      const input = {
+        metadata: {
+          ...metadata,
+          requestKey: randomUUID(),
+          format: 'url',
+          origin,
+          purpose: 'internal',
+          embedding: false,
+          generation: false,
+        },
+      };
+      const item = await api('/sources', input, 202);
+      const key = '/sources/' + item.id;
+      const html = Buffer.from('<main><p>先告诉孩子下一步。</p></main>');
+      const address = '93.184.216.34';
+      const requests: string[] = [];
+      const files = new Set(await readdir(root()));
+      const before = calls;
+
+      async function* body() {
+        if (requests.length === 2)
+          await api(key + '/actions', {
+            action: 'disable',
+            revision: item.revision,
+          });
+        yield html;
+      }
+
+      t.mock.method(dns, 'lookup', async () => [{ address, family: 4 }]);
+      t.mock.method(
+        https,
+        'get',
+        (url: URL, _opts: object, receive: (r: Readable) => void) => {
+          requests.push(url.pathname);
+          const res = Object.assign(Readable.from(body()), {
+            statusCode: url.pathname === '/start' ? 301 : 200,
+            headers: { location: '/end', 'content-type': 'text/html' },
+            socket: { remoteAddress: address },
+          });
+          receive(res);
+          return res;
+        },
+      );
+      syncBuiltinESMExports();
+      t.after(() => {
+        t.mock.restoreAll();
+        syncBuiltinESMExports();
+      });
+
+      const act = async (action: string) =>
+        api(key + '/actions', {
+          action,
+          revision: (await api(key)).source.revision,
+        });
+
+      await processNext(db, knowledge);
+      assert.equal((await api(key)).source.status, 'disabled');
+      assert.deepEqual(new Set(await readdir(root())), files);
+      await act('restore');
+      await processNext(db, knowledge);
+      const detail = await api(key);
+      assert.equal(detail.source.origin, origin);
+      assert.equal(detail.source.status, 'internal');
+      assert.equal(detail.items[0].text, '先告诉孩子下一步。');
+      assert.equal(detail.items[0].locator.label, '正文块 1');
+      const [saved] = await db
+        .select()
+        .from(kbSources)
+        .where(eq(kbSources.id, item.id));
+      assert.ok(saved?.snapshot);
+      const file = pathFor(saved.snapshot);
+      const info = JSON.parse(await readFile(file + '.json', 'utf8'));
+      assert.equal(info.url, 'https://article.invalid/end');
+      assert.ok(Number.isFinite(Date.parse(info.at)));
+      assert.equal(info.hash, hash(html));
+      assert.equal(saved.hash, info.hash);
+      assert.deepEqual(await readFile(file), html);
+      for (const name of [file, file + '.json'])
+        assert.equal((await stat(name)).mode & 0o777, 0o600);
+      assert.equal((await api('/sources', input, 202)).id, item.id);
+      await act('disable');
+      await writeFile(file, '已损坏');
+      await act('restore');
+      await processNext(db, knowledge);
+      assert.equal((await api(key)).source.status, 'failed');
+      await writeFile(file, html);
+      await act('retry');
+      await processNext(db, knowledge);
+      const restored = await api(key);
+      assert.equal(restored.source.status, 'internal');
+      assert.equal(restored.items[0].id, detail.items[0].id);
+      assert.deepEqual(
+        JSON.parse(await readFile(file + '.json', 'utf8')),
+        info,
+      );
+      assert.deepEqual(requests, ['/start', '/end', '/start', '/end']);
+      assert.equal(calls, before);
+    },
+  );
   await t.test('文件只允许受保护的单资料入口，正文保存且可定位', async () => {
     const data = new FormData();
     data.append(

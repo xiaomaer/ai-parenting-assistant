@@ -13,6 +13,7 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
 import { get as http } from 'node:http';
 import { get as https } from 'node:https';
 import ipaddr from 'ipaddr.js';
@@ -70,12 +71,86 @@ function safeURL(value: string) {
   return url;
 }
 
+const dnsName = z
+  .string()
+  .toLowerCase()
+  .transform((name) => name.replace(/\.$/, ''));
+const dnsReply = z.object({
+  Status: z.literal(0),
+  TC: z.literal(false),
+  Question: z.tuple([z.object({ name: dnsName, type: z.literal(1) })]),
+  Answer: z.array(
+    z.discriminatedUnion('type', [
+      z.object({ name: dnsName, type: z.literal(5), data: dnsName }),
+      z.object({ name: dnsName, type: z.literal(1), data: z.ipv4() }),
+    ]),
+  ),
+});
+
+async function articleAddresses(host: string, signal: AbortSignal) {
+  const local = await lookup(host, { all: true });
+  const name = host.replace(/\.$/, '');
+  if (
+    process.env.KNOWLEDGE_ARTICLE_FAKE_IP_DOH !== 'true' ||
+    !local.length ||
+    !local.every(({ address }) => address.startsWith('198.18.')) ||
+    isIP(name) ||
+    !name.includes('.') ||
+    !z.hostname().safeParse(name).success ||
+    /\.(?:localhost|local|lan|internal|home|invalid|test|onion|arpa)$/i.test(
+      name,
+    )
+  )
+    return local;
+
+  // 仅发送域名。文章连接仍由调用方逐跳核验并固定公网地址。
+  const url = new URL(
+    'https://dns.google/resolve?type=A&edns_client_subnet=0.0.0.0/0',
+  );
+  url.searchParams.set('name', name);
+
+  const query = () => fetch(url, { signal, redirect: 'error' });
+
+  const response = await query().catch((error: unknown) => {
+    const cause = error instanceof TypeError ? error.cause : undefined;
+    if ((cause as NodeJS.ErrnoException | undefined)?.code !== 'ECONNRESET')
+      throw error;
+    signal.throwIfAborted();
+    return query();
+  });
+  if (!response.ok || !response.body) {
+    await response.body?.cancel();
+    throw Error('LINK');
+  }
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for await (const chunk of response.body) {
+    size += chunk.length;
+    if (size > 65536) throw Error('LINK');
+    chunks.push(chunk);
+  }
+  const reply = dnsReply.parse(
+    JSON.parse(Buffer.concat(chunks).toString('utf8')),
+  );
+  if (reply.Question[0].name !== name) throw Error('LINK');
+  let target = name;
+  const addresses = [];
+  for (const record of reply.Answer) {
+    if (record.name !== target) throw Error('LINK');
+    if (record.type === 5) {
+      if (addresses.length) throw Error('LINK');
+      target = record.data;
+    } else addresses.push({ address: record.data, family: 4 });
+  }
+  return addresses;
+}
+
 export async function article(value: string) {
   const signal = AbortSignal.timeout(18000);
   let url = safeURL(value);
   for (let n = 0; n < 5; n++) {
     const host = url.hostname.replace(/^\[|\]$/g, '');
-    const addresses = await lookup(host, { all: true });
+    const addresses = await articleAddresses(host, signal);
     if (
       !addresses.length ||
       addresses.some(

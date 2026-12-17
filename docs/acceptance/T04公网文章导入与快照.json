@@ -1,0 +1,35 @@
+{
+  "origin": "http://docs.python.org/zh-cn/3/tutorial/appetite.html",
+  "hops": [
+    {
+      "protocol": "http:",
+      "status": 301,
+      "host": "docs.python.org",
+      "peer": "151.101.192.223"
+    },
+    {
+      "protocol": "https:",
+      "status": 200,
+      "host": "docs.python.org",
+      "peer": "151.101.192.223"
+    }
+  ],
+  "url": "https://docs.python.org/zh-cn/3/tutorial/appetite.html",
+  "at": "2026-12-17T10:16:10.528Z",
+  "hash": "012e2571bf3f0643b3d213ed5a241ae87c08d63e58d69a092f179078dec2ad30",
+  "bytes": 20617,
+  "blocks": 16,
+  "passages": 16,
+  "firstLocator": {
+    "end": 117,
+    "label": "正文块 1",
+    "start": 0
+  },
+  "status": "internal",
+  "mode": "0600",
+  "duplicateReused": true,
+  "tamperRejectedAt": "parse",
+  "restoredFromSnapshot": true,
+  "modelEnabled": false,
+  "unauthorized": 403
+}

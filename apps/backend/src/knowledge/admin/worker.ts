@@ -2,7 +2,7 @@ import { recordedRecoveryMutation } from '../../data-deletions/account-recovery.
 import { unpublish } from './withdrawal.js';
 import type { AccountRecoveryJournal } from '../../data-deletions/recovery-journal.js';
 import { randomUUID } from 'node:crypto';
-import { writeFile, readFile, unlink, rename } from 'node:fs/promises';
+import { open, writeFile, readFile, unlink, rename } from 'node:fs/promises';
 import { and, eq, isNull, sql, lt, gt } from 'drizzle-orm';
 import {
   kbSources as s,
@@ -93,21 +93,26 @@ export async function processNext(db: Database, k: KnowledgeServices | null) {
       await update({ stage });
       const page = await article(job.metadata.origin);
       const snapshot = randomUUID();
-      await writeFile(pathFor(snapshot), page.data, {
-        mode: 0o600,
-        flag: 'wx',
-      });
+      const created: string[] = [];
+
+      async function save(name: string, data: Buffer | string) {
+        const file = pathFor(name);
+        await using handle = await open(file, 'wx', 0o600);
+        created.push(file);
+        await handle.writeFile(data);
+      }
+
       job.hash = hash(page.data);
       job.snapshot = snapshot;
       try {
-        await writeFile(
-          pathFor(snapshot + '.json'),
+        await save(snapshot, page.data);
+        await save(
+          snapshot + '.json',
           JSON.stringify({ url: page.url, at: page.at, hash: job.hash }),
-          { mode: 0o600, flag: 'wx' },
         );
         await update({ hash: job.hash, snapshot });
       } catch (error) {
-        await unlink(pathFor(snapshot));
+        await Promise.all(created.map((file) => unlink(file)));
         throw error;
       }
     }
