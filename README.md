@@ -81,7 +81,7 @@ Linux 使用独立 Compose 配置，支持同源 HTTPS、一次性迁移、固�
 
 编译继续使用 TypeScript 7.0.2（`typescript-native` 别名提供 `tsc`）；`typescript` 别名指向微软的 `@typescript/typescript6` 兼容包，仅为 typescript-eslint 等工具提供编译器 API，避免 TypeScript 7.0 缺少 JavaScript API 导致 ESLint 无法启动。
 
-构建后端和前端分别输出到 `apps/backend/dist`、`apps/frontend/dist`。执行 `pnpm build` 后，在两个终端分别运行以下命令，即可打开 <http://127.0.0.1:4173> 检查构建产物：
+后端构建会先清空 `apps/backend/dist`，再编译并复制迁移文件。前端输出到 `apps/frontend/dist`。执行 `pnpm build` 后，在两个终端分别运行以下命令，即可打开 <http://127.0.0.1:4173> 检查构建产物：
 
 ```sh
 pnpm start:backend

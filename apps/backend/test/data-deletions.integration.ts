@@ -167,7 +167,7 @@ test('T15 行动删除预览：临时对象、同源卡片、账号边界及取�
   const before = await snapshot();
   const counts = { ...f.counts };
   const target = { targetType: 'action', targetId: action.id };
-  const { result, input } = await previewAction(f, owner, action.id);
+  const { result } = await previewAction(f, owner, action.id);
   assert.equal(result.targetType, 'action');
   assert.equal(result.targetId, action.id);
   assert.equal(result.action.title, '虚构行动');

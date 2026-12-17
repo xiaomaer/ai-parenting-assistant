@@ -47,7 +47,7 @@ export async function createExcerptApp(
   admins?: Set<string>,
 ) {
   const database = await createKnowledgeDatabase(t);
-  const { db, pool, cleanup } = database;
+  const { db, cleanup } = database;
   const authConfig = readAuthConfig({
     BETTER_AUTH_SECRET: 'fictional-extract-app-secret-32-characters',
     AUTH_BASE_URL: origins?.baseURL ?? 'http://127.0.0.1:5173',

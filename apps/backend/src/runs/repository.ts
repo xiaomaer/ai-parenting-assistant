@@ -27,7 +27,6 @@ import {
   normalizeChatInput,
   todayInShanghai,
   type ApiError,
-  type ChatModelMessage,
   type ChatTurn,
   type DemoScenario,
   type MemoryContext,

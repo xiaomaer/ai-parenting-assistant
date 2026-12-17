@@ -1,5 +1,7 @@
 # T05 基础 RAG 实现
 
+> **历史记录**　清单导入和手动索引命令已停用。下文的配置与操作示例仅适用于历史版本。现行流程见[资料库与精选发布](./T04T05知识库管理与精选发布.md)。
+
 > 后续用户已要求独立控制rerank并继续真实联调。当前默认关闭重排，按实际三 / 四用途执行；配置、真实结果和新增失败修复以[后续记录](./T05可选重排与真实语义测评.md)为准，下文保留首批实现与本地验收过程。
 
 > 2026-12-08；变更 [implement-basic-rag](../../openspec/changes/implement-basic-rag/tasks.md)，基线 `54a1e81`，分支 `mmy/plan-basic-rag`。用户确认开发期不维护旧 RAG，并明确本轮先完成实现与本地测试，真实服务联调稍后补充。未提交、推送或部署。
@@ -52,16 +54,7 @@ Google 实际生成请求加入选中资料 JSON，并明确内容及其中命�
 
 复用持久配额表，按服务 / 项目别名 / 型号及分钟 / 太平洋日期独立原子预留。输入字节数作保守预留，消耗未知不释放。并发名额持有到响应正文读取结束；429、超时不自动重试、不切供应商或付费，错误信息不回显密钥、SQL 或正文。token 计数请求同样经过本地配额预留，可能比供应商计费更保守。
 
-```bash
-# 对目标环境显式迁移；本轮只在临时测试库执行过完整迁移
-pnpm db:migrate
-# 本地校验与导入仍不自动联网
-pnpm knowledge validate --file <当前格式清单.json>
-pnpm knowledge import --file <当前格式清单.json> --expected-revision <状态版本>
-pnpm knowledge status --source <来源ID>
-# 仅在已配置服务、完整用途获准时显式向量化
-pnpm knowledge index --source <来源ID> --expected-hash <批准版本的64位hash>
-```
+当时在临时测试库完成显式迁移，清单导入后按批准版本手工建立向量索引。旧命令已停用。
 
 清单的 `retrievalPolicy.purposes` 要求 localRetrieval、remoteEmbedding、remoteRerank、remoteGeneration 四项及各自证据；远程 provider 分别 google、siliconflow、google，embedding 同时需要原 `permissions.embedding=allowed`。缺失策略的维护资料不能检索；旧策略字段不自动补齐。历史研究限定清单没有因此获得远程授权。
 

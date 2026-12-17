@@ -125,11 +125,7 @@ export function registerContextRoutes(app: FastifyInstance, db: Database) {
         },
       },
       (request) =>
-        repository.updateConversation(
-          request.accountId,
-          request.params.id,
-          request.body,
-        ),
+        repository.updateConversation(request.accountId, request.params.id),
     );
   });
 }

@@ -19,6 +19,15 @@ test('没有外部配置也能返回最小公开健康响应', async (t) => {
   assert.equal(isHealthResponse(response.json()), true);
 });
 
+test('存活响应校验拒绝就绪状态、额外字段及空值', () => {
+  for (const body of [
+    { status: 'ready' },
+    { status: 'ok', privateValue: 'fixture' },
+    null,
+  ])
+    assert.equal(isHealthResponse(body), false);
+});
+
 test('HTTP 访问日志省略查询参数和认证信息，路由仍可读取查询参数', async (t) => {
   const logs: string[] = [];
   const app = buildApp({

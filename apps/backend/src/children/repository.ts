@@ -9,7 +9,6 @@ import {
   type ChildCreate,
   type ChildUpdate,
   type ConversationCreate,
-  type ConversationUpdate,
   type Pagination,
 } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
@@ -268,11 +267,7 @@ export function contextRepository(db: Database) {
         )[0]!;
       });
     },
-    async updateConversation(
-      ownerId: string,
-      id: string,
-      input: ConversationUpdate,
-    ) {
+    async updateConversation(ownerId: string, id: string) {
       const where = and(
         eq(conversations.ownerId, ownerId),
         eq(conversations.id, id),
