@@ -11,10 +11,11 @@ import {
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
 import { useMutation, usePageData } from '@/features/children/use-page-data';
-import type { KnowledgeSourceDetail } from '@parenting/contracts';
+import { categories, type KnowledgeSourceDetail } from '@parenting/contracts';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { adminApi, adminBase, adminChanged, refreshAdmin } from './api';
+import { discoveryCategories, discoveryStatusLabel } from './form-model';
 import { PageState } from './ui';
 
 export function KnowledgeDetailPage() {
@@ -28,6 +29,7 @@ export function KnowledgeDetailPage() {
   const action = useMutation();
   const navigate = useNavigate();
   const value = detail.data;
+  const selectedCategories = discoveryCategories(value?.manifest ?? {});
   return (
     <section className="flex min-w-0 flex-col gap-5">
       <Link to="/admin/knowledge" className="text-sm text-primary">
@@ -53,6 +55,26 @@ export function KnowledgeDetailPage() {
               <li>具备参与检索的资格；不保证任意问题命中或个体适用。</li>
             )}
           </ul>
+          {value.source.status === 'active' && value.manifest ? (
+            <section className="flex flex-wrap items-center justify-between gap-3 border-y py-4">
+              <div className="flex flex-col gap-1">
+                <h3 className="font-medium">用于发现</h3>
+                <p className="text-sm text-muted-foreground">
+                  {discoveryStatusLabel(value.manifest)}
+                  {categories
+                    .filter(({ id }) => selectedCategories.includes(id))
+                    .map(({ label }) => ` · ${label}`)}
+                </p>
+              </div>
+              <Button asChild variant="outline">
+                <Link
+                  to={`/admin/knowledge/import?source=${encodeURIComponent(value.source.sourceId)}&purpose=discovery`}
+                >
+                  设置发现展示
+                </Link>
+              </Button>
+            </section>
+          ) : null}
           <div className="flex flex-wrap gap-3">
             {value.source.status === 'active' && value.source.hash ? (
               <Button

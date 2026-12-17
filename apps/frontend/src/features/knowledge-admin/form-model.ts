@@ -41,6 +41,15 @@ export const reviewFields: EditorField[] = [
     type: 'retention',
   },
 ];
+export const discoveryReviewFields = [
+  ...basicFields.filter(({ path }) => path === 'version'),
+  ...reviewFields.filter(({ path }) => path.startsWith('approval.')),
+];
+export const discoveryEvidenceFields: EditorField[] = [
+  { path: 'discovery.basis', label: '发现展示依据', type: 'textarea' },
+  { path: 'discovery.url', label: '展示依据 HTTPS 地址' },
+  { path: 'discovery.checkedAt', label: '展示用途核查日期', type: 'date' },
+];
 const permissions = [
   ['permissions.storage', '本地存储'],
   ['permissions.adaptation', '中文整理与展示'],
@@ -76,8 +85,41 @@ export function setValue(data: Data, path: string, value: unknown): Data {
     if (!target[key] || typeof target[key] !== 'object') target[key] = {};
     target = target[key] as Data;
   }
-  target[keys.at(-1)!] = value;
+  const key = keys.at(-1)!;
+  if (value === undefined) delete target[key];
+  else target[key] = value;
   return next;
+}
+
+export function discoveryStatusLabel(data: Data) {
+  switch (getValue(data, 'discovery.status')) {
+    case 'allowed':
+      return '已获准用于发现';
+    case 'unknown':
+      return '待核查';
+    case 'denied':
+      return '不允许展示';
+    default:
+      return '未设置';
+  }
+}
+
+export function discoveryCategories(data: Data): unknown[] {
+  const value = data.discovery;
+  return value &&
+    typeof value === 'object' &&
+    'categories' in value &&
+    Array.isArray(value.categories)
+    ? value.categories
+    : [];
+}
+
+export function createDiscoveryDraft(initial: Data): Data {
+  return {
+    ...initial,
+    version: '',
+    approval: { status: 'approved', approver: '', approvedAt: '', scope: '' },
+  };
 }
 
 export function emptyManifest(): Data {

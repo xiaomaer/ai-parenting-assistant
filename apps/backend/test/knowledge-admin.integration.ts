@@ -330,6 +330,125 @@ test(
         false,
       );
     });
+    await t.test(
+      '管理员发布发现用途后普通账号可浏览，预检保留检索片段',
+      async () => {
+        const previousEmbeddings = embeddings;
+        const repository = createKnowledgeRepository(db);
+        const source = approvedKnowledge(
+          'ADMIN-DISCOVERY',
+          '仅供测试的图画书交流资料。',
+          { minMonths: 24, maxMonths: 35 },
+        );
+        await repository.import(source, 0);
+        const detail = (
+          await call('GET', `/sources/${source.sourceId}`)
+        ).json();
+        const proposed = {
+          ...detail.manifest,
+          version: 'discovery-v2',
+          discovery: {
+            ...source.permissions.adaptation,
+            status: 'allowed',
+            categories: ['development'],
+          },
+        };
+        const checked = (
+          await call('POST', '/preflight', { manifest: proposed })
+        ).json();
+        assert.equal(checked.valid, true);
+        assert.deepEqual(
+          checked.manifest.retrievalPolicy,
+          source.retrievalPolicy,
+        );
+        assert.deepEqual(checked.changes, ['version', 'discovery']);
+        const publish = await call('POST', '/imports', {
+          manifest: checked.manifest,
+          hash: checked.hash,
+          expectedRevision: checked.expectedRevision,
+        });
+        assert.equal(publish.statusCode, 200, publish.body);
+
+        const member = {
+          ...actor,
+          email: `member-${randomUUID()}@example.invalid`,
+        };
+        const register = await app.inject({
+          method: 'POST',
+          url: '/api/auth/sign-up/email',
+          headers,
+          payload: member,
+        });
+        assert.equal(register.statusCode, 200, register.body);
+        const memberLogin = await app.inject({
+          method: 'POST',
+          url: '/api/auth/sign-in/email',
+          headers,
+          payload: member,
+        });
+        assert.equal(memberLogin.statusCode, 200, memberLogin.body);
+        const memberCookies = memberLogin.headers['set-cookie'];
+        const memberCookie = (
+          Array.isArray(memberCookies) ? memberCookies : [memberCookies]
+        )
+          .map((part) => String(part).split(';')[0])
+          .join('; ');
+
+        const findShared = () =>
+          app.inject({
+            url: '/api/discover?category=development&months=24',
+            headers: { cookie: memberCookie },
+          });
+
+        const found = await findShared();
+        assert.equal(found.statusCode, 200, found.body);
+        assert.deepEqual(
+          found
+            .json()
+            .items.map(
+              ({
+                sourceId,
+                version,
+                text,
+              }: {
+                sourceId: string;
+                version: string;
+                text: string;
+              }) => [sourceId, version, text],
+            ),
+          [[source.sourceId, proposed.version, source.originalText]],
+        );
+
+        const unset: Record<string, unknown> = {
+          ...proposed,
+          version: 'discovery-v3',
+        };
+        delete unset.discovery;
+        const removed = (
+          await call('POST', '/preflight', { manifest: unset })
+        ).json();
+        assert.equal(removed.valid, true);
+        assert.deepEqual(removed.changes, ['version', 'discovery']);
+        assert.equal(
+          (
+            await call('POST', '/imports', {
+              manifest: removed.manifest,
+              hash: removed.hash,
+              expectedRevision: checked.expectedRevision,
+            })
+          ).statusCode,
+          409,
+        );
+        const cleared = await call('POST', '/imports', {
+          manifest: removed.manifest,
+          hash: removed.hash,
+          expectedRevision: removed.expectedRevision,
+        });
+        assert.equal(cleared.statusCode, 200, cleared.body);
+        assert.deepEqual((await findShared()).json().items, []);
+        assert.equal(embeddings, previousEmbeddings);
+      },
+    );
   },
 );
 

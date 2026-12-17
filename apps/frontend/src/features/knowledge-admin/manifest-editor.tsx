@@ -25,10 +25,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { useMutation } from '@/features/children/use-page-data';
 import type { KnowledgePreflight } from '@parenting/contracts';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { ManifestField } from './manifest-field';
 import { adminApi, refreshAdmin } from './api';
+import { DiscoverySettings } from './discovery-settings';
 import {
   basicFields,
+  createDiscoveryDraft,
+  discoveryReviewFields,
   emptyManifest,
   getValue,
   parseKnowledgeFile,
@@ -41,11 +45,19 @@ import { AdminNotice } from './ui';
 
 export function ManifestEditor({
   initial,
+  discoveryRevision,
 }: {
   initial?: Record<string, unknown> | undefined;
+  discoveryRevision?: number | undefined;
 }) {
-  const [data, setData] = useState(initial ?? emptyManifest);
+  const editingDiscovery = discoveryRevision !== undefined;
+  const [data, setData] = useState(() =>
+    editingDiscovery && initial
+      ? createDiscoveryDraft(initial)
+      : (initial ?? emptyManifest()),
+  );
   const [mode, setMode] = useState<'form' | 'json'>('form');
+  const usesWizard = !editingDiscovery && mode === 'form';
   const [json, setJson] = useState('');
   const [step, setStep] = useState(0);
   const [report, setReport] = useState<KnowledgePreflight | null>(null);
@@ -57,6 +69,7 @@ export function ManifestEditor({
   const [message, setMessage] = useState('');
   const [confirmImport, setConfirmImport] = useState(false);
   const action = useMutation();
+  const navigate = useNavigate();
 
   function update(path: string, value: unknown) {
     setData((current) => setValue(current, path, value));
@@ -82,6 +95,10 @@ export function ManifestEditor({
     />
   );
 
+  const discoverySettings = (
+    <DiscoverySettings data={data} onChange={update} renderField={field} />
+  );
+
   async function readFile(file: File | undefined) {
     if (!file) return;
     await action.perform(async () => {
@@ -102,6 +119,7 @@ export function ManifestEditor({
   }
 
   async function check() {
+    setReport(null);
     await action.perform(async () => {
       if (!confirmed)
         throw new Error('请先确认已完成实际复核，并如实填写批准记录');
@@ -109,11 +127,13 @@ export function ManifestEditor({
         mode === 'json'
           ? parseKnowledgeFile(json, new TextEncoder().encode(json).length)
           : data;
-      if (mode === 'form' && !chunkReviewed)
+      if (usesWizard && !chunkReviewed)
         throw new Error('请明确复核展示正文和片段适龄');
+      if (editingDiscovery && input.version === initial?.version)
+        throw new Error('请填写不同于当前版本的新内容版本');
       const result = await adminApi.preflight(
         input,
-        mode === 'form'
+        usesWizard
           ? [
               {
                 minMonths: Number(getValue(input, 'age.minMonths')),
@@ -122,6 +142,12 @@ export function ManifestEditor({
             ]
           : undefined,
       );
+      if (
+        result.valid &&
+        editingDiscovery &&
+        result.expectedRevision !== discoveryRevision
+      )
+        throw new Error('资料版本已变化，请返回资料详情后重新设置');
       setReport(result);
       setMessage('');
       return true;
@@ -130,58 +156,91 @@ export function ManifestEditor({
 
   return (
     <fieldset disabled={action.pending} className="flex min-w-0 flex-col gap-6">
-      <AdminNotice title="轻量后台：导入会立即切换当前版本">
-        索引完成前可能暂不可问答，相关历史依据可能失效。表单仅保留在当前页面；预检不调用模型，建立索引会使用现有额度。
+      <AdminNotice
+        title={
+          editingDiscovery
+            ? '发布会切换当前资料版本'
+            : '轻量后台：导入会立即切换当前版本'
+        }
+      >
+        {editingDiscovery
+          ? '正文、适用月龄和检索片段沿用当前版本。获准后即可在「发现」浏览，问答使用新版本前需要建立索引。'
+          : '索引完成前可能暂不可问答，相关历史依据可能失效。表单仅保留在当前页面，预检不调用模型，建立索引会使用现有额度。'}
       </AdminNotice>
-      <FieldGroup>
-        <Field>
-          <FieldLabel htmlFor="knowledge-file">导入已有 JSON</FieldLabel>
-          <Input
-            id="knowledge-file"
-            type="file"
-            accept=".json,application/json"
-            disabled={action.pending}
-            onChange={(event) => void readFile(event.target.files?.[0])}
-          />
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="editor-mode">录入方式</FieldLabel>
-          <NativeSelect
-            id="editor-mode"
-            value={mode}
-            disabled={action.pending}
-            onChange={(event) => {
-              const nextMode = event.target.value as 'form' | 'json';
-              void action.perform(async () => {
-                if (nextMode === 'form') {
-                  const parsed = parseKnowledgeFile(
-                    json,
-                    new TextEncoder().encode(json).length,
-                  );
-                  setData(parsed);
-                  setProfessional(
-                    getValue(parsed, 'professionalReview.required') === 'true',
-                  );
-                } else setJson(JSON.stringify(data, null, 2));
-                setMode(nextMode);
-                setStep(0);
-                setReport(null);
-                setConfirmed(false);
-                setChunkReviewed(false);
-                return true;
-              });
-            }}
-          >
-            <NativeSelectOption value="form">
-              表单录入完整短卡
-            </NativeSelectOption>
-            <NativeSelectOption value="json">
-              编辑完整 JSON 清单
-            </NativeSelectOption>
-          </NativeSelect>
-        </Field>
-      </FieldGroup>
-      {mode === 'json' ? (
+      {!editingDiscovery ? (
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="knowledge-file">导入已有 JSON</FieldLabel>
+            <Input
+              id="knowledge-file"
+              type="file"
+              accept=".json,application/json"
+              disabled={action.pending}
+              onChange={(event) => void readFile(event.target.files?.[0])}
+            />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="editor-mode">录入方式</FieldLabel>
+            <NativeSelect
+              id="editor-mode"
+              value={mode}
+              disabled={action.pending}
+              onChange={(event) => {
+                const nextMode = event.target.value as 'form' | 'json';
+                void action.perform(async () => {
+                  if (nextMode === 'form') {
+                    const parsed = parseKnowledgeFile(
+                      json,
+                      new TextEncoder().encode(json).length,
+                    );
+                    setData(parsed);
+                    setProfessional(
+                      getValue(parsed, 'professionalReview.required') ===
+                        'true',
+                    );
+                  } else setJson(JSON.stringify(data, null, 2));
+                  setMode(nextMode);
+                  setStep(0);
+                  setReport(null);
+                  setConfirmed(false);
+                  setChunkReviewed(false);
+                  return true;
+                });
+              }}
+            >
+              <NativeSelectOption value="form">
+                表单录入完整短卡
+              </NativeSelectOption>
+              <NativeSelectOption value="json">
+                编辑完整 JSON 清单
+              </NativeSelectOption>
+            </NativeSelect>
+          </Field>
+        </FieldGroup>
+      ) : null}
+      {editingDiscovery ? (
+        <>
+          <details className="rounded-md border bg-card p-4">
+            <summary className="cursor-pointer font-medium">
+              查看当前正文与适用月龄
+            </summary>
+            <p className="mt-3 text-sm text-muted-foreground">
+              {getValue(data, 'title')} · {getValue(data, 'age.minMonths')}–
+              {getValue(data, 'age.maxMonths')} 月龄
+            </p>
+            <p className="mt-2 max-h-48 overflow-y-auto whitespace-pre-wrap break-words text-sm">
+              {getValue(data, 'chineseText') || getValue(data, 'originalText')}
+            </p>
+          </details>
+          {discoverySettings}
+          <FieldSet>
+            <FieldLegend>版本与批准</FieldLegend>
+            <FieldGroup className="sm:grid sm:grid-cols-2">
+              {discoveryReviewFields.map(field)}
+            </FieldGroup>
+          </FieldSet>
+        </>
+      ) : mode === 'json' ? (
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="knowledge-json">完整资料清单</FieldLabel>
@@ -239,6 +298,7 @@ export function ManifestEditor({
           </div>
           <div hidden={step !== 1}>
             <div className="flex flex-col gap-6">
+              {discoverySettings}
               {permissionGroups.map((group) => (
                 <FieldSet key={group.label}>
                   <FieldLegend>{group.label}</FieldLegend>
@@ -357,7 +417,7 @@ export function ManifestEditor({
           </div>
         </>
       )}
-      <div hidden={mode === 'form' && step !== 2}>
+      <div hidden={usesWizard && step !== 2}>
         <FieldGroup>
           <Field orientation="horizontal">
             <input
@@ -381,7 +441,7 @@ export function ManifestEditor({
         </FeedbackAlert>
       ) : null}
       <div className="flex flex-wrap gap-3">
-        {mode === 'form' && step > 0 ? (
+        {usesWizard && step > 0 ? (
           <Button
             variant="outline"
             disabled={action.pending}
@@ -390,7 +450,7 @@ export function ManifestEditor({
             上一步
           </Button>
         ) : null}
-        {mode === 'form' && step < 2 ? (
+        {usesWizard && step < 2 ? (
           <Button
             disabled={action.pending}
             onClick={() => setStep((value) => value + 1)}
@@ -402,7 +462,11 @@ export function ManifestEditor({
             disabled={action.pending || !confirmed}
             onClick={() => void check()}
           >
-            {action.pending ? '正在处理…' : '检查导入条件'}
+            {action.pending
+              ? '正在处理…'
+              : editingDiscovery
+                ? '检查发布条件'
+                : '检查导入条件'}
           </Button>
         )}
       </div>
@@ -447,7 +511,7 @@ export function ManifestEditor({
                 disabled={action.pending}
                 onClick={() => setConfirmImport(true)}
               >
-                导入并切换当前版本
+                {editingDiscovery ? '发布发现设置' : '导入并切换当前版本'}
               </Button>
             </div>
           ) : null}
@@ -457,9 +521,17 @@ export function ManifestEditor({
       <Dialog open={confirmImport} onOpenChange={setConfirmImport}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>确认导入并切换当前版本</DialogTitle>
+            <DialogTitle>
+              {editingDiscovery ? '确认发布发现设置' : '确认导入并切换当前版本'}
+            </DialogTitle>
             <DialogDescription>
-              本操作不会自动建立索引。新版本切换后，旧版将不再作为当前依据；索引完成前可能暂不可用。
+              {editingDiscovery &&
+              getValue(report?.manifest ?? {}, 'discovery.status') === 'allowed'
+                ? '发布后，符合分类和月龄的登录用户可在「发现」浏览这条资料。'
+                : editingDiscovery
+                  ? '发布后，此版本不向登录用户共享展示。'
+                  : null}
+              本操作会切换当前版本。问答使用新版本前需要建立索引。
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -477,17 +549,23 @@ export function ManifestEditor({
                   const result = await adminApi.import(report!);
                   setConfirmImport(false);
                   setReport(null);
+                  refreshAdmin();
+                  if (editingDiscovery && !result.duplicate) {
+                    navigate(
+                      `/admin/knowledge/sources/${encodeURIComponent(result.sourceId)}`,
+                    );
+                    return true;
+                  }
                   setMessage(
                     result.duplicate
                       ? '该版本已存在，未重新激活历史版本。'
                       : '导入成功。请到资料库显式建立索引。',
                   );
-                  refreshAdmin();
                   return true;
                 });
               }}
             >
-              确认导入
+              {editingDiscovery ? '确认发布' : '确认导入'}
             </Button>
           </DialogFooter>
         </DialogContent>
