@@ -1,3 +1,4 @@
+import { seedLibrary } from './helpers/knowledge-database.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -10,10 +11,6 @@ import {
   type MemoryDeletionPreview,
 } from '@parenting/contracts';
 import { deletionPreviewTokens } from '../src/data-deletions/preview-token.js';
-import { knowledgeEmbeddingProfile } from '../src/knowledge/embedding-profile.js';
-import { manifestHash } from '../src/knowledge/manifest.js';
-import { createKnowledgeRepository } from '../src/knowledge/repository.js';
-import { createVectorRepository } from '../src/knowledge/vector-repository.js';
 import { runRepository } from '../src/runs/repository.js';
 import { createRunner } from '../src/runs/runner.js';
 import { createContextApp, type ContextActor } from './helpers/context-app.js';
@@ -710,13 +707,7 @@ test('T15 知识短追问不恢复旧行动，受影响历史的有效公开引�
     },
     transport: async () => googleTextResponse(`${card.originalText}[cite:K1]`),
   });
-  await createKnowledgeRepository(f.db).import(card, 0);
-  await createVectorRepository(f.db).index(
-    card.sourceId,
-    manifestHash(card),
-    knowledgeEmbeddingProfile,
-    [testVector()],
-  );
+  await seedLibrary(f.db, card);
   const owner = await f.actor();
   const chat = await f.conversation(owner);
   const source = (await f.run(owner, chat, f.payload('怎样和孩子共读？')))

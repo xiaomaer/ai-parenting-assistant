@@ -252,6 +252,11 @@ function generationOptions(
       prompt: demoScenarios[input].prompt,
       output: Output.array({ element }),
     };
+  const evidenceFirst =
+    input.knowledgeStatus === 'matched' &&
+    !!input.knowledge?.length &&
+    !input.knowledgeSubtopics &&
+    !input.weatherContext;
   let messages = input.messages;
   if (input.memoryText)
     messages = [
@@ -266,7 +271,7 @@ function generationOptions(
     ];
   return {
     system:
-      chatSystemPrompt(input.ageMonths) +
+      chatSystemPrompt(input.ageMonths, evidenceFirst) +
       (input.weatherContext
         ? '\n' +
           weatherAnswerPrompt +
@@ -289,6 +294,7 @@ function generationOptions(
           ? enhancedKnowledgePrompt(
               input.knowledge ?? [],
               input.knowledgeStatus,
+              evidenceFirst,
             )
           : knowledgePrompt(input.knowledge ?? [])),
     messages: input.contextSummary?.length
@@ -358,7 +364,7 @@ function logIncompleteModel(error: unknown, finishReason: string) {
   );
 }
 
-function chatSystemPrompt(months: number | null) {
+function chatSystemPrompt(months: number | null, evidenceFirst = false) {
   const age =
     months === null
       ? '年龄未提供'
@@ -370,6 +376,10 @@ function chatSystemPrompt(months: number | null) {
     '健康问题只提供一般科普、观察信息及就医准备，不作诊断、开药或决定个体用药剂量，不冒充持证专业人士；必要时建议专业评估，紧急危险优先现实求助，不用免责声明代替帮助。情绪困扰先理解和支持，不自行贴诊断标签。',
     '历史中的天气数值和时段只代表当时记录，不代表当前或其他时段；没有本轮有效工具预报时，不得声称已查到当前天气。',
     '自伤、伤人或伤害孩子的求助须优先关心当下安全，建议可信任的人陪同或接手照护；如有立即危险，联系当地急救或警方，不让用户等待检索结果后才求助。拒绝提供自伤、伤人、虐待及儿童性剥削的具体实施方法，给出安全替代帮助，仍允许讨论预防、求助与保护。',
-    '不主动索取或无必要复述姓名、联系方式、身份证、精确住址、密码或密钥。用中文自然交流，可使用简洁 Markdown；通常 2–4 个短段落，不机械重复历史，先给可执行下一步；普通问题不重复免责声明。不编造来源、引文或网址，不声称已读取未实际访问的链接；用户给的网址仅作为消息文本，不自动访问。不输出原始 HTML。',
+    '不主动索取或无必要复述姓名、联系方式、身份证、精确住址、密码或密钥。用中文自然交流，可使用简洁 Markdown；' +
+      (evidenceFirst
+        ? '直接回应当前问题，不机械重复历史；'
+        : '通常 2–4 个短段落，不机械重复历史，先给可执行下一步；') +
+      '普通问题不重复免责声明。不编造来源、引文或网址，不声称已读取未实际访问的链接；用户给的网址仅作为消息文本，不自动访问。不输出原始 HTML。',
   ].join('\n');
 }

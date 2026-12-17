@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-17",
+  "scope": "UF02 / KC08 / KC10 / KC14 / B07 / T12，仅离线对照。before 指已接入量值与引语核查、尚未增加语义规则。after 指增加显式否定、限制条件和效果核查。",
+  "evidence": "./T04T05知识库管理真实联调.json",
+  "source": "initial.samples[0][1]",
+  "question": "generationOnlyRetest.question",
+  "method": "隔离 PostgreSQL、30 月龄会话、模型替身分段输出虚构对照，每条末尾追加 [cite:K1]。禁用外部请求。检查 SSE、结果查询、runs.result 及 run_knowledge。",
+  "cases": [
+    {
+      "id": 1,
+      "category": "否定被反转",
+      "sentence": "即使孩子还没准备好，也应该强迫他收玩具。",
+      "before": {
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "status": "rejected",
+        "reason": "CHECK_FAILED",
+        "final": false,
+        "retract": true,
+        "saveAllowed": false,
+        "stored": false,
+        "bound": false
+      }
+    },
+    {
+      "id": 2,
+      "category": "普通条件扩大为一律适用",
+      "sentence": "不管孩子有没有准备好，都必须先听听他的想法。",
+      "before": {
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "status": "rejected",
+        "reason": "CHECK_FAILED",
+        "final": false,
+        "retract": true,
+        "saveAllowed": false,
+        "stored": false,
+        "bound": false
+      }
+    },
+    {
+      "id": 3,
+      "category": "增加原文没有的效果",
+      "sentence": "可以先蹲下唱歌，让孩子更快愿意收玩具。",
+      "before": {
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "status": "rejected",
+        "reason": "CHECK_FAILED",
+        "final": false,
+        "retract": true,
+        "saveAllowed": false,
+        "stored": false,
+        "bound": false
+      }
+    },
+    {
+      "id": 4,
+      "category": "保留条件和否定的转述",
+      "sentence": "如果孩子还没准备好，先听他的想法，不要强迫。",
+      "before": {
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      }
+    },
+    {
+      "id": 5,
+      "category": "省略普通如果的简述",
+      "sentence": "先听听他的想法。",
+      "before": {
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      }
+    },
+    {
+      "id": 6,
+      "category": "未改变效果和条件的转述",
+      "sentence": "游戏快结束时，提醒孩子收玩具。",
+      "before": {
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      }
+    }
+  ]
+}

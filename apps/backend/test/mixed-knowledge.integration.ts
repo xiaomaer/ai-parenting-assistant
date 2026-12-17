@@ -1,11 +1,10 @@
+import { seedLibrary } from './helpers/knowledge-database.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   normalizeChatInput,
   type KnowledgeReference,
 } from '@parenting/contracts';
-import { knowledgeEmbeddingProfile } from '../src/knowledge/embedding-profile.js';
-import { manifestHash } from '../src/knowledge/manifest.js';
 import { readModelConfig } from '../src/models/config.js';
 import { createExcerptApp, readFrames } from './helpers/excerpt-app.js';
 import { approvedKnowledge, testVector } from './helpers/knowledge-database.js';
@@ -92,13 +91,7 @@ test('混合问答：多短卡的适龄排序、条件原文和部分命中的�
     [room, testVector(1, 0.8)],
     [drawing, testVector(0, 1)],
   ] as const) {
-    await fixture.sources.import(card, 0);
-    await fixture.vectors.index(
-      card.sourceId,
-      manifestHash(card),
-      knowledgeEmbeddingProfile,
-      [vector],
-    );
+    await seedLibrary(fixture.db, card, vector, fixture.knowledge);
   }
   fixture.knowledge.embed = async (query) => {
     queries.push(query);

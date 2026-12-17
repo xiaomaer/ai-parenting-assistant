@@ -17,8 +17,6 @@ import {
   type PgTableExtraConfigValue,
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
-import type { KnowledgeMetadata } from '../knowledge/manifest.js';
-import type { EmbeddingProfile } from '../knowledge/embedding-profile.js';
 import type { RunKnowledgeSnapshot } from '../knowledge/run-validity.js';
 import type { SummaryItem } from '../context/summary.js';
 import type {
@@ -34,54 +32,6 @@ import type {
   RunReason,
   RunStatus,
 } from '@parenting/contracts';
-
-export const knowledgeJobs = pgTable(
-  'knowledge_jobs',
-  {
-    id: text('id').primaryKey(),
-    sourceId: text('source_id').notNull(),
-    sourceHash: text('source_hash').notNull(),
-    profileKey: text('profile_key').notNull(),
-    accountId: text('account_id').notNull(),
-    status: text('status').notNull().default('queued'),
-    stage: text('stage').notNull().default('queued'),
-    completed: integer('completed').notNull().default(0),
-    total: integer('total').notNull().default(0),
-    token: text('token'),
-    leaseUntil: timestamp('lease_until', { withTimezone: true }),
-    errorCode: text('error_code'),
-    createdAt: timestamp('created_at', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-    updatedAt: timestamp('updated_at', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-  },
-  (table) => [
-    uniqueIndex('knowledge_jobs_pending_identity')
-      .on(table.sourceId, table.sourceHash, table.profileKey)
-      .where(sql`${table.status} IN ('queued','running')`),
-    index('knowledge_jobs_queue').on(table.status, table.createdAt),
-    check(
-      'knowledge_jobs_status',
-      sql`${table.status} IN ('queued','running','completed','failed','cancelled','interrupted')`,
-    ),
-  ],
-);
-
-export const knowledgeOperations = pgTable('knowledge_operations', {
-  id: text('id').primaryKey(),
-  accountId: text('account_id').notNull(),
-  sourceId: text('source_id').notNull(),
-  action: text('action').notNull(),
-  reason: text('reason'),
-  requestId: text('request_id').notNull(),
-  beforeRevision: integer('before_revision'),
-  afterRevision: integer('after_revision'),
-  createdAt: timestamp('created_at', { withTimezone: true })
-    .notNull()
-    .defaultNow(),
-});
 
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
@@ -583,143 +533,122 @@ export const modelQuotaBuckets = pgTable(
   ],
 );
 
-export const knowledgeDocuments = pgTable(
-  'knowledge_documents',
-  {
-    sourceId: text('source_id').primaryKey(),
-    currentVersion: text('current_version'),
-    status: text('status').$type<'active' | 'withdrawn'>().notNull(),
-    revision: integer('revision').notNull(),
-    withdrawalReason: text('withdrawal_reason'),
-    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }),
-  },
-  (table): PgTableExtraConfigValue[] => [
-    foreignKey({
-      columns: [table.sourceId, table.currentVersion],
-      foreignColumns: [
-        knowledgeDocumentVersions.sourceId,
-        knowledgeDocumentVersions.version,
-      ],
-    }),
-    check(
-      'knowledge_document_state',
-      sql`(${table.status} = 'active' AND ${table.currentVersion} IS NOT NULL AND ${table.withdrawnAt} IS NULL AND ${table.withdrawalReason} IS NULL) OR (${table.status} = 'withdrawn' AND ${table.currentVersion} IS NULL AND ${table.withdrawnAt} IS NOT NULL AND ${table.withdrawalReason} IS NOT NULL)`,
-    ),
-    check('knowledge_document_revision', sql`${table.revision} >= 0`),
-  ],
-);
-
-export const knowledgeDocumentVersions = pgTable(
-  'knowledge_document_versions',
-  {
-    sourceId: text('source_id')
-      .notNull()
-      .references((): AnyPgColumn => knowledgeDocuments.sourceId),
-    version: text('version').notNull(),
-    hash: text('hash').notNull(),
-    metadata: jsonb('metadata').$type<KnowledgeMetadata>().notNull(),
-    originalText: text('original_text'),
-    chineseText: text('chinese_text'),
-    purgedAt: timestamp('purged_at', { withTimezone: true }),
-    importedAt: timestamp('imported_at', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-  },
-  (table) => [primaryKey({ columns: [table.sourceId, table.version] })],
-);
-
 const variableVector = customType<{ data: number[]; driverData: string }>({
   dataType: () => 'vector',
   toDriver: (value) => JSON.stringify(value),
   fromDriver: (value) => JSON.parse(value) as number[],
 });
 
-export const knowledgeVectorProfiles = pgTable(
-  'knowledge_vector_profiles',
-  {
-    key: text('key').primaryKey(),
-    dimensions: integer('dimensions').notNull(),
-    profile: jsonb('profile').$type<EmbeddingProfile>().notNull(),
-  },
-  (table) => [
-    unique('knowledge_vector_profiles_key_dimensions').on(
-      table.key,
-      table.dimensions,
-    ),
-    check(
-      'knowledge_vector_profiles_dimensions',
-      sql`${table.dimensions} BETWEEN 1 AND 4096`,
-    ),
-  ],
-);
+import type {
+  SourceInput,
+  SourceSummary,
+  Passage,
+  FeatureFields,
+  FeatureDraft,
+} from '@parenting/contracts';
 
-export const knowledgeChunkVectors = pgTable(
-  'knowledge_chunk_vectors',
-  {
-    profileKey: text('profile_key').notNull(),
-    chunkId: text('chunk_id').notNull(),
-    sourceId: text('source_id').notNull(),
-    sourceVersion: text('source_version').notNull(),
-    sourceHash: text('source_hash').notNull(),
-    dimensions: integer('dimensions').notNull(),
-    embedding: variableVector('embedding').notNull(),
-  },
-  (table) => [
-    primaryKey({ columns: [table.profileKey, table.chunkId] }),
-    foreignKey({
-      columns: [table.profileKey, table.dimensions],
-      foreignColumns: [
-        knowledgeVectorProfiles.key,
-        knowledgeVectorProfiles.dimensions,
-      ],
-    }),
-    foreignKey({
-      columns: [table.sourceId, table.sourceVersion],
-      foreignColumns: [
-        knowledgeDocumentVersions.sourceId,
-        knowledgeDocumentVersions.version,
-      ],
-    }).onDelete('cascade'),
-    check(
-      'knowledge_chunk_vector_dimensions',
-      sql`vector_dims(${table.embedding}) = ${table.dimensions}`,
-    ),
-    check(
-      'knowledge_chunk_vector_nonzero',
-      sql`vector_norm(${table.embedding}) > 0`,
-    ),
-  ],
-);
+const kbDates = () => ({
+  createdAt: timestamp('created_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+});
 
-export const knowledgeChunks = pgTable(
-  'knowledge_chunks',
+const kbVector = () => ({
+  embedding: variableVector('embedding'),
+  profile: text('profile'),
+});
+
+export const kbSources = pgTable(
+  'kb_sources',
   {
     id: text('id').primaryKey(),
-    sourceId: text('source_id').notNull(),
-    sourceVersion: text('source_version').notNull(),
-    sourceHash: text('source_hash').notNull(),
-    minMonths: integer('min_months').notNull(),
-    maxMonths: integer('max_months').notNull(),
-    chunk: jsonb('chunk')
-      .$type<import('../knowledge/chunks.js').KnowledgeChunk>()
-      .notNull(),
+    account: text('account').notNull(),
+    requestKey: text('request_key').notNull(),
+    identity: text('identity').notNull().unique(),
+    metadata: jsonb('metadata').$type<SourceInput>().notNull(),
+    provider: text('provider').notNull(),
+    snapshot: text('snapshot'),
+    hash: text('hash'),
+    parser: integer('parser').notNull().default(1),
+    revision: integer('revision').notNull().default(1),
+    status: text('status')
+      .$type<SourceSummary['status']>()
+      .notNull()
+      .default('processing'),
+    stage: text('stage').notNull().default('queued'),
+    completed: integer('completed').notNull().default(0),
+    total: integer('total').notNull().default(0),
+    count: integer('count').notNull().default(0),
+    error: text('error'),
+    token: text('token'),
+    lease: timestamp('lease', { withTimezone: true }),
+    ...kbDates(),
   },
-  (table) => [
-    foreignKey({
-      columns: [table.sourceId, table.sourceVersion],
-      foreignColumns: [
-        knowledgeDocumentVersions.sourceId,
-        knowledgeDocumentVersions.version,
-      ],
-    }).onDelete('cascade'),
-    index('knowledge_chunks_source_idx').on(
-      table.sourceId,
-      table.sourceVersion,
-      table.sourceHash,
-    ),
-    check(
-      'knowledge_chunks_age',
-      sql`${table.minMonths} >= 0 AND ${table.maxMonths} <= 72 AND ${table.minMonths} <= ${table.maxMonths}`,
-    ),
+  (t) => [
+    unique().on(t.account, t.requestKey),
+    index('kb_queue').on(t.status, t.createdAt),
   ],
+);
+export const kbChunks = pgTable(
+  'kb_chunks',
+  {
+    id: text('id').primaryKey(),
+    sourceId: text('source_id')
+      .notNull()
+      .references(() => kbSources.id),
+    ordinal: integer('ordinal').notNull(),
+    parser: integer('parser').notNull(),
+    passage: jsonb('passage').$type<Passage>().notNull(),
+    ...kbVector(),
+    ...kbDates(),
+  },
+  (t) => [unique().on(t.sourceId, t.parser, t.ordinal)],
+);
+export const kbFeatures = pgTable(
+  'kb_features',
+  {
+    id: text('id').primaryKey(),
+    chunkId: text('chunk_id').references(() => kbChunks.id),
+    method: text('method').$type<FeatureDraft['method']>().notNull(),
+    revision: integer('revision').notNull().default(1),
+    draftId: text('draft_id'),
+    liveId: text('live_id'),
+    ...kbDates(),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    index('kb_origin').on(t.chunkId),
+    foreignKey({
+      columns: [t.id, t.liveId],
+      foreignColumns: [kbVersions.featureId, kbVersions.id],
+      name: 'kb_live_version',
+    }),
+    foreignKey({
+      columns: [t.id, t.draftId],
+      foreignColumns: [kbVersions.featureId, kbVersions.id],
+      name: 'kb_draft_version',
+    }),
+  ],
+);
+export const kbVersions = pgTable(
+  'kb_feature_versions',
+  {
+    id: text('id').primaryKey(),
+    featureId: text('feature_id')
+      .notNull()
+      .references((): AnyPgColumn => kbFeatures.id),
+    number: integer('number').notNull(),
+    fields: jsonb('fields').$type<FeatureFields>().notNull(),
+    status: text('status').notNull().default('draft'),
+    requestKey: text('request_key').unique(),
+    account: text('account'),
+    provider: text('provider'),
+    publishedAt: timestamp('published_at', { withTimezone: true }),
+    ...kbVector(),
+    ...kbDates(),
+  },
+  (t) => [unique().on(t.featureId, t.id), unique().on(t.featureId, t.number)],
 );

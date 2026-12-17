@@ -212,10 +212,11 @@ test('T04 validate 子进程不连接数据库 / 网络，错误不回显正文�
       JSON.parse((await run(['validate', '--file', bad])).stderr).code,
       'INVALID_FILE',
     );
-    assert.equal(
-      JSON.parse((await run(['status', '--source', 'invalid/id'])).stderr).code,
-      'INVALID_SOURCE',
-    );
+    for (const command of ['import', 'withdraw', 'index', 'status'])
+      assert.equal(
+        JSON.parse((await run([command])).stderr).code,
+        'INVALID_ARGUMENTS',
+      );
     assert.equal(
       JSON.parse((await run(['validate', '--source', 'FIXTURE'])).stderr).code,
       'INVALID_ARGUMENTS',

@@ -22,7 +22,7 @@ import {
   runs,
   user,
 } from '../db/schema.js';
-import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
+import { lockKnowledgeMutation } from '../knowledge/mutation-lock.js';
 import { terminalActivity } from '../runs/activity.js';
 import { recordedRecoveryMutation } from './account-recovery.js';
 import { actionDeletionScope, deleteActionScope } from './action-scope.js';

@@ -1,10 +1,9 @@
+import { seedLibrary } from './helpers/knowledge-database.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { normalizeChatInput } from '@parenting/contracts';
 import { readKnowledgeConfig } from '../src/knowledge/config.js';
 import { createKnowledgeServices } from '../src/knowledge/services.js';
-import { knowledgeEmbeddingProfile } from '../src/knowledge/embedding-profile.js';
-import { manifestHash } from '../src/knowledge/manifest.js';
 import { readModelConfig } from '../src/models/config.js';
 import type { ChatModelInput } from '../src/models/models.js';
 import { approvedKnowledge, testVector } from './helpers/knowledge-database.js';
@@ -132,13 +131,7 @@ test('补查从真实 HTTP 计额入口到 SSE、历史绑定及撤下', async (
       minMonths: source === 'bounded-younger' ? 12 : 36,
       maxMonths: source === 'bounded-younger' ? 35 : 72,
     });
-    await fixture.sources.import(card, 0);
-    await fixture.vectors.index(
-      source,
-      manifestHash(card),
-      knowledgeEmbeddingProfile,
-      [vector],
-    );
+    await seedLibrary(fixture.db, card, vector, fixture.knowledge);
   }
 
   const run = async (message: string, months: number | null = 48) => {
@@ -182,7 +175,7 @@ test('补查从真实 HTTP 计额入口到 SSE、历史绑定及撤下', async (
     assert.doesNotMatch(inputs[0]!.messages[0]!.content, /每天必须/u);
   });
 
-  await t.test('首查命中、未知年龄和天气条件各只查整句一次', async () => {
+  await t.test('首查命中和天气条件只查整句一次，年龄未知先补充', async () => {
     initialMatch = true;
     const first = await run(book + gaps[0]);
     assert.ok(first.final);
@@ -194,6 +187,11 @@ test('补查从真实 HTTP 计额入口到 SSE、历史绑定及撤下', async (
       ['如果下雨，怎么在家画画？怎样收拾画纸？', 48],
     ] as const) {
       await run(message, months);
+      if (months === null) {
+        assert.equal(requests.length, 0);
+        assert.equal(inputs.length, 0);
+        continue;
+      }
       assert.deepEqual(
         requests.map(({ query }) => query),
         Array(2).fill(normalizeChatInput(message)),

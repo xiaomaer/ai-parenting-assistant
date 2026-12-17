@@ -1,5 +1,6 @@
 import type { AnswerCitation } from '@parenting/contracts';
 import type { SubtopicEvidence } from './subtopics.js';
+import { CitationCoverage } from './citation-coverage.js';
 
 export type CitationPart = { delta: string } | { citation: AnswerCitation };
 
@@ -16,13 +17,20 @@ export class CitationParser {
   private buffer = '';
   private unicodeTail = '';
   private numbers = new Map<string, number>();
+  private readonly coverage?: CitationCoverage;
 
-  constructor(private readonly referenceIds: readonly string[]) {}
+  constructor(
+    private readonly referenceIds: readonly string[],
+    sources?: readonly string[],
+  ) {
+    if (sources?.length) this.coverage = new CitationCoverage(sources);
+  }
 
   push(
     delta: string,
     final = false,
     allowed?: readonly string[],
+    weatherFact = false,
   ): CitationPart[] {
     this.buffer += this.unicodeTail + delta;
     this.unicodeTail = '';
@@ -47,6 +55,37 @@ export class CitationParser {
       if (chunk) output.push({ delta: chunk });
     };
 
+    const cite = (index: number, omit = false) => {
+      const referenceId = this.referenceIds[index];
+      if (
+        !referenceId ||
+        (allowed && !allowed.includes(referenceId)) ||
+        this.citations.length >= 128
+      )
+        throw new Error('引用不属于本轮资料');
+      if (omit || isGeneralAdviceParagraph(this.text)) return;
+      if (!this.numbers.has(referenceId))
+        this.numbers.set(referenceId, this.numbers.size + 1);
+      const number = this.numbers.get(referenceId)!;
+      const start = this.text.length;
+      emit('[' + number + ']');
+      const citation = { start, end: this.text.length, number, referenceId };
+      this.citations.push(citation);
+      output.push({ citation });
+    };
+
+    const complete = () =>
+      this.coverage?.finish(
+        emit,
+        isGeneralAdviceParagraph(this.text) ? undefined : cite,
+      );
+
+    const prose = (text: string) => {
+      if (weatherFact && this.coverage) complete();
+      if (!this.coverage || weatherFact) emit(text);
+      else this.coverage.write(text, emit, complete);
+    };
+
     for (;;) {
       const start = allowed
         ? this.buffer.search(/\[cite:|\[(?=\d)/u)
@@ -59,11 +98,11 @@ export class CitationParser {
           if (held > 1) throw new Error('引用标记未闭合');
           held = 0;
         }
-        emit(this.buffer.slice(0, this.buffer.length - held));
+        prose(this.buffer.slice(0, this.buffer.length - held));
         this.buffer = held ? this.buffer.slice(-held) : '';
         break;
       }
-      emit(this.buffer.slice(0, start));
+      prose(this.buffer.slice(0, start));
       this.buffer = this.buffer.slice(start);
       if (!this.buffer.startsWith('[cite:'))
         throw new Error('不接受手写引用编号');
@@ -73,30 +112,14 @@ export class CitationParser {
         break;
       }
       const match = /^\[cite:K([1-5])\]$/.exec(this.buffer.slice(0, end + 1));
-      const referenceId = match
-        ? this.referenceIds[Number(match[1]) - 1]
-        : undefined;
-      if (
-        !referenceId ||
-        (allowed && !allowed.includes(referenceId)) ||
-        this.citations.length >= 128
-      )
-        throw new Error('引用不属于本轮资料');
+      if (!match) throw new Error('引用不属于本轮资料');
       this.buffer = this.buffer.slice(end + 1);
-      if (isGeneralAdviceParagraph(this.text)) continue;
-      if (!this.numbers.has(referenceId))
-        this.numbers.set(referenceId, this.numbers.size + 1);
-      const number = this.numbers.get(referenceId)!;
-      const position = this.text.length;
-      emit(`[${number}]`);
-      const citation = {
-        start: position,
-        end: this.text.length,
-        number,
-        referenceId,
-      };
-      this.citations.push(citation);
-      output.push({ citation });
+      const gap = this.coverage?.finish(emit);
+      cite(Number(match[1]) - 1, gap);
+    }
+    if (final && this.coverage) {
+      complete();
+      this.coverage.validate();
     }
     return output;
   }

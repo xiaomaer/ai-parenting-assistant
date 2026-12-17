@@ -1,3 +1,4 @@
+import { action } from '../src/knowledge/admin/worker.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -173,7 +174,7 @@ test(
     );
 
     await t.test(
-      '完整卡不足、长文、标题片段及适龄不足转为明确一般回答',
+      '长文与标题片段可命中，未知月龄提示补充，年龄不匹配无依据',
       async () => {
         for (const text of ['很长。'.repeat(400), '# 条件\n正文。']) {
           await resetKnowledge(pool);
@@ -192,7 +193,12 @@ test(
           minMonths: 24,
           maxMonths: 36,
         });
-        for (const age of [null, 6]) {
+        const unknown = await execute(await conversation(null));
+        assert.ok(
+          unknown.last.type === 'run.ended' &&
+            unknown.last.reason === 'KNOWLEDGE_NEEDS_CONTEXT',
+        );
+        for (const age of [6]) {
           const run = await execute(await conversation(age));
           assert.ok(
             run.last.type === 'run.ended' && run.last.status === 'completed',
@@ -400,7 +406,7 @@ test(
           (await call('GET', `/api/conversations/${untouched}`)).json().version,
           1,
         );
-        await sources.import({ ...source, version: 'v2' }, 2);
+        await action(h.db, source.sourceId, { action: 'restore', revision: 2 });
         assert.equal((await view(run.id)).result, null);
         assert.equal(
           (await call('GET', `/api/conversations/${id}`)).json().version,
@@ -442,7 +448,18 @@ test(
               minMonths: 0,
               maxMonths: 6,
             };
-          await sources.import(next, 1);
+          await action(
+            h.db,
+            next.sourceId,
+            kind === 'purpose'
+              ? { action: 'disable', revision: 1 }
+              : {
+                  action: 'setAge',
+                  age: next.retrievalPolicy!.chunks[0]!.age,
+                  ageBasis: '修订',
+                  revision: 1,
+                },
+          );
         }
         assert.equal((await view(run.id)).result, null);
         assert.equal(
@@ -458,7 +475,7 @@ test(
         await seed('read-fault');
         const run = await completed(await conversation());
         await pool.query(
-          'ALTER TABLE knowledge_documents RENAME TO excerpt_hidden_documents',
+          'ALTER TABLE kb_sources RENAME TO excerpt_hidden_documents',
         );
         try {
           const failed = await view(run.id);
@@ -467,7 +484,7 @@ test(
           assert.equal(failed.references, undefined);
         } finally {
           await pool.query(
-            'ALTER TABLE excerpt_hidden_documents RENAME TO knowledge_documents',
+            'ALTER TABLE excerpt_hidden_documents RENAME TO kb_sources',
           );
         }
         assert.equal((await view(run.id)).knowledge?.state, 'verified');

@@ -4,16 +4,14 @@ import {
   type RetrievalQuery,
 } from '../runs/retrieval-query.js';
 import type { Database } from '../db/client.js';
-import { prepareKnowledgeChunks, type KnowledgeChunk } from './chunks.js';
+import type { KnowledgeChunk } from './chunks.js';
 import type { KnowledgeAttempt, KnowledgeServices } from './clients.js';
 import {
   knowledgeEmbeddingProfile,
   normalizeEmbedding,
 } from './embedding-profile.js';
 import { KnowledgeError } from './errors.js';
-import { createVectorRepository } from './vector-repository.js';
-import { completeShortCards } from './excerpts.js';
-import { requiredKnowledgePurposes } from './usage-policy.js';
+import { candidates, coverage, verifySnapshot } from './admin/evidence.js';
 
 export function knowledgeInput(chunk: KnowledgeChunk) {
   return [chunk.title, ...chunk.headingPath, chunk.text].join('\n');
@@ -50,62 +48,6 @@ export function knowledgePrompt(chunks: readonly KnowledgeChunk[]) {
   );
 }
 
-export async function indexKnowledge(
-  db: Database,
-  services: KnowledgeServices,
-  sourceId: string,
-  expectedHash: string,
-  signal: AbortSignal,
-  options: {
-    progress?: (
-      completed: number,
-      total: number,
-      stage: string,
-    ) => Promise<void>;
-    guard?: (
-      tx: Pick<Database, 'select' | 'insert' | 'update'>,
-    ) => Promise<void>;
-  } = {},
-) {
-  const profile = services.profile ?? knowledgeEmbeddingProfile;
-  const repository = createVectorRepository(db, profile, services.providers);
-  signal.throwIfAborted();
-  const source = await repository.source(sourceId, expectedHash);
-  const chunks = prepareKnowledgeChunks(source);
-  await options.progress?.(0, chunks.length, 'checking');
-  if (await repository.indexed(chunks.map((chunk) => chunk.id))) {
-    await options.progress?.(chunks.length, chunks.length, 'reused');
-    return { duplicate: true, chunkIds: chunks.map((chunk) => chunk.id) };
-  }
-  const vectors: number[][] = [];
-  for (const chunk of chunks) {
-    signal.throwIfAborted();
-    vectors.push(
-      normalizeEmbedding(
-        await services.embed(
-          knowledgeInput(chunk),
-          'RETRIEVAL_DOCUMENT',
-          signal,
-        ),
-        profile,
-      ),
-    );
-    await options.progress?.(vectors.length, chunks.length, 'embedding');
-  }
-  signal.throwIfAborted();
-  await options.progress?.(vectors.length, chunks.length, 'committing');
-  return {
-    duplicate: false,
-    ...(await repository.index(
-      sourceId,
-      expectedHash,
-      profile,
-      vectors,
-      options.guard,
-    )),
-  };
-}
-
 export async function retrieveKnowledge(
   db: Database,
   services: KnowledgeServices,
@@ -116,13 +58,24 @@ export async function retrieveKnowledge(
   onSelected?: (scores: { id: string; score: number }[]) => void,
   activity?: ActivityReporter,
   attempt?: KnowledgeAttempt,
+  scope?: { sourceId?: string; excluded: number; allowed?: number },
 ) {
   const query = validateRetrievalQuery(
     typeof input === 'string' ? { message: input, text: input } : input,
   );
   const profile = services.profile ?? knowledgeEmbeddingProfile;
-  const repository = createVectorRepository(db, profile, services.providers);
-  const purposes = requiredKnowledgePurposes(services.rerank !== null);
+  if (age === null)
+    throw new KnowledgeError('QUERY_CONTEXT_REQUIRED', '请先补充月龄');
+  if (age > 72) throw new KnowledgeError('NO_KNOWLEDGE', '超出适用月龄');
+  const counts = scope
+    ? await coverage(db, services, age, scope.sourceId)
+    : null;
+  if (scope && counts) {
+    scope.excluded = counts.excluded;
+    scope.allowed = counts.allowed;
+  }
+  if (scope?.sourceId && !counts?.allowed)
+    throw new KnowledgeError('NO_KNOWLEDGE', '没有适龄依据');
 
   const guard = async () => {
     signal.throwIfAborted();
@@ -136,27 +89,12 @@ export async function retrieveKnowledge(
     profile,
   );
   await guard();
-  const candidates = await repository.search(
-    profile,
-    vector,
-    age,
-    20,
-    purposes,
-  );
-  const eligible = new Set(
-    (
-      await completeShortCards(
-        db,
-        candidates.map((hit) => hit.chunk),
-      )
-    ).map((chunk) => chunk.id),
-  );
+  const hits = await candidates(db, services, age, vector, scope?.sourceId);
   await guard();
-  const hits = candidates.filter((hit) => eligible.has(hit.chunk.id));
   if (!hits.length)
     throw new KnowledgeError('NO_KNOWLEDGE', '没有当前有效且适龄的知识依据');
-  const offered = hits.map((hit) => hit.chunk.id);
-  await repository.citations(offered, offered, age, purposes);
+  const offered = hits.map((hit) => hit.chunk);
+  await verifySnapshot(db, offered, age, services);
   await guard();
 
   const rank = async () => {
@@ -188,7 +126,7 @@ export async function retrieveKnowledge(
       ? await activity.run('reranking', rank)
       : await rank();
   await guard();
-  const selected: KnowledgeChunk[] = [];
+  const selected: (typeof hits)[number]['chunk'][] = [];
   const hashes = new Set<string>();
   for (const rank of [...ranks].sort(
     (a, b) => b.score - a.score || a.index - b.index,
@@ -203,13 +141,7 @@ export async function retrieveKnowledge(
   if (!selected.length)
     throw new KnowledgeError('NO_KNOWLEDGE', '当前资料不足以支持本轮回答');
 
-  const validate = () =>
-    repository.citations(
-      selected.map((chunk) => chunk.id),
-      offered,
-      age,
-      purposes,
-    );
+  const validate = () => verifySnapshot(db, selected, age, services);
 
   if (activity) await activity.run('validating', validate);
   else await validate();

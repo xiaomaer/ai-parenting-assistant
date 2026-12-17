@@ -1,3 +1,4 @@
+import { seedLibrary } from '../helpers/knowledge-database.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -7,8 +8,6 @@ import { readModelConfig } from '../../src/models/config.js';
 import { createModels } from '../../src/models/models.js';
 import { readKnowledgeConfig } from '../../src/knowledge/config.js';
 import { createKnowledgeServices } from '../../src/knowledge/services.js';
-import { indexKnowledge } from '../../src/knowledge/pipeline.js';
-import { manifestHash } from '../../src/knowledge/manifest.js';
 import { createExcerptApp, readFrames } from '../helpers/excerpt-app.js';
 import {
   approvedKnowledge,
@@ -142,14 +141,7 @@ test(
             `enhanced-real-${entry.id}-${index}`,
             text,
           );
-          await fixture.sources.import(card, 0);
-          await indexKnowledge(
-            fixture.db,
-            services,
-            card.sourceId,
-            manifestHash(card),
-            AbortSignal.timeout(90000),
-          );
+          await seedLibrary(fixture.db, card, null, services);
         }
         const conversation = await fixture.conversation();
         for (const question of [

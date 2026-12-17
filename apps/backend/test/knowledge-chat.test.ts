@@ -8,6 +8,7 @@ import {
   isRunActivity,
   type KnowledgeChatAnswer,
 } from '@parenting/contracts';
+import type { ChatModelInput } from '../src/models/models.js';
 
 const answer = (): KnowledgeChatAnswer => ({
   answerType: 'knowledge-chat',
@@ -200,18 +201,35 @@ test('真实 Google 适配器的 B 请求带临时别名，不将旧严格规则
       return googleTextResponse();
     },
   );
-  for await (const part of model.generate(
-    {
-      ageMonths: 30,
-      messages: [{ role: 'user', content: '怎样玩？' }],
-      knowledge: [chunk],
-      knowledgeStatus: 'matched',
-    },
-    AbortSignal.timeout(5000),
-    async () => {},
-  ))
-    assert.ok(part);
+
+  async function request(extra: Partial<ChatModelInput>) {
+    payload = '';
+    for await (const part of model.generate(
+      {
+        ageMonths: 30,
+        messages: [{ role: 'user', content: '怎样玩？' }],
+        ...extra,
+      },
+      AbortSignal.timeout(5000),
+      async () => {},
+    ))
+      assert.ok(part);
+    assert.ok(payload);
+  }
+
+  const matched = { knowledge: [chunk], knowledgeStatus: 'matched' as const };
+  await request(matched);
+  assert.doesNotMatch(payload, /通常 2–4 个短段落/);
+  assert.match(payload, /先选出直接回答当前问题的原句/);
+  assert.match(payload, /简短结论与适用条件写在同一句/);
+  assert.match(payload, /示例话术逐字保留/);
+  assert.match(payload, /答清就停止/);
+  assert.match(payload, /资料没有说明/);
+  assert.match(payload, /紧急危险优先现实求助/);
   assert.match(payload, /引用只覆盖紧邻的上一句/);
+  assert.match(payload, /。\[cite:K1\][^。]+。\[cite:K1\]/u);
+  assert.match(payload, /缺口说明单独成句，不挂引用/);
+  assert.match(payload, /没有写明具体时长就不写几分钟/);
   assert.match(payload, /以“通用建议：”开头/);
   assert.match(payload, /K1/);
   assert.ok(!payload.includes(chunk.id));
@@ -220,4 +238,24 @@ test('真实 Google 适配器的 B 请求带临时别名，不将旧严格规则
       '本轮知识回答的事实、具体动作、发育定性、效果和量化结论只能来自以下片段',
     ),
   );
+  const others: Partial<ChatModelInput>[] = [
+    {},
+    { knowledgeStatus: 'empty' as const },
+    { knowledgeStatus: 'unavailable' as const },
+    { knowledgeStatus: 'skipped' as const },
+    { ...matched, weatherContext: '虚构天气' },
+    {
+      ...matched,
+      knowledgeSubtopics: [
+        { question: '怎样玩？', referenceIds: [chunk.id] },
+        null,
+      ],
+    },
+  ];
+  for (const input of others) {
+    await request(input);
+    assert.match(payload, /通常 2–4 个短段落/);
+    assert.doesNotMatch(payload, /先选出直接回答当前问题的原句/);
+    assert.doesNotMatch(payload, /。\[cite:K1\][^。]+。\[cite:K1\]/u);
+  }
 });

@@ -1,3 +1,4 @@
+import { supportedDetails } from '../knowledge/claim-checks.js';
 import { ActivityTracker } from './activity-tracker.js';
 import { waitWithAbort } from './abort.js';
 import { CitationParser, SubtopicCitationParser } from './citations.js';
@@ -169,6 +170,7 @@ export function createRunner(
 
       const blocks: AnswerBlock[] = [];
       let text = '';
+      let claimText = '';
       let reasoning = '';
       let hasDeltas = false;
       let iterator: AsyncIterator<unknown> | undefined;
@@ -258,6 +260,10 @@ export function createRunner(
           typeof context === 'string' ? undefined : context.knowledgeSubtopics;
         const localAnswer =
           subtopics?.every((topic) => topic === null) ?? false;
+        const weather =
+          typeof context !== 'string' &&
+          options.weatherEnabled &&
+          needsWeather(context);
         const citations =
           knowledgeMode && typeof context !== 'string'
             ? subtopics
@@ -267,14 +273,13 @@ export function createRunner(
                 )
               : new CitationParser(
                   (context.knowledge ?? []).map((chunk) => chunk.id),
+                  !weather && !safety && context.knowledgeStatus === 'matched'
+                    ? context.knowledge?.map((chunk) => chunk.text)
+                    : undefined,
                 )
             : null;
         if (deferredQuota && !localAnswer)
           await repository.reserveRetry(ownerId, id);
-        const weather =
-          typeof context !== 'string' &&
-          options.weatherEnabled &&
-          needsWeather(context);
         if (weather) requestLimit = 4;
         if (
           options.contextSummaryEnabled &&
@@ -437,6 +442,8 @@ export function createRunner(
             const waiting =
               'weatherPrelude' in item.value &&
               item.value.weatherPrelude === true;
+            const weatherFact =
+              'weatherFact' in item.value && item.value.weatherFact === true;
             if (
               blocks.length ||
               typeof raw !== 'string' ||
@@ -447,7 +454,9 @@ export function createRunner(
               throw new RunStopped('CHECK_FAILED', 'rejected');
             let parts;
             try {
-              parts = citations ? citations.push(raw) : [{ delta: raw }];
+              parts = citations
+                ? citations.push(raw, false, undefined, weatherFact)
+                : [{ delta: raw }];
             } catch {
               throw new RunStopped('CHECK_FAILED', 'rejected');
             }
@@ -471,6 +480,11 @@ export function createRunner(
                 }
                 hasDeltas = true;
                 text += part.delta;
+                // 仅屏蔽服务端天气数据，保留原有 UTF-16 引用偏移。
+                if (citations)
+                  claimText += weatherFact
+                    ? ' '.repeat(part.delta.length)
+                    : part.delta;
                 yield event({
                   type: 'answer.delta',
                   answerVersion: 1,
@@ -509,6 +523,7 @@ export function createRunner(
               if (!checkText(text + part.delta))
                 throw new RunStopped('CHECK_FAILED', 'rejected');
               text += part.delta;
+              claimText += part.delta;
               hasDeltas = true;
               yield event({
                 type: 'answer.delta',
@@ -528,6 +543,13 @@ export function createRunner(
         await guard({ status: 'validating' });
         yield event({ type: 'run.progress', phase: 'validating' });
         if (reasoning && !checkText(reasoning))
+          throw new RunStopped('CHECK_FAILED', 'rejected');
+        if (
+          citations &&
+          typeof context !== 'string' &&
+          context.knowledge?.length &&
+          !supportedDetails(claimText, citations.citations, context.knowledge)
+        )
           throw new RunStopped('CHECK_FAILED', 'rejected');
         if (hasDeltas) {
           if (!text.trim() || !checkText(text))

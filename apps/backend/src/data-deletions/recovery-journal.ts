@@ -38,7 +38,13 @@ const withdrawal = z.strictObject({
   sourceId: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/),
 });
 const coverage = z.strictObject({ id, kind: z.literal('coverage') });
-const entry = z.union([account, object, withdrawal, coverage]);
+const library = z.strictObject({
+  id,
+  kind: z.literal('library'),
+  target: z.enum(['source', 'feature']),
+  targetId: id,
+});
+const entry = z.union([account, object, withdrawal, coverage, library]);
 const state = z.discriminatedUnion('version', [
   z.strictObject({
     version: z.literal(1),

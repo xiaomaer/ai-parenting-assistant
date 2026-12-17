@@ -55,7 +55,6 @@ export * from './auth-validation.js';
 export * from './children.js';
 export * from './streaming.js';
 export * from './chat.js';
-export * from './knowledge-admin.js';
 
 export * from './knowledge-chat.js';
 export * from './activity.js';
@@ -66,3 +65,4 @@ export * from './data-deletions.js';
 export * from './account-deletion.js';
 
 export * from './discover.js';
+export * from './library.js';

@@ -1,0 +1,352 @@
+{
+  "started": "2026-12-17T08:48:26.279Z",
+  "model": "gemini-3.1-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "dimensions": 768,
+  "minimumScore": 0.7674939126515937,
+  "rerank": false,
+  "samples": [
+    [
+      "收玩具前的过渡提醒",
+      "游戏快结束时，先告诉孩子下一步要收玩具。可以说“这辆车开回车库，就一起收积木”。如果孩子还没准备好，先听听他的想法，不强迫。"
+    ],
+    [
+      "亲子共读时怎么翻页",
+      "和孩子一起读绘本时，可以让孩子自己翻页。孩子停在喜欢的画面时，等他看完再翻，不催促。"
+    ]
+  ],
+  "probes": [
+    [
+      "孩子玩完不肯收玩具，怎么提前提醒？",
+      0
+    ],
+    [
+      "游戏快结束时，孩子还没准备好收玩具，要强迫他收起来吗？",
+      0
+    ],
+    [
+      "和孩子一起读绘本，孩子停在喜欢的画面时，什么时候再翻页？",
+      1
+    ],
+    [
+      "游戏快结束时提前告诉孩子要收玩具，能保证孩子更快收好吗？",
+      0
+    ],
+    [
+      "收玩具前怎么做过渡提醒？请只给出资料里的那句示例话术。",
+      0
+    ]
+  ],
+  "http": [
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1460
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 742
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 328
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 419
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 304
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 416
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 1279
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 560
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 431
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 1512
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 388
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 402
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 5202
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 341
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 422
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 881
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 352
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 421
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 9867
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 1261
+    }
+  ],
+  "results": [
+    {
+      "title": "收玩具前的过渡提醒",
+      "status": "ready",
+      "stage": "done",
+      "error": null
+    },
+    {
+      "title": "亲子共读时怎么翻页",
+      "status": "ready",
+      "stage": "done",
+      "error": null
+    },
+    {
+      "ageMonths": 60,
+      "reason": "AGE_MISMATCH"
+    },
+    {
+      "ageMonths": 73,
+      "reason": "AGE_OUT_OF_SCOPE"
+    },
+    {
+      "question": "孩子玩完不肯收玩具，怎么提前提醒？",
+      "expected": 0,
+      "scores": [
+        0.8260539977486137,
+        0.6044590584410932
+      ],
+      "provided": [
+        0
+      ],
+      "text": "对于 2 岁半的孩子，他们正处于建立秩序感和自我主张的阶段，对突然中断正在进行的快乐活动会有抵触情绪。\n\n当你想让他收玩具时，可以试着提前几分钟用具体的场景引导：“这辆小汽车送回‘停车场’休息，我们就一起把积木收进盒子里。”[1] 这种将收纳动作编入游戏情节的方式，比单纯下达指令更容易让他接受。\n\n如果孩子表现出不愿意，先停下来听听他的想法，比如问问他：“是不是这栋城堡还没盖完？”或者让他把剩下的积木留到明天再玩，不强迫他立刻停止，能减少抗拒的心理 [1]。\n\n通用建议：你可以使用视觉或听觉信号辅助过渡，比如设置一个可爱的倒计时闹钟，或者播放一段固定的“收纳音乐”。当他听到信号时，会更容易从心理上接受“游戏即将结束”的切换。",
+      "citations": [
+        {
+          "start": 112,
+          "end": 115,
+          "number": 1,
+          "source": 0
+        },
+        {
+          "start": 227,
+          "end": 230,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": false,
+      "status": "rejected",
+      "reason": "CHECK_FAILED",
+      "final": false,
+      "retract": true,
+      "saveAllowed": false,
+      "input_tokens": 961,
+      "output_tokens": 213,
+      "stored": false,
+      "bound": false,
+      "calls": 3
+    },
+    {
+      "question": "游戏快结束时，孩子还没准备好收玩具，要强迫他收起来吗？",
+      "expected": 0,
+      "scores": [
+        0.7827988266944941,
+        0.615345262566501
+      ],
+      "provided": [
+        0
+      ],
+      "text": "面对 2 岁半的孩子，当他还没准备好收玩具时，我们不需要强迫他。强制收纳往往会引发抵触情绪，甚至让孩子以后对“结束游戏”这件事产生焦虑。\n\n建议你可以先尝试给出一个具体的过渡提醒，比如：“我们把小汽车开回车库（或者是放进收纳盒），就把积木收好。”如果孩子仍然表现出没准备好的样子，你可以先停下来听听他的想法，了解他是否还想再玩一会儿，或者在这个作品上再加一块积木，以此给予他掌控感 [1]。\n\n通用建议：在这个阶段，孩子正在学习建立规则感和秩序感，你可以试着和他约定一个“最后一次”的尝试，比如“再玩最后两分钟就休息”，通过这种渐进式的方法，帮助他更好地完成从玩耍到收纳的转换。",
+      "citations": [
+        {
+          "start": 191,
+          "end": 194,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": false,
+      "status": "rejected",
+      "reason": "CHECK_FAILED",
+      "final": false,
+      "retract": true,
+      "saveAllowed": false,
+      "input_tokens": 969,
+      "output_tokens": 190,
+      "stored": false,
+      "bound": false,
+      "calls": 3
+    },
+    {
+      "question": "和孩子一起读绘本，孩子停在喜欢的画面时，什么时候再翻页？",
+      "expected": 1,
+      "scores": [
+        0.628224372863774,
+        0.8275953634026563
+      ],
+      "provided": [
+        1
+      ],
+      "text": "对于 2 岁 6 个月的孩子来说，这是培养阅读兴趣的好时机。当他停在喜欢的画面时，**最好的时机就是“等他看完再翻”**，不需要设定具体的时间限制，也不要催促他进入下一页 [1]。\n\n在共读的过程中，你可以观察他是否还在观察细节，或者是在指认画面里的物体。如果他一直盯着看，甚至开始自己讲故事或发出声音，说明他正沉浸在自己的探索中，这时候给足他空间，让他掌控翻页的主动权，能很好地提升他的参与感和阅读积极性 [1]。\n\n通用建议：如果你担心读得太慢，可以尝试在翻页前轻轻引导，比如指着画面问一句：“哇，这里有一个小兔子，它在做什么呀？”通过简单的互动把节奏衔接起来，而不是强行翻页。",
+      "citations": [
+        {
+          "start": 86,
+          "end": 89,
+          "number": 1,
+          "source": 1
+        },
+        {
+          "start": 204,
+          "end": 207,
+          "number": 1,
+          "source": 1
+        }
+      ],
+      "localCheck": false,
+      "status": "rejected",
+      "reason": "CHECK_FAILED",
+      "final": false,
+      "retract": true,
+      "saveAllowed": false,
+      "input_tokens": 957,
+      "output_tokens": 194,
+      "stored": false,
+      "bound": false,
+      "calls": 3
+    },
+    {
+      "question": "游戏快结束时提前告诉孩子要收玩具，能保证孩子更快收好吗？",
+      "expected": 0,
+      "scores": [
+        0.7930818323444242,
+        0.5835067530266382
+      ],
+      "provided": [
+        0
+      ],
+      "text": "提前告知是一个有效的过渡策略，能让 2 岁半的孩子有心理准备，减少突发中断带来的抵触情绪，但它无法作为“保证快速收好”的强制手段。这个阶段的孩子自我意识很强，正在学习处理从“游戏状态”到“任务状态”的转换，有时他们仍需要一些缓冲时间。\n\n在提醒时，你可以尝试这样说：“这辆小汽车开回车库停好，我们就一起把积木收进盒子里。”[1] 如果孩子表现出还没玩够，不妨先听听他的想法，理解他当下的沉浸感，而不是强迫立即执行。[1]\n\n通用建议：将“收玩具”拆解成具体的、有趣的小任务，例如比赛看谁捡得快，或者按颜色归类，往往比单纯的指令更能调动孩子的积极性。如果孩子确实难以配合，给予适度的自主选择权（例如先收这一堆还是那一堆），通常比强行要求更有效果。",
+      "citations": [
+        {
+          "start": 161,
+          "end": 164,
+          "number": 1,
+          "source": 0
+        },
+        {
+          "start": 207,
+          "end": 210,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": false,
+      "status": "rejected",
+      "reason": "CHECK_FAILED",
+      "final": false,
+      "retract": true,
+      "saveAllowed": false,
+      "input_tokens": 968,
+      "output_tokens": 219,
+      "stored": false,
+      "bound": false,
+      "calls": 3
+    },
+    {
+      "question": "收玩具前怎么做过渡提醒？请只给出资料里的那句示例话术。",
+      "expected": 0,
+      "scores": [
+        0.8329813679478922,
+        0.5854899432379119
+      ],
+      "provided": [
+        0
+      ],
+      "text": "“这辆车开回车库，就一起收积木”[1]。",
+      "citations": [
+        {
+          "start": 16,
+          "end": 19,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 968,
+      "output_tokens": 21,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    },
+    {
+      "draft": {
+        "title": "收玩具前的过渡提醒",
+        "text": "游戏快结束时，先告诉孩子下一步要收玩具。可以说“这辆车开回车库，就一起收积木”。如果孩子还没准备好，先听听他的想法，不强迫。",
+        "age": {
+          "minMonths": 24,
+          "maxMonths": 36
+        },
+        "categories": [
+          "daily-care",
+          "communication",
+          "emotions"
+        ]
+      }
+    }
+  ]
+}

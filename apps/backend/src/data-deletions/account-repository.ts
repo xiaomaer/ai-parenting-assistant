@@ -17,7 +17,7 @@ import {
   session,
   user,
 } from '../db/schema.js';
-import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
+import { lockKnowledgeMutation } from '../knowledge/mutation-lock.js';
 import { recordedRecoveryMutation } from './account-recovery.js';
 import type { AccountRecoveryJournal } from './recovery-journal.js';
 import { deletionFingerprint, deletionPreviewTokens } from './preview-token.js';

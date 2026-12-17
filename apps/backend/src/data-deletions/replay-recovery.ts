@@ -8,10 +8,13 @@ import {
   session,
   user,
 } from '../db/schema.js';
-import { replayKnowledgeWithdrawal } from '../knowledge/repository.js';
+import { replayLibraryWithdrawal } from '../knowledge/admin/withdrawal.js';
 import { terminalActivity } from '../runs/activity.js';
 import { replayRecordedChanges } from './account-recovery.js';
-import type { AccountRecoveryJournal } from './recovery-journal.js';
+import {
+  AccountRecoveryError,
+  type AccountRecoveryJournal,
+} from './recovery-journal.js';
 import { replayObjectDeletion } from './repository.js';
 
 export async function replayDeletionsAndWithdrawals(
@@ -19,6 +22,18 @@ export async function replayDeletionsAndWithdrawals(
   journal: AccountRecoveryJournal,
 ) {
   return replayRecordedChanges(db, journal, async (tx, entries) => {
+    // 旧撤下记录只能在旧存储已移除后按无目标处理，不能套用到新版资料。
+    if (
+      entries.some((entry) => 'kind' in entry && entry.kind === 'withdrawal')
+    ) {
+      const result = await tx.execute(
+        sql`select to_regclass('public.knowledge_documents') is not null as legacy`,
+      );
+      if (result.rows[0]?.legacy)
+        throw new AccountRecoveryError(
+          '旧库仍有撤下操作，请使用匹配的旧版本隔离恢复',
+        );
+    }
     const counts = {
       checkedDeletions: 0,
       deletedAccounts: 0,
@@ -37,10 +52,12 @@ export async function replayDeletionsAndWithdrawals(
       } else if (entry.kind === 'object') {
         counts.checkedObjectDeletions++;
         if (await replayObjectDeletion(tx, entry)) counts.deletedObjects++;
+      } else if (entry.kind === 'library') {
+        counts.checkedWithdrawals++;
+        if (await replayLibraryWithdrawal(tx, entry.target, entry.targetId))
+          counts.withdrawnSources++;
       } else if (entry.kind === 'withdrawal') {
         counts.checkedWithdrawals++;
-        if (await replayKnowledgeWithdrawal(tx, entry.sourceId))
-          counts.withdrawnSources++;
       }
     }
     await tx.delete(session);

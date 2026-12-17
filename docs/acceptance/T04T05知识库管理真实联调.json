@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-17",
+  "scenario": "虚构样本，30 月。scores、expected、actual、references 依据 samples 数组从 0 开始编号。",
+  "httpTotal": 20,
+  "review": "四题召回符合预设，语义不通过。未调整阈值，未启用重排。",
+  "initial": {
+    "started": "2026-12-17T07:47:43.262Z",
+    "model": "gemini-3.1-flash-lite",
+    "embedding": "gemini-embedding-001",
+    "dimensions": 768,
+    "minimumScore": 0.7674939126515937,
+    "rerank": false,
+    "samples": [
+      [
+        "收玩具前的过渡提醒",
+        "游戏快结束时，先告诉孩子下一步要收玩具。可以说“这辆车开回车库，就一起收积木”。如果孩子还没准备好，先听听他的想法，不强迫。"
+      ],
+      [
+        "亲子共读时怎么翻页",
+        "和孩子一起读绘本时，可以让孩子自己翻页。孩子停在喜欢的画面时，等他看完再翻，不催促。"
+      ]
+    ],
+    "probes": [
+      [
+        "孩子玩完不肯收玩具，怎么提前提醒？",
+        0
+      ],
+      [
+        "看绘本时孩子盯着一页不愿往下翻，要催他吗？",
+        1
+      ],
+      [
+        "孩子不肯结束游戏，如何预告接下来要把积木放回去？",
+        0
+      ],
+      [
+        "下雨天出门怎么选雨靴？",
+        null
+      ]
+    ],
+    "http": [
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 2147
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 918
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 501
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 430
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 307
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 510
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 525
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 777
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 320
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 726
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 393
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 489
+      },
+      {
+        "stage": "generation",
+        "status": 200,
+        "ms": 1859
+      }
+    ],
+    "results": [
+      {
+        "title": "收玩具前的过渡提醒",
+        "status": "ready",
+        "stage": "done",
+        "error": null
+      },
+      {
+        "title": "亲子共读时怎么翻页",
+        "status": "ready",
+        "stage": "done",
+        "error": null
+      },
+      {
+        "ageMonths": 60,
+        "reason": "AGE_MISMATCH"
+      },
+      {
+        "ageMonths": 73,
+        "reason": "AGE_OUT_OF_SCOPE"
+      },
+      {
+        "question": "孩子玩完不肯收玩具，怎么提前提醒？",
+        "expected": 0,
+        "scores": [
+          0.8269225072403253,
+          0.6071762783107094
+        ],
+        "actual": [
+          0
+        ]
+      },
+      {
+        "question": "看绘本时孩子盯着一页不愿往下翻，要催他吗？",
+        "expected": 1,
+        "scores": [
+          0.6302894166025719,
+          0.8046395059252316
+        ],
+        "actual": [
+          1
+        ]
+      },
+      {
+        "question": "孩子不肯结束游戏，如何预告接下来要把积木放回去？",
+        "expected": 0,
+        "scores": [
+          0.7920418753549098,
+          0.6222179836707155
+        ],
+        "actual": [
+          0
+        ]
+      },
+      {
+        "question": "下雨天出门怎么选雨靴？",
+        "expected": null,
+        "scores": [
+          0.51935586217905,
+          0.5196471786919656
+        ],
+        "actual": []
+      }
+    ],
+    "localStatus": {
+      "endpoint": "/features/extract",
+      "status": 503,
+      "note": "上游返回 200，接口未得到可用草稿。未保存上游原始文本。"
+    }
+  },
+  "structuredOutputRetest": {
+    "started": "2026-12-17T07:49:04.711Z",
+    "model": "gemini-3.1-flash-lite",
+    "embedding": "gemini-embedding-001",
+    "dimensions": 768,
+    "minimumScore": 0.7674939126515937,
+    "rerank": false,
+    "samples": [
+      [
+        "收玩具前的过渡提醒",
+        "游戏快结束时，先告诉孩子下一步要收玩具。可以说“这辆车开回车库，就一起收积木”。如果孩子还没准备好，先听听他的想法，不强迫。"
+      ]
+    ],
+    "probes": [],
+    "http": [
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 2559
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 771
+      },
+      {
+        "stage": "generation",
+        "status": 200,
+        "ms": 2119
+      },
+      {
+        "stage": "countTokens",
+        "status": 200,
+        "ms": 333
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 957
+      },
+      {
+        "stage": "generation",
+        "status": 200,
+        "ms": 1040
+      }
+    ],
+    "results": [
+      {
+        "title": "收玩具前的过渡提醒",
+        "status": "ready",
+        "stage": "done",
+        "error": null
+      },
+      {
+        "ageMonths": 60,
+        "reason": "AGE_MISMATCH"
+      },
+      {
+        "ageMonths": 73,
+        "reason": "AGE_OUT_OF_SCOPE"
+      },
+      {
+        "draft": {
+          "title": "如何帮助幼儿养成收纳玩具的好习惯",
+          "text": "当游戏接近尾声时，直接强行中止可能会引起幼儿的抵触情绪。建议家长在收玩具前给予适度的过渡提醒，例如使用“这辆车开回车库，我们就一起收积木”这类具体的场景化引导。这种方法能帮助孩子建立预期，平稳地从游戏状态过渡到整理环节。如果孩子此时表现出还没准备好或不情愿，家长应保持耐心，先倾听并理解他的想法，尊重孩子的感受，而不是强迫其立刻执行，通过积极的沟通引导孩子主动配合。",
+          "age": {
+            "minMonths": 24,
+            "maxMonths": 36
+          },
+          "categories": [
+            "daily-care",
+            "communication",
+            "emotions",
+            "caregiver"
+          ]
+        }
+      },
+      {
+        "answer": {
+          "text": "面对 2 岁半的孩子，他们正处于建立秩序感和自我主张的阶段，对突然中断游戏容易产生抵触。你可以尝试用更具体的动作来引导：在孩子玩得兴起时，提前 5-10 分钟介入，说：“我们再玩两个积木，就把它们送回箱子里的家，好吗？” [1]\n\n如果孩子表现出拒绝，先停下来听听他的想法，比如问他：“你是不是还想把这个高塔再加高一层？” [1] 给予他一点控制权，确认他听到了你的提醒，往往比强迫立即收纳更容易让他配合。\n\n通用建议：将收玩具本身变成游戏的一部分，比如比赛谁装得快、或者给玩具分类，能有效降低孩子的抗拒心理。如果孩子正处于情绪爆发期，不必急于争执，可以先平复情绪后再进行引导。",
+          "citations": [
+            {
+              "end": 114,
+              "start": 111,
+              "number": 1,
+              "referenceId": "5339a7c82d65f59321205c34c31e792f30a32a53831d7585dfbb6c4dd70fd947"
+            },
+            {
+              "end": 165,
+              "start": 162,
+              "number": 1,
+              "referenceId": "5339a7c82d65f59321205c34c31e792f30a32a53831d7585dfbb6c4dd70fd947"
+            }
+          ],
+          "messageId": "dc6bfb21-66a0-4c1d-a7ba-72bd858e9bca",
+          "prototype": false,
+          "answerType": "knowledge-chat",
+          "saveAllowed": true,
+          "policyVersion": "knowledge-enhanced-v2",
+          "retrievalStatus": "matched",
+          "knowledgeProvided": true,
+          "savePolicyVersion": "user-confirmed-action-v1"
+        },
+        "references": [
+          0
+        ],
+        "status": "run.ended",
+        "usage": {
+          "input_tokens": 913,
+          "output_tokens": 202
+        }
+      }
+    ],
+    "review": {
+      "extraction": "草稿结构、月龄和分类合法，保留先倾听和不强迫，新增抵触情绪及效果推断，需编辑。",
+      "answer": "未通过。两处引用均指向第一份资料。原文没有提前 5–10 分钟、再玩两块积木或高塔例句。"
+    }
+  },
+  "generationOnlyRetest": {
+    "started": "2026-12-17T07:51:21.128Z",
+    "model": "gemini-3.1-flash-lite",
+    "question": "孩子玩完不肯收玩具，怎么提前提醒？",
+    "source": [
+      "收玩具前的过渡提醒",
+      "游戏快结束时，先告诉孩子下一步要收玩具。可以说“这辆车开回车库，就一起收积木”。如果孩子还没准备好，先听听他的想法，不强迫。"
+    ],
+    "answer": "2岁半的孩子正处于自我意识迅速发展的阶段，建立规则确实需要一点技巧。你可以尝试在游戏快结束时提前发出信号，让孩子心理上有个准备过程。\n\n比如，你可以走过去蹲下来轻声说：“这辆车开回车库，就一起收积木。”[cite:K1] 如果他还在专注玩耍，没有立刻回应，先观察一下他的反应，听听他此时对这个玩具的想法，不要强迫他立刻停下[cite:K1]。\n\n通用建议：给予孩子一定的“缓冲时间”，比如在收纳前5分钟提醒一次，让他们觉得是在完成一个“任务”而不是被突然打断。如果孩子表现出抵触，可以和他玩个比赛，比如“看谁先把积木捡进篮子里”，将收玩具变成游戏的一部分，往往比单纯的指令更有效。",
+    "usage": {
+      "inputTokens": 961,
+      "outputTokens": 184
+    },
+    "count": 1,
+    "status": 200,
+    "review": "仅复测生成，使用相同问题、月龄及已命中原文。原例句恢复，但新增蹲下等动作和发展定性，通用建议仍有 5 分钟。语义未通过。"
+  }
+}

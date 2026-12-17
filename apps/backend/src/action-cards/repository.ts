@@ -27,7 +27,7 @@ import {
   profiles,
   runs,
 } from '../db/schema.js';
-import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
+import { lockKnowledgeMutation } from '../knowledge/mutation-lock.js';
 import { reconcileRunKnowledge } from '../knowledge/run-validity.js';
 import { readBackground } from '../children/backgrounds.js';
 import { actionConflict, actionNotFound, ActionError } from './errors.js';

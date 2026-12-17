@@ -40,10 +40,10 @@ test(
     };
     const modules = [
       'knowledge/pipeline.ts',
-      'knowledge/vector-repository.ts',
+      'knowledge/admin/evidence.ts',
       'knowledge/clients.ts',
       'knowledge/services.ts',
-      'knowledge/excerpts.ts',
+      'knowledge/admin/segment.ts',
       'runs/retrieval-query.ts',
     ];
     const implementation = Object.fromEntries(

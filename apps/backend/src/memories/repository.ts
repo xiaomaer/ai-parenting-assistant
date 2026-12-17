@@ -19,7 +19,7 @@ import {
   profiles,
   runs,
 } from '../db/schema.js';
-import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
+import { lockKnowledgeMutation } from '../knowledge/mutation-lock.js';
 import { terminalActivity } from '../runs/activity.js';
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0];

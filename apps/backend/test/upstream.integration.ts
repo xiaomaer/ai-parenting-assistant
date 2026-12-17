@@ -1,3 +1,4 @@
+import { todayInShanghai } from '@parenting/contracts';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
@@ -24,7 +25,7 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
   t.beforeEach(async () => {
     logs.length = 0;
     await pool.query(
-      'TRUNCATE "user", model_quota_buckets, knowledge_documents CASCADE',
+      'TRUNCATE "user", model_quota_buckets, kb_sources CASCADE',
     );
   });
   const modelConfig = {
@@ -35,7 +36,7 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
     apiKey: 'synthetic',
   };
 
-  async function setup(rpm = 10) {
+  async function setup(rpm = 10, knownAge = false) {
     const ownerId = randomUUID(),
       sessionId = randomUUID(),
       conversationId = randomUUID();
@@ -54,7 +55,9 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
       id: conversationId,
       ownerId,
       subjectName: '临时对象',
-      age: null,
+      age: knownAge
+        ? { kind: 'manual', months: 30, observedOn: todayInShanghai() }
+        : null,
       question: '虚构重试问题',
       operationId: randomUUID(),
       requestHash: 'synthetic',
@@ -426,7 +429,7 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
         error.code === 'KNOWLEDGE_RATE_LIMITED',
     );
     assert.equal(calls, 1);
-    const s = await setup();
+    const s = await setup(10, true);
     const repository = withKnowledge(db, s.repository, {
       minimumScore: 0,
       embed: async () => {

@@ -7,14 +7,14 @@ import {
   type RetrievalStatus,
 } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
-import { createVectorRepository } from '../knowledge/vector-repository.js';
+import { lockKnowledgeMutation } from '../knowledge/mutation-lock.js';
 import { retrieveKnowledge } from '../knowledge/pipeline.js';
 import { requiredKnowledgePurposes } from '../knowledge/usage-policy.js';
 import type { KnowledgeServices } from '../knowledge/clients.js';
 import { KnowledgeError } from '../knowledge/errors.js';
 import type { KnowledgeChunk } from '../knowledge/chunks.js';
 import type { RunRepository } from './repository.js';
-import { completeShortCards } from '../knowledge/excerpts.js';
+import { verifySnapshot } from '../knowledge/admin/evidence.js';
 import { runKnowledge } from '../db/schema.js';
 import { UpstreamError, upstreamReason } from '../models/upstream.js';
 import { isWeatherOnly } from '../weather/request-scope.js';
@@ -56,11 +56,6 @@ export function withKnowledge(
     'knowledgeSubtopicsEnabled' | 'contextSummaryEnabled'
   >,
 ): RunRepository {
-  const knowledge = createVectorRepository(
-    db,
-    services.profile,
-    services.providers,
-  );
   const purposes = requiredKnowledgePurposes(services.rerank !== null);
   const snapshots = new Map<string, Snapshot>();
 
@@ -269,6 +264,13 @@ export function withKnowledge(
         recent ??= await base.context(ownerId, id, false, signal);
         if (typeof recent === 'string')
           throw new KnowledgeError('CHAT_CONTEXT_REQUIRED', '知识聊天缺少消息');
+        if (snapshot.ids.length)
+          await verifySnapshot(
+            db,
+            snapshot.chunks,
+            snapshot.ageMonths,
+            services,
+          );
         return {
           ...recent,
           ageMonths: snapshot.ageMonths,
@@ -335,57 +337,50 @@ export function withKnowledge(
             if (!active(row.status)) snapshots.delete(id);
             return row;
           }
-          checked = await knowledge.commitWithCitations(
-            snapshot.ids,
-            snapshot.ids,
-            snapshot.ageMonths,
-            async (tx) => {
-              if (
-                (await completeShortCards(tx, snapshot.chunks)).length !==
-                snapshot.chunks.length
-              )
-                throw new KnowledgeError(
-                  'INVALID_SOURCE_SNAPSHOT',
-                  '完整资料资格已变化',
-                );
-              const completed = await base.checkInTransaction(
-                tx,
-                ownerId,
-                id,
-                change,
-              );
-              if (completed.status === 'completed')
-                await tx.insert(runKnowledge).values({
-                  runId: id,
-                  snapshot: {
-                    version: 'knowledge-v1',
-                    purposes,
-                    ageMonths: snapshot.ageMonths,
-                    chunks: snapshot.chunks.map(
-                      ({ id, sourceId, version, sourceHash }) => ({
-                        id,
-                        sourceId,
-                        version,
-                        sourceHash,
-                      }),
-                    ),
-                  },
-                });
-              return completed;
-            },
-            purposes,
-          );
+          checked = await db.transaction(async (tx) => {
+            await lockKnowledgeMutation(tx);
+            await verifySnapshot(
+              tx,
+              snapshot.chunks,
+              snapshot.ageMonths,
+              services,
+            );
+            const completed = await base.checkInTransaction(
+              tx,
+              ownerId,
+              id,
+              change,
+            );
+            if (completed.status === 'completed')
+              await tx.insert(runKnowledge).values({
+                runId: id,
+                snapshot: {
+                  version: 'knowledge-v1',
+                  purposes,
+                  ageMonths: snapshot.ageMonths,
+                  chunks: snapshot.chunks.map(
+                    ({ id, sourceId, version, sourceHash }) => ({
+                      id,
+                      sourceId,
+                      version,
+                      sourceHash,
+                    }),
+                  ),
+                },
+              });
+            return completed;
+          });
         } else {
           if (!snapshot.ids.length) {
             const row = await base.check(ownerId, id, change);
             if (!active(row.status)) snapshots.delete(id);
             return row;
           }
-          await knowledge.citations(
-            snapshot.ids,
-            snapshot.ids,
+          await verifySnapshot(
+            db,
+            snapshot.chunks,
             snapshot.ageMonths,
-            purposes,
+            services,
           );
           checked = await base.check(ownerId, id, change);
         }

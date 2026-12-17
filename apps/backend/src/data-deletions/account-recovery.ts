@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Database } from '../db/client.js';
 import { accountRecoveryCheckpoint as checkpoint } from '../db/schema.js';
-import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
+import { lockKnowledgeMutation } from '../knowledge/mutation-lock.js';
 import {
   AccountRecoveryError,
   type AccountRecoveryJournal,

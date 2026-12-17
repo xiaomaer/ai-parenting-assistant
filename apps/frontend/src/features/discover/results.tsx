@@ -166,12 +166,14 @@ export function DiscoveryResults({
             <Separator />
           </div>
           <CardFooter className="flex flex-wrap gap-2 px-5 sm:px-7">
-            <Button asChild variant="outline">
-              <a href={item.url} target="_blank" rel="noreferrer">
-                查看原始依据{' '}
-                <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
-              </a>
-            </Button>
+            {item.url && (
+              <Button asChild variant="outline">
+                <a href={item.url} target="_blank" rel="noreferrer">
+                  查看原始依据{' '}
+                  <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
+                </a>
+              </Button>
+            )}
             <Button asChild variant="secondary">
               <Link
                 to={askPath}

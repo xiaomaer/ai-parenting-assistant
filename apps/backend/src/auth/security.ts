@@ -26,8 +26,13 @@ export function checkBusinessCsrf(
   if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return;
   if (
     request.headers['x-csrf-protection'] !== '1' ||
-    request.headers['content-type']?.split(';')[0]?.trim() !==
-      'application/json'
+    (request.headers['content-type']?.split(';')[0]?.trim() !==
+      'application/json' &&
+      !(
+        request.method === 'POST' &&
+        request.routeOptions.url === '/api/admin/knowledge/sources' &&
+        request.headers['content-type']?.startsWith('multipart/form-data;')
+      ))
   ) {
     return reply.code(403).send({
       code: 'FORBIDDEN',

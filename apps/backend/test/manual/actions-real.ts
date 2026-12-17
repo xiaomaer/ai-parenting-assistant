@@ -8,14 +8,15 @@ import type { Pool } from 'pg';
 import { todayInShanghai } from '@parenting/contracts';
 import { createContextApp } from '../helpers/context-app.js';
 import { createExcerptApp, readFrames } from '../helpers/excerpt-app.js';
-import { approvedKnowledge } from '../helpers/knowledge-database.js';
+import {
+  seedLibrary,
+  approvedKnowledge,
+} from '../helpers/knowledge-database.js';
 import { readModelConfig } from '../../src/models/config.js';
 import { createModels } from '../../src/models/models.js';
 import { readKnowledgeConfig } from '../../src/knowledge/config.js';
 import { createKnowledgeServices } from '../../src/knowledge/services.js';
 import { prepareKnowledgeChunks } from '../../src/knowledge/chunks.js';
-import { manifestHash } from '../../src/knowledge/manifest.js';
-import { knowledgeEmbeddingProfile } from '../../src/knowledge/embedding-profile.js';
 
 const fixtureText = await readFile(
   new URL(
@@ -279,7 +280,7 @@ if (!process.argv.includes('--execute')) {
           'T12-REAL-FICTIONAL-CARD',
           plan.card,
         );
-        await f.sources.import(manifest, 0);
+
         const vectors = [];
         for (const chunk of prepareKnowledgeChunks(manifest))
           vectors.push(
@@ -289,12 +290,7 @@ if (!process.argv.includes('--execute')) {
               AbortSignal.timeout(90000),
             ),
           );
-        await f.vectors.index(
-          manifest.sourceId,
-          manifestHash(manifest),
-          knowledgeEmbeddingProfile,
-          vectors,
-        );
+        await seedLibrary(f.db, manifest, vectors[0]!, f.knowledge);
         app = f.app;
         pool = f.pool;
         cookie = f.owner.cookie;

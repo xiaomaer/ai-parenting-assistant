@@ -18,10 +18,12 @@ for image in "$db_image" "$app_image"; do
   }
 done
 
-# 只校验本流程生成的两个文件，拒绝清单中的任意外部路径。
+# 只校验本流程生成的固定文件，拒绝清单中的任意外部路径。
 (
   cd -- "$snapshot"
-  sha256sum parenting.dump manifest | cmp -s - SHA256SUMS
+  files=(parenting.dump manifest)
+  if [[ -f library.tar ]]; then files+=(library.tar); fi
+  sha256sum "${files[@]}" | cmp -s - SHA256SUMS
 ) || {
   printf '%s\n' '备份转储或版本清单未通过校验' >&2
   exit 1
@@ -53,6 +55,30 @@ done
 [[ "$(docker inspect --format '{{.State.Health.Status}}' "$recovery")" = healthy ]]
 docker exec -i "$recovery" pg_restore -w --single-transaction \
   --no-owner --no-privileges -U postgres -d parenting_recovery < "$snapshot/parenting.dump"
+
+has_library="$(docker exec "$recovery" psql -XAtw -U postgres -d parenting_recovery -v ON_ERROR_STOP=1 \
+  -c "SELECT to_regclass('public.kb_sources') IS NOT NULL")"
+if [[ "$has_library" = t ]]; then
+  [[ -f "$snapshot/library.tar" ]] || {
+    printf '%s\n' '缺少知识库原件归档，请保持恢复环境隔离' >&2
+    exit 1
+  }
+  library_copy="$(mktemp -d)"
+  tar -xf "$snapshot/library.tar" --no-same-owner --no-same-permissions -C "$library_copy"
+  printf '私有快照隔离目录 %s，核对后再启用\n' "$library_copy"
+  docker exec "$recovery" psql -XAtw -U postgres -d parenting_recovery -v ON_ERROR_STOP=1 \
+    -c "SELECT coalesce(hash, ''), coalesce(snapshot, '') FROM kb_sources
+        WHERE snapshot IS NOT NULL OR hash IS NOT NULL OR status IN ('ready', 'internal')" |
+  while IFS='|' read -r digest name; do
+    [[ "$name" =~ ^[0-9a-f-]{36}$ && "$digest" =~ ^[0-9a-f]{64}$ ]]
+    [[ -f "$library_copy/$name" && ! -L "$library_copy/$name" ]]
+    checksum="$(sha256sum "$library_copy/$name")"
+    [[ "${checksum%% *}" = "$digest" ]] || {
+      printf '%s\n' '知识库原件与数据库哈希不符，请保持恢复环境隔离' >&2
+      exit 1
+    }
+  done
+fi
 
 docker run --rm -i --pull=never --read-only --network "container:$recovery" \
   --user "$(id -u):$(id -g)" \

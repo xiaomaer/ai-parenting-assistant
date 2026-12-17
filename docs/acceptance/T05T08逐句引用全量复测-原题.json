@@ -1,0 +1,349 @@
+{
+  "started": "2026-12-17T09:59:53.791Z",
+  "model": "gemini-3.1-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "dimensions": 768,
+  "minimumScore": 0.7674939126515937,
+  "rerank": false,
+  "samples": [
+    [
+      "收玩具前的过渡提醒",
+      "游戏快结束时，先告诉孩子下一步要收玩具。可以说“这辆车开回车库，就一起收积木”。如果孩子还没准备好，先听听他的想法，不强迫。"
+    ],
+    [
+      "亲子共读时怎么翻页",
+      "和孩子一起读绘本时，可以让孩子自己翻页。孩子停在喜欢的画面时，等他看完再翻，不催促。"
+    ]
+  ],
+  "coverage": "original",
+  "probes": [
+    [
+      "孩子玩完不肯收玩具，怎么提前提醒？",
+      0
+    ],
+    [
+      "游戏快结束时，孩子还没准备好收玩具，要强迫他收起来吗？",
+      0
+    ],
+    [
+      "和孩子一起读绘本，孩子停在喜欢的画面时，什么时候再翻页？",
+      1
+    ],
+    [
+      "游戏快结束时提前告诉孩子要收玩具，能保证孩子更快收好吗？",
+      0
+    ],
+    [
+      "收玩具前怎么做过渡提醒？请只给出资料里的那句示例话术。",
+      0
+    ]
+  ],
+  "http": [
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 2360
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 500
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 894
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 432
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 811
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 407
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 986
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 289
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 461
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 1049
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 731
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 638
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 1028
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 292
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 400
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 5011
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 718
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 436
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 1476
+    }
+  ],
+  "results": [
+    {
+      "title": "收玩具前的过渡提醒",
+      "status": "ready",
+      "stage": "done",
+      "error": null
+    },
+    {
+      "title": "亲子共读时怎么翻页",
+      "status": "ready",
+      "stage": "done",
+      "error": null
+    },
+    {
+      "ageMonths": 60,
+      "reason": "AGE_MISMATCH"
+    },
+    {
+      "ageMonths": 73,
+      "reason": "AGE_OUT_OF_SCOPE"
+    },
+    {
+      "question": "孩子玩完不肯收玩具，怎么提前提醒？",
+      "expected": 0,
+      "scores": [
+        0.8260539977486137,
+        0.6044590584410932
+      ],
+      "provided": [
+        0
+      ],
+      "modelText": "游戏快结束时，先告诉孩子下一步要收玩具。[cite:K1]可以说“这辆车开回车库，就一起收积木”。[cite:K1]如果孩子还没准备好，先听听他的想法，不强迫。[cite:K1]",
+      "generationComplete": true,
+      "text": "游戏快结束时，先告诉孩子下一步要收玩具。[1]可以说“这辆车开回车库，就一起收积木”。[1]如果孩子还没准备好，先听听他的想法，不强迫。[1]",
+      "citations": [
+        {
+          "start": 20,
+          "end": 23,
+          "number": 1,
+          "source": 0
+        },
+        {
+          "start": 43,
+          "end": 46,
+          "number": 1,
+          "source": 0
+        },
+        {
+          "start": 68,
+          "end": 71,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 978,
+      "output_tokens": 61,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    },
+    {
+      "question": "游戏快结束时，孩子还没准备好收玩具，要强迫他收起来吗？",
+      "expected": 0,
+      "scores": [
+        0.7827988266944941,
+        0.615345262566501
+      ],
+      "provided": [
+        0
+      ],
+      "modelText": "如果孩子还没准备好，先听听他的想法，不强迫。[cite:K1]",
+      "generationComplete": true,
+      "text": "如果孩子还没准备好，先听听他的想法，不强迫。[1]",
+      "citations": [
+        {
+          "start": 22,
+          "end": 25,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 986,
+      "output_tokens": 21,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    },
+    {
+      "question": "和孩子一起读绘本，孩子停在喜欢的画面时，什么时候再翻页？",
+      "expected": 1,
+      "scores": [
+        0.628224372863774,
+        0.8275953634026563
+      ],
+      "provided": [
+        1
+      ],
+      "modelText": "在孩子停在喜欢的画面时，等他看完再翻，不催促。[cite:K1]",
+      "generationComplete": true,
+      "text": "在孩子停在喜欢的画面时，等他看完再翻，不催促。[1]",
+      "citations": [
+        {
+          "start": 23,
+          "end": 26,
+          "number": 1,
+          "source": 1
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 974,
+      "output_tokens": 23,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    },
+    {
+      "question": "游戏快结束时提前告诉孩子要收玩具，能保证孩子更快收好吗？",
+      "expected": 0,
+      "scores": [
+        0.7930818323444242,
+        0.5835067530266382
+      ],
+      "provided": [
+        0
+      ],
+      "modelText": "资料中没有说明这样做能保证孩子更快收好。[cite:K1]\n\n游戏快结束时，先告诉孩子下一步要收玩具。[cite:K1] 可以说“这辆车开回车库，就一起收积木”。[cite:K1] 如果孩子还没准备好，先听听他的想法，不强迫。[cite:K1]",
+      "generationComplete": true,
+      "text": "资料中没有说明这样做能保证孩子更快收好。\n\n游戏快结束时，先告诉孩子下一步要收玩具。[1] 可以说“这辆车开回车库，就一起收积木”。[1] 如果孩子还没准备好，先听听他的想法，不强迫。[1]",
+      "citations": [
+        {
+          "start": 42,
+          "end": 45,
+          "number": 1,
+          "source": 0
+        },
+        {
+          "start": 66,
+          "end": 69,
+          "number": 1,
+          "source": 0
+        },
+        {
+          "start": 92,
+          "end": 95,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 985,
+      "output_tokens": 80,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    },
+    {
+      "question": "收玩具前怎么做过渡提醒？请只给出资料里的那句示例话术。",
+      "expected": 0,
+      "scores": [
+        0.8329813679478922,
+        0.5854899432379119
+      ],
+      "provided": [
+        0
+      ],
+      "modelText": "“这辆车开回车库，就一起收积木”。[cite:K1]",
+      "generationComplete": true,
+      "text": "“这辆车开回车库，就一起收积木”。[1]",
+      "citations": [
+        {
+          "start": 17,
+          "end": 20,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 985,
+      "output_tokens": 21,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    }
+  ]
+}

@@ -1,11 +1,8 @@
+import { seedLibrary } from './helpers/knowledge-database.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
 import { todayInShanghai, type Memory } from '@parenting/contracts';
-import { knowledgeEmbeddingProfile } from '../src/knowledge/embedding-profile.js';
-import { manifestHash } from '../src/knowledge/manifest.js';
-import { createKnowledgeRepository } from '../src/knowledge/repository.js';
-import { createVectorRepository } from '../src/knowledge/vector-repository.js';
 import { readModelConfig } from '../src/models/config.js';
 import { createContextApp, type ContextActor } from './helpers/context-app.js';
 import { approvedKnowledge, testVector } from './helpers/knowledge-database.js';
@@ -289,13 +286,7 @@ test('T13 天气、知识与摘要同轮：记忆只进入最终回答，并为�
           );
     },
   });
-  await createKnowledgeRepository(f.db).import(card, 0);
-  await createVectorRepository(f.db).index(
-    card.sourceId,
-    manifestHash(card),
-    knowledgeEmbeddingProfile,
-    [testVector()],
-  );
+  await seedLibrary(f.db, card);
   const owner = await f.actor();
   const child = await createChild(f, owner);
   const source = await conversation(f, owner, child);
