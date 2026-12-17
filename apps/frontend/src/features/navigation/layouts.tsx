@@ -87,6 +87,7 @@ export function ProtectedLayout() {
   }, []);
   const asking = location.pathname === '/ask';
   const chatting = /^\/conversations\/[^/]+$/.test(location.pathname);
+  const discovering = location.pathname === '/discover';
   return (
     <ActionWorkspaceProvider>
       <div
@@ -100,7 +101,7 @@ export function ProtectedLayout() {
         >
           <main
             id="main-content"
-            className={`mx-auto w-full min-w-0 flex-1 ${chatting ? 'flex min-h-0 flex-col' : asking ? 'max-w-[824px] px-5 pt-2 pb-10 sm:px-8 sm:pt-4 xl:pt-7' : 'max-w-5xl px-5 py-10 sm:px-10 sm:py-16'}`}
+            className={`mx-auto w-full min-w-0 flex-1 ${chatting ? 'flex min-h-0 flex-col' : asking ? 'max-w-[824px] px-5 pt-2 pb-10 sm:px-8 sm:pt-4 xl:pt-7' : discovering ? 'max-w-[1184px] px-4 py-6 sm:px-8 sm:py-10 lg:px-10 xl:px-16' : 'max-w-5xl px-5 py-10 sm:px-10 sm:py-16'}`}
           >
             <Outlet context={{ initialQuestion, setInitialQuestion }} />
           </main>

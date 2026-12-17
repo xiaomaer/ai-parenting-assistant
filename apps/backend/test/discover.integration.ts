@@ -94,11 +94,13 @@ test('T14：账号关注可恢复，仅本人可更新，发现受类别、月�
   await repository.import(fixture('discovery-3', ['daily-care']), 0);
   await repository.import(fixture('discovery-4', ['communication'], 23, 24), 0);
   await repository.import(approvedKnowledge('legacy-approval'), 0);
-  const denied = fixture('discovery-denied');
-  await repository.import(
-    { ...denied, discovery: { ...denied.discovery, status: 'denied' } },
-    0,
-  );
+  for (const status of ['denied', 'unknown'] as const) {
+    const card = fixture(`discovery-${status}`);
+    await repository.import(
+      { ...card, discovery: { ...card.discovery, status } },
+      0,
+    );
+  }
   await repository.import(
     {
       ...fixture('dependent'),

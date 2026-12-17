@@ -180,6 +180,12 @@ export async function preflight(
     true,
     services,
   );
+  const previous: Record<string, unknown> | undefined = current && {
+    ...current.metadata,
+    originalText: current.originalText,
+    chineseText: current.chineseText,
+  };
+  const fields = manifest as unknown as Record<string, unknown>;
   return {
     valid: true,
     manifest,
@@ -194,19 +200,9 @@ export async function preflight(
           ]
         : []),
     ],
-    changes: current
-      ? Object.keys(manifest).filter(
-          (key) =>
-            !isDeepStrictEqual(
-              (manifest as unknown as Record<string, unknown>)[key],
-              (
-                {
-                  ...current.metadata,
-                  originalText: current.originalText,
-                  chineseText: current.chineseText,
-                } as Record<string, unknown>
-              )[key],
-            ),
+    changes: previous
+      ? [...new Set([...Object.keys(fields), ...Object.keys(previous)])].filter(
+          (key) => !isDeepStrictEqual(fields[key], previous[key]),
         )
       : ['首次导入'],
     chunks: prepareKnowledgeChunks(manifest).map(

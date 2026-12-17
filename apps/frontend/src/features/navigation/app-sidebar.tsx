@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Baby,
   BookmarkCheck,
+  ChevronRight,
   Compass,
   Menu,
   MessageSquarePlus,
@@ -47,8 +48,13 @@ function SidebarContents({
         <div className="shrink-0">
           <Brand />
         </div>
-        <nav aria-label="主要导航" className="grid shrink-0 gap-1">
-          <Button asChild variant="secondary" className="w-full justify-start">
+        <nav aria-label="主要导航" className="grid shrink-0 gap-2">
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="w-full justify-start aria-[current=page]:bg-secondary aria-[current=page]:text-primary-emphasis"
+          >
             <NavLink to="/ask" onClick={onNavigate}>
               <MessageSquarePlus aria-hidden="true" data-icon="inline-start" />
               记录新问题
@@ -57,11 +63,19 @@ function SidebarContents({
           <Button
             asChild
             variant="ghost"
-            className="w-full justify-start aria-[current=page]:bg-secondary aria-[current=page]:text-primary"
+            className="group relative h-auto min-h-15 w-full justify-start gap-2.5 rounded-lg border border-transparent py-2 text-left outline-ring/50 before:absolute before:top-1/2 before:left-0 before:hidden before:h-6 before:w-0.75 before:-translate-y-1/2 before:rounded-r-full before:bg-primary aria-[current=page]:border-primary/15 aria-[current=page]:bg-secondary aria-[current=page]:text-primary-emphasis aria-[current=page]:before:block"
           >
             <NavLink to="/discover" onClick={onNavigate}>
-              <Compass aria-hidden="true" data-icon="inline-start" />
-              发现
+              <span className="grid size-8 shrink-0 place-items-center rounded-md bg-secondary text-primary-emphasis group-aria-[current=page]:bg-card">
+                <Compass aria-hidden="true" className="size-5" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5 leading-tight">
+                <span className="font-semibold">发现</span>
+                <span className="text-xs font-normal text-muted-foreground">
+                  按月龄找养育资料
+                </span>
+              </span>
+              <ChevronRight aria-hidden="true" />
             </NavLink>
           </Button>
         </nav>
@@ -265,7 +279,7 @@ export function AppSidebar({ accountInitial }: { accountInitial: string }) {
           >
             <SheetTitle className="sr-only">会话侧栏</SheetTitle>
             <SheetDescription className="sr-only">
-              新问题、历史会话、孩子档案和账号
+              新问题、发现、历史会话、孩子档案和账号
             </SheetDescription>
             {contents('top')}
           </SheetContent>

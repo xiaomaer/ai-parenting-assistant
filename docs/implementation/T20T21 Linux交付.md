@@ -11,7 +11,7 @@ Linux 使用独立 PostgreSQL 卷、固定镜像和同源 HTTPS。应用容器�
 | `ghcr.io/xiaomaer/ai-parenting-assistant-api` | Fastify 监听 `3000`，镜像包含显式迁移和恢复命令。 |
 | `ghcr.io/xiaomaer/ai-parenting-assistant-web` | 非 root Nginx 监听 `8080`，提供 Vite 静态资源与页面深链接。 |
 
-分开接入时，由现有 HTTPS 站点将 `/api` 和 `/api/*` 原样转发给后端，其余页面及静态请求交给前端，两端对浏览器共用同一个 origin。现有 Linux Compose 的单镜像流程继续使用 Dockerfile 的默认 `runtime` 目标。若将其改为分离部署，需给 API 服务清空 `FRONTEND_DIST_DIR` 并在入口配置两个上游。工作流负责构建和发布镜像，服务器迁移与切换仍按以下操作手册执行。
+分开接入时，由现有 HTTPS 站点将 `/api` 和 `/api/*` 原样转发给后端，其余页面及静态请求交给前端，两端对浏览器共用同一个 origin。将两个镜像引用分别填为 `PARENTING_APP_IMAGE` 和 `PARENTING_WEB_IMAGE`。分离部署的 Compose 覆盖文件给 API 服务清空 `FRONTEND_DIST_DIR`，并使用 `PARENTING_WEB_IMAGE` 配置 Web 服务。以下基础 Compose 单镜像流程使用 Dockerfile 的默认 `runtime` 目标，须将 `PARENTING_APP_IMAGE` 换成相应的组合镜像。
 
 本机已构建并检查 `api`、`web` 和默认 `runtime` 的 amd64 镜像，实测 API 空库迁移与就绪、前端深链接与静态缓存，以及两个镜像推送到隔离仓库后按 digest 读取清单。实际 GHCR 首次发布由工作流进入 `main` 后执行。
 
@@ -38,7 +38,15 @@ linux up -d --wait app
 linux run --rm -T --no-deps app node dist/auth/create-account.js < /path/to/private-account.json
 ```
 
-进入试用前先创建登记后的基线备份，完成隔离恢复。使用虚构资料与 `MODEL_MODE=fixture` 执行入口验收。真实模型、知识和天气服务仅按已确认的服务端配置启用。
+进入试用前先创建登记后的基线备份，完成隔离恢复。
+
+## 真实运行配置
+
+[Linux 运行模板](../../.env.linux.runtime.example)启用 `MODEL_MODE=remote`、上下文摘要、天气和知识库。按项目权限在服务器填写 `CHAT_API_KEY`、`EMBEDDING_API_KEY` 及对应项目别名。模板使用已验证的 Google 聊天、768 维向量和无重排阈值，按实际额度调整应用侧上限。选择其他模型时核对天气的工具调用与摘要的结构化输出能力。 [模型配置与能力](./T05T06三组模型配置.md)
+
+需要用后台维护知识库时，在已登录状态从 `/api/me` 获取账号 ID，填入 `KNOWLEDGE_ADMIN_ACCOUNT_IDS`，然后进入 `/admin/knowledge` 导入已准入资料并建立索引。空库需要先准备资料与索引才能检索到依据。 [个人知识库管理后台](./T04T05个人知识库管理后台.md#配置与启用)
+
+修改 `runtime.env` 后，用既有的 Compose 文件组合执行 `up -d --force-recreate --wait app` 载入变量。仅做隔离入口演练时，可临时设置 `MODEL_MODE=fixture`，同时关闭知识库、天气和摘要开关。
 
 ## HTTPS 入口与排查
 

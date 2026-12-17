@@ -55,11 +55,24 @@ export function ManifestField({
     <Field
       key={spec.path}
       data-invalid={!!issue.length}
-      className={spec.type === 'textarea' ? 'sm:col-span-2' : undefined}
+      className={
+        spec.type === 'textarea' ||
+        spec.path === 'title' ||
+        spec.type === 'status'
+          ? 'col-span-full min-w-0 gap-2'
+          : spec.path === 'region'
+            ? 'min-w-0 gap-2 max-sm:col-span-full'
+            : 'min-w-0 gap-2'
+      }
     >
       <FieldLabel htmlFor={id}>{spec.label}</FieldLabel>
       {spec.type === 'textarea' ? (
-        <Textarea {...common} rows={4} />
+        <Textarea
+          {...common}
+          placeholder={spec.placeholder}
+          rows={4}
+          className={spec.path === 'originalText' ? 'min-h-28' : undefined}
+        />
       ) : spec.type === 'status' ? (
         <NativeSelect {...common}>
           <NativeSelectOption value="unknown">未知，待核查</NativeSelectOption>
@@ -80,6 +93,7 @@ export function ManifestField({
       ) : (
         <Input
           {...common}
+          placeholder={spec.placeholder}
           type={spec.type ?? 'text'}
           min={spec.type === 'number' ? 0 : undefined}
           max={spec.type === 'number' ? 72 : undefined}
