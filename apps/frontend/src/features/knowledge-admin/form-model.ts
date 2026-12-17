@@ -2,25 +2,49 @@ type Data = Record<string, unknown>;
 export type EditorField = {
   path: string;
   label: string;
+  placeholder?: string;
   type?: 'textarea' | 'number' | 'date' | 'status' | 'retention';
 };
 
 export const basicFields: EditorField[] = [
-  { path: 'sourceId', label: '来源编号' },
-  { path: 'version', label: '新内容版本' },
-  { path: 'title', label: '标题' },
+  {
+    path: 'title',
+    label: '资料标题',
+    placeholder: '为这张短卡填写一个清晰的标题',
+  },
+  { path: 'sourceId', label: '来源编号', placeholder: '例如 SRC-001' },
+  { path: 'version', label: '新内容版本', placeholder: '例如 v1' },
+  { path: 'age.minMonths', label: '最小月龄', type: 'number' },
+  { path: 'age.maxMonths', label: '最大月龄', type: 'number' },
+  { path: 'region', label: '适用地区', placeholder: '例如 中国大陆' },
+];
+export const sourceFields: EditorField[] = [
   { path: 'organization', label: '来源机构或自编性质' },
-  { path: 'url', label: 'HTTPS 来源地址或既有内部标识' },
+  { path: 'maintainer', label: '维护者' },
+  { path: 'url', label: '来源地址', placeholder: 'https://' },
   { path: 'locator', label: '来源页码或内容定位' },
   { path: 'publishedAt', label: '发布日期（未知填 unknown）' },
   { path: 'checkedAt', label: '核查日期', type: 'date' },
-  { path: 'age.minMonths', label: '最小月龄', type: 'number' },
-  { path: 'age.maxMonths', label: '最大月龄', type: 'number' },
-  { path: 'region', label: '适用地区' },
-  { path: 'maintainer', label: '维护者' },
-  { path: 'originalText', label: '已获准原文', type: 'textarea' },
-  { path: 'chineseText', label: '中文整理（不需要时留空）', type: 'textarea' },
-  { path: 'limitations', label: '使用限制', type: 'textarea' },
+];
+export const bodyFields: EditorField[] = [
+  {
+    path: 'originalText',
+    label: '已获准原文',
+    type: 'textarea',
+    placeholder: '填写已获准使用的完整原文',
+  },
+  {
+    path: 'chineseText',
+    label: '中文整理（选填）',
+    type: 'textarea',
+    placeholder: '留空时展示原文',
+  },
+  {
+    path: 'limitations',
+    label: '使用限制',
+    type: 'textarea',
+    placeholder: '说明适用条件和需要注意的限制',
+  },
 ];
 export const reviewFields: EditorField[] = [
   { path: 'contentReview.reviewer', label: '内容复核人' },
@@ -58,8 +82,9 @@ const permissions = [
   ['retrievalPolicy.purposes.remoteEmbedding', 'Google 向量处理'],
   ['retrievalPolicy.purposes.remoteRerank', '硅基重排（关闭时可保留未知）'],
   ['retrievalPolicy.purposes.remoteGeneration', '现有生成用途记录'],
-];
+] as const;
 export const permissionGroups = permissions.map(([path, label]) => ({
+  path,
   label,
   fields: [
     { path: `${path}.status`, label: '用途状态', type: 'status' },
@@ -181,4 +206,48 @@ export function parseKnowledgeFile(text: string, bytes: number): Data {
   if (!value || typeof value !== 'object' || Array.isArray(value))
     throw new Error('请选择单份 JSON 资料清单');
   return value as Data;
+}
+
+export function parseDependencies(text: string) {
+  if (!text.trim()) return [];
+  let value: unknown;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    throw new Error('依赖来源格式无效，请检查 JSON 括号和逗号');
+  }
+  if (!Array.isArray(value)) throw new Error('依赖来源必须是 JSON 数组');
+  return value;
+}
+
+export function issueField(path: string) {
+  const basic = [...basicFields, ...bodyFields, ...sourceFields].find(
+    (field) => field.path === path,
+  );
+  if (basic) return { step: 0, label: basic.label };
+  if (path === 'age' || path.startsWith('topics'))
+    return { step: 0, label: path === 'age' ? '适用月龄' : '主题' };
+  const purpose = permissionGroups.find(
+    (group) => path === group.path || path.startsWith(group.path + '.'),
+  );
+  if (purpose) {
+    const field = purpose.fields.find((field) => field.path === path);
+    return {
+      step: 1,
+      label: field ? purpose.label + ' · ' + field.label : purpose.label,
+    };
+  }
+  if (path.startsWith('discovery'))
+    return {
+      step: 1,
+      label:
+        discoveryEvidenceFields.find((field) => field.path === path)?.label ??
+        '发现展示',
+    };
+  const review = reviewFields.find((field) => field.path === path);
+  if (review) return { step: 2, label: review.label };
+  if (path.startsWith('dependencies')) return { step: 2, label: '依赖来源' };
+  if (path.startsWith('professionalReview'))
+    return { step: 2, label: '专业复核' };
+  return null;
 }

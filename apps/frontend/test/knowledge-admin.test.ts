@@ -5,6 +5,8 @@ import {
   discoveryStatusLabel,
   emptyManifest,
   getValue,
+  issueField,
+  parseDependencies,
   parseKnowledgeFile,
   setValue,
 } from '../src/features/knowledge-admin/form-model.js';
@@ -71,4 +73,27 @@ test('发现用途区分未设置、待核查和不允许展示', () => {
     discoveryStatusLabel({ discovery: { status: 'denied' } }),
     '不允许展示',
   );
+});
+
+test('依赖草稿允许留空，拒绝无效 JSON 与非数组，保留版本绑定', () => {
+  assert.deepEqual(parseDependencies('  '), []);
+  assert.throws(() => parseDependencies('{'), /格式无效/);
+  assert.throws(() => parseDependencies('{}'), /JSON 数组/);
+  const bindings = [
+    { sourceId: 'CARD-1', version: 'v2', hash: 'a'.repeat(64) },
+  ];
+  assert.deepEqual(parseDependencies(JSON.stringify(bindings)), bindings);
+});
+
+test('预检将字段指向对应的录入步骤，未知路径保留原始提示', () => {
+  assert.deepEqual(issueField('age.maxMonths'), { step: 0, label: '最大月龄' });
+  assert.equal(issueField('topics.1')?.step, 0);
+  assert.deepEqual(issueField('permissions.storage.checkedAt'), {
+    step: 1,
+    label: '本地存储 · 用途核查日期',
+  });
+  assert.equal(issueField('discovery.categories.0')?.step, 1);
+  assert.equal(issueField('approval.scope')?.step, 2);
+  assert.equal(issueField('dependencies.0.hash')?.step, 2);
+  assert.equal(issueField('manifest'), null);
 });

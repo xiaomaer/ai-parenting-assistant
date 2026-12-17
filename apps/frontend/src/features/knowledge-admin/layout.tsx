@@ -1,19 +1,18 @@
 import { useEffect } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, History, LibraryBig, ScanSearch } from 'lucide-react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { Brand } from '@/components/brand';
 import { FeedbackAlert } from '@/components/feedback-alert';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { usePageData } from '@/features/children/use-page-data';
 import { adminBase } from './api';
 import { AdminNotice, PageState } from './ui';
 
 const navigation = [
-  ['', '资料库'],
-  ['/import', '新增 / 导入'],
-  ['/jobs', '操作记录'],
-  ['/test', '检索测试'],
-];
+  ['', '资料库', LibraryBig],
+  ['/jobs', '操作记录', History],
+  ['/test', '检索测试', ScanSearch],
+] as const;
 
 export function KnowledgeAdminLayout() {
   const { pathname } = useLocation();
@@ -23,7 +22,10 @@ export function KnowledgeAdminLayout() {
   const allowed =
     !access.loading && !access.error && access.data?.allowed === true;
   const section = pathname.split('/')[3];
-  const current = !section || section === 'sources' ? '' : `/${section}`;
+  const current =
+    !section || section === 'sources' || section === 'import'
+      ? ''
+      : `/${section}`;
   useEffect(() => {
     document.title = '知识库管理 · AI 养育助手';
     document
@@ -33,50 +35,45 @@ export function KnowledgeAdminLayout() {
   return (
     <div className="min-h-svh bg-app-background">
       <header className="border-b bg-card">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+        <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-y-1 px-4 pt-3 sm:px-8 lg:h-[74px] lg:grid-cols-[1fr_auto_1fr] lg:pt-0">
+          <div className="flex items-center gap-3">
             <Brand />
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/ask">
-                <ArrowLeft aria-hidden="true" data-icon="inline-start" />
-                返回提问
-              </Link>
-            </Button>
+            <span className="hidden border-l pl-3 text-sm font-medium text-muted-foreground min-[380px]:block">
+              知识库管理
+            </span>
           </div>
           {allowed ? (
             <nav
               aria-label="知识库管理"
-              className="grid grid-cols-2 gap-2 pb-4 sm:flex sm:flex-wrap"
+              className="order-last col-span-2 flex h-12 justify-around gap-2 lg:order-none lg:col-span-1 lg:h-full lg:gap-9"
             >
-              {navigation.map(([path, label]) => (
+              {navigation.map(([path, label, Icon]) => (
                 <Link
                   key={path}
-                  to={`/admin/knowledge${path}`}
+                  to={adminBase + path}
                   aria-current={current === path ? 'page' : undefined}
-                  className={buttonVariants({
-                    variant: current === path ? 'secondary' : 'ghost',
-                    size: 'sm',
-                  })}
+                  className="flex items-center gap-1 border-b-[3px] border-transparent pt-[3px] text-sm font-medium text-muted-foreground hover:text-primary-emphasis aria-[current=page]:border-primary aria-[current=page]:text-primary-emphasis sm:gap-2 lg:px-1 lg:text-[15px]"
                 >
+                  <Icon aria-hidden className="size-4 lg:size-[18px]" />
                   {label}
                 </Link>
               ))}
             </nav>
           ) : null}
+          <div className="col-start-2 justify-self-end lg:col-start-3">
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/ask">
+                <ArrowLeft aria-hidden />
+                返回提问
+              </Link>
+            </Button>
+          </div>
         </div>
       </header>
       <main
         id="main-content"
-        className="mx-auto flex w-full min-w-0 max-w-7xl flex-col gap-7 px-4 py-6 sm:px-8 sm:py-8"
+        className="mx-auto flex w-full min-w-0 max-w-7xl flex-col gap-5 px-4 py-6 sm:px-8 sm:py-8 [overflow-wrap:anywhere]"
       >
-        <div className="flex flex-col gap-2">
-          <h1 tabIndex={-1} className="text-2xl font-semibold">
-            知识库管理
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            维护资料、查看索引进度，验证检索结果。
-          </p>
-        </div>
         {access.loading || access.error ? (
           <PageState {...access} />
         ) : !allowed ? (

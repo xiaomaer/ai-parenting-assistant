@@ -8,40 +8,41 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from '@/components/ui/native-select';
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
 import { useMutation } from '@/features/children/use-page-data';
 import type { KnowledgePreflight } from '@parenting/contracts';
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
-import { ManifestField } from './manifest-field';
-import { adminApi, refreshAdmin } from './api';
-import { DiscoverySettings } from './discovery-settings';
 import {
-  basicFields,
+  ArrowLeft,
+  ArrowRight,
+  FileJson,
+  PenLine,
+  Upload,
+  ClipboardCheck,
+} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { adminApi, refreshAdmin } from './api';
+import {
   createDiscoveryDraft,
-  discoveryReviewFields,
   emptyManifest,
   getValue,
+  parseDependencies,
   parseKnowledgeFile,
-  permissionGroups,
-  reviewFields,
   setValue,
   type EditorField,
 } from './form-model';
-import { AdminNotice } from './ui';
+import { ManifestField } from './manifest-field';
+import { ManifestPreview } from './manifest-preview';
+import {
+  BasicStep,
+  PermissionStep,
+  ReviewStep,
+  StepProgress,
+  steps,
+} from './manifest-steps';
+import { PreflightResult } from './preflight-result';
+import { panel } from './ui';
 
 export function ManifestEditor({
   initial,
@@ -59,29 +60,42 @@ export function ManifestEditor({
   const [mode, setMode] = useState<'form' | 'json'>('form');
   const usesWizard = !editingDiscovery && mode === 'form';
   const [json, setJson] = useState('');
+  const [dependencies, setDependencies] = useState(() =>
+    JSON.stringify(data.dependencies ?? []),
+  );
   const [step, setStep] = useState(0);
   const [report, setReport] = useState<KnowledgePreflight | null>(null);
   const [confirmed, setConfirmed] = useState(false);
-  const [professional, setProfessional] = useState(
-    getValue(data, 'professionalReview.required') === 'true',
-  );
   const [chunkReviewed, setChunkReviewed] = useState(false);
   const [message, setMessage] = useState('');
   const [confirmImport, setConfirmImport] = useState(false);
   const action = useMutation();
   const navigate = useNavigate();
+  const editor = useRef<HTMLDivElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (action.error && !confirmImport)
+      feedback.current?.scrollIntoView({ block: 'center' });
+  }, [action.error, confirmImport]);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const finalStep = !usesWizard || step === steps.length - 1;
+
+  function resetCheck() {
+    setReport(null);
+    setConfirmed(false);
+    setMessage('');
+    action.clearError();
+  }
 
   function update(path: string, value: unknown) {
     setData((current) => setValue(current, path, value));
-    setReport(null);
-    setConfirmed(false);
+    resetCheck();
     if (
       path === 'originalText' ||
       path === 'chineseText' ||
       path.startsWith('age.')
     )
       setChunkReviewed(false);
-    setMessage('');
   }
 
   const field = (spec: EditorField) => (
@@ -95,25 +109,55 @@ export function ManifestEditor({
     />
   );
 
-  const discoverySettings = (
-    <DiscoverySettings data={data} onChange={update} renderField={field} />
-  );
+  const fields = { data, field, update };
+
+  function goToStep(index: number) {
+    setStep(index);
+    editor.current?.focus({ preventScroll: true });
+    editor.current?.scrollIntoView({ block: 'start' });
+  }
+
+  function formDraft() {
+    if (editingDiscovery || (!data.dependencies && dependencies === '[]'))
+      return data;
+    return { ...data, dependencies: parseDependencies(dependencies) };
+  }
+
+  function jsonDraft() {
+    return parseKnowledgeFile(json, new TextEncoder().encode(json).length);
+  }
+
+  function switchMode(next: 'form' | 'json') {
+    if (next === mode) return;
+    void action.perform(async () => {
+      if (next === 'form') {
+        const parsed = jsonDraft();
+        setData(parsed);
+        setDependencies(JSON.stringify(parsed.dependencies ?? []));
+      } else {
+        setJson(JSON.stringify(formDraft(), null, 2));
+      }
+      setMode(next);
+      setStep(0);
+      setChunkReviewed(false);
+      resetCheck();
+      return true;
+    });
+  }
 
   async function readFile(file: File | undefined) {
     if (!file) return;
+    resetCheck();
     await action.perform(async () => {
       if (file.size > 512000) throw new Error('文件不能超过 500 KB');
-      const value = parseKnowledgeFile(await file.text(), file.size);
-      setData(value);
-      setProfessional(
-        getValue(value, 'professionalReview.required') === 'true',
+      const text = await file.text();
+      const value = parseKnowledgeFile(text, file.size);
+      const formatted = JSON.stringify(value, null, 2);
+      setJson(
+        new TextEncoder().encode(formatted).length <= 512000 ? formatted : text,
       );
       setChunkReviewed(false);
-      setJson(JSON.stringify(value, null, 2));
-      setMode('json');
-      setReport(null);
-      setConfirmed(false);
-      setMessage('已在页面内存读取，尚未上传或导入。');
+      setMessage(`已读取 ${file.name}，尚未上传或导入。`);
       return true;
     });
   }
@@ -123,10 +167,7 @@ export function ManifestEditor({
     await action.perform(async () => {
       if (!confirmed)
         throw new Error('请先确认已完成实际复核，并如实填写批准记录');
-      const input =
-        mode === 'json'
-          ? parseKnowledgeFile(json, new TextEncoder().encode(json).length)
-          : data;
+      const input = mode === 'json' ? jsonDraft() : formDraft();
       if (usesWizard && !chunkReviewed)
         throw new Error('请明确复核展示正文和片段适龄');
       if (editingDiscovery && input.version === initial?.version)
@@ -155,369 +196,237 @@ export function ManifestEditor({
   }
 
   return (
-    <fieldset disabled={action.pending} className="flex min-w-0 flex-col gap-6">
-      <AdminNotice
-        title={
-          editingDiscovery
-            ? '发布会切换当前资料版本'
-            : '轻量后台：导入会立即切换当前版本'
-        }
-      >
-        {editingDiscovery
-          ? '正文、适用月龄和检索片段沿用当前版本。获准后即可在「发现」浏览，问答使用新版本前需要建立索引。'
-          : '索引完成前可能暂不可问答，相关历史依据可能失效。表单仅保留在当前页面，预检不调用模型，建立索引会使用现有额度。'}
-      </AdminNotice>
-      {!editingDiscovery ? (
-        <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor="knowledge-file">导入已有 JSON</FieldLabel>
-            <Input
-              id="knowledge-file"
-              type="file"
-              accept=".json,application/json"
-              disabled={action.pending}
-              onChange={(event) => void readFile(event.target.files?.[0])}
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="editor-mode">录入方式</FieldLabel>
-            <NativeSelect
-              id="editor-mode"
-              value={mode}
-              disabled={action.pending}
-              onChange={(event) => {
-                const nextMode = event.target.value as 'form' | 'json';
-                void action.perform(async () => {
-                  if (nextMode === 'form') {
-                    const parsed = parseKnowledgeFile(
-                      json,
-                      new TextEncoder().encode(json).length,
-                    );
-                    setData(parsed);
-                    setProfessional(
-                      getValue(parsed, 'professionalReview.required') ===
-                        'true',
-                    );
-                  } else setJson(JSON.stringify(data, null, 2));
-                  setMode(nextMode);
-                  setStep(0);
-                  setReport(null);
-                  setConfirmed(false);
-                  setChunkReviewed(false);
-                  return true;
-                });
-              }}
-            >
-              <NativeSelectOption value="form">
-                表单录入完整短卡
-              </NativeSelectOption>
-              <NativeSelectOption value="json">
-                编辑完整 JSON 清单
-              </NativeSelectOption>
-            </NativeSelect>
-          </Field>
-        </FieldGroup>
-      ) : null}
-      {editingDiscovery ? (
-        <>
-          <details className="rounded-md border bg-card p-4">
-            <summary className="cursor-pointer font-medium">
-              查看当前正文与适用月龄
-            </summary>
-            <p className="mt-3 text-sm text-muted-foreground">
-              {getValue(data, 'title')} · {getValue(data, 'age.minMonths')}–
-              {getValue(data, 'age.maxMonths')} 月龄
-            </p>
-            <p className="mt-2 max-h-48 overflow-y-auto whitespace-pre-wrap break-words text-sm">
-              {getValue(data, 'chineseText') || getValue(data, 'originalText')}
-            </p>
-          </details>
-          {discoverySettings}
-          <FieldSet>
-            <FieldLegend>版本与批准</FieldLegend>
-            <FieldGroup className="sm:grid sm:grid-cols-2">
-              {discoveryReviewFields.map(field)}
-            </FieldGroup>
-          </FieldSet>
-        </>
-      ) : mode === 'json' ? (
-        <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor="knowledge-json">完整资料清单</FieldLabel>
-            <div className="max-h-96 overflow-y-auto rounded-md">
-              <Textarea
-                id="knowledge-json"
-                value={json}
-                rows={20}
-                disabled={action.pending}
-                onChange={(event) => {
-                  setJson(event.target.value);
-                  setReport(null);
-                  setConfirmed(false);
-                }}
-              />
+    <fieldset
+      disabled={action.pending}
+      className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_32%] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_360px]"
+    >
+      <div className="flex min-w-0 flex-col gap-5">
+        <div
+          ref={editor}
+          tabIndex={-1}
+          className={`${panel} scroll-mt-4 outline-none`}
+        >
+          {!editingDiscovery && (
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-7">
+              <div
+                role="group"
+                aria-label="录入方式"
+                className="flex gap-1 rounded-lg bg-app-background p-1"
+              >
+                <Button
+                  size="sm"
+                  variant={mode === 'form' ? 'secondary' : 'ghost'}
+                  aria-pressed={mode === 'form'}
+                  onClick={() => switchMode('form')}
+                >
+                  <PenLine aria-hidden />
+                  表单录入
+                </Button>
+                <Button
+                  size="sm"
+                  variant={mode === 'json' ? 'secondary' : 'ghost'}
+                  aria-pressed={mode === 'json'}
+                  onClick={() => switchMode('json')}
+                >
+                  <FileJson aria-hidden />
+                  JSON 导入
+                </Button>
+              </div>
+              <span className="hidden text-[13px] text-muted-foreground sm:inline">
+                草稿仅保存在当前页面
+              </span>
             </div>
-            <FieldDescription>
-              保留既有片段适龄与复核绑定；不自动改写批准记录。
-            </FieldDescription>
-          </Field>
-        </FieldGroup>
-      ) : (
-        <>
-          <p role="status" className="text-sm text-muted-foreground">
-            步骤 {step + 1} / 3：
-            {['资料与正文', '用途依据', '复核与批准'][step]}
-          </p>
-          <div hidden={step !== 0}>
-            <FieldSet>
-              <FieldLegend>资料、正文与适龄</FieldLegend>
-              <FieldGroup className="sm:grid sm:grid-cols-2">
-                {basicFields.map(field)}
-                <Field>
-                  <FieldLabel htmlFor="knowledge-topics">
-                    主题（以逗号分隔）
-                  </FieldLabel>
-                  <Input
-                    id="knowledge-topics"
-                    value={
-                      Array.isArray(data.topics) ? data.topics.join('，') : ''
-                    }
-                    onChange={(event) =>
-                      update(
-                        'topics',
-                        event.target.value
-                          .split(/[,，]/)
-                          .map((text) => text.trim())
-                          .filter(Boolean),
-                      )
-                    }
+          )}
+          {usesWizard && <StepProgress step={step} />}
+          <div className="flex min-w-0 flex-col gap-6 p-4 sm:p-7">
+            {initial && !editingDiscovery && (
+              <p className="rounded-lg bg-app-background p-3 text-sm text-muted-foreground">
+                已复制「{getValue(initial, 'title')}」的{' '}
+                {getValue(initial, 'version')}{' '}
+                版本。请填写新版本并重新核对用途和批准记录。
+              </p>
+            )}
+            {editingDiscovery ? (
+              <>
+                <details className="rounded-xl border p-4">
+                  <summary className="cursor-pointer font-medium">
+                    查看当前正文与适用月龄
+                  </summary>
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    {getValue(data, 'title')} ·{' '}
+                    {getValue(data, 'age.minMonths')}–
+                    {getValue(data, 'age.maxMonths')} 月龄
+                  </p>
+                  <p className="mt-2 max-h-48 overflow-y-auto text-sm whitespace-pre-wrap">
+                    {getValue(data, 'chineseText') ||
+                      getValue(data, 'originalText')}
+                  </p>
+                </details>
+                <PermissionStep {...fields} discovery issues={[]} />
+              </>
+            ) : mode === 'json' ? (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-dashed border-primary/35 bg-app-background p-4 sm:p-5">
+                  <div className="flex items-center gap-3">
+                    <FileJson aria-hidden className="size-8 text-primary" />
+                    <div>
+                      <h2 className="font-semibold">导入已有 JSON</h2>
+                      <p className="mt-1 text-[13px] text-muted-foreground">
+                        单份清单，最大 500 KB。选择文件将替换下方内容。
+                      </p>
+                    </div>
+                  </div>
+                  <input
+                    className="hidden"
+                    ref={fileInput}
+                    id="knowledge-file"
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={(event) => {
+                      void readFile(event.target.files?.[0]);
+                      event.target.value = '';
+                    }}
                   />
-                </Field>
-              </FieldGroup>
-            </FieldSet>
-          </div>
-          <div hidden={step !== 1}>
-            <div className="flex flex-col gap-6">
-              {discoverySettings}
-              {permissionGroups.map((group) => (
-                <FieldSet key={group.label}>
-                  <FieldLegend>{group.label}</FieldLegend>
-                  <FieldGroup className="sm:grid sm:grid-cols-2">
-                    {group.fields.map(field)}
-                  </FieldGroup>
-                </FieldSet>
-              ))}
-            </div>
-          </div>
-          <div hidden={step !== 2}>
-            <div className="flex flex-col gap-6">
-              <FieldSet>
-                <FieldLegend>复核与批准</FieldLegend>
-                <FieldGroup className="sm:grid sm:grid-cols-2">
-                  {reviewFields.map(field)}
-                  <Field>
-                    <FieldLabel htmlFor="professional-required">
-                      是否需要专业复核
-                    </FieldLabel>
-                    <NativeSelect
-                      id="professional-required"
-                      value={professional ? 'yes' : 'no'}
-                      onChange={(event) => {
-                        const required = event.target.value === 'yes';
-                        setProfessional(required);
-                        update(
-                          'professionalReview',
-                          required
-                            ? {
-                                required: true,
-                                reason: getValue(
-                                  data,
-                                  'professionalReview.reason',
-                                ),
-                                reviewer: '',
-                                reviewedAt: '',
-                              }
-                            : {
-                                required: false,
-                                reason: getValue(
-                                  data,
-                                  'professionalReview.reason',
-                                ),
-                              },
-                        );
-                      }}
+                  <div className="ml-auto">
+                    <Button
+                      variant="outline"
+                      onClick={() => fileInput.current?.click()}
                     >
-                      <NativeSelectOption value="no">
-                        不需要，填写实际原因
-                      </NativeSelectOption>
-                      <NativeSelectOption value="yes">
-                        需要，填写复核人和日期
-                      </NativeSelectOption>
-                    </NativeSelect>
-                  </Field>
-                  {professional
-                    ? [
-                        field({
-                          path: 'professionalReview.reviewer',
-                          label: '专业复核人',
-                        }),
-                        field({
-                          path: 'professionalReview.reviewedAt',
-                          label: '专业复核日期',
-                          type: 'date',
-                        }),
-                      ]
-                    : null}
-                </FieldGroup>
-              </FieldSet>
-              <FieldGroup>
-                <Field>
-                  <FieldLabel htmlFor="knowledge-dependencies">
-                    依赖来源（JSON 数组，可留空）
-                  </FieldLabel>
+                      <Upload aria-hidden />
+                      选择文件
+                    </Button>
+                  </div>
+                </div>
+                <Field className="min-w-0 gap-2">
+                  <FieldLabel htmlFor="knowledge-json">完整资料清单</FieldLabel>
                   <Textarea
-                    id="knowledge-dependencies"
-                    rows={3}
-                    defaultValue={JSON.stringify(data.dependencies ?? [])}
-                    onBlur={(event) => {
-                      void action.perform(async () => {
-                        const value: unknown = JSON.parse(
-                          event.target.value || '[]',
-                        );
-                        if (!Array.isArray(value))
-                          throw new Error('依赖必须是 JSON 数组');
-                        update('dependencies', value);
-                        return true;
-                      });
+                    id="knowledge-json"
+                    value={json}
+                    rows={18}
+                    spellCheck={false}
+                    className="min-h-64 max-h-96 font-mono"
+                    onChange={(event) => {
+                      setJson(event.target.value);
+                      resetCheck();
                     }}
                   />
                   <FieldDescription>
-                    选择的每项须填写 sourceId、version 和
-                    hash；可从资料详情复制。修改支撑版本后需重新复核。
+                    也可直接粘贴或编辑 JSON。预检保留原有片段适龄与复核绑定。
                   </FieldDescription>
                 </Field>
-              </FieldGroup>
-              <FieldGroup>
+              </>
+            ) : step === 0 ? (
+              <BasicStep {...fields} />
+            ) : step === 1 ? (
+              <PermissionStep
+                {...fields}
+                discovery={false}
+                issues={report?.issues.map((issue) => issue.path) ?? []}
+              />
+            ) : (
+              <ReviewStep
+                {...fields}
+                dependencies={dependencies}
+                onDependencies={(value) => {
+                  setDependencies(value);
+                  resetCheck();
+                }}
+              />
+            )}
+            {finalStep && (
+              <div className="space-y-3 rounded-xl bg-app-background p-4">
+                {usesWizard && (
+                  <Field orientation="horizontal">
+                    <input
+                      id="knowledge-chunk-reviewed"
+                      className="size-4 shrink-0 accent-primary"
+                      type="checkbox"
+                      checked={chunkReviewed}
+                      onChange={(event) => {
+                        setChunkReviewed(event.target.checked);
+                        setReport(null);
+                      }}
+                    />
+                    <FieldLabel htmlFor="knowledge-chunk-reviewed">
+                      我已核对这份完整短卡，片段适龄与上述范围一致
+                    </FieldLabel>
+                  </Field>
+                )}
                 <Field orientation="horizontal">
                   <input
-                    id="knowledge-chunk-reviewed"
+                    id="knowledge-reviewed"
                     type="checkbox"
-                    checked={chunkReviewed}
+                    className="size-4 shrink-0 accent-primary"
+                    checked={confirmed}
                     onChange={(event) => {
-                      setChunkReviewed(event.target.checked);
+                      setConfirmed(event.target.checked);
                       setReport(null);
                     }}
                   />
-                  <FieldLabel htmlFor="knowledge-chunk-reviewed">
-                    我已核对这份完整短卡，片段适龄与上述范围一致
+                  <FieldLabel htmlFor="knowledge-reviewed">
+                    我已完成必要复核，以上用途依据及批准记录均如实填写
                   </FieldLabel>
                 </Field>
-              </FieldGroup>
-            </div>
+              </div>
+            )}
+            {message && (
+              <p role="status" className="text-sm text-success">
+                {message}
+              </p>
+            )}
+            {action.error && !confirmImport && (
+              <div ref={feedback}>
+                <FeedbackAlert type="error" title="操作未完成">
+                  {action.error}
+                </FeedbackAlert>
+              </div>
+            )}
           </div>
-        </>
-      )}
-      <div hidden={usesWizard && step !== 2}>
-        <FieldGroup>
-          <Field orientation="horizontal">
-            <input
-              id="knowledge-reviewed"
-              type="checkbox"
-              checked={confirmed}
-              onChange={(event) => {
-                setConfirmed(event.target.checked);
-                setReport(null);
-              }}
-            />
-            <FieldLabel htmlFor="knowledge-reviewed">
-              我已完成必要复核，以上用途依据及批准记录均如实填写
-            </FieldLabel>
-          </Field>
-        </FieldGroup>
-      </div>
-      {action.error ? (
-        <FeedbackAlert type="error" title="操作未完成">
-          {action.error}
-        </FeedbackAlert>
-      ) : null}
-      <div className="flex flex-wrap gap-3">
-        {usesWizard && step > 0 ? (
-          <Button
-            variant="outline"
-            disabled={action.pending}
-            onClick={() => setStep((value) => value - 1)}
-          >
-            上一步
-          </Button>
-        ) : null}
-        {usesWizard && step < 2 ? (
-          <Button
-            disabled={action.pending}
-            onClick={() => setStep((value) => value + 1)}
-          >
-            下一步
-          </Button>
-        ) : (
-          <Button
-            disabled={action.pending || !confirmed}
-            onClick={() => void check()}
-          >
-            {action.pending
-              ? '正在处理…'
-              : editingDiscovery
-                ? '检查发布条件'
-                : '检查导入条件'}
-          </Button>
+          <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-end gap-2 rounded-b-2xl border-t bg-card p-4 sm:gap-3 sm:px-7">
+            {usesWizard && step > 0 && (
+              <Button variant="outline" onClick={() => goToStep(step - 1)}>
+                <ArrowLeft aria-hidden />
+                上一步
+              </Button>
+            )}
+            {!finalStep ? (
+              <Button onClick={() => goToStep(step + 1)}>
+                下一步
+                <ArrowRight aria-hidden />
+              </Button>
+            ) : (
+              <Button
+                disabled={
+                  action.pending || !confirmed || (usesWizard && !chunkReviewed)
+                }
+                onClick={() => void check()}
+              >
+                <ClipboardCheck aria-hidden />
+                {action.pending
+                  ? '正在处理…'
+                  : editingDiscovery
+                    ? '检查发布条件'
+                    : '检查导入条件'}
+              </Button>
+            )}
+          </div>
+        </div>
+        {report && finalStep && (
+          <PreflightResult
+            report={report}
+            pending={action.pending}
+            discovery={editingDiscovery}
+            onEdit={usesWizard ? goToStep : undefined}
+            onConfirm={() => setConfirmImport(true)}
+          />
         )}
       </div>
-      {report ? (
-        <section aria-live="polite" className="flex flex-col gap-4">
-          <h2 className="text-lg font-medium">检查结果</h2>
-          {report.issues.length ? (
-            <FeedbackAlert type="error" title="请修正以下字段">
-              <ul className="list-inside list-disc">
-                {report.issues.map((issue, index) => (
-                  <li key={index}>
-                    {issue.path}：{issue.message}
-                  </li>
-                ))}
-              </ul>
-            </FeedbackAlert>
-          ) : null}
-          {report.warnings.length ? (
-            <AdminNotice title="可用性与版本影响">
-              <ul className="list-inside list-disc">
-                {report.warnings.map((text, index) => (
-                  <li key={index}>{text}</li>
-                ))}
-              </ul>
-            </AdminNotice>
-          ) : null}
-          <p>
-            变更字段：{report.changes.join('、') || '无变化'}；预期状态版本：
-            {report.expectedRevision}
-          </p>
-          {report.chunks.map((chunk) => (
-            <div key={chunk.ordinal} className="flex flex-col gap-2">
-              <h3>
-                片段 {chunk.ordinal + 1} · {Array.from(chunk.text).length} 码点
-              </h3>
-              <p className="whitespace-pre-wrap break-words">{chunk.text}</p>
-            </div>
-          ))}
-          {report.valid ? (
-            <div>
-              <Button
-                disabled={action.pending}
-                onClick={() => setConfirmImport(true)}
-              >
-                {editingDiscovery ? '发布发现设置' : '导入并切换当前版本'}
-              </Button>
-            </div>
-          ) : null}
-        </section>
-      ) : null}
-      {message ? <p role="status">{message}</p> : null}
+      <ManifestPreview
+        data={data}
+        json={mode === 'json' ? json : null}
+        discovery={editingDiscovery}
+      />
+
       <Dialog open={confirmImport} onOpenChange={setConfirmImport}>
         <DialogContent>
           <DialogHeader>
@@ -531,9 +440,14 @@ export function ManifestEditor({
                 : editingDiscovery
                   ? '发布后，此版本不向登录用户共享展示。'
                   : null}
-              本操作会切换当前版本。问答使用新版本前需要建立索引。
+              本操作会切换当前版本，相关依赖与历史引用可能失效。问答使用新版本前需要建立索引。
             </DialogDescription>
           </DialogHeader>
+          {action.error && (
+            <FeedbackAlert type="error" title="操作未完成">
+              {action.error}
+            </FeedbackAlert>
+          )}
           <DialogFooter>
             <Button
               variant="outline"
