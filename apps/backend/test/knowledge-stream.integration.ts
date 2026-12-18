@@ -174,7 +174,7 @@ test(
     );
 
     await t.test(
-      '长文与标题片段可命中，未知月龄提示补充，年龄不匹配无依据',
+      '长文与标题片段可命中，未知月龄直接回答且跳过检索，年龄不匹配无依据',
       async () => {
         for (const text of ['很长。'.repeat(400), '# 条件\n正文。']) {
           await resetKnowledge(pool);
@@ -193,11 +193,24 @@ test(
           minMonths: 24,
           maxMonths: 36,
         });
-        const unknown = await execute(await conversation(null));
-        assert.ok(
-          unknown.last.type === 'run.ended' &&
-            unknown.last.reason === 'KNOWLEDGE_NEEDS_CONTEXT',
-        );
+        const id = await conversation(null);
+        const before = counts.embeddings;
+        for (let turn = 0; turn < 2; turn++) {
+          const { rows } = await pool.query(
+            'SELECT version FROM conversations WHERE id=$1',
+            [id],
+          );
+          const run = await completed(id, {
+            ...request('小朋友怎么交朋友呢'),
+            expectedVersion: rows[0].version,
+          });
+          const { result } = await view(run.id);
+          assert.ok(isKnowledgeChatAnswer(result));
+          assert.equal(result.retrievalStatus, 'age_unknown');
+          assert.equal(result.knowledgeProvided, false);
+          assert.deepEqual(result.citations, []);
+        }
+        assert.equal(counts.embeddings, before);
         for (const age of [6]) {
           const run = await execute(await conversation(age));
           assert.ok(

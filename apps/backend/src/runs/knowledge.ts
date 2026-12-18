@@ -191,6 +191,7 @@ export function withKnowledge(
           };
 
           if (safety) status = 'skipped';
+          else if (context.ageMonths === null) status = 'age_unknown';
           else {
             try {
               hits = (await retrieve(context.query, signal, 0)).chunks;

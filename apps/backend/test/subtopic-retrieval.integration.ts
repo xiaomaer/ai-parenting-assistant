@@ -175,7 +175,7 @@ test('补查从真实 HTTP 计额入口到 SSE、历史绑定及撤下', async (
     assert.doesNotMatch(inputs[0]!.messages[0]!.content, /每天必须/u);
   });
 
-  await t.test('首查命中和天气条件只查整句一次，年龄未知先补充', async () => {
+  await t.test('首查命中和天气条件只查整句一次，年龄未知跳过检索', async () => {
     initialMatch = true;
     const first = await run(book + gaps[0]);
     assert.ok(first.final);
@@ -189,7 +189,9 @@ test('补查从真实 HTTP 计额入口到 SSE、历史绑定及撤下', async (
       await run(message, months);
       if (months === null) {
         assert.equal(requests.length, 0);
-        assert.equal(inputs.length, 0);
+        assert.equal(inputs[0]!.knowledgeStatus, 'age_unknown');
+        assert.equal(inputs[0]!.ageMonths, null);
+        assert.deepEqual(inputs[0]!.knowledge, []);
         continue;
       }
       assert.deepEqual(

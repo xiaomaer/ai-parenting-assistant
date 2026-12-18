@@ -150,7 +150,12 @@ export function applyAnswerEvent(
         extractive:
           state.extractive ||
           (event.protocolVersion === 1 && event.phase === 'retrieving'),
-        status: event.phase === 'validating' ? 'validating' : state.status,
+        status:
+          event.phase === 'correcting'
+            ? 'running'
+            : event.phase === 'validating'
+              ? 'validating'
+              : state.status,
       };
     case 'reasoning.delta':
       if (

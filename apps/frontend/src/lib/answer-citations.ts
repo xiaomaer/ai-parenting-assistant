@@ -25,6 +25,8 @@ export function citationMarkdown(
 }
 
 export function knowledgeAnswerLabel(result: KnowledgeChatAnswer) {
+  if (result.retrievalStatus === 'age_unknown')
+    return '未提供年龄，本次未检索适龄资料';
   if (result.retrievalStatus === 'empty') return '本次未找到可引用的知识库资料';
   if (result.retrievalStatus === 'unavailable') return '知识库资料暂不可用';
   if (result.retrievalStatus === 'skipped')

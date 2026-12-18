@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { readUIMessageStream } from 'ai';
 import { encodeStreamEvent, type StreamEvent } from '@parenting/contracts';
 import {
+  type ChatMessage,
   createChatTransport,
   messageReasoning,
   messageText,
@@ -377,4 +378,92 @@ test('摘要流断线后清空临时摘要，不留下可恢复的成功状态',
   }, /连接中断/);
   assert.equal(last?.status, 'failed');
   assert.equal(last?.reasoning, '');
+});
+
+test('纠错先撤回旧稿和摘要，再在同一条消息中发布新稿', async (t) => {
+  const operationId = randomUUID();
+  const runId = randomUUID();
+  const common = {
+    protocolVersion: 3 as const,
+    runId,
+    conversationVersion: 1,
+    contextVersion: '1:0',
+  };
+  const answer = { ...common, answerVersion: 1 as const };
+  const events: StreamEvent[] = [
+    { ...common, seq: 1, type: 'run.started', operationId, mode: 'remote' },
+    { ...answer, seq: 2, type: 'reasoning.delta', delta: '旧摘要' },
+    { ...answer, seq: 3, type: 'answer.delta', delta: '旧稿' },
+    {
+      ...answer,
+      seq: 4,
+      type: 'answer.retract',
+      reason: 'CHECK_FAILED',
+      blockIds: [],
+    },
+    { ...common, seq: 5, type: 'run.progress', phase: 'correcting' },
+    { ...answer, seq: 6, type: 'reasoning.delta', delta: '新摘要' },
+    { ...answer, seq: 7, type: 'answer.delta', delta: '新稿' },
+    {
+      ...answer,
+      seq: 8,
+      type: 'answer.final',
+      result: {
+        answerType: 'knowledge-chat',
+        messageId: randomUUID(),
+        policyVersion: 'knowledge-enhanced-v1',
+        prototype: true,
+        saveAllowed: false,
+        text: '新稿',
+        reasoning: '新摘要',
+        knowledgeProvided: true,
+        retrievalStatus: 'matched',
+        citations: [],
+      },
+    },
+    {
+      ...common,
+      seq: 9,
+      type: 'run.ended',
+      status: 'completed',
+      reason: 'OK',
+      recovery: 'none',
+    },
+  ];
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async () =>
+      new Response(events.map(encodeStreamEvent).join(''), {
+        headers: { 'content-type': 'text/event-stream' },
+      }),
+  );
+  const stream = await createChatTransport(
+    randomUUID(),
+    1,
+    () => {},
+  ).sendMessages({
+    trigger: 'submit-message',
+    chatId: randomUUID(),
+    messageId: undefined,
+    messages: [
+      {
+        id: randomUUID(),
+        role: 'user',
+        parts: [{ type: 'text', text: '通用问题' }],
+      },
+    ],
+    abortSignal: undefined,
+    body: { operationId },
+  });
+  let last;
+  for await (const message of readUIMessageStream<ChatMessage>({
+    stream,
+    terminateOnError: true,
+  }))
+    last = message;
+  assert.ok(last);
+  assert.equal(last.id, runId);
+  assert.equal(messageText(last), '新稿');
+  assert.equal(messageReasoning(last), '新摘要');
 });

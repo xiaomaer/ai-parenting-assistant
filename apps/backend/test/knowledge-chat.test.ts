@@ -238,6 +238,17 @@ test('真实 Google 适配器的 B 请求带临时别名，不将旧严格规则
       '本轮知识回答的事实、具体动作、发育定性、效果和量化结论只能来自以下片段',
     ),
   );
+  await request({
+    ageMonths: null,
+    knowledgeStatus: 'age_unknown',
+    knowledge: [],
+  });
+  assert.match(payload, /未检索资料。直接给出通用建议，不推测年龄，不生成引用/);
+  assert.doesNotMatch(payload, /本轮优先安全支持/);
+
+  await request({ ...matched, citationCorrection: '缺标句没有唯一完整依据' });
+  assert.match(payload, /上一稿未通过核查：缺标句没有唯一完整依据/);
+  assert.match(payload, /先选出直接回答当前问题的原句/);
   const others: Partial<ChatModelInput>[] = [
     {},
     { knowledgeStatus: 'empty' as const },

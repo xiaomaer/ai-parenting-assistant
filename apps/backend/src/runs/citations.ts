@@ -1,6 +1,6 @@
 import type { AnswerCitation } from '@parenting/contracts';
 import type { SubtopicEvidence } from './subtopics.js';
-import { CitationCoverage } from './citation-coverage.js';
+import { CitationCoverage, CitationIssue } from './citation-coverage.js';
 
 export type CitationPart = { delta: string } | { citation: AnswerCitation };
 
@@ -62,7 +62,7 @@ export class CitationParser {
         (allowed && !allowed.includes(referenceId)) ||
         this.citations.length >= 128
       )
-        throw new Error('引用不属于本轮资料');
+        throw new CitationIssue('引用不属于本轮资料');
       if (omit || isGeneralAdviceParagraph(this.text)) return;
       if (!this.numbers.has(referenceId))
         this.numbers.set(referenceId, this.numbers.size + 1);
@@ -95,7 +95,7 @@ export class CitationParser {
         for (let size = 1; size < 6 && size <= this.buffer.length; size++)
           if ('[cite:'.startsWith(this.buffer.slice(-size))) held = size;
         if (final) {
-          if (held > 1) throw new Error('引用标记未闭合');
+          if (held > 1) throw new CitationIssue('引用标记未闭合');
           held = 0;
         }
         prose(this.buffer.slice(0, this.buffer.length - held));
@@ -108,11 +108,12 @@ export class CitationParser {
         throw new Error('不接受手写引用编号');
       const end = this.buffer.indexOf(']');
       if (end < 0) {
-        if (final || this.buffer.length > 16) throw new Error('引用标记未闭合');
+        if (final || this.buffer.length > 16)
+          throw new CitationIssue('引用标记未闭合');
         break;
       }
       const match = /^\[cite:K([1-5])\]$/.exec(this.buffer.slice(0, end + 1));
-      if (!match) throw new Error('引用不属于本轮资料');
+      if (!match) throw new CitationIssue('引用不属于本轮资料');
       this.buffer = this.buffer.slice(end + 1);
       const gap = this.coverage?.finish(emit);
       cite(Number(match[1]) - 1, gap);

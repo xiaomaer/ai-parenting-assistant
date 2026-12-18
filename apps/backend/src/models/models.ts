@@ -30,6 +30,7 @@ export type ChatModelInput = {
   weatherMessages?: ChatModelMessage[];
   knowledge?: readonly KnowledgeChunk[];
   knowledgeStatus?: RetrievalStatus;
+  citationCorrection?: string;
   knowledgeSubtopics?: SubtopicEvidence;
   weatherContext?: string;
   clothingFollowup?: boolean;

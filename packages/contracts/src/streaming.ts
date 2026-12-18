@@ -237,6 +237,7 @@ type Envelope = {
   contextVersion: string;
 };
 const progressPhases = [
+  'correcting',
   'generating',
   'retrieving',
   'validating',

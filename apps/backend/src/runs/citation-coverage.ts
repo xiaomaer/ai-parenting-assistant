@@ -1,3 +1,17 @@
+import type { detailIssue } from '../knowledge/claim-checks.js';
+
+export class CitationIssue extends Error {
+  constructor(
+    reason:
+      | '引用不属于本轮资料'
+      | '引用标记未闭合'
+      | '缺标句没有唯一完整依据'
+      | NonNullable<ReturnType<typeof detailIssue>>,
+  ) {
+    super(reason);
+  }
+}
+
 const closing = new Map([
   ['“', '”'],
   ['‘', '’'],
@@ -117,6 +131,6 @@ export class CitationCoverage {
   }
 
   validate() {
-    if (this.missing) throw new Error('缺标句没有唯一完整依据');
+    if (this.missing) throw new CitationIssue('缺标句没有唯一完整依据');
   }
 }

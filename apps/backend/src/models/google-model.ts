@@ -272,6 +272,11 @@ function generationOptions(
   return {
     system:
       chatSystemPrompt(input.ageMonths, evidenceFirst) +
+      (input.citationCorrection
+        ? '\n上一稿未通过核查：' +
+          input.citationCorrection +
+          '。请从原始资料重新作答，优先摘用完整原句，逐句紧跟有效的 [cite:K数字] 标记，删除无依据的细节。不要提及纠错过程。\n'
+        : '') +
       (input.weatherContext
         ? '\n' +
           weatherAnswerPrompt +

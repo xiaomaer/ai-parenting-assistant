@@ -61,7 +61,15 @@ export function supportedDetails(
   citations: readonly AnswerCitation[],
   chunks: readonly Source[],
 ) {
-  if (!chunks.length) return true;
+  return detailIssue(text, citations, chunks) === undefined;
+}
+
+export function detailIssue(
+  text: string,
+  citations: readonly AnswerCitation[],
+  chunks: readonly Source[],
+) {
+  if (!chunks.length) return;
   const sources = new Map(
     chunks.map((c) => [
       c.id,
@@ -76,7 +84,8 @@ export function supportedDetails(
     [...sources.values()].flatMap((source) => [...source.values]),
   );
   // 未附引用的句子和通用建议也不能增加资料没有的具体量值。
-  if (quantities(text).some((value) => !all.has(value))) return false;
+  if (quantities(text).some((value) => !all.has(value)))
+    return '回答包含资料没有的量值' as const;
   let offset = 0;
   for (let i = 0; i < citations.length; i++) {
     const first = citations[i]!;
@@ -103,7 +112,7 @@ export function supportedDetails(
         return !source || contradictsSource(prose, source.prose);
       })
     )
-      return false;
+      return '回答与所引资料的条件或动作冲突' as const;
     if (
       !ids.some((id) => {
         const source = sources.get(id);
@@ -115,7 +124,6 @@ export function supportedDetails(
         );
       })
     )
-      return false;
+      return '所引资料未完整支持效果、量值或话术' as const;
   }
-  return true;
 }
