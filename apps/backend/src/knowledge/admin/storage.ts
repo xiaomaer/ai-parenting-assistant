@@ -247,6 +247,15 @@ function validate(format: string, data: Buffer) {
   }
 }
 
+export function sourceIdentity(
+  digest: string | null,
+  info: z.infer<typeof metadata>,
+  fingerprint: string,
+) {
+  const { requestKey: _, ...rights } = info;
+  return hash(JSON.stringify([digest, rights, fingerprint]));
+}
+
 export async function accept(
   db: Database,
   k: KnowledgeServices | null,
@@ -311,10 +320,10 @@ export async function accept(
       } else if (info.format === 'url' && !input.text) safeURL(info.origin);
       else throw new LibraryError(415, '请提交正文、链接或支持的文件');
     }
-    const { requestKey, ...rights } = info;
+    const { requestKey } = info;
     const account = r.accountId;
     const fingerprint = provider(k);
-    const identity = hash(JSON.stringify([digest, rights, fingerprint]));
+    const identity = sourceIdentity(digest, info, fingerprint);
     const [added] = await db
       .insert(sources)
       .values({

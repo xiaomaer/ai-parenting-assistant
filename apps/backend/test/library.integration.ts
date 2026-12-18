@@ -518,6 +518,7 @@ test('A07 B02 B03 UF02 UF07 隔离 HTTP、任务、检索与精选', async (t) =
       assert.equal(detail.source.status, 'internal');
       assert.equal(detail.items[0].text, '先告诉孩子下一步。');
       assert.equal(detail.items[0].locator.label, '正文块 1');
+      assert.equal((await api(key + '/edit')).text, '先告诉孩子下一步。');
       const [saved] = await db
         .select()
         .from(kbSources)
@@ -664,6 +665,82 @@ test('A07 B02 B03 UF02 UF07 隔离 HTTP、任务、检索与精选', async (t) =
         globalThis.fetch = original;
         process.env = env;
       }
+    },
+  );
+  await t.test(
+    '编辑全文撤下精选，拒绝过期写入，重新分段并隔离旧索引',
+    async () => {
+      const original = '一。\n\n二。\n\n三。\n\n四。';
+      const item = await api(
+        '/sources',
+        { metadata: { ...metadata, requestKey: randomUUID() }, text: original },
+        202,
+      );
+      const key = '/sources/' + item.id;
+      await api(key + '/edit', undefined, 409);
+      await processNext(db, knowledge);
+      const before = await api(key + '/edit');
+      assert.equal(before.text, original);
+      const old = (await api(key)).items[0].id;
+      const feature = await api('/features', {
+        method: 'excerpt',
+        chunkId: old,
+        fields,
+      });
+      await api('/features/' + feature.id + '/publish', pub(feature));
+      assert.equal((await list()).items.length, 1);
+      const change = {
+        action: 'edit',
+        revision: before.source.revision,
+        title: '新标题',
+        author: '新署名',
+        origin: '自编',
+        topic: '新主题',
+        purpose: 'qa',
+        age,
+        ageBasis: '依据',
+        text: '修订正文。',
+      };
+      const unchanged = {
+        ...change,
+        title: metadata.title,
+        author: metadata.author,
+        topic: metadata.topic,
+        purpose: metadata.purpose,
+        ageBasis: metadata.ageBasis,
+      };
+      const files = await readdir(root());
+      await api(key + '/actions', { ...unchanged, text: undefined }, 400);
+      await api(key + '/actions', { ...unchanged, text }, 409);
+      assert.deepEqual(await readdir(root()), files);
+      assert.equal((await list()).items.length, 1);
+      await api(key + '/actions', { ...change, text: '  ' }, 400);
+      await api(key + '/actions', { ...change, embedding: true }, 400);
+      await api(key + '/actions', change);
+      await api(key + '/actions', change, 409);
+      assert.equal((await list()).items.length, 0);
+      await processNext(db, knowledge);
+      const after = await api(key + '/edit');
+      assert.equal(after.text, change.text);
+      assert.equal(after.source.count, 1);
+      assert.equal(after.source.title, change.title);
+      await assert.rejects(verify(db, [old], 24));
+      assert.deepEqual(
+        (await search(24, item.id)).hits.map(
+          (hit: { text: string }) => hit.text,
+        ),
+        [change.text],
+      );
+      await api(key + '/actions', {
+        ...change,
+        revision: after.source.revision,
+        text: undefined,
+        title: '仅改标题',
+      });
+      const prior = calls;
+      await processNext(db, knowledge);
+      assert.equal(calls, prior + 1);
+      assert.equal((await api(key + '/edit')).text, change.text);
     },
   );
   await t.test('软删除撤下精选和检索结果，允许新请求重新导入', async () => {

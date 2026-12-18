@@ -1,3 +1,4 @@
+import { editableText } from './edit.js';
 import type { AccountRecoveryJournal } from '../../data-deletions/recovery-journal.js';
 import multipart from '@fastify/multipart';
 import { and, desc, eq, ne, sql, count } from 'drizzle-orm';
@@ -184,8 +185,16 @@ export function registerKnowledgeAdmin(
         context: rows.map((row) => row.p.text).join('\n\n'),
       };
     });
-    scope.post(base + '/sources/:id/actions', (r) =>
-      action(db, idParam.parse(r.params).id, r.body, journal),
+    scope.get(base + '/sources/:id/edit', async (r) => {
+      const { id } = idParam.parse(r.params);
+      const [source] = await db.select().from(s).where(eq(s.id, id));
+      if (!source || source.stage === 'deleted') missing();
+      return { source: summary(source), text: await editableText(source) };
+    });
+    scope.post(
+      base + '/sources/:id/actions',
+      { bodyLimit: 42 * 1024 * 1024 },
+      (r) => action(db, idParam.parse(r.params).id, r.body, journal),
     );
     scope.post(base + '/search', async (r): Promise<LibrarySearch> => {
       const input = z

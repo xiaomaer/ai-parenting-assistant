@@ -1,3 +1,4 @@
+import { editSchema, editSource } from './edit.js';
 import { recordedRecoveryMutation } from '../../data-deletions/account-recovery.js';
 import { unpublish } from './withdrawal.js';
 import type { AccountRecoveryJournal } from '../../data-deletions/recovery-journal.js';
@@ -15,6 +16,7 @@ import { lockKnowledgeMutation } from '../mutation-lock.js';
 import { reconcileRunKnowledge } from '../run-validity.js';
 import {
   conflict,
+  LibraryError,
   hash,
   profile,
   provider,
@@ -155,7 +157,7 @@ export async function processNext(db: Database, k: KnowledgeServices | null) {
       blocks,
       job.metadata,
       job.id,
-      job.hash!,
+      job.parser === 1 ? job.hash! : job.parser + '-' + job.hash,
       !!k?.rerank,
     );
     if (!passages.length || passages.length > 40000) throw Error('LIMIT');
@@ -239,6 +241,7 @@ export async function processNext(db: Database, k: KnowledgeServices | null) {
 }
 
 const actionSchema = z.union([
+  editSchema,
   z.strictObject({
     action: z.enum(['disable', 'retry', 'restore', 'delete']),
     revision,
@@ -275,10 +278,21 @@ export async function action(
           ? row.status !== 'failed'
           : a === 'restore'
             ? row.status !== 'disabled'
-            : a === 'setAge' && !['ready', 'internal'].includes(row.status)
+            : (a === 'setAge' || a === 'edit') &&
+              !['ready', 'internal'].includes(row.status)
     )
       conflict();
-    if (stop || a === 'setAge') {
+    const withdraw = stop || a === 'setAge' || a === 'edit';
+    const edit = input.action === 'edit' ? editSource(row, input) : undefined;
+    if (edit && edit.identity !== row.identity) {
+      const [duplicate] = await tx
+        .select({ id: s.id })
+        .from(s)
+        .where(eq(s.identity, edit.identity));
+      if (duplicate)
+        throw new LibraryError(409, '已有相同资料，请核对后再保存');
+    }
+    if (withdraw) {
       await prepare({
         kind: 'library',
         target: a === 'delete' ? 'deletedSource' : 'source',
@@ -294,6 +308,7 @@ export async function action(
             ? { ...row.metadata, age: input.age, ageBasis: input.ageBasis }
             : row.metadata,
         identity: a === 'delete' ? 'deleted:' + id : undefined,
+        ...edit,
         status: stop ? 'disabled' : 'processing',
         stage: a === 'delete' ? 'deleted' : stop ? 'disabled' : 'queued',
         completed: 0,
@@ -305,7 +320,13 @@ export async function action(
       })
       .where(eq(s.id, id))
       .returning();
-    if (stop || a === 'setAge') await reconcileRunKnowledge(tx);
+    if (withdraw) await reconcileRunKnowledge(tx);
+    if (input.action === 'edit' && input.text !== undefined) {
+      await writeFile(pathFor(result!.snapshot!), input.text, {
+        flag: 'wx',
+        mode: 0o600,
+      });
+    }
     return summary(result!);
   });
 }

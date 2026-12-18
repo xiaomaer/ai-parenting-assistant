@@ -3,7 +3,6 @@ import { useMutation, usePageData } from '@/features/children/use-page-data';
 import { contextRequest } from '@/lib/context-api';
 import type { SourceDetail } from '@parenting/contracts';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { adminBase } from './api';
 import { PageHeading, PageState } from './ui';
 import {
@@ -11,8 +10,6 @@ import {
   line,
   months,
   State,
-  RangeInputs,
-  readAge,
   usePoll,
   CreateLinks,
   purposeNames,
@@ -30,9 +27,9 @@ export function KnowledgeDetailPage() {
   const { items, offset } = state.data;
   const p = items.find((p) => p.ordinal === offset);
 
-  function act(action: string, form?: FormData) {
+  function act(action: 'retry' | 'disable' | 'restore') {
     if (
-      ['disable', 'setAge'].includes(action) &&
+      action === 'disable' &&
       !confirm('此操作会下架关联精选，恢复后须重新发布。确认继续？')
     )
       return;
@@ -42,9 +39,6 @@ export function KnowledgeDetailPage() {
         body: {
           action,
           revision: s!.revision,
-          ...(form
-            ? { age: readAge(form), ageBasis: form.get('ageBasis') }
-            : {}),
         },
       });
       state.reload();
@@ -53,11 +47,33 @@ export function KnowledgeDetailPage() {
 
   return (
     <section>
-      <PageHeading title={s.title}>
-        <Button asChild variant="outline">
-          <Link to={adminBase}>返回资料库</Link>
-        </Button>
+      <PageHeading title={s.title} stackOnMobile>
+        <div className={line + ' justify-end sm:shrink-0'}>
+          {s.status === 'failed' && (
+            <Button disabled={m.pending} onClick={() => act('retry')}>
+              重试
+            </Button>
+          )}
+          <Button
+            variant="outline"
+            disabled={m.pending}
+            onClick={() => act(s.status === 'disabled' ? 'restore' : 'disable')}
+          >
+            {s.status === 'disabled' ? '恢复资料' : '停用资料'}
+          </Button>
+
+          {['ready', 'internal'].includes(s.status) && (
+            <Button asChild>
+              <Link to={path + '/edit?' + q}>编辑资料</Link>
+            </Button>
+          )}
+          <Button asChild variant="outline">
+            <Link to={adminBase}>返回资料库</Link>
+          </Button>
+        </div>
       </PageHeading>
+      {(m.error || state.error) && <p role="alert">{m.error || state.error}</p>}
+
       <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
         <div className={area}>
           <div className={line}>
@@ -132,37 +148,6 @@ export function KnowledgeDetailPage() {
           <p>
             {months(s.age)} {s.ageBasis}
           </p>
-          {['internal', 'ready'].includes(s.status) && (
-            <details>
-              <summary>补充适龄依据</summary>
-              <form
-                className="mt-3 grid gap-3"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  act('setAge', new FormData(e.currentTarget));
-                }}
-              >
-                <RangeInputs age={s.age} />
-                <Input name="ageBasis" required placeholder="注明出处及位置" />
-                <Button disabled={m.pending}>保存并重新处理</Button>
-              </form>
-            </details>
-          )}
-          {s.status === 'failed' && (
-            <Button disabled={m.pending} onClick={() => act('retry')}>
-              重试
-            </Button>
-          )}
-          <Button
-            variant="outline"
-            disabled={m.pending}
-            onClick={() => act(s.status === 'disabled' ? 'restore' : 'disable')}
-          >
-            {s.status === 'disabled' ? '恢复资料' : '停用资料'}
-          </Button>
-          {(m.error || state.error) && (
-            <p role="alert">{m.error || state.error}</p>
-          )}
         </aside>
       </div>
     </section>
