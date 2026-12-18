@@ -36,6 +36,11 @@ export function KnowledgeImportPage() {
   const navigate = useNavigate();
   const qa = ['qa', 'both'].includes(purpose);
 
+  const isCurrentSource = (item: Item) =>
+    (item.file ? 'files' : item.format) === mode;
+
+  const currentItems = items.filter(isCurrentSource);
+
   function edit(key: string, change: Partial<Item>) {
     setItems((prev) =>
       prev.map((row) => (row.key === key ? { ...row, ...change } : row)),
@@ -47,7 +52,7 @@ export function KnowledgeImportPage() {
     if (age && !form.get('basis'))
       throw Error('请注明月龄依据，或留空让系统按正文判断');
     let failures = 0;
-    for (const item of items) {
+    for (const item of currentItems) {
       if (item.done) continue;
       const metadata: SourceInput = {
         requestKey: item.key,
@@ -89,7 +94,10 @@ export function KnowledgeImportPage() {
         });
       }
     }
-    if (!failures) navigate(adminBase);
+    const hasOtherDrafts = items.some(
+      (item) => !item.done && !isCurrentSource(item),
+    );
+    if (!failures && !hasOtherDrafts) navigate(adminBase);
   }
 
   return (
@@ -186,7 +194,7 @@ export function KnowledgeImportPage() {
                 添加{mode === 'url' ? '链接' : '正文'}
               </Button>
             )}
-            {items.map((row) => (
+            {currentItems.map((row) => (
               <div key={row.key} className="grid gap-3 border-t pt-4">
                 <div className={line}>
                   <strong>
@@ -309,10 +317,10 @@ export function KnowledgeImportPage() {
               </div>
             </details>
             <p className="text-sm text-muted-foreground">
-              同批资料共用署名和授权。缺少许可或适龄依据的片段不会用于问答。
+              仅导入当前来源，同批资料共用署名和授权。缺少许可或适龄依据的片段不会用于问答。
             </p>
             {m.error && <p role="alert">{m.error}</p>}
-            <Button type="submit" disabled={!items.some((i) => !i.done)}>
+            <Button type="submit" disabled={!currentItems.some((i) => !i.done)}>
               {m.pending ? '正在接收…' : '确认导入'}
             </Button>
           </aside>

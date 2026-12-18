@@ -25,10 +25,11 @@ export async function unpublish(
 // 只重放授权撤销。备份后编辑和发布的内容需要重新核对。
 export async function replayLibraryWithdrawal(
   tx: Tx,
-  target: 'source' | 'feature',
+  target: 'source' | 'feature' | 'deletedSource',
   id: string,
 ) {
-  const result = await unpublish(tx, target, id);
+  const deleted = target === 'deletedSource';
+  const result = await unpublish(tx, deleted ? 'source' : target, id);
   const changed =
     target === 'feature'
       ? result
@@ -36,7 +37,8 @@ export async function replayLibraryWithdrawal(
           .update(s)
           .set({
             status: 'disabled',
-            stage: 'disabled',
+            stage: deleted ? 'deleted' : 'disabled',
+            identity: deleted ? 'deleted:' + id : undefined,
             lease: null,
             token: null,
             error: null,
@@ -44,7 +46,12 @@ export async function replayLibraryWithdrawal(
             total: 0,
             revision: sql`${s.revision}+1`,
           })
-          .where(and(eq(s.id, id), ne(s.status, 'disabled')));
+          .where(
+            and(
+              eq(s.id, id),
+              deleted ? ne(s.stage, 'deleted') : ne(s.status, 'disabled'),
+            ),
+          );
   if (changed.rowCount) await reconcileRunKnowledge(tx);
   return !!changed.rowCount;
 }

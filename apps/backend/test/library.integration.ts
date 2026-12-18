@@ -544,6 +544,20 @@ test('A07 B02 B03 UF02 UF07 隔离 HTTP、任务、检索与精选', async (t) =
       const restored = await api(key);
       assert.equal(restored.source.status, 'internal');
       assert.equal(restored.items[0].id, detail.items[0].id);
+      await act('disable');
+      const beforeDelete = await api('/sources');
+      const removed = await api(key + '/actions', {
+        action: 'delete',
+        revision: (await api(key)).source.revision,
+      });
+      await api(key, undefined, 404);
+      await api(
+        key + '/actions',
+        { action: 'restore', revision: removed.revision },
+        409,
+      );
+      assert.equal((await api('/sources')).total, beforeDelete.total - 1);
+      await api('/sources', input, 409);
       assert.deepEqual(
         JSON.parse(await readFile(file + '.json', 'utf8')),
         info,
@@ -652,6 +666,29 @@ test('A07 B02 B03 UF02 UF07 隔离 HTTP、任务、检索与精选', async (t) =
       }
     },
   );
+  await t.test('软删除撤下精选和检索结果，允许新请求重新导入', async () => {
+    const feature = await api('/features', {
+      method: 'excerpt',
+      chunkId,
+      fields,
+    });
+    await api('/features/' + feature.id + '/publish', pub(feature));
+    assert.equal((await list()).items.length, 1);
+    const current = (await api(path)).source;
+    await api(path + '/actions', {
+      action: 'delete',
+      revision: current.revision,
+    });
+    assert.equal((await list()).items.length, 0);
+    assert.equal((await search(24, source.id)).hits.length, 0);
+    await assert.rejects(verify(db, [chunkId], 24));
+    const fresh = await api(
+      '/sources',
+      { metadata: { ...metadata, requestKey: randomUUID() }, text },
+      202,
+    );
+    assert.notEqual(fresh.id, source.id);
+  });
 });
 
 test('T21 从撤下前的快照重放资料停用，重复重放不改变结果', async (t) => {
@@ -694,4 +731,18 @@ test('T21 从撤下前的快照重放资料停用，重复重放不改变结果'
     (await replayDeletionsAndWithdrawals(db, journal)).checkedWithdrawals,
     0,
   );
+
+  const [disabled] = await db.select().from(kbSources);
+  await action(
+    db,
+    id,
+    { action: 'delete', revision: disabled!.revision },
+    journal,
+  );
+  await db
+    .update(kbSources)
+    .set({ stage: 'disabled', identity: before!.identity });
+  await db.update(accountRecoveryCheckpoint).set({ lastDeletionId: null });
+  await replayDeletionsAndWithdrawals(db, journal);
+  assert.equal((await db.select().from(kbSources))[0]!.stage, 'deleted');
 });

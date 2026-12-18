@@ -239,7 +239,10 @@ export async function processNext(db: Database, k: KnowledgeServices | null) {
 }
 
 const actionSchema = z.union([
-  z.strictObject({ action: z.enum(['disable', 'retry', 'restore']), revision }),
+  z.strictObject({
+    action: z.enum(['disable', 'retry', 'restore', 'delete']),
+    revision,
+  }),
   z.strictObject({
     action: z.literal('setAge'),
     revision,
@@ -262,8 +265,9 @@ export async function action(
       .from(s)
       .where(and(eq(s.id, id), eq(s.revision, input.revision)))
       .for('update');
-    if (!row) conflict();
+    if (!row || row.stage === 'deleted') conflict();
     const a = input.action;
+    const stop = a === 'disable' || a === 'delete';
     if (
       a === 'disable'
         ? row.status === 'disabled'
@@ -271,11 +275,15 @@ export async function action(
           ? row.status !== 'failed'
           : a === 'restore'
             ? row.status !== 'disabled'
-            : !['ready', 'internal'].includes(row.status)
+            : a === 'setAge' && !['ready', 'internal'].includes(row.status)
     )
       conflict();
-    if (a === 'disable' || a === 'setAge') {
-      await prepare({ kind: 'library', target: 'source', targetId: id });
+    if (stop || a === 'setAge') {
+      await prepare({
+        kind: 'library',
+        target: a === 'delete' ? 'deletedSource' : 'source',
+        targetId: id,
+      });
       await unpublish(tx, 'source', id);
     }
     const [result] = await tx
@@ -285,8 +293,9 @@ export async function action(
           input.action === 'setAge'
             ? { ...row.metadata, age: input.age, ageBasis: input.ageBasis }
             : row.metadata,
-        status: a === 'disable' ? 'disabled' : 'processing',
-        stage: a === 'disable' ? 'disabled' : 'queued',
+        identity: a === 'delete' ? 'deleted:' + id : undefined,
+        status: stop ? 'disabled' : 'processing',
+        stage: a === 'delete' ? 'deleted' : stop ? 'disabled' : 'queued',
         completed: 0,
         total: 0,
         error: null,
@@ -296,7 +305,7 @@ export async function action(
       })
       .where(eq(s.id, id))
       .returning();
-    if (a === 'disable' || a === 'setAge') await reconcileRunKnowledge(tx);
+    if (stop || a === 'setAge') await reconcileRunKnowledge(tx);
     return summary(result!);
   });
 }

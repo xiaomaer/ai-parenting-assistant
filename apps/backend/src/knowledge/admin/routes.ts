@@ -1,6 +1,6 @@
 import type { AccountRecoveryJournal } from '../../data-deletions/recovery-journal.js';
 import multipart from '@fastify/multipart';
-import { and, desc, eq, sql, count } from 'drizzle-orm';
+import { and, desc, eq, ne, sql, count } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import {
@@ -134,6 +134,7 @@ export function registerKnowledgeAdmin(
         })
         .parse(r.query);
       const where = and(
+        ne(s.stage, 'deleted'),
         q.status ? eq(s.status, q.status) : undefined,
         q.format ? sql`metadata->>'format'=${q.format}` : undefined,
         q.topic
@@ -159,7 +160,7 @@ export function registerKnowledgeAdmin(
         .strictObject({ offset, chunkId: z.string().length(64).optional() })
         .parse(r.query);
       const [source] = await db.select().from(s).where(eq(s.id, id));
-      if (!source) missing();
+      if (!source || source.stage === 'deleted') missing();
       const filter = and(eq(c.sourceId, id), eq(c.parser, source.parser));
       if (q.chunkId) {
         const [item] = await db

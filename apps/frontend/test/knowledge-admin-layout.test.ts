@@ -20,6 +20,15 @@ test('资料库从链接恢复筛选，保留自由主题、格式和唯一导�
       createElement(KnowledgeLibraryPage),
     ),
   );
+  for (const label of [
+    '资料名称与来源',
+    '主题',
+    '适用月龄',
+    '片段数',
+    '状态',
+    '操作',
+  ])
+    assert.ok(html.includes('>' + label + '<'));
   assert.match(html, /value="DEMO"/);
   assert.match(html, /value="共读"/);
   assert.match(html, /value="pdf" selected=""/);

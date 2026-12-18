@@ -41,7 +41,7 @@ const coverage = z.strictObject({ id, kind: z.literal('coverage') });
 const library = z.strictObject({
   id,
   kind: z.literal('library'),
-  target: z.enum(['source', 'feature']),
+  target: z.enum(['source', 'feature', 'deletedSource']),
   targetId: id,
 });
 const entry = z.union([account, object, withdrawal, coverage, library]);
