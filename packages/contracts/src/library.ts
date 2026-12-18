@@ -35,6 +35,7 @@ export type SourceInput = {
   ageBasis: string;
 };
 export type SourceSummary = Omit<SourceInput, 'requestKey'> & {
+  indexMismatch?: boolean;
   id: string;
   revision: number;
   status: (typeof sourceStates)[number];
@@ -103,7 +104,9 @@ export type LibrarySearch = {
     feature: boolean;
   })[];
   excludedByAge: number;
-  reason: 'AGE_OUT_OF_SCOPE' | 'AGE_MISMATCH' | 'EMPTY' | null;
+  reason:
+    'AGE_OUT_OF_SCOPE' | 'AGE_MISMATCH' | 'EMPTY' | 'BELOW_THRESHOLD' | null;
+  scores?: { best: number; minimum: number };
 };
 export type SourcePage = { items: SourceSummary[]; total: number };
 export type SourceDetail = {

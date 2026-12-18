@@ -207,6 +207,21 @@ test('A07 B02 B03 UF02 UF07 隔离 HTTP、任务、检索与精选', async (t) =
     async () => {},
   );
   assert.equal(viaChat[0]?.id, chunkId);
+  assert.equal(detail.source.indexMismatch, undefined);
+  knowledge.minimumScore = 1.01;
+  const rejected = await search(24, source.id);
+  assert.equal(rejected.reason, 'BELOW_THRESHOLD');
+  assert.deepEqual(rejected.scores, { best: 1, minimum: 1.01 });
+  assert.deepEqual(rejected.hits, []);
+  knowledge.minimumScore = 0.6;
+  knowledge.providers = {
+    remoteEmbedding: 'openai',
+    remoteRerank: 'siliconflow',
+  };
+  assert.equal((await api(path)).source.indexMismatch, true);
+  assert.equal((await api('/sources')).items[0].indexMismatch, true);
+  assert.deepEqual((await search(24, source.id)).hits, []);
+  delete knowledge.providers;
   const before = calls;
   assert.equal((await search(60, source.id)).reason, 'AGE_MISMATCH');
   assert.equal((await search(73)).reason, 'AGE_OUT_OF_SCOPE');

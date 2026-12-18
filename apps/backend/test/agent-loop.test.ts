@@ -506,6 +506,34 @@ test('503重试计入总预算，最多四次HTTP且留一次最终调用；429�
   }
 });
 
+test('穿衣自理和新的养育问题不触发天气，保留地点、时段和穿搭追问', () => {
+  const route = (...questions: string[]) =>
+    needsWeather({
+      ...input,
+      messages: questions.map((content) => ({ role: 'user', content })),
+    });
+
+  const dressing = '出门总等大人帮穿衣，送到门口又不肯分开怎么办？';
+  const reading = '宝宝只拍书，或者反复翻同一页，怎么陪读？';
+  const weather = '杭州天气怎么样？';
+  assert.equal(route(dressing), false);
+  assert.equal(route(dressing, reading), false);
+  assert.equal(route(weather, reading), false);
+  assert.equal(route(weather, '明天下午怎么陪读？'), false);
+  assert.equal(route(weather, reading, '明天下午呢？'), false);
+  assert.equal(route('户外游戏怎么引导轮流？'), false);
+  for (const next of [
+    '明天下午呢？',
+    '成都市',
+    '第2个',
+    '候选编号 1815286',
+    '小朋友出去玩怎么穿呢',
+  ]) {
+    assert.equal(route(weather, next), true, next);
+  }
+  assert.equal(route('今天适合带宝宝出门吗？'), true);
+});
+
 test('开关、普通聊天、危机优先与替身保持原路径，短天气追问可收集', async () => {
   assert.equal(readModelConfig({}).weatherEnabled, false);
   assert.throws(() => readModelConfig({ WEATHER_ENABLED: 'yes' }));

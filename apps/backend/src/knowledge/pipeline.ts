@@ -58,7 +58,12 @@ export async function retrieveKnowledge(
   onSelected?: (scores: { id: string; score: number }[]) => void,
   activity?: ActivityReporter,
   attempt?: KnowledgeAttempt,
-  scope?: { sourceId?: string; excluded: number; allowed?: number },
+  scope?: {
+    sourceId?: string;
+    excluded: number;
+    allowed?: number;
+    best?: number;
+  },
 ) {
   const query = validateRetrievalQuery(
     typeof input === 'string' ? { message: input, text: input } : input,
@@ -138,8 +143,10 @@ export async function retrieveKnowledge(
     hashes.add(chunk.textHash);
     if (selected.length === 5) break;
   }
-  if (!selected.length)
+  if (!selected.length) {
+    if (scope) scope.best = Math.max(...ranks.map((rank) => rank.score));
     throw new KnowledgeError('NO_KNOWLEDGE', '当前资料不足以支持本轮回答');
+  }
 
   const validate = () => verifySnapshot(db, selected, age, services);
 

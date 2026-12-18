@@ -39,15 +39,20 @@ export function needsWeather(input: ChatModelInput) {
   if (getChatInputNotices(latest).some((notice) => notice.kind === 'safety'))
     return false;
   const weather =
-    /天气|气温|体感|风速|降[水雨雪]|下[雨雪]|穿衣|怎么穿|穿什么|出门|户外|冷不冷|热不热|weather|forecast/i;
+    /天气|气温|体感|风速|降[水雨雪]|下[雨雪]|怎么穿|穿什么|穿衣建议|冷不冷|热不热|(?:适合|能不能|可以).{0,8}(?:出门|户外)|weather|forecast/i;
+  if (weather.test(latest)) return true;
+  if (latest.length > 80) return false;
+  const previous = messages
+    .slice(-4, -1)
+    .reverse()
+    .find((m) => m.role === 'user')?.content;
+  if (!previous || !weather.test(previous)) return false;
   return (
-    weather.test(latest) ||
-    (latest.length <= 80 &&
-      messages
-        .slice(-4)
-        .some(
-          (message) => message.role === 'user' && weather.test(message.content),
-        ))
+    isWeatherClothingFollowup(latest, previous) ||
+    /^(?:用|选|选择)?(?:候选编号)?\s*\d{1,12}[。!！]?$/u.test(latest.trim()) ||
+    /^(?:那|换成|查一下)?(?:[今明后]天|现在|早上|上午|中午|下午|傍晚|晚上|\d{1,2}[点时]|[\p{Script=Han}]{1,8}[市区县省]|第?[一二三四五\d]个?){1,4}(?:呢|吗)?[?？。!！]*$/u.test(
+      latest.trim(),
+    )
   );
 }
 
