@@ -71,6 +71,10 @@ make_backup() {
   db pg_dump -w -U parenting_admin -d parenting --format=custom > "$staging/parenting.dump"
   test -s "$staging/parenting.dump"
   db pg_restore --list < "$staging/parenting.dump" > /dev/null
+  # 原件在数据行生效前已写入且不可变。先转储数据库，再从同一应用卷复制快照。
+  compose run --rm -T --no-deps app tar -C /var/lib/parenting/library \
+    --exclude='*.part' -cf - . > "$staging/library.tar"
+  tar -tf "$staging/library.tar" > /dev/null
   completed="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   {
     printf 'backup_started_utc=%s\nbackup_completed_utc=%s\n' "$started" "$completed"
@@ -80,13 +84,14 @@ SELECT 'postgres=' || current_setting('server_version');
 SELECT 'pgvector=' || extversion FROM pg_extension WHERE extname = 'vector';
 SELECT 'migration_count=' || count(*) || ' migration_timestamp=' || max(created_at)
   FROM drizzle.__drizzle_migrations;
-SELECT 'knowledge_source_count=' || count(*) FROM knowledge_documents;
-SELECT 'knowledge_version_count=' || count(*) ||
-  ' latest_knowledge_import_utc=' || coalesce(max(imported_at AT TIME ZONE 'UTC')::text, '')
-  FROM knowledge_document_versions;
+SELECT to_regclass('public.kb_sources') IS NOT NULL AS has_library \gset
+\if :has_library
+SELECT 'knowledge_source_count=' || count(*) FROM kb_sources;
+SELECT 'knowledge_version_count=' || count(*) FROM kb_feature_versions;
+\endif
 SQL
   } > "$staging/manifest"
-  (cd -- "$staging" && sha256sum parenting.dump manifest > SHA256SUMS)
+  (cd -- "$staging" && sha256sum parenting.dump manifest library.tar > SHA256SUMS)
   snapshot="$state/backup-${staging##*backup-}"
   mv -- "$staging" "$snapshot"
   staging=''

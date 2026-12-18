@@ -326,6 +326,7 @@ test('检索提示区分无命中、故障、跳过和已提供但无直接引�
     ['empty', /^本次未找到可引用的知识库资料$/],
     ['unavailable', /^知识库资料暂不可用$/],
     ['skipped', /优先安全支持/],
+    ['age_unknown', /未提供年龄/],
   ] as const)
     assert.match(
       knowledgeAnswerLabel({

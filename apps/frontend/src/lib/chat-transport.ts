@@ -149,6 +149,14 @@ export function createChatTransport(
                 state = next;
                 observe(next);
                 if (event.type === 'run.started') begin(next);
+                if (
+                  event.type === 'run.progress' &&
+                  event.phase === 'correcting'
+                ) {
+                  reasoningStarted = false;
+                  reasoningEnded = false;
+                  emit({ type: 'text-start', id: 'answer' });
+                }
                 if (event.type === 'reasoning.delta')
                   reasoningDelta(event.delta);
                 if (

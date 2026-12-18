@@ -25,6 +25,7 @@ services:
     ports:
       - '127.0.0.1:${PARENTING_LOCAL_PORT:-3300}:3000'
     volumes:
+      - knowledge-data:/var/lib/parenting/library
       - recovery-data:/var/lib/parenting/recovery
     read_only: true
     depends_on:
@@ -45,4 +46,5 @@ services:
     stop_grace_period: 110s
 
 volumes:
+  knowledge-data:
   recovery-data:

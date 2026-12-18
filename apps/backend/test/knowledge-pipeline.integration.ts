@@ -1,9 +1,8 @@
+import { action } from '../src/knowledge/admin/worker.js';
+import { candidates } from '../src/knowledge/admin/evidence.js';
+import { seedLibrary } from './helpers/knowledge-database.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createKnowledgeRepository } from '../src/knowledge/repository.js';
-import { createVectorRepository } from '../src/knowledge/vector-repository.js';
-import { knowledgeEmbeddingProfile } from '../src/knowledge/embedding-profile.js';
-import { manifestHash } from '../src/knowledge/manifest.js';
 import {
   retrieveKnowledge,
   knowledgeInput,
@@ -18,18 +17,13 @@ import {
   testVector,
 } from './helpers/knowledge-database.js';
 
-test('正式检索管线：召回、重排、完整卡和出站阶段隔离', async (t) => {
+test('正式检索管线：召回、重排、片段和出站阶段隔离', async (t) => {
   const { db, pool } = await createKnowledgeDatabase(t);
-  const sources = createKnowledgeRepository(db);
-  const vectors = createVectorRepository(db);
   t.beforeEach(() => resetKnowledge(pool));
 
-  const seed = async (id: string, text = `虚构内容${id}。`) => {
+  const seed = async (id: string, text = '虚构内容' + id + '。') => {
     const value = approvedKnowledge(id, text);
-    await sources.import(value, 0);
-    await vectors.index(id, manifestHash(value), knowledgeEmbeddingProfile, [
-      testVector(),
-    ]);
+    await seedLibrary(db, value, testVector(), defaults);
     return value;
   };
 
@@ -88,13 +82,7 @@ test('正式检索管线：召回、重排、完整卡和出站阶段隔离', as
           `虚构向量顺序${i}。`,
         );
         value.retrievalPolicy.purposes.remoteRerank.status = 'denied';
-        await sources.import(value, 0);
-        await vectors.index(
-          value.sourceId,
-          manifestHash(value),
-          knowledgeEmbeddingProfile,
-          [testVector(1, i)],
-        );
+        await seedLibrary(db, value, testVector(1, i));
       }
       const onlyVector = { ...defaults, minimumScore: 0, rerank: null };
       const selected = await retrieve(onlyVector);
@@ -116,11 +104,7 @@ test('正式检索管线：召回、重排、完整卡和出站阶段隔离', as
     'Top20一次重排，供应商顺序不能覆盖分数，确定平局最多Top5',
     async () => {
       for (let i = 0; i < 23; i++) await seed(`candidate-${i}`);
-      const offered = await vectors.search(
-        knowledgeEmbeddingProfile,
-        testVector(),
-        6,
-      );
+      const offered = await candidates(db, defaults, 6, testVector());
       let calls = 0;
       const selected = await retrieve({
         ...defaults,
@@ -187,7 +171,10 @@ test('正式检索管线：召回、重排、完整卡和出站阶段隔离', as
         retrieve({
           ...defaults,
           embed: async () => {
-            await sources.withdraw(source.sourceId, 1, '虚构撤下');
+            await action(db, source.sourceId, {
+              action: 'disable',
+              revision: 1,
+            });
             return testVector();
           },
           rerank: async () => {
@@ -203,7 +190,10 @@ test('正式检索管线：召回、重排、完整卡和出站阶段隔离', as
         retrieve({
           ...defaults,
           rerank: async () => {
-            await sources.withdraw(other.sourceId, 1, '虚构撤下');
+            await action(db, other.sourceId, {
+              action: 'disable',
+              revision: 1,
+            });
             return [{ index: 0, score: 1 }];
           },
         }),

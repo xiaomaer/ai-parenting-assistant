@@ -1,51 +1,40 @@
-import { desc, eq } from 'drizzle-orm';
+import { editableText } from './edit.js';
+import type { AccountRecoveryJournal } from '../../data-deletions/recovery-journal.js';
+import multipart from '@fastify/multipart';
+import { and, desc, eq, ne, sql, count } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
-import type { Database } from '../../db/client.js';
 import {
-  AccountRecoveryError,
-  type AccountRecoveryJournal,
-} from '../../data-deletions/recovery-journal.js';
-import { knowledgeJobs, knowledgeOperations } from '../../db/schema.js';
+  formats,
+  sourceStates,
+  type LibrarySearch,
+  type SourceDetail,
+} from '@parenting/contracts';
+import type { Database } from '../../db/client.js';
+import { kbSources as s, kbChunks as c } from '../../db/schema.js';
 import type { KnowledgeServices } from '../clients.js';
 import { KnowledgeError } from '../errors.js';
-import { completeShortCards } from '../excerpts.js';
-import { manifestHash, parseManifest } from '../manifest.js';
 import { retrieveKnowledge } from '../pipeline.js';
-import { createKnowledgeRepository } from '../repository.js';
-import { requiredKnowledgePurposes } from '../usage-policy.js';
-import { createVectorRepository } from '../vector-repository.js';
-import { preflight, sourceDetail, sourceList } from './inspection.js';
 import {
-  cancelIndex,
-  createIndexWorker,
-  enqueueIndex,
-  jobDto,
-  listJobs,
-  operation,
-} from './jobs.js';
+  LibraryError,
+  idParam,
+  offset,
+  short,
+  summary,
+  missing,
+  pageSize,
+  requireService,
+} from './common.js';
+import { accept, cleanup, maxBytes } from './storage.js';
+import { action, processNext } from './worker.js';
+import { registerFeatures } from './features.js';
 
 export type KnowledgeAdminServices = {
   accounts: ReadonlySet<string>;
   knowledge: KnowledgeServices | null;
   autoStart?: boolean;
 };
-const sourceId = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/);
-const hash = z.string().regex(/^[a-f0-9]{64}$/);
-const revision = z.number().int().min(0).max(2147483646);
-const pagination = z.object({
-  offset: z.coerce.number().int().min(0).max(100000).default(0),
-  search: z.string().max(200).default(''),
-  filter: z.enum(['all', 'ready', 'blocked', 'withdrawn']).default('all'),
-  topic: z.string().max(200).default(''),
-  months: z.coerce.number().int().min(0).max(83).optional(),
-});
-const age = z
-  .object({
-    minMonths: z.number().int().min(0).max(72),
-    maxMonths: z.number().int().min(0).max(72),
-  })
-  .strict();
+const base = '/api/admin/knowledge';
 
 export function registerKnowledgeAdmin(
   app: FastifyInstance,
@@ -53,319 +42,228 @@ export function registerKnowledgeAdmin(
   services: KnowledgeAdminServices = { accounts: new Set(), knowledge: null },
   journal?: AccountRecoveryJournal,
 ) {
-  const allowed = (accountId: string) => services.accounts.has(accountId);
-
-  app.get('/api/admin/knowledge/access', async (request) => ({
-    allowed: allowed(request.accountId),
-    knowledgeEnabled: allowed(request.accountId) && services.knowledge !== null,
+  const { accounts, knowledge: k } = services;
+  app.get(base + '/access', async (r) => ({
+    allowed: accounts.has(r.accountId),
+    knowledgeEnabled: accounts.has(r.accountId) && !!k,
   }));
-  const worker = createIndexWorker(db, services.knowledge);
+  let running: Promise<void> | undefined;
   let timer: ReturnType<typeof setInterval> | undefined;
-  if (
-    services.accounts.size &&
-    services.knowledge &&
-    services.autoStart !== false
-  ) {
+  if (accounts.size && services.autoStart !== false) {
     app.addHook('onReady', async () => {
-      const run = () => {
-        void worker.tick().catch(() => app.log.error('知识维护任务执行失败'));
+      await cleanup();
+
+      const tick = () => {
+        if (!running)
+          running = processNext(db, k)
+            .catch(() => {
+              app.log.error('资料任务异常');
+            })
+            .finally(() => {
+              running = undefined;
+            });
       };
 
-      timer = setInterval(run, 1000);
+      timer = setInterval(tick, 1000);
       timer.unref();
-      run();
+      tick();
+    });
+    app.addHook('preClose', async () => {
+      clearInterval(timer);
+      await running;
     });
   }
-  app.addHook('preClose', async () => {
-    if (timer) clearInterval(timer);
-    await worker.close();
-  });
   app.register(async (scope) => {
-    scope.addHook('onRequest', async (request, reply) => {
-      if (!allowed(request.accountId))
+    scope.register(multipart, {
+      limits: {
+        files: 1,
+        fields: 1,
+        parts: 3,
+        fileSize: maxBytes,
+        fieldSize: 16384,
+      },
+    });
+    scope.addHook('onRequest', async (r, reply) => {
+      if (!accounts.has(r.accountId))
         return reply
           .code(403)
-          .send({ code: 'FORBIDDEN', message: '当前账号没有知识库管理权限' });
+          .send({ code: 'FORBIDDEN', message: '没有管理权限' });
     });
-    scope.setErrorHandler((error, request, reply) => {
-      if (error instanceof AccountRecoveryError)
-        return reply.code(503).send({
-          code: 'UNAVAILABLE',
-          message: '撤下暂时无法确认，请检查资料状态或稍后重试',
-        });
-      if (error instanceof z.ZodError)
-        return reply.code(400).send({
-          code: 'INVALID_ARGUMENTS',
-          message: '输入字段无效，请检查后重试',
-          fields: error.issues.map((issue) => issue.path.join('.')),
-        });
-      if (error instanceof KnowledgeError)
-        return reply
-          .code(
-            error.code === 'NOT_FOUND'
-              ? 404
-              : /CONFLICT|CHANGED|EXPIRED/.test(error.code)
-                ? 409
-                : 400,
-          )
-          .send({
-            code: error.code,
-            message: error.message,
-            fields: error.fields,
-          });
-      const status =
-        typeof error === 'object' && error && 'statusCode' in error
+    scope.setErrorHandler((error, _r, reply) => {
+      const code = error instanceof KnowledgeError ? error.code : '';
+      const http =
+        error && typeof error === 'object' && 'statusCode' in error
           ? Number(error.statusCode)
-          : 500;
-      if (status === 413)
-        return reply
-          .code(413)
-          .send({ code: 'FILE_TOO_LARGE', message: '单份资料不能超过 500 KB' });
-      request.log.error({ requestId: request.id }, '知识维护请求失败');
-      return reply.code(status === 400 ? 400 : 503).send({
-        code: 'MAINTENANCE_FAILED',
-        message: '知识维护服务暂不可用，请检查任务状态后重试',
-      });
+          : 0;
+      const status =
+        error instanceof LibraryError
+          ? error.status
+          : error instanceof z.ZodError ||
+              http === 400 ||
+              code === 'INVALID_KNOWLEDGE_QUERY'
+            ? 400
+            : http === 413
+              ? 413
+              : code === 'KNOWLEDGE_RATE_LIMITED'
+                ? 429
+                : 503;
+      const message =
+        error instanceof LibraryError
+          ? error.message
+          : status === 413
+            ? '单份文件不能超过 20 MB'
+            : status === 400
+              ? '请检查输入、用途和月龄范围'
+              : status === 429
+                ? '调用额度不足，请稍后重试'
+                : '服务暂不可用，请检查任务状态后重试';
+      return reply
+        .code(status)
+        .send({ code: code || 'LIBRARY_ERROR', message });
     });
-    const base = '/api/admin/knowledge';
-    scope.get(`${base}/sources`, async (request) => {
-      const query = pagination.parse(request.query);
-      return sourceList(
-        db,
-        query.search,
-        query.offset,
-        services.knowledge?.rerank != null,
-        query.filter,
-        query.topic,
-        query.months,
-        services.knowledge,
-      );
-    });
-    scope.get(`${base}/sources/:id`, async (request) => {
-      const { id } = z.object({ id: sourceId }).parse(request.params);
-      const result = await sourceDetail(
-        db,
-        id,
-        services.knowledge?.rerank != null,
-        services.knowledge,
-      );
-      if (!result) throw new KnowledgeError('NOT_FOUND', '来源不存在');
-      return result;
-    });
-    scope.post(`${base}/preflight`, { bodyLimit: 525000 }, async (request) => {
-      const body = z
-        .object({
-          manifest: z.unknown(),
-          chunkAges: z.array(age).max(40000).optional(),
-        })
-        .strict()
-        .parse(request.body);
-      if (Buffer.byteLength(JSON.stringify(body.manifest)) > 512000)
-        throw new KnowledgeError('FILE_TOO_LARGE', '单份资料不能超过 500 KB');
-      return preflight(
-        db,
-        body.manifest,
-        services.knowledge?.rerank != null,
-        body.chunkAges,
-        services.knowledge,
-      );
-    });
-    scope.post(`${base}/imports`, { bodyLimit: 525000 }, async (request) => {
-      const body = z
-        .object({ manifest: z.unknown(), hash, expectedRevision: revision })
-        .strict()
-        .parse(request.body);
-      const manifest = parseManifest(body.manifest);
-      if (Buffer.byteLength(JSON.stringify(body.manifest)) > 512000)
-        throw new KnowledgeError('FILE_TOO_LARGE', '单份资料不能超过 500 KB');
-      if (manifestHash(manifest) !== body.hash)
-        throw new KnowledgeError(
-          'SOURCE_VERSION_CHANGED',
-          '清单已变化，请重新检查',
-        );
-      return createKnowledgeRepository(db).import(
-        manifest,
-        body.expectedRevision,
-        operation(
-          request.accountId,
-          manifest.sourceId,
-          'import',
-          request.id,
-          body.expectedRevision,
-        ),
-      );
-    });
-    scope.post(`${base}/sources/:id/withdraw`, async (request) => {
-      const { id } = z.object({ id: sourceId }).parse(request.params);
-      const body = z
-        .object({
-          expectedRevision: revision,
-          reason: z.string().trim().min(1).max(500),
-        })
-        .strict()
-        .parse(request.body);
-      return createKnowledgeRepository(db, journal).withdraw(
-        id,
-        body.expectedRevision,
-        body.reason,
-        operation(
-          request.accountId,
-          id,
-          'withdraw',
-          request.id,
-          body.expectedRevision,
-          body.reason,
-        ),
-      );
-    });
-    scope.post(`${base}/index-jobs`, async (request, reply) => {
-      if (!services.knowledge)
-        throw new KnowledgeError(
-          'KNOWLEDGE_DISABLED',
-          '知识服务尚未启用或配置，请先检查服务端配置',
-        );
-      const body = z.object({ sourceId, hash }).strict().parse(request.body);
-      const result = await enqueueIndex(
-        db,
-        request.accountId,
-        body.sourceId,
-        body.hash,
-        request.id,
-        services.knowledge,
-      );
-      return reply.code(202).send(result);
-    });
-    scope.get(`${base}/jobs`, async (request) =>
-      listJobs(db, pagination.parse(request.query).offset),
+    scope.post(base + '/sources', { bodyLimit: 2100000 }, async (r, reply) =>
+      reply.code(202).send(await accept(db, k, r)),
     );
-    scope.get(`${base}/jobs/:id`, async (request) => {
-      const { id } = z.object({ id: z.uuid() }).parse(request.params);
-      const [row] = await db
-        .select()
-        .from(knowledgeJobs)
-        .where(eq(knowledgeJobs.id, id));
-      if (!row) throw new KnowledgeError('NOT_FOUND', '任务不存在');
-      return jobDto(row);
-    });
-    scope.post(`${base}/jobs/:id/cancel`, async (request) => {
-      const { id } = z.object({ id: z.uuid() }).parse(request.params);
-      return cancelIndex(db, id, request.accountId, request.id);
-    });
-    scope.get(`${base}/operations`, async (request) => {
-      const { offset } = pagination.parse(request.query);
+    scope.get(base + '/sources', async (r) => {
+      const q = z
+        .strictObject({
+          offset,
+          search: short.optional(),
+          topic: short.optional(),
+          status: z.enum(sourceStates).optional(),
+          format: z.enum(formats).optional(),
+        })
+        .parse(r.query);
+      const where = and(
+        ne(s.stage, 'deleted'),
+        q.status ? eq(s.status, q.status) : undefined,
+        q.format ? sql`metadata->>'format'=${q.format}` : undefined,
+        q.topic
+          ? sql`metadata->>'topic' ilike ${'%' + q.topic + '%'}`
+          : undefined,
+        q.search
+          ? sql`concat_ws(' ',metadata->>'title',metadata->>'author',metadata->>'origin') ilike ${'%' + q.search + '%'}`
+          : undefined,
+      );
       const rows = await db
         .select()
-        .from(knowledgeOperations)
-        .orderBy(
-          desc(knowledgeOperations.createdAt),
-          desc(knowledgeOperations.id),
-        )
-        .limit(21)
-        .offset(offset);
+        .from(s)
+        .where(where)
+        .orderBy(desc(s.createdAt), s.id)
+        .offset(q.offset)
+        .limit(pageSize);
+      const [total] = await db.select({ value: count() }).from(s).where(where);
+      return { items: rows.map(summary), total: total!.value };
+    });
+    scope.get(base + '/sources/:id', async (r): Promise<SourceDetail> => {
+      const { id } = idParam.parse(r.params);
+      const q = z
+        .strictObject({ offset, chunkId: z.string().length(64).optional() })
+        .parse(r.query);
+      const [source] = await db.select().from(s).where(eq(s.id, id));
+      if (!source || source.stage === 'deleted') missing();
+      const filter = and(eq(c.sourceId, id), eq(c.parser, source.parser));
+      if (q.chunkId) {
+        const [item] = await db
+          .select({ ordinal: c.ordinal })
+          .from(c)
+          .where(and(filter, eq(c.id, q.chunkId)));
+        if (!item) missing();
+        q.offset = item.ordinal;
+      }
+      const rows = await db
+        .select({ p: c.passage })
+        .from(c)
+        .where(filter)
+        .orderBy(c.ordinal)
+        .offset(Math.max(0, q.offset - 1))
+        .limit(q.offset ? 3 : 2);
       return {
-        items: rows.slice(0, 20),
-        hasMore: rows.length > 20,
-        nextOffset: offset + 20,
+        source: summary(source),
+        offset: q.offset,
+        items: rows.map((row) => row.p),
+        context: rows.map((row) => row.p.text).join('\n\n'),
       };
     });
-    scope.post(`${base}/retrieval-tests`, async (request, reply) => {
-      const body = z
-        .object({
-          question: z.string().trim().min(1).max(4000),
-          age: z.number().int().min(0).max(83).nullable(),
+    scope.get(base + '/sources/:id/edit', async (r) => {
+      const { id } = idParam.parse(r.params);
+      const [source] = await db.select().from(s).where(eq(s.id, id));
+      if (!source || source.stage === 'deleted') missing();
+      return { source: summary(source), text: await editableText(source) };
+    });
+    scope.post(
+      base + '/sources/:id/actions',
+      { bodyLimit: 42 * 1024 * 1024 },
+      (r) => action(db, idParam.parse(r.params).id, r.body, journal),
+    );
+    scope.post(base + '/search', async (r): Promise<LibrarySearch> => {
+      const input = z
+        .strictObject({
+          question: z.string().trim().min(1).max(1200),
+          ageMonths: z.int().min(0),
+          sourceId: z.uuid().optional(),
         })
-        .strict()
-        .parse(request.body);
-      const knowledge = services.knowledge;
-      if (!knowledge)
-        throw new KnowledgeError(
-          'KNOWLEDGE_DISABLED',
-          '知识服务尚未启用或配置',
-        );
-      const controller = new AbortController();
-
-      const stop = () => {
-        if (!reply.raw.writableEnded) controller.abort();
+        .parse(r.body);
+      if (input.ageMonths > 72)
+        return { hits: [], reason: 'AGE_OUT_OF_SCOPE', excludedByAge: 0 };
+      const service = requireService(k);
+      const scores = new Map<string, number>();
+      const scope = {
+        excluded: 0,
+        allowed: 0,
+        ...(input.sourceId ? { sourceId: input.sourceId } : {}),
       };
-
-      reply.raw.once('close', stop);
-      const signal = AbortSignal.any([
-        controller.signal,
-        AbortSignal.timeout(90000),
-      ]);
-      let scores: { id: string; score: number }[] = [];
-      const scoreKind = knowledge.rerank ? 'rerank' : 'similarity';
       try {
         const selected = await retrieveKnowledge(
           db,
-          knowledge,
-          body.question,
-          body.age,
-          signal,
-          async () => {
-            signal.throwIfAborted();
-          },
-          (selected) => {
-            scores = selected;
-          },
-        );
-        const cards = await completeShortCards(db, selected);
-        if (cards.length !== selected.length)
-          throw new KnowledgeError(
-            'SOURCE_VERSION_CHANGED',
-            '资料已变化，请重新测试',
-          );
-        const ids = cards.map((card) => card.id);
-        await createVectorRepository(
-          db,
-          knowledge.profile,
-          knowledge.providers,
-        ).citations(
-          ids,
-          ids,
-          body.age,
-          requiredKnowledgePurposes(knowledge.rerank !== null),
+          service,
+          input.question,
+          input.ageMonths,
+          AbortSignal.timeout(95000),
+          async () => {},
+          (values) => values.forEach((v) => scores.set(v.id, v.score)),
+          undefined,
+          undefined,
+          scope,
         );
         return {
-          threshold: knowledge.minimumScore,
-          scoreKind,
-          cards: cards.map(
-            ({
-              id,
-              title,
-              text,
-              sourceId,
-              version,
-              url,
-              limitations,
-              age,
-            }) => ({
-              id,
-              score: scores.find((item) => item.id === id)!.score,
-              title,
-              text,
-              sourceId,
-              version,
-              url,
-              limitations,
-              age,
-            }),
-          ),
-          message: '以下仅为检索资料，不代表专业复核或个体适用。',
+          reason: null,
+          excludedByAge: scope.excluded,
+          hits: selected.map((row) => ({
+            id: row.id,
+            sourceId: row.sourceId,
+            text: row.text,
+            ordinal: row.ordinal,
+            path: row.headingPath,
+            locator: row.passage?.locator ?? {
+              label: '精选正文',
+              start: 0,
+              end: Array.from(row.text).length,
+            },
+            age: row.age,
+            reason: row.limitations,
+            qa: true,
+            creative: !row.feature && !!row.passage?.creative,
+            feature: row.feature,
+            title: row.title,
+            author: row.author,
+            score: scores.get(row.id)!,
+            method: service.rerank ? 'rerank' : 'cosine',
+          })),
         };
       } catch (error) {
-        if (error instanceof KnowledgeError && error.code === 'NO_KNOWLEDGE')
-          return {
-            threshold: knowledge.minimumScore,
-            scoreKind,
-            cards: [],
-            message: error.message,
-          };
-        throw error;
-      } finally {
-        reply.raw.removeListener('close', stop);
+        if (!(error instanceof KnowledgeError) || error.code !== 'NO_KNOWLEDGE')
+          throw error;
+        return {
+          hits: [],
+          reason:
+            input.sourceId && scope.excluded && !scope.allowed
+              ? 'AGE_MISMATCH'
+              : 'EMPTY',
+          excludedByAge: scope.excluded,
+        };
       }
     });
+    registerFeatures(scope, db, k, base + '/features', journal);
   });
-  return worker;
 }

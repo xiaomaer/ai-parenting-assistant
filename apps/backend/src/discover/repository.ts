@@ -6,7 +6,8 @@ import type {
 } from '@parenting/contracts';
 import type { Database } from '../db/client.js';
 import { categoryFollows } from '../db/schema.js';
-import { readActiveKnowledge } from '../knowledge/repository.js';
+import { liveFrom, liveSource } from '../knowledge/admin/evidence.js';
+import { sql } from 'drizzle-orm';
 
 export function followRepository(db: Database) {
   return {
@@ -46,38 +47,16 @@ export async function discover(
 ) {
   const matches: DiscoveryItem[] = [];
   if (ageMonths !== null) {
-    const sources = await readActiveKnowledge(db);
-    for (const {
-      sourceId,
-      version,
-      metadata,
-      originalText,
-      chineseText,
-    } of sources) {
-      const { discovery, age } = metadata;
-      if (
-        discovery?.status !== 'allowed' ||
-        !discovery.categories.includes(category) ||
-        ageMonths < age.minMonths ||
-        ageMonths > age.maxMonths
-      )
-        continue;
-      matches.push({
-        sourceId,
-        version,
-        title: metadata.title,
-        organization: metadata.organization,
-        url: metadata.url,
-        text: chineseText ?? originalText!,
-        minMonths: age.minMonths,
-        maxMonths: age.maxMonths,
-      });
-    }
-    matches.sort((a, b) => a.sourceId.localeCompare(b.sourceId, 'en'));
+    const rows =
+      await db.execute<DiscoveryItem>(sql`select f.id as "sourceId",v.number::text as version,v.fields->>'title' as title,v.fields->>'author' as organization,'' as url,v.fields->>'text' as text,(v.fields#>>'{age,minMonths}')::int as "minMonths",(v.fields#>>'{age,maxMonths}')::int as "maxMonths"
+    ${liveFrom} where v.status='live' and v.fields->>'discover'='true' and v.fields->'categories' ? ${category} and ${liveSource}
+    and ${ageMonths} between (v.fields#>>'{age,minMonths}')::int and (v.fields#>>'{age,maxMonths}')::int
+    order by v.published_at desc,f.id limit ${limit + 1} offset ${offset}`);
+    matches.push(...rows.rows);
   }
   return {
-    items: matches.slice(offset, offset + limit),
-    hasMore: matches.length > offset + limit,
+    items: matches.slice(0, limit),
+    hasMore: matches.length > limit,
     ageMonths,
     needsConfirmation,
   };

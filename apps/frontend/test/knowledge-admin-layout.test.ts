@@ -1,66 +1,53 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { KnowledgeSourceSummary } from '@parenting/contracts';
+
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { KnowledgeLibraryPage } from '../src/features/knowledge-admin/library-page.js';
-import { SourceStatus } from '../src/features/knowledge-admin/source-ui.js';
+import { FeaturesPage } from '../src/features/knowledge-admin/features-page.js';
 import { KnowledgeTestPage } from '../src/features/knowledge-admin/test-page.js';
 
-test('资料库从链接恢复筛选，保留自由主题、零月龄和唯一导入入口', () => {
+test('资料库从链接恢复筛选，保留自由主题、格式和唯一导入入口', () => {
   const html = renderToStaticMarkup(
     createElement(
       MemoryRouter,
       {
         initialEntries: [
-          '/admin/knowledge?search=DEMO&filter=blocked&topic=共读&months=0',
+          '/admin/knowledge?search=DEMO&status=internal&topic=共读&format=pdf',
         ],
       },
       createElement(KnowledgeLibraryPage),
     ),
   );
+  for (const label of [
+    '资料名称与来源',
+    '主题',
+    '适用月龄',
+    '片段数',
+    '状态',
+    '操作',
+  ])
+    assert.ok(html.includes('>' + label + '<'));
   assert.match(html, /value="DEMO"/);
   assert.match(html, /value="共读"/);
-  assert.match(html, /value="0"/);
-  assert.match(html, /value="blocked" selected=""/);
+  assert.match(html, /value="pdf" selected=""/);
+  assert.match(html, /value="internal" selected=""/);
   assert.equal(html.match(/href="\/admin\/knowledge\/import"/g)?.length, 1);
 });
 
-test('索引与短卡都完整时仍以服务端问答资格和撤下状态为准', () => {
-  const source: KnowledgeSourceSummary = {
-    sourceId: 'DEMO',
-    title: '共读',
-    organization: '示例',
-    status: 'active',
-    currentVersion: 'v1',
-    revision: 1,
-    hash: null,
-    age: null,
-    topics: [],
-    readiness: {
-      eligible: false,
-      indexed: true,
-      completeCard: true,
-      purposes: false,
-      reasons: ['用途待核查'],
-    },
-  };
-
-  const render = () =>
-    renderToStaticMarkup(createElement(SourceStatus, { source }));
-
-  assert.match(render(), /需要处理/);
-  source.readiness.eligible = true;
-  source.readiness.purposes = true;
-  source.readiness.reasons = [];
-  assert.match(render(), /具备问答资格/);
-  source.status = 'withdrawn';
-  assert.match(render(), /已撤下/);
+test('精选知识保留独立的用途筛选与新建入口', () => {
+  const html = renderToStaticMarkup(
+    createElement(MemoryRouter, {}, createElement(FeaturesPage)),
+  );
+  for (const label of ['新建精选', '有草稿', '已用于问答', '已用于发现'])
+    assert.ok(html.includes(label));
 });
 
 test('检索初始状态分开显示条件和结果，空问题禁用执行且不展示虚构命中', () => {
-  const html = renderToStaticMarkup(createElement(KnowledgeTestPage));
+  const html = renderToStaticMarkup(
+    createElement(MemoryRouter, {}, createElement(KnowledgeTestPage)),
+  );
   assert.match(html, /测试条件/);
   assert.match(html, /检索结果/);
   assert.match(html, /type="submit"[^>]*disabled/);

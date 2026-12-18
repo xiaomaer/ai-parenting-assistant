@@ -22,7 +22,7 @@ export type ModelUsage = {
 };
 export type ModelPart =
   | BlockContent
-  | { delta: string; weatherPrelude?: true }
+  | { delta: string; weatherPrelude?: true; weatherFact?: true }
   | { reasoningDelta: string };
 export type ChatModelInput = {
   ageMonths: number | null;
@@ -30,6 +30,7 @@ export type ChatModelInput = {
   weatherMessages?: ChatModelMessage[];
   knowledge?: readonly KnowledgeChunk[];
   knowledgeStatus?: RetrievalStatus;
+  citationCorrection?: string;
   knowledgeSubtopics?: SubtopicEvidence;
   weatherContext?: string;
   clothingFollowup?: boolean;

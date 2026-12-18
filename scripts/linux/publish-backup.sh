@@ -23,8 +23,8 @@ trap 'exit 143' TERM
 
 (
   cd -- "$snapshot"
-  sha256sum parenting.dump manifest | cmp -s - SHA256SUMS
-  tar -cf - parenting.dump manifest SHA256SUMS
+  sha256sum parenting.dump manifest library.tar | cmp -s - SHA256SUMS
+  tar -cf - parenting.dump manifest library.tar SHA256SUMS
 ) | age -R "$PARENTING_AGE_RECIPIENTS" > "$local_temp"
 test -s "$local_temp"
 

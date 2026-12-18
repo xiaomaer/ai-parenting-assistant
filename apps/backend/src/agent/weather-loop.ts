@@ -295,7 +295,11 @@ export function createWeatherAgent(
         const prelude = first ? { weatherPrelude: true as const } : {};
         try {
           for (let offset = 0; offset < notice.length; offset += 2000)
-            yield { delta: notice.slice(offset, offset + 2000), ...prelude };
+            yield {
+              delta: notice.slice(offset, offset + 2000),
+              weatherFact: true,
+              ...prelude,
+            };
           if (!answer) return;
           if (clothingFollowup)
             yield {
@@ -313,7 +317,7 @@ export function createWeatherAgent(
         } finally {
           await answer?.return?.();
         }
-        if (weatherBasis) yield { delta: weatherBasis };
+        if (weatherBasis) yield { delta: weatherBasis, weatherFact: true };
       } finally {
         await onUsage(usage);
       }

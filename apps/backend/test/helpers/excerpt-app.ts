@@ -1,3 +1,4 @@
+import { action } from '../../src/knowledge/admin/worker.js';
 import type { ModelAdapter } from '../../src/models/models.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -11,17 +12,11 @@ import { createAuth } from '../../src/auth/auth.js';
 import { buildApp } from '../../src/app.js';
 import { readAuthConfig } from '../../src/config.js';
 import { readModelConfig } from '../../src/models/config.js';
-import { createKnowledgeRepository } from '../../src/knowledge/repository.js';
-import { createVectorRepository } from '../../src/knowledge/vector-repository.js';
-import { prepareKnowledgeChunks } from '../../src/knowledge/chunks.js';
-import {
-  manifestHash,
-  type KnowledgeManifest,
-} from '../../src/knowledge/manifest.js';
-import { knowledgeEmbeddingProfile } from '../../src/knowledge/embedding-profile.js';
+import { type KnowledgeManifest } from '../../src/knowledge/manifest.js';
 import type { KnowledgeServices } from '../../src/knowledge/clients.js';
 import {
   approvedKnowledge,
+  seedLibrary,
   createKnowledgeDatabase,
   testVector,
 } from './knowledge-database.js';
@@ -49,9 +44,10 @@ export async function createExcerptApp(
   modelConfig = readModelConfig({ MODEL_MODE: 'fixture' }),
   adapter?: ModelAdapter,
   origins?: { baseURL: string; previewOrigin: string },
+  admins?: Set<string>,
 ) {
   const database = await createKnowledgeDatabase(t);
-  const { db, pool, cleanup } = database;
+  const { db, cleanup } = database;
   const authConfig = readAuthConfig({
     BETTER_AUTH_SECRET: 'fictional-extract-app-secret-32-characters',
     AUTH_BASE_URL: origins?.baseURL ?? 'http://127.0.0.1:5173',
@@ -76,6 +72,9 @@ export async function createExcerptApp(
       db,
       config: authConfig,
       auth: createAuth(db, authConfig),
+      ...(admins
+        ? { knowledgeAdmin: { accounts: admins, knowledge, autoStart: false } }
+        : {}),
       models: {
         config,
         knowledge,
@@ -172,8 +171,10 @@ export async function createExcerptApp(
     return response.json().id as string;
   };
 
-  const sources = createKnowledgeRepository(db);
-  const vectors = createVectorRepository(db);
+  const sources = {
+    withdraw: (id: string, revision: number, _reason: string) =>
+      action(db, id, { action: 'disable', revision }),
+  };
 
   const seed = async (
     sourceId: string,
@@ -182,13 +183,7 @@ export async function createExcerptApp(
     change: Partial<KnowledgeManifest> = {},
   ) => {
     const input = { ...approvedKnowledge(sourceId, text, age), ...change };
-    await sources.import(input, 0);
-    await vectors.index(
-      sourceId,
-      manifestHash(input),
-      knowledgeEmbeddingProfile,
-      prepareKnowledgeChunks(input).map(() => testVector()),
-    );
+    await seedLibrary(db, input, testVector(), knowledge);
     return input;
   };
 
@@ -210,7 +205,7 @@ export async function createExcerptApp(
     call,
     conversation,
     sources,
-    vectors,
+
     seed,
     request,
     headers,

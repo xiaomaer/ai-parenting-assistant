@@ -1,22 +1,15 @@
+import { action } from '../src/knowledge/admin/worker.js';
+import {
+  verify,
+  candidates,
+  coverage,
+} from '../src/knowledge/admin/evidence.js';
+import { seedLibrary } from './helpers/knowledge-database.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
-import { createVectorRepository } from '../src/knowledge/vector-repository.js';
-import { createKnowledgeRepository } from '../src/knowledge/repository.js';
-import {
-  createEmbeddingProfile,
-  embeddingProfileKey,
-} from '../src/knowledge/embedding-profile.js';
-import { manifestHash } from '../src/knowledge/manifest.js';
-import {
-  indexKnowledge,
-  retrieveKnowledge,
-} from '../src/knowledge/pipeline.js';
-import {
-  createIndexWorker,
-  enqueueIndex,
-} from '../src/knowledge/admin/jobs.js';
-import { inspectReadiness } from '../src/knowledge/admin/inspection.js';
+import { createEmbeddingProfile } from '../src/knowledge/embedding-profile.js';
+import { retrieveKnowledge } from '../src/knowledge/pipeline.js';
 import type { KnowledgeServices } from '../src/knowledge/clients.js';
 import {
   approvedKnowledge,
@@ -27,7 +20,6 @@ import { readModelConfig } from '../src/models/config.js';
 import { chatEnv, knowledgeEnv } from './helpers/provider-config.js';
 import { readKnowledgeConfig } from '../src/knowledge/config.js';
 import { createKnowledgeServices } from '../src/knowledge/services.js';
-import { requiredKnowledgePurposes } from '../src/knowledge/usage-policy.js';
 
 test('Google 向量独立于聊天端点，检索按生成用途状态筛选', async (t) => {
   const { db } = await createKnowledgeDatabase(t);
@@ -52,18 +44,8 @@ test('Google 向量独立于聊天端点，检索按生成用途状态筛选', a
   );
   const actual = createKnowledgeServices(db, config);
   const services = { ...actual, embed: async () => [1, 0, 0] };
-  const sources = createKnowledgeRepository(db);
-  const purposes = requiredKnowledgePurposes(false);
-  for (const manifest of [approved, unknown, denied]) {
-    await sources.import(manifest, 0);
-    await indexKnowledge(
-      db,
-      services,
-      manifest.sourceId,
-      manifestHash(manifest),
-      AbortSignal.timeout(5000),
-    );
-  }
+  for (const m of [approved, unknown, denied])
+    await seedLibrary(db, m, [1, 0, 0], services);
 
   const query = () =>
     retrieveKnowledge(
@@ -81,36 +63,26 @@ test('Google 向量独立于聊天端点，检索按生成用途状态筛选', a
     [approved.sourceId],
   );
   const ids = hits.map(({ id }) => id);
-  const active = createVectorRepository(
-    db,
-    services.profile,
-    services.providers,
-  );
-  await active.commitWithCitations(ids, ids, 30, async () => {}, purposes);
-  assert.equal(
-    (await createVectorRepository(db).citations(ids, ids, 30, purposes)).length,
-    1,
-  );
+  assert.equal((await verify(db, ids, 30, services)).length, 1);
   const next = { ...approved, version: 'version-2' };
-  await sources.import(next, 1);
-  await indexKnowledge(
+  await action(db, approved.sourceId, { action: 'disable', revision: 1 });
+  await seedLibrary(
     db,
+    { ...next, sourceId: 'replacement' },
+    [1, 0, 0],
     services,
-    next.sourceId,
-    manifestHash(next),
-    AbortSignal.timeout(5000),
   );
   assert.deepEqual(
-    (await query()).map(({ version }) => version),
-    [next.version],
+    (await query()).map(({ sourceId }) => sourceId),
+    ['replacement'],
   );
-  await assert.rejects(active.citations(ids, ids, 30, purposes), {
+  await assert.rejects(verify(db, ids, 30, services), {
     code: 'CITATION_UNAVAILABLE',
   });
 });
 
-test('配置化向量：正式仓储、检索、管理就绪及队列均绑定当前 profile', async (t) => {
-  const { db, pool } = await createKnowledgeDatabase(t);
+test('配置化向量：新版资料检索、覆盖率和引用均绑定当前 profile', async (t) => {
+  const { db } = await createKnowledgeDatabase(t);
   const connection = {
     protocol: 'openai' as const,
     baseURL: 'https://vectors.example.invalid/v1',
@@ -134,36 +106,8 @@ test('配置化向量：正式仓储、检索、管理就绪及队列均绑定�
       return [1, 0, 0];
     },
   };
-  const sources = createKnowledgeRepository(db);
   const manifest = approvedKnowledge('configurable-profile');
-  manifest.retrievalPolicy.purposes.remoteEmbedding.provider = 'openai';
-  manifest.retrievalPolicy.purposes.remoteGeneration.provider = 'openai';
-  await sources.import(manifest, 0);
-  const hash = manifestHash(manifest);
-  assert.equal(
-    (
-      await indexKnowledge(
-        db,
-        services,
-        manifest.sourceId,
-        hash,
-        AbortSignal.timeout(5000),
-      )
-    ).duplicate,
-    false,
-  );
-  assert.equal(
-    (
-      await indexKnowledge(
-        db,
-        services,
-        manifest.sourceId,
-        hash,
-        AbortSignal.timeout(5000),
-      )
-    ).duplicate,
-    true,
-  );
+  await seedLibrary(db, manifest, null, services);
   assert.equal(embeddings, 1);
   const selected = await retrieveKnowledge(
     db,
@@ -174,107 +118,47 @@ test('配置化向量：正式仓储、检索、管理就绪及队列均绑定�
     async () => {},
   );
   assert.equal(selected.length, 1);
-  assert.equal(
-    (await inspectReadiness(db, manifest, true, false, false, services))
-      .eligible,
-    true,
-  );
-
+  assert.equal((await coverage(db, services, 30)).allowed, 1);
   const next = createEmbeddingProfile({
     ...connection,
     baseURL: 'https://another.example.invalid/v1',
   });
   const nextServices = { ...services, profile: next };
-  assert.equal(
-    (await inspectReadiness(db, manifest, true, false, false, nextServices))
-      .indexed,
-    false,
-  );
-  assert.deepEqual(
-    await createVectorRepository(db, next, providers).search(
-      next,
-      [1, 0, 0],
-      30,
-    ),
-    [],
-  );
-  await assert.rejects(
-    createVectorRepository(db, next, providers).search(profile, [1, 0, 0], 30),
-    { code: 'INVALID_EMBEDDING_PROFILE' },
-  );
-
-  const first = await enqueueIndex(
-    db,
-    'synthetic-admin',
-    manifest.sourceId,
-    hash,
-    randomUUID(),
-    services,
-  );
-  const duplicate = await enqueueIndex(
-    db,
-    'synthetic-admin',
-    manifest.sourceId,
-    hash,
-    randomUUID(),
-    services,
-  );
-  assert.equal(first.id, duplicate.id);
-  const worker = createIndexWorker(db, nextServices);
-  try {
-    await worker.tick();
-  } finally {
-    await worker.close();
-  }
-  const [failed] = (
-    await pool.query('SELECT error_code FROM knowledge_jobs WHERE id=$1', [
-      first.id,
-    ])
-  ).rows;
-  assert.equal(failed.error_code, 'INDEX_PROFILE_CHANGED');
-  const second = await enqueueIndex(
-    db,
-    'synthetic-admin',
-    manifest.sourceId,
-    hash,
-    randomUUID(),
-    nextServices,
-  );
-  assert.notEqual(second.id, first.id);
-  const currentWorker = createIndexWorker(db, nextServices);
-  try {
-    await currentWorker.tick();
-  } finally {
-    await currentWorker.close();
-  }
-  assert.equal(
-    (
-      await pool.query('SELECT status FROM knowledge_jobs WHERE id=$1', [
-        second.id,
-      ])
-    ).rows[0].status,
-    'completed',
-  );
-  const profiles = (
-    await pool.query('SELECT DISTINCT profile_key FROM knowledge_chunk_vectors')
-  ).rows.map((row) => row.profile_key);
-  assert.ok(profiles.includes(embeddingProfileKey(profile)));
-  assert.ok(profiles.includes(embeddingProfileKey(next)));
-
-  const blocked = approvedKnowledge('google-only');
-  await sources.import(blocked, 0);
+  assert.equal((await coverage(db, nextServices, 30)).allowed, 0);
+  assert.deepEqual(await candidates(db, nextServices, 30, [1, 0, 0]), []);
+  await assert.rejects(verify(db, [selected[0]!.id], 30, nextServices), {
+    code: 'CITATION_UNAVAILABLE',
+  });
   const before = embeddings;
   await assert.rejects(
-    indexKnowledge(
+    retrieveKnowledge(
       db,
-      services,
-      blocked.sourceId,
-      manifestHash(blocked),
+      nextServices,
+      '如何轮流？',
+      30,
       AbortSignal.timeout(5000),
+      async () => {},
+      undefined,
+      undefined,
+      undefined,
+      { sourceId: manifest.sourceId, excluded: 0 },
     ),
-    { code: 'SOURCE_UNAVAILABLE' },
+    { code: 'NO_KNOWLEDGE' },
   );
   assert.equal(embeddings, before);
+  await seedLibrary(db, approvedKnowledge('new-profile'), null, nextServices);
+  assert.deepEqual(
+    (await candidates(db, nextServices, 30, [1, 0, 0])).map(
+      (hit) => hit.chunk.sourceId,
+    ),
+    ['new-profile'],
+  );
+  assert.deepEqual(
+    (await candidates(db, services, 30, [1, 0, 0])).map(
+      (hit) => hit.chunk.sourceId,
+    ),
+    [manifest.sourceId],
+  );
 });
 
 test('remote SSE、摘要迁移、行动保存及旧 Google 记录共存', async (t) => {

@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-17",
+  "scope": "UF02 / KC08 / KC10 / KC14 在随机隔离库回放。禁止外部请求，使用既有真实模型输出作为替身输入。",
+  "source": "./T05T08知识引用生成优化复测.json",
+  "method": "按本轮实际提供的唯一资料创建独立测试数据，重用原问题和 30 月龄。恢复显示编号为临时别名后每 7 个 UTF-16 码元输出一次。count 是 SSE 引用事件数，same 比较流式正文和结果查询，stored 和 bound 是结果落库和知识绑定状态。",
+  "cases": [
+    {
+      "q": 1,
+      "expectedCitations": 2,
+      "before": {
+        "count": 1,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "explicitControl": {
+        "count": 2,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "generations": 1,
+        "count": 2,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      }
+    },
+    {
+      "q": 2,
+      "expectedCitations": 2,
+      "before": {
+        "count": 1,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "explicitControl": {
+        "count": 2,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "generations": 1,
+        "count": 1,
+        "same": null,
+        "status": "rejected",
+        "reason": "CHECK_FAILED",
+        "final": false,
+        "retract": true,
+        "saveAllowed": false,
+        "stored": false,
+        "bound": false
+      }
+    },
+    {
+      "q": 3,
+      "expectedCitations": 1,
+      "before": {
+        "count": 1,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "explicitControl": {
+        "count": 1,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "generations": 1,
+        "count": 1,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      }
+    },
+    {
+      "q": 4,
+      "expectedCitations": 3,
+      "before": {
+        "count": 1,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "explicitControl": {
+        "count": 3,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "generations": 1,
+        "count": 3,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      }
+    },
+    {
+      "q": 5,
+      "expectedCitations": 1,
+      "before": {
+        "count": 1,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "explicitControl": {
+        "count": 1,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      },
+      "after": {
+        "generations": 1,
+        "count": 1,
+        "same": true,
+        "status": "completed",
+        "reason": "OK",
+        "final": true,
+        "retract": false,
+        "saveAllowed": true,
+        "stored": true,
+        "bound": true
+      }
+    }
+  ],
+  "control": "明确标注的正对照，人工按各句添加本轮唯一来源别名，保留无引用的资料缺口说明。逐码元模拟流式返回，核对查询结果与流式正文、引用列表一致。不能用作新提示的真实模型成功率。",
+  "interpretation": "before 和 after 使用同一份真实输出，分别对应补标逻辑接入前后。after 的 generations 是替身生成次数。count 包含临时引用，Q2 已撤回，未留下结果，same 记为 null。explicitControl 为人工补齐的标注对照，接入前后结果相同。"
+}

@@ -1,3 +1,6 @@
+import { action } from '../../src/knowledge/admin/worker.js';
+import { candidates } from '../../src/knowledge/admin/evidence.js';
+import { seedLibrary } from './knowledge-database.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -10,17 +13,11 @@ import {
   knowledgeEmbeddingProfile as profile,
   normalizeEmbedding,
 } from '../../src/knowledge/embedding-profile.js';
-import { completeShortCards } from '../../src/knowledge/excerpts.js';
 import { KnowledgeError } from '../../src/knowledge/errors.js';
-import { manifestHash } from '../../src/knowledge/manifest.js';
 import {
-  indexKnowledge,
   knowledgeInput,
   retrieveKnowledge,
 } from '../../src/knowledge/pipeline.js';
-import { createKnowledgeRepository } from '../../src/knowledge/repository.js';
-import { createVectorRepository } from '../../src/knowledge/vector-repository.js';
-import { requiredKnowledgePurposes } from '../../src/knowledge/usage-policy.js';
 import {
   buildRetrievalQuery,
   type RetrievalTurn,
@@ -143,9 +140,6 @@ export async function runPairedEvaluation(
   progress: PairedProgress,
   save: () => Promise<void>,
 ) {
-  const sources = createKnowledgeRepository(db),
-    repository = createVectorRepository(db);
-
   const embed: KnowledgeServices['embed'] = async (text, task, abort) => {
     assert.ok(
       ++progress.logicalEmbeddings <= input.plan.budgets.maxLogicalEmbeddings,
@@ -165,17 +159,15 @@ export async function runPairedEvaluation(
       title: doc.title,
     };
     assert.equal(prepareKnowledgeChunks(manifest).length, 1);
-    await sources.import(manifest, 0);
-    await indexKnowledge(
-      db,
-      { ...services.off, embed },
-      manifest.sourceId,
-      manifestHash(manifest),
+    const vector = await embed(
+      knowledgeInput(prepareKnowledgeChunks(manifest)[0]!),
+      'RETRIEVAL_DOCUMENT',
       AbortSignal.any([signal, AbortSignal.timeout(90000)]),
     );
+    await seedLibrary(db, manifest, normalizeEmbedding(vector), services.off);
   }
   for (const id of input.dataset.withdrawBeforeQueries)
-    await sources.withdraw(`PAIRED-${id}`, 1, '隔离评测预先固定撤下样本');
+    await action(db, 'PAIRED-' + id, { action: 'disable', revision: 1 });
   for (const sample of input.dataset.cases) {
     signal.throwIfAborted();
     progress.current = { phase: 'query', id: sample.id };
@@ -219,13 +211,10 @@ export async function runPairedEvaluation(
     for (const mode of ['off', 'on'] as const) {
       progress.current = { phase: mode, id: sample.id };
       const readStarted = performance.now();
-      const hits = await repository.search(
-        profile,
-        vector,
-        sample.ageMonths,
-        20,
-        requiredKnowledgePurposes(mode === 'on'),
-      );
+      const hits =
+        sample.ageMonths === null
+          ? []
+          : await candidates(db, services[mode], sample.ageMonths, vector);
       const candidateReadMs = performance.now() - readStarted;
       const top20 = hits.map((hit) => ({
         id: hit.chunk.id,
@@ -249,10 +238,7 @@ export async function runPairedEvaluation(
                 doc.maxMonths >= sample.ageMonths,
         );
       }
-      const eligible = await completeShortCards(
-        db,
-        hits.map((hit) => hit.chunk),
-      );
+      const eligible = hits.map((hit) => hit.chunk);
       let ranks: Rank[] = hits
         .filter((hit) => eligible.some((chunk) => chunk.id === hit.chunk.id))
         .map((hit, index) => ({ index, score: 1 - hit.distance }));
@@ -263,6 +249,7 @@ export async function runPairedEvaluation(
         selected = await retrieveKnowledge(
           db,
           {
+            ...services[mode],
             minimumScore: mode === 'off' ? -1 : -Number.MAX_VALUE,
             embed: async (text, task) => {
               assert.equal(text, query.text);
@@ -300,7 +287,14 @@ export async function runPairedEvaluation(
           async () => signal.throwIfAborted(),
         );
       } catch (error) {
-        if (!(error instanceof KnowledgeError) || error.code !== 'NO_KNOWLEDGE')
+        if (
+          !(error instanceof KnowledgeError) ||
+          !(
+            error.code === 'NO_KNOWLEDGE' ||
+            (sample.ageMonths === null &&
+              error.code === 'QUERY_CONTEXT_REQUIRED')
+          )
+        )
           throw error;
       }
       const top5 = selected.map((chunk) => {

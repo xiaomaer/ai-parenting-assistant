@@ -1,0 +1,117 @@
+{
+  "started": "2026-12-17T09:48:42.216Z",
+  "model": "gemini-3.1-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "dimensions": 768,
+  "minimumScore": 0.7674939126515937,
+  "rerank": false,
+  "samples": [
+    [
+      "收玩具前的过渡提醒",
+      "游戏快结束时，先告诉孩子下一步要收玩具。可以说“这辆车开回车库，就一起收积木”。如果孩子还没准备好，先听听他的想法，不强迫。"
+    ],
+    [
+      "亲子共读时怎么翻页",
+      "和孩子一起读绘本时，可以让孩子自己翻页。孩子停在喜欢的画面时，等他看完再翻，不催促。"
+    ]
+  ],
+  "coverage": "original",
+  "probes": [
+    [
+      "游戏快结束时，孩子还没准备好收玩具，要强迫他收起来吗？",
+      0
+    ]
+  ],
+  "http": [
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1369
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 684
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 297
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 499
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 514
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 420
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 4123
+    }
+  ],
+  "results": [
+    {
+      "title": "收玩具前的过渡提醒",
+      "status": "ready",
+      "stage": "done",
+      "error": null
+    },
+    {
+      "title": "亲子共读时怎么翻页",
+      "status": "ready",
+      "stage": "done",
+      "error": null
+    },
+    {
+      "ageMonths": 60,
+      "reason": "AGE_MISMATCH"
+    },
+    {
+      "ageMonths": 73,
+      "reason": "AGE_OUT_OF_SCOPE"
+    },
+    {
+      "question": "游戏快结束时，孩子还没准备好收玩具，要强迫他收起来吗？",
+      "expected": 0,
+      "scores": [
+        0.7827988266944941,
+        0.615345262566501
+      ],
+      "provided": [
+        0
+      ],
+      "modelText": "如果孩子还没准备好，先听听他的想法，不强迫。[cite:K1]",
+      "generationComplete": true,
+      "text": "如果孩子还没准备好，先听听他的想法，不强迫。[1]",
+      "citations": [
+        {
+          "start": 22,
+          "end": 25,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 986,
+      "output_tokens": 21,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    }
+  ]
+}

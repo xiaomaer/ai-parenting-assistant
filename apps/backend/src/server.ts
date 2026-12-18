@@ -25,7 +25,7 @@ async function start() {
     if (closing) return false;
     try {
       const query = {
-        text: 'SELECT journal_id FROM account_recovery_checkpoint CROSS JOIN category_follows LIMIT 0',
+        text: 'SELECT journal_id FROM account_recovery_checkpoint CROSS JOIN category_follows CROSS JOIN kb_features LIMIT 0',
         query_timeout: 1000,
       };
       await pool.query(query);
@@ -61,7 +61,9 @@ async function start() {
     await pool.end();
   });
   try {
-    await pool.query('SELECT id FROM knowledge_chunks LIMIT 0');
+    await pool.query(
+      'SELECT s.id, c.embedding, f.live_id, v.embedding FROM kb_sources s CROSS JOIN kb_chunks c CROSS JOIN kb_features f CROSS JOIN kb_feature_versions v LIMIT 0',
+    );
     await pool.query('SELECT snapshot FROM run_knowledge LIMIT 0');
     await pool.query(
       'SELECT activity, action_context, action_payload FROM runs LIMIT 0',
@@ -70,8 +72,6 @@ async function start() {
     await pool.query('SELECT category FROM category_follows LIMIT 0');
     await pool.query('SELECT operation_id FROM action_operations LIMIT 0');
     await pool.query('SELECT version FROM conversation_backgrounds LIMIT 0');
-    if (accounts.size)
-      await pool.query('SELECT id FROM knowledge_jobs LIMIT 0');
     await pool.query('SELECT summary_revision FROM conversations LIMIT 0');
     await pool.query('SELECT items FROM conversation_summaries LIMIT 0');
     await pool.query(

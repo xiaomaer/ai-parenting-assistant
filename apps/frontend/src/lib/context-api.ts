@@ -45,10 +45,15 @@ export async function contextRequest<T>(
       ...(options.body
         ? {
             headers: {
-              'Content-Type': 'application/json',
+              ...(options.body instanceof FormData
+                ? {}
+                : { 'Content-Type': 'application/json' }),
               'X-CSRF-Protection': '1',
             },
-            body: JSON.stringify(options.body),
+            body:
+              options.body instanceof FormData
+                ? options.body
+                : JSON.stringify(options.body),
           }
         : {}),
     });

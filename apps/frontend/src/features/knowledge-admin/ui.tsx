@@ -49,13 +49,22 @@ export const heading = 'text-base font-semibold sm:text-lg';
 
 export function PageHeading({
   title,
+  stackOnMobile = false,
   children,
 }: {
   title: string;
+  stackOnMobile?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <div className="mb-4 flex min-h-9 items-center justify-between gap-2 sm:mb-6">
+    <div
+      className={
+        'mb-4 flex min-h-9 justify-between gap-2 sm:mb-6 ' +
+        (stackOnMobile
+          ? 'flex-col sm:flex-row sm:items-center'
+          : 'items-center')
+      }
+    >
       <h1
         tabIndex={-1}
         className="font-display text-[22px] font-semibold sm:text-[26px]"

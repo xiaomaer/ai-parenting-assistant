@@ -1,3 +1,4 @@
+import { seedLibrary } from './helpers/knowledge-database.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
@@ -12,10 +13,6 @@ import {
   type Memory,
 } from '@parenting/contracts';
 import { deletionPreviewTokens } from '../src/data-deletions/preview-token.js';
-import { knowledgeEmbeddingProfile } from '../src/knowledge/embedding-profile.js';
-import { manifestHash } from '../src/knowledge/manifest.js';
-import { createKnowledgeRepository } from '../src/knowledge/repository.js';
-import { createVectorRepository } from '../src/knowledge/vector-repository.js';
 import { runRepository } from '../src/runs/repository.js';
 import { createRunner } from '../src/runs/runner.js';
 import { createContextApp, type ContextActor } from './helpers/context-app.js';
@@ -1614,13 +1611,7 @@ test('T15 档案删除后知识检索使用保留会话，且公开知识仍可�
       return googleTextResponse(`${card.originalText}[cite:K1]`);
     },
   });
-  await createKnowledgeRepository(f.db).import(card, 0);
-  await createVectorRepository(f.db).index(
-    card.sourceId,
-    manifestHash(card),
-    knowledgeEmbeddingProfile,
-    [testVector()],
-  );
+  await seedLibrary(f.db, card);
   const owner = await f.actor();
   const child = await createChild(f, owner);
   const target = await childChat(f, owner, child);
@@ -1681,13 +1672,7 @@ test('T15 会话清理后有限知识追问不外发旧主题，公开依据仍�
       return googleTextResponse(`${card.originalText}[cite:K1]`);
     },
   });
-  await createKnowledgeRepository(f.db).import(card, 0);
-  await createVectorRepository(f.db).index(
-    card.sourceId,
-    manifestHash(card),
-    knowledgeEmbeddingProfile,
-    [testVector()],
-  );
+  await seedLibrary(f.db, card);
   const owner = await f.actor();
   const child = await createChild(f, owner);
   const target = await childChat(f, owner, child);

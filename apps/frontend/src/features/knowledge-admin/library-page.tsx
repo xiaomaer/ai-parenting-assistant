@@ -1,238 +1,204 @@
+import { Link, useSearchParams } from 'react-router';
+import { BookOpen, Plus, Trash2 } from 'lucide-react';
+import {
+  formats,
+  sourceStates,
+  type SourcePage,
+  type SourceSummary,
+} from '@parenting/contracts';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from '@/components/ui/input-group';
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from '@/components/ui/native-select';
-import { usePageList } from '@/features/children/use-page-data';
-import type { KnowledgeSourceSummary } from '@parenting/contracts';
-import { ChevronDown, Plus, Search } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router';
-import { adminBase, adminChanged } from './api';
-import {
-  Check,
-  DetailLink,
-  SourceIcon,
-  SourceStatus,
-  sourcePath,
-} from './source-ui';
+import { NativeSelect } from '@/components/ui/native-select';
+import { contextRequest } from '@/lib/context-api';
+import { useMutation, usePageData } from '@/features/children/use-page-data';
+import { adminBase } from './api';
 import { PageHeading, PageState, panel } from './ui';
+import {
+  formatNames,
+  states,
+  months,
+  State,
+  Pages,
+  usePoll,
+} from './library-ui';
 
-const columns =
-  'lg:grid-cols-[2.3fr_1fr_1fr_.9fr_.9fr_7rem_5rem] lg:items-center lg:gap-4 lg:px-6';
+const columns = 'lg:grid-cols-[1.5rem_minmax(0,2fr)_1fr_1fr_1fr_1fr_3rem]';
 
 export function KnowledgeLibraryPage() {
-  const [params, setParams] = useSearchParams();
+  const [params, set] = useSearchParams();
+  const list = usePageData<SourcePage>(adminBase + '/sources?' + params);
+  const offset = Number(params.get('offset') ?? 0);
+  const deletion = useMutation();
+
+  async function remove(row: SourceSummary) {
+    if (
+      !confirm(
+        `确认删除《${row.title}》？资料将从资料库移除，停止检索并下架关联精选。底层记录会保留，无法通过启用操作恢复。`,
+      )
+    )
+      return;
+    const result = await deletion.perform(() =>
+      contextRequest<SourceSummary>(
+        adminBase + '/sources/' + row.id + '/actions',
+        {
+          method: 'POST',
+          body: { action: 'delete', revision: row.revision },
+        },
+      ),
+    );
+    if (result && offset > 0 && list.data?.items.length === 1) {
+      const next = new URLSearchParams(params);
+      next.set('offset', String(Math.max(0, offset - 12)));
+      set(next, { replace: true });
+    } else list.reload();
+  }
+
+  usePoll(
+    !!list.data?.items.some((s) => s.status === 'processing'),
+    list.reload,
+  );
   return (
     <section>
       <PageHeading title="资料库">
         <Button asChild>
           <Link to={adminBase + '/import'}>
-            <Plus aria-hidden />
-            新增 / 导入
+            <Plus />
+            导入资料
           </Link>
         </Button>
       </PageHeading>
-      <LibraryResults
-        key={params.toString()}
-        params={params}
-        search={setParams}
-      />
-    </section>
-  );
-}
-
-function LibraryResults({
-  params,
-  search,
-}: {
-  params: URLSearchParams;
-  search: (next: URLSearchParams) => void;
-}) {
-  const list = usePageList<KnowledgeSourceSummary>(
-    `${adminBase}/sources?${params}`,
-    adminChanged,
-  );
-  const topics = new Set(list.items.flatMap((source) => source.topics));
-  return (
-    <section aria-label="资料列表" className={panel}>
-      <form
-        className="grid grid-cols-2 min-[380px]:grid-cols-3 items-center gap-2 p-4 lg:grid-cols-[2.6fr_1.2fr_1fr_.9fr_auto] lg:gap-4 lg:px-6 lg:py-[22px] [&_[data-slot=native-select-wrapper]]:w-full [&_[data-slot=native-select-wrapper]]:min-w-0"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const form = new FormData(event.currentTarget);
-          const next = new URLSearchParams();
-          for (const key of ['search', 'filter', 'topic', 'months']) {
-            const value = String(form.get(key) ?? '').trim();
-            if (value) next.set(key, value);
-          }
-          search(next);
-        }}
-      >
-        <div className="col-span-full min-w-0 lg:col-span-1">
-          <InputGroup>
-            <InputGroupInput
-              aria-label="搜索标题或来源编号"
-              name="search"
-              placeholder="搜索标题或来源编号"
-              defaultValue={params.get('search') ?? ''}
-              maxLength={200}
-            />
-            <InputGroupAddon>
-              <Search aria-hidden />
-            </InputGroupAddon>
-          </InputGroup>
-        </div>
-        <NativeSelect
-          aria-label="可用情况"
-          name="filter"
-          defaultValue={params.get('filter') ?? ''}
+      <div className={panel}>
+        <form
+          className="grid grid-cols-2 gap-3 p-4 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] sm:p-6 [&_[data-slot=native-select-wrapper]]:w-full"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const next = new URLSearchParams();
+            for (const [key, value] of new FormData(e.currentTarget))
+              if (value) next.set(key, String(value));
+            set(next);
+          }}
         >
-          <NativeSelectOption value="">全部状态</NativeSelectOption>
-          <NativeSelectOption value="ready">具备问答资格</NativeSelectOption>
-          <NativeSelectOption value="blocked">需要处理</NativeSelectOption>
-          <NativeSelectOption value="withdrawn">已撤下</NativeSelectOption>
-        </NativeSelect>
-        <Input
-          aria-label="主题"
-          placeholder="全部主题"
-          name="topic"
-          list="source-topics"
-          defaultValue={params.get('topic') ?? ''}
-          maxLength={200}
-        />
-        <datalist id="source-topics">
-          {Array.from(topics, (t) => (
-            <option key={t} value={t} />
-          ))}
-        </datalist>
-        <Input
-          aria-label="适龄（月）"
-          placeholder="月龄"
-          name="months"
-          className="max-[380px]:col-span-2"
-          type="number"
-          min={0}
-          max={83}
-          defaultValue={params.get('months') ?? ''}
-        />
-        <div className="flex justify-end gap-1 col-span-full lg:col-span-1 lg:gap-3">
-          <Button
-            type="reset"
-            variant="ghost"
-            onClick={() => search(new URLSearchParams())}
+          <Input
+            aria-label="搜索资料"
+            className="col-span-2 lg:col-span-1"
+            name="search"
+            defaultValue={params.get('search') ?? ''}
+            placeholder="搜索标题、署名或出处"
+          />
+          <NativeSelect
+            name="format"
+            aria-label="格式"
+            defaultValue={params.get('format') ?? ''}
           >
-            重置
-          </Button>
+            <option value="">全部格式</option>
+            {formats.map((k) => (
+              <option key={k} value={k}>
+                {formatNames[k]}
+              </option>
+            ))}
+          </NativeSelect>
+          <NativeSelect
+            name="status"
+            aria-label="状态"
+            defaultValue={params.get('status') ?? ''}
+          >
+            <option value="">全部状态</option>
+            {sourceStates.map((k) => (
+              <option key={k} value={k}>
+                {states[k]}
+              </option>
+            ))}
+          </NativeSelect>
+          <Input
+            name="topic"
+            aria-label="主题"
+            defaultValue={params.get('topic') ?? ''}
+            placeholder="主题"
+          />
           <Button type="submit" variant="outline">
-            搜索
+            筛选
           </Button>
+        </form>
+        {deletion.error && (
+          <p role="alert" className="px-6 pb-3 text-destructive">
+            {deletion.error}
+          </p>
+        )}
+        {(!list.data || list.error) && <PageState {...list} />}
+        <div
+          className={`hidden items-center gap-3 border-t bg-muted/50 px-6 py-3 text-sm font-medium text-muted-foreground lg:grid ${columns}`}
+        >
+          <span className="col-start-2">资料名称与来源</span>
+          <span>主题</span>
+          <span>适用月龄</span>
+          <span>片段数</span>
+          <span>状态</span>
+          <span>操作</span>
         </div>
-      </form>
-      <div
-        className={`hidden border-y bg-app-background py-3 text-[13px] font-medium text-muted-foreground lg:grid ${columns}`}
-        aria-hidden
-      >
-        <span>资料名称 / 来源编号</span>
-        <span>主题</span>
-        <span>适用月龄</span>
-        <span>当前索引</span>
-        <span>完整短卡</span>
-        <span>问答资格</span>
-        <span className="text-right">操作</span>
-      </div>
-      {list.loading || list.error ? (
-        <div className="p-5">
-          <PageState {...list} />
-        </div>
-      ) : !list.items.length ? (
-        <p className="p-6 text-muted-foreground">
-          没有符合条件的资料。可重置筛选，或新增 / 导入资料。
-        </p>
-      ) : null}
-      <ul className="divide-y border-t lg:border-t-0">
-        {list.items.map((source) => (
-          <SourceRow key={source.sourceId} source={source} />
-        ))}
-      </ul>
-      {list.moreError && (
-        <p role="alert" className="px-5 text-destructive">
-          {list.moreError}
-        </p>
-      )}
-      {list.items.length > 0 && (
-        <div className="flex min-h-14 items-center justify-between border-t px-4 text-[13px] text-muted-foreground sm:px-6">
-          已显示 {list.items.length} 条资料
-          {list.hasMore && (
+        {list.data?.items.map((row) => (
+          <div
+            key={row.id}
+            className={`relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-t p-4 hover:bg-muted/50 sm:px-6 ${columns}`}
+          >
+            <BookOpen aria-hidden className="text-primary" />
+            <div className="wrap-anywhere">
+              <h2 className="font-semibold">
+                <Link
+                  className="after:absolute after:inset-0 hover:underline"
+                  to={adminBase + '/sources/' + row.id}
+                >
+                  {row.title}
+                </Link>
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {formatNames[row.format]} · {row.author} · {row.origin}
+              </p>
+              {row.error && (
+                <p className="text-sm text-destructive">{row.error}</p>
+              )}
+            </div>
+            <span className="hidden wrap-anywhere lg:block">
+              {row.topic || '未分类'}
+            </span>
+            <span className="hidden lg:block">{months(row.age)}</span>
+            <span className="hidden lg:block">{row.count} 个片段</span>
+            <State row={row} />
             <Button
               variant="ghost"
-              disabled={list.pending}
-              onClick={() => void list.loadMore()}
+              size="icon"
+              className="relative col-start-3 row-start-2 text-destructive lg:col-start-7 lg:row-start-1"
+              aria-label={'删除' + row.title}
+              title="删除资料"
+              disabled={deletion.pending}
+              onClick={() => void remove(row)}
             >
-              加载更多
-              <ChevronDown aria-hidden />
+              <Trash2 />
             </Button>
-          )}
-        </div>
-      )}
-    </section>
-  );
-}
-
-function SourceRow({ source }: { source: KnowledgeSourceSummary }) {
-  const { readiness, age, sourceId } = source;
-  const withdrawn = source.status === 'withdrawn';
-  return (
-    <li
-      className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 p-4 text-xs max-[360px]:gap-x-1 max-[360px]:px-2 hover:bg-app-background/60 lg:min-h-[78px] lg:py-3 lg:text-sm ${columns}`}
-    >
-      <Link
-        to={sourcePath(sourceId)}
-        className="col-span-2 flex min-w-0 items-center gap-2.5 hover:text-primary-emphasis lg:col-span-1 lg:gap-3"
-      >
-        <SourceIcon source={source} />
-        <div className="min-w-0">
-          <strong className="text-sm font-semibold lg:text-[15px]">
-            {source.title}
-          </strong>
-          <div className="mt-1 text-xs text-muted-foreground">
-            {sourceId} · {source.currentVersion ?? '无当前版本'}
+            <span className="col-span-2 row-start-2 wrap-anywhere text-sm text-muted-foreground lg:hidden">
+              主题 {row.topic || '未分类'} · 适用月龄 {months(row.age)} · 片段数{' '}
+              {row.count}
+            </span>
           </div>
-        </div>
-      </Link>
-      <span className="col-span-1 max-lg:max-w-24 max-lg:text-muted-foreground">
-        {source.topics.join('、') || '—'}
-      </span>
-      <span className="col-span-2 max-lg:text-muted-foreground lg:col-span-1">
-        {age ? `${age.minMonths}–${age.maxMonths} 个月` : '适龄待核查'}
-      </span>
-      {withdrawn ? (
-        <>
-          <span>—</span>
-          <span className="hidden lg:block">—</span>
-        </>
-      ) : (
-        <>
-          <Check label="索引" ok={readiness.indexed} yes="完整" no="未完成" />
-          <Check
-            label="短卡"
-            ok={readiness.completeCard}
-            yes="合格"
-            no="不合格"
-          />
-        </>
-      )}
-      <div className="col-start-3 row-start-1 justify-self-end lg:col-auto lg:row-auto lg:justify-self-start">
-        <SourceStatus source={source} />
+        ))}
+        {list.data && !list.data.total && (
+          <p className="border-t px-6 py-14 text-center text-muted-foreground">
+            <img
+              src={new URL('./reading-birds.svg', import.meta.url).href}
+              alt=""
+              className="mx-auto mb-5 w-40"
+            />
+            暂无符合条件的资料。可导入文件、公开链接或粘贴正文。
+          </p>
+        )}
       </div>
-      <div className="col-start-3 justify-self-end lg:col-auto">
-        <DetailLink id={sourceId} label="查看详情" />
-      </div>
-    </li>
+      <Pages
+        total={list.data?.total ?? 0}
+        offset={offset}
+        onPage={(n) => {
+          params.set('offset', String(n));
+          set(params);
+        }}
+      />
+    </section>
   );
 }

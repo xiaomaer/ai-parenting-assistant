@@ -148,6 +148,20 @@
       "when": 1797409709438,
       "tag": "0020_category_follows",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797492171004,
+      "tag": "0021_knowledge_library",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797501123703,
+      "tag": "0022_retire_legacy_knowledge",
+      "breakpoints": true
     }
   ]
 }

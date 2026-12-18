@@ -27,7 +27,6 @@ import {
   normalizeChatInput,
   todayInShanghai,
   type ApiError,
-  type ChatModelMessage,
   type ChatTurn,
   type DemoScenario,
   type MemoryContext,
@@ -62,7 +61,7 @@ import type { ChatModelInput, ModelUsage } from '../models/models.js';
 import { reconcileRunKnowledge } from '../knowledge/run-validity.js';
 import { readRunReferences } from '../knowledge/run-references.js';
 import { snapshotSchema } from '../knowledge/run-validity.js';
-import { lockKnowledgeMutation } from '../knowledge/vector-cleanup.js';
+import { lockKnowledgeMutation } from '../knowledge/mutation-lock.js';
 import { KnowledgeError } from '../knowledge/errors.js';
 import { terminalActivity, type ActivityReporter } from './activity.js';
 import { recentMessages, type SummaryState } from '../context/summary.js';

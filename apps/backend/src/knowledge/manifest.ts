@@ -254,8 +254,3 @@ export function manifestHash(manifest: KnowledgeManifest) {
     .update(JSON.stringify(parseManifest(manifest)))
     .digest('hex');
 }
-
-export function splitManifest(manifest: KnowledgeManifest) {
-  const { originalText, chineseText, ...metadata } = manifest;
-  return { originalText, chineseText, metadata };
-}

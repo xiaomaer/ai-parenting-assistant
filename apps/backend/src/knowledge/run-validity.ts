@@ -8,14 +8,14 @@ import {
   runs,
 } from '../db/schema.js';
 import type { KnowledgeChunk } from './chunks.js';
-import { validateKnowledgeCitations } from './vector-repository.js';
+import { verifySnapshot } from './admin/evidence.js';
 import {
   requiredKnowledgePurposes,
   knowledgePurposeSchema,
 } from './usage-policy.js';
 import { z } from 'zod';
 import { KnowledgeError } from './errors.js';
-import { lockKnowledgeMutation } from './vector-cleanup.js';
+import { lockKnowledgeMutation } from './mutation-lock.js';
 
 export type RunKnowledgeSnapshot = {
   version: 'knowledge-v1';
@@ -83,27 +83,7 @@ export async function reconcileRunKnowledge(tx: Transaction) {
     }
     const snapshot = parsed.data;
     try {
-      const ids = snapshot.chunks.map((chunk) => chunk.id);
-      const current = await validateKnowledgeCitations(
-        tx,
-        ids,
-        ids,
-        snapshot.ageMonths,
-        snapshot.purposes,
-      );
-      if (
-        snapshot.chunks.some(
-          (chunk) =>
-            !current.some(
-              (candidate) =>
-                candidate.id === chunk.id &&
-                candidate.sourceId === chunk.sourceId &&
-                candidate.version === chunk.version &&
-                candidate.sourceHash === chunk.sourceHash,
-            ),
-        )
-      )
-        invalid.push(item);
+      await verifySnapshot(tx, snapshot.chunks, snapshot.ageMonths);
     } catch (error) {
       if (!(error instanceof KnowledgeError)) throw error;
       invalid.push(item);

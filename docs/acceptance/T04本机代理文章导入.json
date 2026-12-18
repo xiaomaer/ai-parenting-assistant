@@ -1,0 +1,93 @@
+[
+  {
+    "system": [
+      {
+        "address": "198.18.0.243",
+        "family": 4
+      }
+    ],
+    "dns": [
+      {
+        "error": "ECONNRESET"
+      },
+      {
+        "status": 200,
+        "domain": "docs.python.org"
+      },
+      {
+        "status": 200,
+        "domain": "docs.python.org"
+      }
+    ],
+    "hops": [
+      {
+        "protocol": "http:",
+        "status": 301,
+        "host": "docs.python.org",
+        "peer": "151.101.128.223"
+      },
+      {
+        "protocol": "https:",
+        "status": 200,
+        "host": "docs.python.org",
+        "peer": "151.101.0.223"
+      }
+    ],
+    "status": "internal",
+    "stage": "done",
+    "count": 16,
+    "counts": {
+      "generations": 0,
+      "embeddings": 0
+    },
+    "url": "https://docs.python.org/zh-cn/3/tutorial/appetite.html",
+    "at": "2026-12-17T10:33:39.109Z",
+    "hash": "012e2571bf3f0643b3d213ed5a241ae87c08d63e58d69a092f179078dec2ad30",
+    "bytes": 20617,
+    "blocks": 16,
+    "firstLocator": {
+      "end": 117,
+      "label": "正文块 1",
+      "start": 0
+    }
+  },
+  {
+    "system": [
+      {
+        "address": "198.18.0.223",
+        "family": 4
+      }
+    ],
+    "dns": [
+      {
+        "status": 200,
+        "domain": "www.w3.org"
+      }
+    ],
+    "hops": [
+      {
+        "protocol": "https:",
+        "status": 200,
+        "host": "www.w3.org",
+        "peer": "104.18.22.19"
+      }
+    ],
+    "status": "internal",
+    "stage": "done",
+    "count": 46,
+    "counts": {
+      "generations": 0,
+      "embeddings": 0
+    },
+    "url": "https://www.w3.org/International/questions/qa-html-language-declarations.zh-hans.html",
+    "at": "2026-12-17T10:33:35.117Z",
+    "hash": "1915b3289a0f68b47f40770759a35dec0448816ff044059aae48f2a6c5caa265",
+    "bytes": 16670,
+    "blocks": 46,
+    "firstLocator": {
+      "end": 16,
+      "label": "正文块 1",
+      "start": 0
+    }
+  }
+]

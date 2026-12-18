@@ -1,5 +1,7 @@
 # AI 养育助手
 
+**2026-12-17 知识库升级**　已有环境请先备份。迁移 0022 只删除七张空旧表，旧数据或额外依赖会阻止升级。维护资料请使用 `/admin/knowledge`，`pnpm knowledge validate --file <路径>` 仅供离线校验旧清单。详见[升级与恢复说明](./docs/implementation/T04T05知识库管理与精选发布.md#旧知识库退役)。
+
 2026-12-14：三组模型环境配置已接入，聊天四场景共用 `CHAT_*`，文档 / 查询共用 `EMBEDDING_*`，可选重排使用 `RERANK_*`；协议值为 `google` / `openai` / `siliconflow`，真实模式使用 `MODEL_MODE=remote`。配置、迁移与本批验证见[三组模型配置](./docs/implementation/T05T06三组模型配置.md)。
 
 2026-12-10：普通聊天的有界原文摘录式摘要已完成本批验收，默认关闭；软件、隔离数据库、两端与四组真实上下文场景通过。累计9次真实HTTP包含1次保留的原超时，主规格已同步；不代表完整T07。启用、迁移、预算与局限见[长对话上下文与摘要](./docs/implementation/T07长对话上下文与摘要.md)。
@@ -79,7 +81,7 @@ Linux 使用独立 Compose 配置，支持同源 HTTPS、一次性迁移、固�
 
 编译继续使用 TypeScript 7.0.2（`typescript-native` 别名提供 `tsc`）；`typescript` 别名指向微软的 `@typescript/typescript6` 兼容包，仅为 typescript-eslint 等工具提供编译器 API，避免 TypeScript 7.0 缺少 JavaScript API 导致 ESLint 无法启动。
 
-构建后端和前端分别输出到 `apps/backend/dist`、`apps/frontend/dist`。执行 `pnpm build` 后，在两个终端分别运行以下命令，即可打开 <http://127.0.0.1:4173> 检查构建产物：
+后端构建会先清空 `apps/backend/dist`，再编译并复制迁移文件。前端输出到 `apps/frontend/dist`。执行 `pnpm build` 后，在两个终端分别运行以下命令，即可打开 <http://127.0.0.1:4173> 检查构建产物：
 
 ```sh
 pnpm start:backend

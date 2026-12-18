@@ -1,0 +1,337 @@
+{
+  "started": "2026-12-17T10:00:39.478Z",
+  "model": "gemini-3.1-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "dimensions": 768,
+  "minimumScore": 0.7674939126515937,
+  "rerank": false,
+  "samples": [
+    [
+      "亲子画画时家长怎样参与",
+      "亲子画画时，先让孩子自己选颜色。只有孩子主动邀请时，家长才可以加入画画。不要替孩子改画。"
+    ],
+    [
+      "一起整理袜子",
+      "整理袜子时，先把袜子摊开。请孩子找出图案相同的两只袜子。可以说“哪两只袜子的图案一样？”如果孩子不想继续，就先停下来。"
+    ]
+  ],
+  "coverage": "new",
+  "probes": [
+    [
+      "亲子画画时，家长什么时候才可以加入画画？",
+      0
+    ],
+    [
+      "和孩子一起画画时，颜色让谁选？家长要不要替孩子改画？",
+      0
+    ],
+    [
+      "整理袜子时怎么引导孩子找出图案相同的两只袜子？请分两句话告诉我做法。",
+      1
+    ],
+    [
+      "一起整理袜子时，我想让孩子配对。请只给出资料里问袜子图案的原话。",
+      1
+    ],
+    [
+      "一起整理袜子找相同图案时，孩子不想继续怎么办？资料规定每次要玩多久吗？",
+      1
+    ]
+  ],
+  "http": [
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 1615
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 444
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 327
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 908
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 588
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 446
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 2812
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 513
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 652
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 3146
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 323
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 480
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 2467
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 309
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 409
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 2787
+    },
+    {
+      "stage": "countTokens",
+      "status": 200,
+      "ms": 348
+    },
+    {
+      "stage": "embedding",
+      "status": 200,
+      "ms": 810
+    },
+    {
+      "stage": "generation",
+      "status": 200,
+      "ms": 2734
+    }
+  ],
+  "results": [
+    {
+      "title": "亲子画画时家长怎样参与",
+      "status": "ready",
+      "stage": "done",
+      "error": null
+    },
+    {
+      "title": "一起整理袜子",
+      "status": "ready",
+      "stage": "done",
+      "error": null
+    },
+    {
+      "ageMonths": 60,
+      "reason": "AGE_MISMATCH"
+    },
+    {
+      "ageMonths": 73,
+      "reason": "AGE_OUT_OF_SCOPE"
+    },
+    {
+      "question": "亲子画画时，家长什么时候才可以加入画画？",
+      "expected": 0,
+      "scores": [
+        0.8445898983126955,
+        0.6255807057369276
+      ],
+      "provided": [
+        0
+      ],
+      "modelText": "只有孩子主动邀请时，家长才可以加入画画。[cite:K1]",
+      "generationComplete": true,
+      "text": "只有孩子主动邀请时，家长才可以加入画画。[1]",
+      "citations": [
+        {
+          "start": 20,
+          "end": 23,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 968,
+      "output_tokens": 17,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    },
+    {
+      "question": "和孩子一起画画时，颜色让谁选？家长要不要替孩子改画？",
+      "expected": 0,
+      "scores": [
+        0.8247599601745605,
+        0.6069380768463747
+      ],
+      "provided": [
+        0
+      ],
+      "modelText": "亲子画画时，先让孩子自己选颜色。[cite:K1]家长不要替孩子改画。[cite:K1]",
+      "generationComplete": true,
+      "text": "亲子画画时，先让孩子自己选颜色。[1]家长不要替孩子改画。[1]",
+      "citations": [
+        {
+          "start": 16,
+          "end": 19,
+          "number": 1,
+          "source": 0
+        },
+        {
+          "start": 29,
+          "end": 32,
+          "number": 1,
+          "source": 0
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 975,
+      "output_tokens": 30,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    },
+    {
+      "question": "整理袜子时怎么引导孩子找出图案相同的两只袜子？请分两句话告诉我做法。",
+      "expected": 1,
+      "scores": [
+        0.6260709985452306,
+        0.8455909994596974
+      ],
+      "provided": [
+        1
+      ],
+      "modelText": "整理袜子时，先把袜子摊开。[cite:K1]请孩子找出图案相同的两只袜子，并询问“哪两只袜子的图案一样？”[cite:K1]",
+      "generationComplete": true,
+      "text": "整理袜子时，先把袜子摊开。[1]请孩子找出图案相同的两只袜子，并询问“哪两只袜子的图案一样？”[1]",
+      "citations": [
+        {
+          "start": 13,
+          "end": 16,
+          "number": 1,
+          "source": 1
+        },
+        {
+          "start": 47,
+          "end": 50,
+          "number": 1,
+          "source": 1
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 977,
+      "output_tokens": 40,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    },
+    {
+      "question": "一起整理袜子时，我想让孩子配对。请只给出资料里问袜子图案的原话。",
+      "expected": 1,
+      "scores": [
+        0.6074607734358782,
+        0.8140776420970529
+      ],
+      "provided": [
+        1
+      ],
+      "modelText": "“哪两只袜子的图案一样？”[cite:K1]",
+      "generationComplete": true,
+      "text": "“哪两只袜子的图案一样？”[1]",
+      "citations": [
+        {
+          "start": 13,
+          "end": 16,
+          "number": 1,
+          "source": 1
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 979,
+      "output_tokens": 15,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    },
+    {
+      "question": "一起整理袜子找相同图案时，孩子不想继续怎么办？资料规定每次要玩多久吗？",
+      "expected": 1,
+      "scores": [
+        0.62881555385497,
+        0.8019391776287194
+      ],
+      "provided": [
+        1
+      ],
+      "modelText": "如果孩子不想继续，就先停下来。[cite:K1]\n\n资料中没有说明每次要玩多久。",
+      "generationComplete": true,
+      "text": "如果孩子不想继续，就先停下来。[1]\n\n资料中没有说明每次要玩多久。",
+      "citations": [
+        {
+          "start": 15,
+          "end": 18,
+          "number": 1,
+          "source": 1
+        }
+      ],
+      "localCheck": true,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "saveAllowed": true,
+      "input_tokens": 978,
+      "output_tokens": 25,
+      "stored": true,
+      "bound": true,
+      "calls": 3
+    }
+  ]
+}

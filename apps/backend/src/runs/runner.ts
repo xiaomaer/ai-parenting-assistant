@@ -1,3 +1,5 @@
+import { CitationIssue } from './citation-coverage.js';
+import { detailIssue } from '../knowledge/claim-checks.js';
 import { ActivityTracker } from './activity-tracker.js';
 import { waitWithAbort } from './abort.js';
 import { CitationParser, SubtopicCitationParser } from './citations.js';
@@ -169,6 +171,7 @@ export function createRunner(
 
       const blocks: AnswerBlock[] = [];
       let text = '';
+      let claimText = '';
       let reasoning = '';
       let hasDeltas = false;
       let iterator: AsyncIterator<unknown> | undefined;
@@ -258,7 +261,12 @@ export function createRunner(
           typeof context === 'string' ? undefined : context.knowledgeSubtopics;
         const localAnswer =
           subtopics?.every((topic) => topic === null) ?? false;
-        const citations =
+        const weather =
+          typeof context !== 'string' &&
+          options.weatherEnabled &&
+          needsWeather(context);
+
+        const createParser = () =>
           knowledgeMode && typeof context !== 'string'
             ? subtopics
               ? new SubtopicCitationParser(
@@ -267,14 +275,14 @@ export function createRunner(
                 )
               : new CitationParser(
                   (context.knowledge ?? []).map((chunk) => chunk.id),
+                  !weather && !safety && context.knowledgeStatus === 'matched'
+                    ? context.knowledge?.map((chunk) => chunk.text)
+                    : undefined,
                 )
             : null;
+
         if (deferredQuota && !localAnswer)
           await repository.reserveRetry(ownerId, id);
-        const weather =
-          typeof context !== 'string' &&
-          options.weatherEnabled &&
-          needsWeather(context);
         if (weather) requestLimit = 4;
         if (
           options.contextSummaryEnabled &&
@@ -347,6 +355,8 @@ export function createRunner(
         let generating: RunActivity | undefined;
         let awaitingWeatherAnswer = false;
         let modelStarted = false;
+        let startGeneration:
+          ((correction?: string) => AsyncIterator<unknown>) | undefined;
         if (!localAnswer) {
           if (!weather)
             generating = yield* observed(() => tracker.start('generating'));
@@ -381,154 +391,236 @@ export function createRunner(
               ? await repository.answerMemory(ownerId, id)
               : undefined;
           if (initial.memoryContext) await guard();
-          iterator = model
-            .generate(
-              typeof input !== 'string' && memoryText
-                ? { ...input, memoryText }
-                : input,
-              signal,
-              recordUsage,
-              {
-                runId: id,
-                guard,
-                beforeRetry: async () => {
-                  if (subtopics && modelStarted)
-                    throw new RunStopped('UPSTREAM_ERROR', 'failed');
-                  await reserveAdditional();
+          const modelInput =
+            typeof input !== 'string' && memoryText
+              ? { ...input, memoryText }
+              : input;
+          startGeneration = (correction?: string) =>
+            model
+              .generate(
+                correction && typeof modelInput !== 'string'
+                  ? { ...modelInput, citationCorrection: correction }
+                  : modelInput,
+                signal,
+                recordUsage,
+                {
+                  runId: id,
+                  guard,
+                  beforeRetry: async () => {
+                    if (correction || (subtopics && modelStarted))
+                      throw new RunStopped('UPSTREAM_ERROR', 'failed');
+                    await reserveAdditional();
+                  },
+                  activity: tracker,
+                  ...(weather && {
+                    weatherPlanningLimit: requestLimit - requests,
+                  }),
                 },
-                activity: tracker,
-                ...(weather && {
-                  weatherPlanningLimit: requestLimit - requests,
-                }),
-              },
-            )
-            [Symbol.asyncIterator]();
+              )
+              [Symbol.asyncIterator]();
         }
-        while (iterator) {
-          const item = yield* observed(() => iterator!.next());
-          if (item.done) break;
-          modelStarted = true;
-          generating ??= yield* observed(() => tracker.start('generating'));
-          if (
-            item.value &&
-            typeof item.value === 'object' &&
-            'reasoningDelta' in item.value
-          ) {
-            if (subtopics) continue;
-            const delta = item.value.reasoningDelta;
-            if (
-              typeof delta !== 'string' ||
-              !delta.length ||
-              delta.length > 2000 ||
-              !checkText(reasoning + delta)
-            )
-              throw new RunStopped('CHECK_FAILED', 'rejected');
-            await guard();
-            reasoning += delta;
-            yield event({ type: 'reasoning.delta', answerVersion: 1, delta });
-            continue;
-          }
-          if (
-            item.value &&
-            typeof item.value === 'object' &&
-            'delta' in item.value
-          ) {
-            const raw = item.value.delta;
-            const waiting =
-              'weatherPrelude' in item.value &&
-              item.value.weatherPrelude === true;
-            if (
-              blocks.length ||
-              typeof raw !== 'string' ||
-              !raw.length ||
-              raw.length > 2000 ||
-              !checkText(raw)
-            )
-              throw new RunStopped('CHECK_FAILED', 'rejected');
-            let parts;
-            try {
-              parts = citations ? citations.push(raw) : [{ delta: raw }];
-            } catch {
-              throw new RunStopped('CHECK_FAILED', 'rejected');
-            }
-            for (const part of parts) {
-              await guard({ status: 'streaming' });
-              if ('citation' in part)
-                yield event({
-                  type: 'answer.citation',
-                  answerVersion: 1,
-                  citation: part.citation,
-                });
-              else {
-                if (!checkText(text + part.delta))
-                  throw new RunStopped('CHECK_FAILED', 'rejected');
-                if (waiting !== awaitingWeatherAnswer) {
-                  awaitingWeatherAnswer = waiting;
-                  yield event({
-                    type: 'run.progress',
-                    phase: waiting ? 'answering_after_weather' : 'generating',
-                  });
-                }
-                hasDeltas = true;
-                text += part.delta;
-                yield event({
-                  type: 'answer.delta',
-                  answerVersion: 1,
-                  delta: part.delta,
-                });
-              }
-            }
-            continue;
-          }
-          if (
-            subtopics ||
-            hasDeltas ||
-            blocks.length >= 8 ||
-            !checkBlock(item.value)
-          )
-            throw new RunStopped('CHECK_FAILED', 'rejected');
-          await guard({ status: 'streaming' });
-          const block: AnswerBlock = {
-            ...(item.value as AnswerBlock),
-            blockId: randomUUID(),
-            order: blocks.length + 1,
-          };
-          blocks.push(block);
-          yield event({ type: 'answer.block', answerVersion: 1, block });
-        }
-        if (citations) {
-          let tail;
+        let citations = createParser();
+        let correction: string | undefined;
+        for (;;) {
+          iterator = startGeneration?.(correction);
           try {
-            tail = citations.push('', true);
-          } catch {
-            throw new RunStopped('CHECK_FAILED', 'rejected');
-          }
-          for (const part of tail) {
-            await guard({ status: 'streaming' });
-            if ('delta' in part) {
-              if (!checkText(text + part.delta))
+            while (iterator) {
+              const item = yield* observed(() => iterator!.next());
+              if (item.done) break;
+              modelStarted = true;
+              generating ??= yield* observed(() => tracker.start('generating'));
+              if (
+                item.value &&
+                typeof item.value === 'object' &&
+                'reasoningDelta' in item.value
+              ) {
+                if (subtopics) continue;
+                const delta = item.value.reasoningDelta;
+                if (
+                  typeof delta !== 'string' ||
+                  !delta.length ||
+                  delta.length > 2000 ||
+                  !checkText(reasoning + delta)
+                )
+                  throw new RunStopped('CHECK_FAILED', 'rejected');
+                await guard();
+                reasoning += delta;
+                yield event({
+                  type: 'reasoning.delta',
+                  answerVersion: 1,
+                  delta,
+                });
+                continue;
+              }
+              if (
+                item.value &&
+                typeof item.value === 'object' &&
+                'delta' in item.value
+              ) {
+                const raw = item.value.delta;
+                const waiting =
+                  'weatherPrelude' in item.value &&
+                  item.value.weatherPrelude === true;
+                const weatherFact =
+                  'weatherFact' in item.value &&
+                  item.value.weatherFact === true;
+                if (
+                  blocks.length ||
+                  typeof raw !== 'string' ||
+                  !raw.length ||
+                  raw.length > 2000 ||
+                  !checkText(raw)
+                )
+                  throw new RunStopped('CHECK_FAILED', 'rejected');
+                let parts;
+                try {
+                  parts = citations
+                    ? citations.push(raw, false, undefined, weatherFact)
+                    : [{ delta: raw }];
+                } catch (error) {
+                  if (error instanceof CitationIssue) throw error;
+                  throw new RunStopped('CHECK_FAILED', 'rejected');
+                }
+                for (const part of parts) {
+                  await guard({ status: 'streaming' });
+                  if ('citation' in part)
+                    yield event({
+                      type: 'answer.citation',
+                      answerVersion: 1,
+                      citation: part.citation,
+                    });
+                  else {
+                    if (!checkText(text + part.delta))
+                      throw new RunStopped('CHECK_FAILED', 'rejected');
+                    if (waiting !== awaitingWeatherAnswer) {
+                      awaitingWeatherAnswer = waiting;
+                      yield event({
+                        type: 'run.progress',
+                        phase: waiting
+                          ? 'answering_after_weather'
+                          : 'generating',
+                      });
+                    }
+                    hasDeltas = true;
+                    text += part.delta;
+                    // 仅屏蔽服务端天气数据，保留原有 UTF-16 引用偏移。
+                    if (citations)
+                      claimText += weatherFact
+                        ? ' '.repeat(part.delta.length)
+                        : part.delta;
+                    yield event({
+                      type: 'answer.delta',
+                      answerVersion: 1,
+                      delta: part.delta,
+                    });
+                  }
+                }
+                continue;
+              }
+              if (
+                subtopics ||
+                hasDeltas ||
+                blocks.length >= 8 ||
+                !checkBlock(item.value)
+              )
                 throw new RunStopped('CHECK_FAILED', 'rejected');
-              text += part.delta;
-              hasDeltas = true;
-              yield event({
-                type: 'answer.delta',
-                answerVersion: 1,
-                delta: part.delta,
-              });
-            } else
-              yield event({
-                type: 'answer.citation',
-                answerVersion: 1,
-                citation: part.citation,
-              });
+              await guard({ status: 'streaming' });
+              const block: AnswerBlock = {
+                ...(item.value as AnswerBlock),
+                blockId: randomUUID(),
+                order: blocks.length + 1,
+              };
+              blocks.push(block);
+              yield event({ type: 'answer.block', answerVersion: 1, block });
+            }
+            if (citations) {
+              let tail;
+              try {
+                tail = citations.push('', true);
+              } catch (error) {
+                if (error instanceof CitationIssue) throw error;
+                throw new RunStopped('CHECK_FAILED', 'rejected');
+              }
+              for (const part of tail) {
+                await guard({ status: 'streaming' });
+                if ('delta' in part) {
+                  if (!checkText(text + part.delta))
+                    throw new RunStopped('CHECK_FAILED', 'rejected');
+                  text += part.delta;
+                  claimText += part.delta;
+                  hasDeltas = true;
+                  yield event({
+                    type: 'answer.delta',
+                    answerVersion: 1,
+                    delta: part.delta,
+                  });
+                } else
+                  yield event({
+                    type: 'answer.citation',
+                    answerVersion: 1,
+                    citation: part.citation,
+                  });
+              }
+              if (!checkText(text))
+                throw new RunStopped('CHECK_FAILED', 'rejected');
+            }
+            await guard({ status: 'validating' });
+            yield event({ type: 'run.progress', phase: 'validating' });
+            if (reasoning && !checkText(reasoning))
+              throw new RunStopped('CHECK_FAILED', 'rejected');
+            if (
+              citations &&
+              typeof context !== 'string' &&
+              context.knowledge?.length
+            ) {
+              const issue = detailIssue(
+                claimText,
+                citations.citations,
+                context.knowledge,
+              );
+              if (issue) throw new CitationIssue(issue);
+            }
+            break;
+          } catch (error) {
+            if (!(error instanceof CitationIssue)) throw error;
+            console.warn(
+              JSON.stringify({
+                event: 'knowledge.check_failed',
+                reason: error.message,
+                attempt: correction ? 2 : 1,
+              }),
+            );
+            if (
+              correction ||
+              !startGeneration ||
+              weather ||
+              safety ||
+              subtopics ||
+              typeof context === 'string' ||
+              context.knowledgeStatus !== 'matched' ||
+              !context.knowledge?.length ||
+              requests >= requestLimit
+            )
+              throw new RunStopped('CHECK_FAILED', 'rejected');
+            correction = error.message;
+            yield event({
+              type: 'answer.retract',
+              answerVersion: 1,
+              blockIds: blocks.map((block) => block.blockId),
+              reason: 'CHECK_FAILED',
+            });
+            text = claimText = reasoning = '';
+            blocks.length = 0;
+            hasDeltas = false;
+            citations = createParser();
+            const previous = iterator;
+            if (previous?.return)
+              await waitWithAbort(() => previous.return!(), signal);
+            await reserveAdditional();
+            yield event({ type: 'run.progress', phase: 'correcting' });
+            await guard();
           }
-          if (!checkText(text))
-            throw new RunStopped('CHECK_FAILED', 'rejected');
         }
-        await guard({ status: 'validating' });
-        yield event({ type: 'run.progress', phase: 'validating' });
-        if (reasoning && !checkText(reasoning))
-          throw new RunStopped('CHECK_FAILED', 'rejected');
         if (hasDeltas) {
           if (!text.trim() || !checkText(text))
             throw new RunStopped('CHECK_FAILED', 'rejected');

@@ -1,3 +1,4 @@
+import { seedLibrary } from '../helpers/knowledge-database.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -7,11 +8,7 @@ import { todayInShanghai, normalizeChatInput } from '@parenting/contracts';
 import { readModelConfig } from '../../src/models/config.js';
 import { readKnowledgeConfig } from '../../src/knowledge/config.js';
 import { createKnowledgeServices } from '../../src/knowledge/services.js';
-import {
-  indexKnowledge,
-  retrieveKnowledge,
-} from '../../src/knowledge/pipeline.js';
-import { manifestHash } from '../../src/knowledge/manifest.js';
+import { retrieveKnowledge } from '../../src/knowledge/pipeline.js';
 import { createExcerptApp, readFrames } from '../helpers/excerpt-app.js';
 import { approvedKnowledge } from '../helpers/knowledge-database.js';
 
@@ -200,15 +197,8 @@ test(
           ...approvedKnowledge(`FOLLOWUP-${doc.id}`, doc.text, doc.age),
           title: doc.title,
         };
-        await h.sources.import(manifest, 0);
-        const indexed = await indexKnowledge(
-          h.db,
-          services,
-          manifest.sourceId,
-          manifestHash(manifest),
-          AbortSignal.timeout(90000),
-        );
-        report.indices.push({ id: doc.id, chunks: indexed.chunkIds.length });
+        const indexed = await seedLibrary(h.db, manifest, null, services);
+        report.indices.push({ id: doc.id, chunks: indexed.length });
         await save();
       }
       for (const sample of corpus.cases) {

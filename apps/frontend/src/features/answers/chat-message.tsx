@@ -227,9 +227,11 @@ export function ChatMessageRow({
             excerpts={excerpts}
           />
         ) : null}
-        {active &&
-        !activity.length &&
-        (status === 'validating' || (!reasoning.trim() && !text)) ? (
+        {active && current?.phase === 'correcting' && !text ? (
+          <ChatActivity label="正在根据资料重新组织回答" />
+        ) : active &&
+          !activity.length &&
+          (status === 'validating' || (!reasoning.trim() && !text)) ? (
           <ChatActivity
             label={
               current?.phase === 'retrieving'

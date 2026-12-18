@@ -1,15 +1,15 @@
+import { eq } from 'drizzle-orm';
+import { kbFeatures, kbVersions } from '../src/db/schema.js';
+import { action } from '../src/knowledge/admin/worker.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
-import {
-  todayInShanghai,
-  type CategoryId,
-  type DiscoveryPage,
-} from '@parenting/contracts';
-import { parseManifest, manifestHash } from '../src/knowledge/manifest.js';
-import { createKnowledgeRepository } from '../src/knowledge/repository.js';
+import { todayInShanghai, type DiscoveryPage } from '@parenting/contracts';
 import { createContextApp } from './helpers/context-app.js';
-import { approvedKnowledge } from './helpers/knowledge-database.js';
+import {
+  seedLibrary,
+  approvedKnowledge,
+} from './helpers/knowledge-database.js';
 
 test('T14：账号关注可恢复，仅本人可更新，发现受类别、月龄与知识版本限制', async (t) => {
   const f = await createContextApp(t);
@@ -66,54 +66,43 @@ test('T14：账号关注可恢复，仅本人可更新，发现受类别、月�
   });
   assert.equal(child.statusCode, 201, child.body);
   const { id: childId, version } = child.json();
-  const repository = createKnowledgeRepository(f.db);
-
-  function fixture(
-    sourceId: string,
-    categories: CategoryId[] = ['communication'],
-    minMonths = 60,
-    maxMonths = 60,
-  ) {
-    const value = approvedKnowledge(sourceId, '仅供测试的亲子沟通资料。', {
-      minMonths,
-      maxMonths,
+  const [source] = await seedLibrary(f.db, approvedKnowledge('origin'));
+  for (const [id, categories, minMonths, maxMonths, linked] of [
+    ['discovery-1', ['communication', 'emotions'], 59, 61, true],
+    ['discovery-2', ['communication'], 60, 60, false],
+    ['discovery-3', ['daily-care'], 60, 60, false],
+    ['discovery-4', ['communication'], 23, 24, false],
+    ['dependent', ['communication'], 60, 60, true],
+  ] as const) {
+    await f.db.insert(kbFeatures).values({
+      id,
+      method: linked ? 'excerpt' : 'original',
+      chunkId: linked ? source!.id : null,
     });
-    return parseManifest({
-      ...value,
-      discovery: {
-        ...value.permissions.adaptation,
-        status: 'allowed',
-        categories,
+    await f.db.insert(kbVersions).values({
+      id,
+      featureId: id,
+      number: 1,
+      status: 'live',
+      publishedAt: new Date(0),
+      fields: {
+        title: id,
+        text: '仅供测试的亲子沟通资料。',
+        author: '虚构',
+        origin: '自编',
+        categories: [...categories],
+        age: { minMonths, maxMonths },
+        qa: false,
+        discover: true,
+        displayBasis: '测试',
+        reviewBasis: '',
       },
     });
+    await f.db
+      .update(kbFeatures)
+      .set({ liveId: id })
+      .where(eq(kbFeatures.id, id));
   }
-
-  const first = fixture('discovery-1', ['communication', 'emotions'], 59, 61);
-  await repository.import(first, 0);
-  await repository.import(fixture('discovery-2'), 0);
-  await repository.import(fixture('discovery-3', ['daily-care']), 0);
-  await repository.import(fixture('discovery-4', ['communication'], 23, 24), 0);
-  await repository.import(approvedKnowledge('legacy-approval'), 0);
-  for (const status of ['denied', 'unknown'] as const) {
-    const card = fixture(`discovery-${status}`);
-    await repository.import(
-      { ...card, discovery: { ...card.discovery, status } },
-      0,
-    );
-  }
-  await repository.import(
-    {
-      ...fixture('dependent'),
-      dependencies: [
-        {
-          sourceId: first.sourceId,
-          version: first.version,
-          hash: manifestHash(first),
-        },
-      ],
-    },
-    0,
-  );
 
   const path = '/api/discover?category=communication';
 
@@ -197,7 +186,7 @@ test('T14：账号关注可恢复，仅本人可更新，发现受类别、月�
     assert.equal(reconfirmed.needsConfirmation, false);
   });
 
-  await repository.withdraw(first.sourceId, 1, '模拟资料撤下');
+  await action(f.db, 'origin', { action: 'disable', revision: 1 });
   assert.deepEqual(
     (await results('&months=60')).items.map(({ sourceId }) => sourceId),
     ['discovery-2'],

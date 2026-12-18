@@ -19,14 +19,13 @@ import { readAccountRecoveryJournal } from '../../src/data-deletions/recovery-jo
 import { replayDeletionsAndWithdrawals } from '../../src/data-deletions/replay-recovery.js';
 import { dataDeletionRepository } from '../../src/data-deletions/repository.js';
 import { createDatabase } from '../../src/db/client.js';
-import { knowledgeEmbeddingProfile as profile } from '../../src/knowledge/embedding-profile.js';
-import { manifestHash } from '../../src/knowledge/manifest.js';
-import { createKnowledgeRepository } from '../../src/knowledge/repository.js';
-import { createVectorRepository } from '../../src/knowledge/vector-repository.js';
+import { action as changeSource } from '../../src/knowledge/admin/worker.js';
+import { candidates } from '../../src/knowledge/admin/evidence.js';
 import { readModelConfig } from '../../src/models/config.js';
 import { createContextApp } from '../helpers/context-app.js';
 import {
   approvedKnowledge,
+  seedLibrary,
   testVector,
 } from '../helpers/knowledge-database.js';
 
@@ -478,29 +477,9 @@ test('T21 本地副本演练：核对旧快照中的单对象删除和知识撤�
     { targetType: 'conversation', targetId: deletedConversation },
     { targetType: 'child', targetId: child.json().id },
   ];
-  const sources = createKnowledgeRepository(source.db);
-  const vectors = createVectorRepository(source.db);
-  const withdrawn = approvedKnowledge('withdrawn-fixture');
-  const dependent = {
-    ...approvedKnowledge('dependent-fixture'),
-    dependencies: [
-      {
-        sourceId: withdrawn.sourceId,
-        version: withdrawn.version,
-        hash: manifestHash(withdrawn),
-      },
-    ],
-  };
-  for (const card of [
-    withdrawn,
-    dependent,
-    approvedKnowledge('retained-fixture'),
-  ]) {
-    await sources.import(card, 0);
-    await vectors.index(card.sourceId, manifestHash(card), profile, [
-      testVector(),
-    ]);
-  }
+  const withdrawn = approvedKnowledge(randomUUID());
+  const retained = approvedKnowledge(randomUUID());
+  for (const card of [withdrawn, retained]) await seedLibrary(source.db, card);
   const dump = join(base, 'snapshot.dump');
   const copy = join(base, 'restore-copy.dump');
   const backupStart = performance.now();
@@ -549,30 +528,12 @@ test('T21 本地副本演练：核对旧快照中的单对象删除和知识撤�
     );
     assert.equal(receipt.statusCode, 200, receipt.body);
   }
+  const disable = { action: 'disable', revision: 1 };
   await assert.rejects(
-    sources.withdraw(withdrawn.sourceId, 1, '虚构撤下'),
+    changeSource(source.db, withdrawn.sourceId, disable),
     /需要配置/,
   );
-  const knowledgeCli = fileURLToPath(
-    new URL('../../src/knowledge/cli.ts', import.meta.url),
-  );
-  const withdrawal = await exec(
-    process.execPath,
-    [
-      '--import',
-      'tsx',
-      knowledgeCli,
-      'withdraw',
-      '--source',
-      withdrawn.sourceId,
-      '--expected-revision',
-      '1',
-      '--reason',
-      '虚构撤下',
-    ],
-    { timeout: 30000, env: { ...journalEnv, DATABASE_URL: source.url.href } },
-  );
-  assert.equal(JSON.parse(withdrawal.stdout).deletedVectors, 2);
+  await changeSource(source.db, withdrawn.sourceId, disable, journal);
 
   const name = `parenting_journal_${randomUUID().replaceAll('-', '')}_recovery`;
   const url = new URL(source.url);
@@ -598,20 +559,20 @@ test('T21 本地副本演练：核对旧快照中的单对象删除和知识撤�
 
     const search = async () =>
       (
-        await createVectorRepository(restored.db).search(
-          profile,
-          testVector(),
+        await candidates(
+          restored.db,
+          { minimumScore: 0, rerank: null, embed: async () => testVector() },
           48,
+          testVector(),
         )
       )
         .map(({ chunk }) => chunk.sourceId)
         .sort();
 
-    assert.deepEqual(await search(), [
-      'dependent-fixture',
-      'retained-fixture',
-      'withdrawn-fixture',
-    ]);
+    assert.deepEqual(
+      await search(),
+      [retained.sourceId, withdrawn.sourceId].sort(),
+    );
     for (const object of deleted) {
       assert.equal(
         (await repository.preview(owner.id, object)).targetId,
@@ -627,7 +588,7 @@ test('T21 本地副本演练：核对旧快照中的单对象删除和知识撤�
       /尚未应用/,
     );
     await restored.pool.query(
-      "ALTER TABLE knowledge_documents ADD CONSTRAINT synthetic_withdrawal_failure CHECK (status = 'active')",
+      "ALTER TABLE kb_sources ADD CONSTRAINT synthetic_withdrawal_failure CHECK (status = 'ready')",
     );
     await assert.rejects(replayDeletionsAndWithdrawals(restored.db, journal));
     assert.equal(
@@ -635,7 +596,7 @@ test('T21 本地副本演练：核对旧快照中的单对象删除和知识撤�
       deleted[0]!.targetId,
     );
     await restored.pool.query(
-      'ALTER TABLE knowledge_documents DROP CONSTRAINT synthetic_withdrawal_failure',
+      'ALTER TABLE kb_sources DROP CONSTRAINT synthetic_withdrawal_failure',
     );
 
     const replayStart = performance.now();
@@ -668,15 +629,14 @@ test('T21 本地副本演练：核对旧快照中的单对象删除和知识撤�
       ).rowCount,
       2,
     );
-    assert.deepEqual(await search(), ['retained-fixture']);
-    assert.deepEqual(
+    assert.deepEqual(await search(), [retained.sourceId]);
+    assert.equal(
       (
-        await restored.pool.query(
-          'SELECT original_text, chinese_text FROM knowledge_document_versions WHERE source_id = $1',
-          [withdrawn.sourceId],
-        )
-      ).rows,
-      [{ original_text: null, chinese_text: null }],
+        await restored.pool.query('SELECT status FROM kb_sources WHERE id=$1', [
+          withdrawn.sourceId,
+        ])
+      ).rows[0].status,
+      'disabled',
     );
     const repeat = await replayDeletionsAndWithdrawals(restored.db, journal);
     assert.equal(repeat.checkedObjectDeletions, 0);

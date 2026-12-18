@@ -9,7 +9,7 @@ import { UpstreamError } from '../src/models/upstream.js';
 import { withKnowledge } from '../src/runs/knowledge.js';
 import { runRepository } from '../src/runs/repository.js';
 import { createRunner } from '../src/runs/runner.js';
-import { lockKnowledgeMutation } from '../src/knowledge/vector-cleanup.js';
+import { lockKnowledgeMutation } from '../src/knowledge/mutation-lock.js';
 
 function gate() {
   let resolve!: () => void;

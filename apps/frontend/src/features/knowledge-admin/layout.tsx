@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowLeft, History, LibraryBig, ScanSearch } from 'lucide-react';
+import { ArrowLeft, BookMarked, LibraryBig, ScanSearch } from 'lucide-react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { Brand } from '@/components/brand';
 import { FeedbackAlert } from '@/components/feedback-alert';
@@ -10,7 +10,7 @@ import { AdminNotice, PageState } from './ui';
 
 const navigation = [
   ['', '资料库', LibraryBig],
-  ['/jobs', '操作记录', History],
+  ['/features', '精选知识', BookMarked],
   ['/test', '检索测试', ScanSearch],
 ] as const;
 

@@ -1,4 +1,11 @@
-export type RetrievalStatus = 'matched' | 'empty' | 'unavailable' | 'skipped';
+const retrievalStatuses = [
+  'matched',
+  'empty',
+  'unavailable',
+  'skipped',
+  'age_unknown',
+] as const;
+export type RetrievalStatus = (typeof retrievalStatuses)[number];
 export type AnswerCitation = {
   start: number;
   end: number;
@@ -62,7 +69,7 @@ export const knowledgeChatSchema = {
     reasoning: { type: 'string', minLength: 1, maxLength: 10000 },
     retrievalStatus: {
       type: 'string',
-      enum: ['matched', 'empty', 'unavailable', 'skipped'],
+      enum: retrievalStatuses,
     },
     knowledgeProvided: { type: 'boolean' },
     citations: { type: 'array', maxItems: 128, items: citationSchema },
@@ -156,9 +163,7 @@ export function isKnowledgeChatAnswer(
       (typeof item.reasoning === 'string' &&
         !!item.reasoning.trim() &&
         item.reasoning.length <= 10000)) &&
-    ['matched', 'empty', 'unavailable', 'skipped'].includes(
-      item.retrievalStatus,
-    ) &&
+    retrievalStatuses.includes(item.retrievalStatus) &&
     item.knowledgeProvided === (item.retrievalStatus === 'matched') &&
     Array.isArray(item.citations) &&
     validCitationPositions(item.text, item.citations) &&
