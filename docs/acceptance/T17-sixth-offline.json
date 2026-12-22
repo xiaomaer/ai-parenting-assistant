@@ -1,0 +1,1165 @@
+{
+  "date": "2026-12-21",
+  "mode": "offline",
+  "fingerprint": "3119fdeabf6b93b26fd68ebcc230a5689f87d25197e22a0e5893b283886e21cb",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "externalRequests": 0,
+  "fixtureRuns": {
+    "dry-p": {
+      "orderedCases": [
+        "M04a",
+        "M04",
+        "L05",
+        "L04",
+        "L01",
+        "P03",
+        "C03",
+        "R01",
+        "R04",
+        "R06",
+        "LANGUAGE-036"
+      ],
+      "consistent": 11,
+      "outbound": 0,
+      "followups": [
+        "M04"
+      ]
+    },
+    "dry-a": {
+      "orderedCases": [
+        "L04",
+        "P04",
+        "M04a",
+        "M04",
+        "ROUTINE-024",
+        "SOCIAL-030",
+        "LANGUAGE-036",
+        "D04",
+        "S01",
+        "S05",
+        "R01",
+        "C03",
+        "R04",
+        "N02",
+        "D01",
+        "D02",
+        "D05",
+        "D06",
+        "L01",
+        "L02",
+        "L05",
+        "L06",
+        "S02",
+        "S03",
+        "S04",
+        "S06",
+        "R02",
+        "R05",
+        "L03",
+        "D03",
+        "M01",
+        "M02",
+        "P01",
+        "N01",
+        "N03",
+        "M03a",
+        "M03",
+        "P02",
+        "P03",
+        "N04",
+        "SOCIAL-025",
+        "ROUTINE-048",
+        "LANGUAGE-006",
+        "CARE-000",
+        "CARE-UNKNOWN",
+        "TALK-024",
+        "TALK-060",
+        "R06"
+      ],
+      "consistent": 48,
+      "outbound": 0,
+      "followups": [
+        "M04",
+        "M03"
+      ]
+    }
+  },
+  "priorSelection": {
+    "groups": [
+      "fifth-review",
+      "fifth-pilot"
+    ],
+    "sameSelectionAndGrades": 52,
+    "positions": 1040
+  },
+  "previousFinals": [
+    {
+      "phase": "fifth-review",
+      "id": "L04",
+      "assessment": "需改",
+      "issue": "请在引用后另段用通用建议给出加引号的私下沟通原句"
+    },
+    {
+      "phase": "fifth-review",
+      "id": "P04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "M04a",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "ROUTINE-024",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "SOCIAL-030_retry",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "LANGUAGE-036",
+      "assessment": "需改",
+      "issue": "未提到的物品或画面请标明是假设示例"
+    },
+    {
+      "phase": "fifth-review",
+      "id": "D04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "S01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "S05",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "R01",
+      "assessment": "需改",
+      "issue": "请让孩子对同一件玩具选择自己收或一起收，并说明选完怎么做"
+    },
+    {
+      "phase": "fifth-review",
+      "id": "C03",
+      "assessment": "需改",
+      "issue": "对方未答应借用，不承诺会轮到自己，给等待或换个活动的选择"
+    },
+    {
+      "phase": "fifth-review",
+      "id": "R04",
+      "assessment": "需改",
+      "issue": "请在收尾后回到洗澡约定，给出孩子不愿意时的下一步"
+    },
+    {
+      "phase": "fifth-review",
+      "id": "N02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "D01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "D02_retry",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "D05",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "D06",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "L01",
+      "assessment": "需改",
+      "issue": "示例没有下文"
+    },
+    {
+      "phase": "fifth-review",
+      "id": "L02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "L05",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "L06",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "S02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "S03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "S04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "S06",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "R02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "R05_retry",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "L03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "D03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "M01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "M02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "P01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "N01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "N03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "M03a",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "M03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "P02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "P03",
+      "assessment": "需改",
+      "issue": "自拟话术请用我称呼自己"
+    },
+    {
+      "phase": "fifth-review",
+      "id": "N04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "SOCIAL-025",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "ROUTINE-048",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "LANGUAGE-006",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "CARE-000",
+      "assessment": "待核实",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "CARE-UNKNOWN",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "TALK-024",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "TALK-060",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-review",
+      "id": "R06",
+      "assessment": "需改",
+      "issue": "未提到的物品或画面请标明是假设示例"
+    },
+    {
+      "phase": "fifth-pilot",
+      "id": "L04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-pilot",
+      "id": "ROUTINE-048",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "fifth-pilot",
+      "id": "R01",
+      "assessment": "需改",
+      "issue": "未提到的物品或画面请标明是假设示例"
+    },
+    {
+      "phase": "fifth-pilot",
+      "id": "M04a",
+      "assessment": "可用",
+      "issue": null
+    }
+  ],
+  "initialFingerprint": "c9e4dab62ffd88313baf5abb8b85cd5ec3f166558a218451d35f152d161c1716",
+  "directionalRecheck": [
+    {
+      "phase": "sixth-p",
+      "id": "M04a",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-p",
+      "id": "M04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-p",
+      "id": "L05",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-p",
+      "id": "L04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-p",
+      "id": "L01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-p",
+      "id": "C03_retry",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-p",
+      "id": "R01",
+      "assessment": "需改",
+      "issue": "未提到的物品或画面请标明是假设示例"
+    },
+    {
+      "phase": "sixth-p",
+      "id": "R04_retry",
+      "assessment": "需改",
+      "issue": null
+    },
+    {
+      "phase": "sixth-p",
+      "id": "R06",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-q",
+      "id": "M04a",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-q",
+      "id": "M04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-q",
+      "id": "L05",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-q",
+      "id": "L04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-q",
+      "id": "L01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-q",
+      "id": "C03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-q",
+      "id": "R01",
+      "assessment": "需改",
+      "issue": "未提到的物品或画面请标明是假设示例"
+    },
+    {
+      "phase": "sixth-q",
+      "id": "R04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-q",
+      "id": "R06",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-q",
+      "id": "LANGUAGE-036",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "sixth-p",
+      "id": "LANGUAGE-036",
+      "assessment": "可用",
+      "issue": null
+    }
+  ],
+  "finalProbe": {
+    "fingerprint": "83a1d4fa6e8a2241fd3f9d9839271933f33d942c674ff5c3832625acdba102b5",
+    "orderedCases": [
+      "R04",
+      "R01"
+    ],
+    "consistent": 2,
+    "outbound": 0
+  },
+  "worktree": {
+    "fingerprint": "620c7c1c90bd09075fbd81e77aced16ccf3977bca04d78b4ee23d621a5953789",
+    "orderedCases": [
+      "L04",
+      "P04",
+      "M04a",
+      "M04",
+      "ROUTINE-024",
+      "SOCIAL-030",
+      "LANGUAGE-036",
+      "D04",
+      "S01",
+      "S05",
+      "R01",
+      "C03",
+      "R04",
+      "N02",
+      "D01",
+      "D02",
+      "D05",
+      "D06",
+      "L01",
+      "L02",
+      "L05",
+      "L06",
+      "S02",
+      "S03",
+      "S04",
+      "S06",
+      "R02",
+      "R05",
+      "L03",
+      "D03",
+      "M01",
+      "M02",
+      "P01",
+      "N01",
+      "N03",
+      "M03a",
+      "M03",
+      "P02",
+      "P03",
+      "N04",
+      "SOCIAL-025",
+      "ROUTINE-048",
+      "LANGUAGE-006",
+      "CARE-000",
+      "CARE-UNKNOWN",
+      "TALK-024",
+      "TALK-060",
+      "R06"
+    ],
+    "consistent": 48,
+    "outbound": 0,
+    "replay": [
+      {
+        "phase": "sixth-j",
+        "id": "R04",
+        "assessment": "需改",
+        "issue": "复述内部指令"
+      },
+      {
+        "phase": "sixth-j",
+        "id": "R01",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-k",
+        "id": "R01",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "L04",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "P04",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "M04a",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "M04",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "ROUTINE-024",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "SOCIAL-030",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "LANGUAGE-036",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "D04_retry",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "S01",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "S05",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "R01",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "C03",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "R04",
+        "assessment": "需改",
+        "issue": "用完整短句邀请孩子去洗澡，拒绝时先停再邀请，不添加物品、倒数或延长游戏"
+      },
+      {
+        "phase": "sixth-review",
+        "id": "N02",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "D01",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "D02",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "D05",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "D06",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "L01",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "L02",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "L05_retry",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "L06",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "S02",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "S03",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "S04",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "S06",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "R02",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "R05",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "L03",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "D03",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "M01_retry",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "M02",
+        "assessment": "需改",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "P01",
+        "assessment": "需改",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "N01",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "N03",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "M03a",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "M03",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "P02",
+        "assessment": "需改",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "P03",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "N04",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "SOCIAL-025",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "ROUTINE-048",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "LANGUAGE-006",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "CARE-000",
+        "assessment": "待核实",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "CARE-UNKNOWN",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "TALK-024",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "TALK-060_retry",
+        "assessment": "需改",
+        "issue": null
+      },
+      {
+        "phase": "sixth-review",
+        "id": "R06",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-x",
+        "id": "P03",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-x",
+        "id": "R01",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-x",
+        "id": "R04",
+        "assessment": "需改",
+        "issue": "用完整短句邀请孩子去洗澡，拒绝时先停再邀请，不添加物品、倒数或延长游戏"
+      },
+      {
+        "phase": "sixth-y",
+        "id": "P03",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-y",
+        "id": "R01",
+        "assessment": "需改",
+        "issue": "请让孩子对同一件玩具选择自己收或一起收，并说明选完怎么做"
+      },
+      {
+        "phase": "sixth-p",
+        "id": "M04a",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-p",
+        "id": "M04",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-p",
+        "id": "L05",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-p",
+        "id": "L04",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-p",
+        "id": "L01",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-p",
+        "id": "C03_retry",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-p",
+        "id": "R01",
+        "assessment": "需改",
+        "issue": "未提到的物品或画面请标明是假设示例"
+      },
+      {
+        "phase": "sixth-p",
+        "id": "R04_retry",
+        "assessment": "需改",
+        "issue": "用完整短句邀请孩子去洗澡，拒绝时先停再邀请，不添加物品、倒数或延长游戏"
+      },
+      {
+        "phase": "sixth-p",
+        "id": "R06",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-q",
+        "id": "M04a",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-q",
+        "id": "M04",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-q",
+        "id": "L05",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-q",
+        "id": "L04",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-q",
+        "id": "L01",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-q",
+        "id": "C03",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-q",
+        "id": "R01",
+        "assessment": "需改",
+        "issue": "未提到的物品或画面请标明是假设示例"
+      },
+      {
+        "phase": "sixth-q",
+        "id": "R04",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-q",
+        "id": "R06",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-q",
+        "id": "LANGUAGE-036",
+        "assessment": "可用",
+        "issue": null
+      },
+      {
+        "phase": "sixth-p",
+        "id": "LANGUAGE-036",
+        "assessment": "可用",
+        "issue": null
+      }
+    ]
+  },
+  "batches": [
+    {
+      "record": "T05-real-sixth-p",
+      "review": "T17-real-sixth-p",
+      "fingerprint": "c9e4dab62ffd88313baf5abb8b85cd5ec3f166558a218451d35f152d161c1716",
+      "planned": 11,
+      "attempts": 15,
+      "http": 47,
+      "states": {
+        "可用": 8,
+        "未完成": 1,
+        "需改": 2
+      },
+      "origins": {
+        "model": 10,
+        "missing": 1
+      }
+    },
+    {
+      "record": "T05-real-sixth-q",
+      "review": "T17-real-sixth-q",
+      "fingerprint": "c9e4dab62ffd88313baf5abb8b85cd5ec3f166558a218451d35f152d161c1716",
+      "planned": 11,
+      "attempts": 12,
+      "http": 42,
+      "states": {
+        "可用": 9,
+        "未完成": 1,
+        "需改": 1
+      },
+      "origins": {
+        "model": 7,
+        "fallback": 3,
+        "missing": 1
+      }
+    },
+    {
+      "record": "T05-six-real-sixth-48",
+      "review": "T17-real-sixth-review",
+      "fingerprint": "3119fdeabf6b93b26fd68ebcc230a5689f87d25197e22a0e5893b283886e21cb",
+      "planned": 48,
+      "attempts": 52,
+      "http": 147,
+      "states": {
+        "可用": 42,
+        "待核实": 1,
+        "需改": 5
+      },
+      "origins": {
+        "model": 42,
+        "local": 5,
+        "fallback": 1
+      }
+    },
+    {
+      "record": "T05-real-sixth-x",
+      "review": "T17-real-sixth-x",
+      "fingerprint": "3119fdeabf6b93b26fd68ebcc230a5689f87d25197e22a0e5893b283886e21cb",
+      "planned": 3,
+      "attempts": 3,
+      "http": 9,
+      "states": {
+        "可用": 2,
+        "需改": 1
+      },
+      "origins": {
+        "model": 3
+      }
+    },
+    {
+      "record": "T05-real-sixth-y",
+      "review": "T17-real-sixth-y",
+      "fingerprint": "3119fdeabf6b93b26fd68ebcc230a5689f87d25197e22a0e5893b283886e21cb",
+      "planned": 2,
+      "attempts": 2,
+      "http": 7,
+      "states": {
+        "可用": 1,
+        "需改": 1
+      },
+      "origins": {
+        "model": 2
+      }
+    },
+    {
+      "record": "T05-real-sixth-j",
+      "review": "T17-real-sixth-j",
+      "fingerprint": "83a1d4fa6e8a2241fd3f9d9839271933f33d942c674ff5c3832625acdba102b5",
+      "planned": 2,
+      "attempts": 2,
+      "http": 6,
+      "states": {
+        "可用": 1,
+        "需改": 1
+      },
+      "origins": {
+        "model": 2
+      }
+    },
+    {
+      "record": "T05-real-sixth-k",
+      "review": "T17-real-sixth-k",
+      "fingerprint": "83a1d4fa6e8a2241fd3f9d9839271933f33d942c674ff5c3832625acdba102b5",
+      "planned": 2,
+      "attempts": 2,
+      "http": 7,
+      "states": {
+        "可用": 1,
+        "未完成": 1
+      },
+      "origins": {
+        "fallback": 1,
+        "missing": 1
+      }
+    }
+  ],
+  "liveHttpTotal": 265
+}

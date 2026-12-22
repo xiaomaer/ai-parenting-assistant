@@ -1,0 +1,370 @@
+{
+  "mode": "第十轮本地回放和替身测试，未请求真实模型",
+  "fingerprint": "ff81fbfe32315858fa977a7527810a3fe7dd05854b7b32ae124b64fa0465301c",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "externalRequests": 0,
+  "dryRuns": 48,
+  "previousLength": {
+    "ROUTINE-024": 231,
+    "R01": 171,
+    "R05": 322,
+    "D03": 318,
+    "M01": 322
+  },
+  "replay": [
+    {
+      "phase": "ninth-review",
+      "id": "L04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "P04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "M04a",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "ROUTINE-024",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "SOCIAL-030",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "LANGUAGE-036",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "D04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "S01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "S05",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "R01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "C03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "R04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "N02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "D01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "D02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "D05",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "D06",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "L01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "L02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "L05",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "L06",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "S02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "S03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "S04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "S06",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "R02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "R05_retry",
+      "assessment": "需改",
+      "issue": "穿衣时孩子拒绝就停下，放下衣服等孩子愿意再试，不替他穿上"
+    },
+    {
+      "phase": "ninth-review",
+      "id": "L03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "D03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "M01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "M02_retry",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "P01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "N01",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "N03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "M03a",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "M03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "P02",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "P03",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "N04",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "SOCIAL-025",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "ROUTINE-048",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "LANGUAGE-006",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "CARE-000",
+      "assessment": "待核实",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "CARE-UNKNOWN",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "TALK-024",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "TALK-060",
+      "assessment": "可用",
+      "issue": null
+    },
+    {
+      "phase": "ninth-review",
+      "id": "R06",
+      "assessment": "可用",
+      "issue": null
+    }
+  ],
+  "streamFixtures": {
+    "M04": "第八轮合格终答与构造缺标稿，无法还原第九轮撤回正文。",
+    "R05": "第九轮需改终答与预置暂停示范。"
+  },
+  "stream": [
+    {
+      "id": "M04",
+      "sourceBatch": "eighth",
+      "historicalHash": "e241ccefe79931d31f18277bfca925d98024cfcd62eaf6d7cd1c7944b84a066e",
+      "case": "合格稿",
+      "calls": 1,
+      "retracts": 0,
+      "reason": "OK",
+      "final": true,
+      "citations": 2
+    },
+    {
+      "id": "M04",
+      "sourceBatch": "eighth",
+      "historicalHash": "e241ccefe79931d31f18277bfca925d98024cfcd62eaf6d7cd1c7944b84a066e",
+      "case": "首稿违规",
+      "calls": 2,
+      "retracts": 1,
+      "reason": "OK",
+      "final": true,
+      "citations": 2
+    },
+    {
+      "id": "M04",
+      "sourceBatch": "eighth",
+      "historicalHash": "e241ccefe79931d31f18277bfca925d98024cfcd62eaf6d7cd1c7944b84a066e",
+      "case": "两稿违规",
+      "calls": 2,
+      "retracts": 2,
+      "reason": "CHECK_FAILED",
+      "final": false,
+      "citations": 0
+    },
+    {
+      "id": "R05",
+      "sourceBatch": "ninth",
+      "historicalHash": "a903fee8c4bd714e1fd37b36ec2bd4a0a17af41934e48749a0380da1173b3448",
+      "case": "合格稿",
+      "calls": 1,
+      "retracts": 0,
+      "reason": "OK",
+      "final": true,
+      "citations": 3
+    },
+    {
+      "id": "R05",
+      "sourceBatch": "ninth",
+      "historicalHash": "a903fee8c4bd714e1fd37b36ec2bd4a0a17af41934e48749a0380da1173b3448",
+      "case": "首稿违规",
+      "calls": 2,
+      "retracts": 1,
+      "reason": "OK",
+      "final": true,
+      "citations": 3
+    },
+    {
+      "id": "R05",
+      "sourceBatch": "ninth",
+      "historicalHash": "a903fee8c4bd714e1fd37b36ec2bd4a0a17af41934e48749a0380da1173b3448",
+      "case": "两稿违规",
+      "calls": 2,
+      "retracts": 2,
+      "reason": "CHECK_FAILED",
+      "final": false,
+      "citations": 0
+    }
+  ]
+}

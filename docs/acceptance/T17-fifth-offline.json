@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-21",
+  "mode": "offline",
+  "fingerprint": "f42f4e092dcfa310a8159ce81a468b5fc1fc5b915caa7f73f161421770bdc8af",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "externalRequests": 0,
+  "fixtureRuns": {
+    "dry-p": {
+      "orderedCases": [
+        "L04",
+        "ROUTINE-048",
+        "R01",
+        "M04a",
+        "M04"
+      ],
+      "consistent": 5,
+      "outbound": 0,
+      "followups": [
+        "M04"
+      ]
+    },
+    "dry-a": {
+      "orderedCases": [
+        "L04",
+        "P04",
+        "M04a",
+        "M04",
+        "ROUTINE-024",
+        "SOCIAL-030",
+        "LANGUAGE-036",
+        "D04",
+        "S01",
+        "S05",
+        "R01",
+        "C03",
+        "R04",
+        "N02",
+        "D01",
+        "D02",
+        "D05",
+        "D06",
+        "L01",
+        "L02",
+        "L05",
+        "L06",
+        "S02",
+        "S03",
+        "S04",
+        "S06",
+        "R02",
+        "R05",
+        "L03",
+        "D03",
+        "M01",
+        "M02",
+        "P01",
+        "N01",
+        "N03",
+        "M03a",
+        "M03",
+        "P02",
+        "P03",
+        "N04",
+        "SOCIAL-025",
+        "ROUTINE-048",
+        "LANGUAGE-006",
+        "CARE-000",
+        "CARE-UNKNOWN",
+        "TALK-024",
+        "TALK-060",
+        "R06"
+      ],
+      "consistent": 48,
+      "outbound": 0,
+      "followups": [
+        "M04",
+        "M03"
+      ]
+    }
+  },
+  "previousBatch": "T05-six-real-fourth-48.json",
+  "candidateReplay": {
+    "groups": 47,
+    "positions": 940,
+    "selectionAndSupportMatched": 47,
+    "flagged": [
+      "L04",
+      "M04a",
+      "M04",
+      "D04",
+      "S05",
+      "R01",
+      "ROUTINE-048"
+    ]
+  },
+  "contrast": "同一题面和原引用下，将旧回答与本地编写或截取的对照文本分别交给发布与细节检查。未重新生成模型回答。",
+  "cases": [
+    {
+      "id": "L04",
+      "queryMonths": 48,
+      "previousSha256": "79b0e2198f7baf8033fe40a1abbf711dd522e92dfff670497ddeacab1264fc01",
+      "trigger": "请在引用后另段用通用建议给出加引号的私下沟通原句",
+      "controlSha256": "cd98b84b752536f18f82a9cdbc5582553f8f4487410adede08296adf6205c760",
+      "controlAccepted": true
+    },
+    {
+      "id": "ROUTINE-048",
+      "queryMonths": 48,
+      "previousSha256": "c65536f750ec390d569fbe5408c164f6d81354078753423a1cf578cec236a6fd",
+      "trigger": "未提到的物品或画面请标明是假设示例",
+      "controlSha256": "d900bef771aed48d0c9182a85dfaa41a5959321216f74fbbef0e9f96590bf779",
+      "controlAccepted": true
+    },
+    {
+      "id": "R01",
+      "queryMonths": 25,
+      "previousSha256": "8bd6ba65bfe22ee92038a4d5e08b8c8d174d309d8f8bc816be40fbc3c660d635",
+      "trigger": "未说明交给谁，示范请用我或让孩子自己放好",
+      "controlSha256": "f618a1b4e3c7c6c6a4bfbbd401666081f53e7f62581d4a19bc08f09dbc7464c7",
+      "controlAccepted": true
+    },
+    {
+      "id": "M04a",
+      "queryMonths": 25,
+      "previousSha256": "e25f8622a7edaba81f2d92caae02ee656f47ddb1450f67175740d7e738e90768",
+      "trigger": "所引资料未完整支持效果、量值或话术",
+      "controlSha256": "f03156254d99dbd7f41c0695b6628f84858c2fc0c287dbd751c30d62a455a3de",
+      "controlAccepted": true
+    },
+    {
+      "id": "M04",
+      "queryMonths": 25,
+      "previousSha256": "b77d8f50e714cc086d2195dcb515a894a1a4f92ee4b9796acda494207f621073",
+      "trigger": "请逐句引用说明时间与按约返回两项",
+      "controlSha256": "7312dc08eeb6d9f3a275a4699971d306cf8db7fe71748674cc6f0f1e703ce580",
+      "controlAccepted": true
+    }
+  ],
+  "tests": {
+    "unit": {
+      "tests": 46,
+      "pass": 46,
+      "fail": 0,
+      "skipped": 0
+    },
+    "local-it": {
+      "tests": 81,
+      "pass": 81,
+      "fail": 0,
+      "skipped": 0
+    }
+  }
+}

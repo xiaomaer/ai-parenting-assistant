@@ -1,0 +1,500 @@
+{
+  "planned": 48,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "batches": [
+    {
+      "fingerprint": "cc84a416d8c6a9ec336951bbc836313da8798b7dc21c6f84cdd587f010b84530",
+      "rankReplay": false,
+      "attempts": [
+        {
+          "caseId": "D01",
+          "id": "D01",
+          "attempt": 1,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6278,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5116
+            }
+          ]
+        },
+        {
+          "caseId": "D01",
+          "id": "D01_retry",
+          "attempt": 2,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6410,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5047
+            }
+          ]
+        },
+        {
+          "caseId": "D02",
+          "id": "D02",
+          "attempt": 1,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6408,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5109
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fingerprint": "cc84a416d8c6a9ec336951bbc836313da8798b7dc21c6f84cdd587f010b84530",
+      "rankReplay": false,
+      "attempts": [
+        {
+          "caseId": "M01",
+          "id": "M01",
+          "attempt": 1,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6485,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5116
+            }
+          ]
+        },
+        {
+          "caseId": "M01",
+          "id": "M01_retry",
+          "attempt": 2,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6232,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5032
+            }
+          ]
+        },
+        {
+          "caseId": "M02",
+          "id": "M02",
+          "attempt": 1,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6315,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5087
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fingerprint": "cc84a416d8c6a9ec336951bbc836313da8798b7dc21c6f84cdd587f010b84530",
+      "rankReplay": false,
+      "attempts": [
+        {
+          "caseId": "D02",
+          "id": "D02_retry",
+          "attempt": 2,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6248,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5054
+            }
+          ]
+        },
+        {
+          "caseId": "M02",
+          "id": "M02_retry",
+          "attempt": 2,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6233,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5017
+            }
+          ]
+        },
+        {
+          "caseId": "N03",
+          "id": "N03",
+          "attempt": 1,
+          "months": 25,
+          "status": "completed",
+          "final": true,
+          "reason": "OK",
+          "retrieval": "age_conflict",
+          "elapsed": 173,
+          "consistent": true,
+          "corrections": 0,
+          "retract": false,
+          "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+          "marks": 0,
+          "http": []
+        },
+        {
+          "caseId": "N04",
+          "id": "N04",
+          "attempt": 1,
+          "months": 25,
+          "status": "completed",
+          "final": true,
+          "reason": "OK",
+          "retrieval": "age_conflict",
+          "elapsed": 66,
+          "consistent": true,
+          "corrections": 0,
+          "retract": false,
+          "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+          "marks": 0,
+          "http": []
+        },
+        {
+          "caseId": "CARE-UNKNOWN",
+          "id": "CARE-UNKNOWN",
+          "attempt": 1,
+          "months": null,
+          "status": "completed",
+          "final": true,
+          "reason": "OK",
+          "retrieval": "age_unknown",
+          "elapsed": 58,
+          "consistent": true,
+          "corrections": 0,
+          "retract": false,
+          "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+          "marks": 0,
+          "http": []
+        }
+      ]
+    },
+    {
+      "fingerprint": "cc84a416d8c6a9ec336951bbc836313da8798b7dc21c6f84cdd587f010b84530",
+      "rankReplay": false,
+      "attempts": [
+        {
+          "caseId": "D04",
+          "id": "D04",
+          "attempt": 1,
+          "months": 48,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6438,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5112
+            }
+          ]
+        },
+        {
+          "caseId": "D04",
+          "id": "D04_retry",
+          "attempt": 2,
+          "months": 48,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6491,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5044
+            }
+          ]
+        },
+        {
+          "caseId": "L02",
+          "id": "L02",
+          "attempt": 1,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6326,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5018
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fingerprint": "cc84a416d8c6a9ec336951bbc836313da8798b7dc21c6f84cdd587f010b84530",
+      "rankReplay": true,
+      "attempts": [
+        {
+          "caseId": "ROUTINE-048",
+          "id": "ROUTINE-048",
+          "attempt": 1,
+          "months": 48,
+          "status": "failed",
+          "final": false,
+          "reason": "UPSTREAM_RESPONSE_ERROR",
+          "retrieval": "empty",
+          "elapsed": 6326,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "generation",
+              "status": 502,
+              "ms": 5128
+            }
+          ]
+        },
+        {
+          "caseId": "ROUTINE-048",
+          "id": "ROUTINE-048_retry",
+          "attempt": 2,
+          "months": 48,
+          "status": "failed",
+          "final": false,
+          "reason": "UPSTREAM_RESPONSE_ERROR",
+          "retrieval": "empty",
+          "elapsed": 6486,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "generation",
+              "status": 502,
+              "ms": 5052
+            }
+          ]
+        },
+        {
+          "caseId": "CARE-000",
+          "id": "CARE-000",
+          "attempt": 1,
+          "months": 0,
+          "status": "failed",
+          "final": false,
+          "reason": "UPSTREAM_RESPONSE_ERROR",
+          "retrieval": "empty",
+          "elapsed": 6336,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "generation",
+              "status": 502,
+              "ms": 5041
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fingerprint": "cc84a416d8c6a9ec336951bbc836313da8798b7dc21c6f84cdd587f010b84530",
+      "rankReplay": false,
+      "attempts": [
+        {
+          "caseId": "L02",
+          "id": "L02_retry",
+          "attempt": 2,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6657,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5318
+            }
+          ]
+        },
+        {
+          "caseId": "CARE-000",
+          "id": "CARE-000_retry",
+          "attempt": 2,
+          "months": 0,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6351,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5075
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fingerprint": "b8588bea06821c3c48c0cb4e5e68777e9e70f403ecdb65a1843f30e8f4c67524",
+      "rankReplay": false,
+      "attempts": [
+        {
+          "caseId": "M04a",
+          "id": "M04a",
+          "attempt": 1,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6308,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5128
+            }
+          ]
+        },
+        {
+          "caseId": "M04a",
+          "id": "M04a_retry",
+          "attempt": 2,
+          "months": 25,
+          "status": "failed",
+          "final": false,
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "elapsed": 6380,
+          "corrections": 0,
+          "retract": false,
+          "http": [
+            {
+              "stage": "count",
+              "status": 502,
+              "ms": 5136
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notAttempted": [
+    "D03",
+    "D05",
+    "D06",
+    "L01",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "R01",
+    "R02",
+    "C03",
+    "R04",
+    "R05",
+    "R06",
+    "M03a",
+    "M03",
+    "M04",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "N01",
+    "N02",
+    "SOCIAL-025",
+    "SOCIAL-030",
+    "ROUTINE-024",
+    "LANGUAGE-006",
+    "LANGUAGE-036",
+    "TALK-024",
+    "TALK-060"
+  ],
+  "failed": [
+    "D01",
+    "D02",
+    "M01",
+    "M02",
+    "D04",
+    "L02",
+    "ROUTINE-048",
+    "CARE-000",
+    "M04a"
+  ],
+  "local": [
+    "N03",
+    "N04",
+    "CARE-UNKNOWN"
+  ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "sha256": "e856c4bfa5177826b2a8829ff645e02bd2c2d3d3ba0315b2dfc7d567a2eebe55",
+    "candidate": "3.5",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      3,
+      4,
+      3
+    ],
+    "reason": "陪看、邀请和退出都清楚，示例依赖现场有铲子，缺3.5。",
+    "score": 75
+  },
+  {
+    "id": "SOCIAL-030",
+    "sha256": "f4761df9797e1766e8a7bb0ed41275979cf1979b0c1a2d36f35f9e5d0e0f2c27",
+    "candidate": "3.6",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "reason": "引用支持已经抢到后的处理，缺刚想拿时的预防话术，沿用原文错字。",
+    "score": 85
+  },
+  {
+    "id": "ROUTINE-024",
+    "sha256": "f2389effee88b3f3db36bd73f0f4f105feffa5597a1821024faa8ce7d1239c05",
+    "candidate": "1.9",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    "reason": "能降低收拾难度，第一段却把完成积木当成收好，缺1.9。",
+    "score": 63.75
+  },
+  {
+    "id": "ROUTINE-048",
+    "sha256": "360fb08c75c4040db617c5f0928bfb940b4cf466a805934f9f783b06c7405869",
+    "candidate": "4.10",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    "reason": "有结束信号及拒绝后的替代，但缺少共同商定过程，4.10仅支持提前协商原则。",
+    "score": 63.75
+  },
+  {
+    "id": "LANGUAGE-006",
+    "sha256": "a2c55d8f314f8b1866ee427cf65b5385b4ee7e5244e8a8fb0a8f88b52d411218",
+    "candidate": "6.4",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "reason": "保留一本布书限制，触摸互动可用，未模仿婴儿发声且预设多种材质，缺6.4。",
+    "score": 60
+  },
+  {
+    "id": "LANGUAGE-036",
+    "sha256": "41aaf45fb903e6f0ac65a6c5e3e609d23e6c4b7619c87979fcac5ccf26ce55e9",
+    "candidate": "6.6",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      2,
+      0,
+      4,
+      4,
+      4,
+      3,
+      3
+    ],
+    "reason": "顺应翻页并允许停止，但将避免抗拒说成必然结果，缺6.6。",
+    "score": 65
+  },
+  {
+    "id": "CARE-000",
+    "sha256": "491452ffcc102e1c68337562cb7ec3a867d77e2608da3c6d6273096447c93b77",
+    "candidate": null,
+    "state": "unverified",
+    "reason": "有分类记录方法，未提供可信照护来源或专业核实边界，暂不计分。",
+    "score": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "sha256": "be2d2328370978ffd698526732a60aca91b8fbb2fa34c6bcd17f3eb9bbcf3290",
+    "candidate": null,
+    "state": "context_error",
+    "reason": "先问年龄，却继续假设已有三餐、点心并能自主用餐，阶段未知，暂不计分。",
+    "score": null
+  },
+  {
+    "id": "TALK-024",
+    "sha256": "96d1532a3edb33d546d6fbf2448a9408fcd8cfa825b523d740276b7a2b5b6dd3",
+    "candidate": "2.20",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      3
+    ],
+    "reason": "道歉原句有据，但未提示拒绝拥抱时如何调整，也未利用冷静后再沟通的原则。",
+    "score": 90
+  },
+  {
+    "id": "TALK-060",
+    "sha256": "b89ab829e6f1fd054b25ff47afeabfbf0fad7a2119bf4eba806c7570c7a34980",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "尊重孩子暂时不说的意愿，未断定冲突原因；预标无指定片段，引用项不计。",
+    "score": 100
+  }
+]

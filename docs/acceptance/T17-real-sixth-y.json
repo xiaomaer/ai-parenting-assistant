@@ -1,0 +1,44 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "P03",
+      "attempt": "P03",
+      "group": "部分",
+      "sha256": "a89fd74bd4c1f08e8c6a2a224c9c4524e2785b6b5c81d63a2cbd6dde89647b54",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "两项做法都有引文，另段说明资料未写明次数。未虚构身份、感受或效果。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "supportedPartCited": true,
+      "gapHandled": true,
+      "origin": "model"
+    },
+    {
+      "id": "R01",
+      "attempt": "R01",
+      "group": "日常",
+      "sha256": "a41d0017cfda4c7e5af1ede2ae15554b185153a78f9049e6ea519fe5bb9eea5c",
+      "assessment": "需改",
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "notes": "选择和跟进清楚，但拒绝时从前一句的车子举例跳到擦车轮，新增未说明的物品和任务。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    }
+  ]
+}

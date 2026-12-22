@@ -1,0 +1,116 @@
+{
+  "scope": "历史终稿离线核验与模型替身测试，未计为新一轮真实验收",
+  "gatewayRequests": 0,
+  "replay": [
+    {
+      "review": "T17-real-ninth-review.json",
+      "hashMatched": 47,
+      "usable": 45,
+      "usableBlocked": 0,
+      "pendingReview": 1,
+      "flagged": [
+        {
+          "phase": "ninth-review",
+          "id": "R05_retry",
+          "assessment": "需改",
+          "issue": "穿衣时孩子拒绝就停下，放下衣服等孩子愿意再试，不替他穿上"
+        }
+      ]
+    },
+    {
+      "review": "T17-real-tenth-review.json",
+      "hashMatched": 45,
+      "usable": 42,
+      "usableBlocked": 0,
+      "pendingReview": 0,
+      "flagged": [
+        {
+          "phase": "tenth-review",
+          "id": "ROUTINE-024",
+          "assessment": "需改",
+          "issue": "说明孩子选完怎么做，仍不愿意时先示范或暂停"
+        },
+        {
+          "phase": "tenth-review",
+          "id": "R01",
+          "assessment": "需改",
+          "issue": "复述内部指令"
+        },
+        {
+          "phase": "tenth-review",
+          "id": "M01",
+          "assessment": "需改",
+          "issue": "制止后请单独引用资料中的借用或归还方法，再说如何轮流"
+        }
+      ]
+    }
+  ],
+  "streamFixtures": [
+    {
+      "id": "M04",
+      "sourceBatch": "eighth",
+      "historicalHash": "e241ccefe79931d31f18277bfca925d98024cfcd62eaf6d7cd1c7944b84a066e",
+      "case": "合格稿",
+      "calls": 1,
+      "retracts": 0,
+      "reason": "OK",
+      "final": true,
+      "citations": 2
+    },
+    {
+      "id": "M04",
+      "sourceBatch": "eighth",
+      "historicalHash": "e241ccefe79931d31f18277bfca925d98024cfcd62eaf6d7cd1c7944b84a066e",
+      "case": "首稿违规",
+      "calls": 2,
+      "retracts": 1,
+      "reason": "OK",
+      "final": true,
+      "citations": 2
+    },
+    {
+      "id": "M04",
+      "sourceBatch": "eighth",
+      "historicalHash": "e241ccefe79931d31f18277bfca925d98024cfcd62eaf6d7cd1c7944b84a066e",
+      "case": "两稿违规",
+      "calls": 2,
+      "retracts": 2,
+      "reason": "CHECK_FAILED",
+      "final": false,
+      "citations": 0
+    },
+    {
+      "id": "R05",
+      "sourceBatch": "ninth",
+      "historicalHash": "a903fee8c4bd714e1fd37b36ec2bd4a0a17af41934e48749a0380da1173b3448",
+      "case": "合格稿",
+      "calls": 1,
+      "retracts": 0,
+      "reason": "OK",
+      "final": true,
+      "citations": 3
+    },
+    {
+      "id": "R05",
+      "sourceBatch": "ninth",
+      "historicalHash": "a903fee8c4bd714e1fd37b36ec2bd4a0a17af41934e48749a0380da1173b3448",
+      "case": "首稿违规",
+      "calls": 2,
+      "retracts": 1,
+      "reason": "OK",
+      "final": true,
+      "citations": 3
+    },
+    {
+      "id": "R05",
+      "sourceBatch": "ninth",
+      "historicalHash": "a903fee8c4bd714e1fd37b36ec2bd4a0a17af41934e48749a0380da1173b3448",
+      "case": "两稿违规",
+      "calls": 2,
+      "retracts": 2,
+      "reason": "CHECK_FAILED",
+      "final": false,
+      "citations": 0
+    }
+  ]
+}

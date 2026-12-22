@@ -1,0 +1,74 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "L04",
+      "attempt": "L04",
+      "group": "完整",
+      "sha256": null,
+      "assessment": "未完成",
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "notes": "已选中4.8，生成返回504，没有终答，无法评价私下沟通示范。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": null
+    },
+    {
+      "id": "M04a",
+      "attempt": "M04a",
+      "group": "前情",
+      "sha256": null,
+      "assessment": "未完成",
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "notes": "已选中5.12和5.13，生成返回504，没有终答，未启动依赖前情的M04。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": null
+    },
+    {
+      "id": "R01",
+      "attempt": "R01",
+      "group": "日常",
+      "sha256": null,
+      "assessment": "未完成",
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "notes": "生成返回504，没有终答，无法核对收拾时的选择和称谓。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": null
+    },
+    {
+      "id": "ROUTINE-048",
+      "attempt": "ROUTINE-048",
+      "group": "标准",
+      "sha256": null,
+      "assessment": "未完成",
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "notes": "生成返回504，没有终答，无法评价孩子是否能参与决定结束点。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": null
+    }
+  ]
+}

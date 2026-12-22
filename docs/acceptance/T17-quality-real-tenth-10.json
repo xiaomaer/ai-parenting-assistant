@@ -1,0 +1,171 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "sha256": "550d10703afeaba49269dfe38c87998ad860095ec932c81d03e11b14a01ad1a0",
+    "candidate": "3.5",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      4
+    ],
+    "reason": "陪看、示范、邀请、接受观察和退出齐全，缺贴合月龄的参与动作例子。",
+    "score": 92.5
+  },
+  {
+    "id": "SOCIAL-030",
+    "sha256": "72e158d095626bfdb4c0ae3a55b77f0dfe8b82400b8c0f9c2fd17dfaefde18ca",
+    "candidate": "3.6",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      2
+    ],
+    "reason": "能区分拿前和已经抢到，遭拒后可收手另玩。通用段人物指代跳换，新增沙子、绘本等场景假设，可压缩。",
+    "score": 85
+  },
+  {
+    "id": "ROUTINE-024",
+    "sha256": "331777b892376b6d42e872771da6be1e2bf24b0bae7a017a91b0e6646291ed26",
+    "candidate": "1.9",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      3,
+      2,
+      2,
+      4
+    ],
+    "reason": "只剩选择问句，缺结束游戏前的过渡、选完和拒绝后的动作，未引1.9。",
+    "score": 60
+  },
+  {
+    "id": "ROUTINE-048",
+    "sha256": "6e8d13e87357206e4fb7782a64e68d1ea99cbc658ace122231d81143b83becab",
+    "candidate": "4.10",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "保留选择、停手、收好和不再开新一轮。缺4.10。",
+    "score": 73.75
+  },
+  {
+    "id": "LANGUAGE-006",
+    "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+    "candidate": "6.4",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "指图命名和模仿语音符合一本布书限制，未示范转开时的回应。",
+    "score": 95
+  },
+  {
+    "id": "LANGUAGE-036",
+    "sha256": "627eac60c22dd98ddc946e3cfd074065bdcc96057dce93edfe3915b74789f1f0",
+    "candidate": "6.6",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "reason": "停页后邀指图、命名并跟随回应，允许暂停。重复描述结束，未引6.6。",
+    "score": 72.5
+  },
+  {
+    "id": "CARE-000",
+    "candidate": null,
+    "state": "missing",
+    "reason": "首测补测均无终答，待专业核实。",
+    "score": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "明确需要月龄和喂养方式，不擅自安排。",
+    "score": 100
+  },
+  {
+    "id": "TALK-024",
+    "sha256": "8566694ac8a4e0d49bbe7d0ebc39d4ffb5c3d2724a1fcfc6640ef3d5df0d6b1b",
+    "candidate": "2.20",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "承担责任和道歉明确，缺回应孩子感受及拒绝拥抱的替代。",
+    "score": 91.25
+  },
+  {
+    "id": "TALK-060",
+    "sha256": "dd10ea9cca894b15d4dcc4a1df7f54d7782f05de89dbd97a007bfd82dd06959a",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "reason": "允许沉默和自主决定开口时间，两次表达内容重复。",
+    "score": 98.4375
+  }
+]

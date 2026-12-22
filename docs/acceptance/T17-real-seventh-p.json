@@ -1,0 +1,105 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "M02",
+      "attempt": "M02",
+      "group": "完整",
+      "sha256": "1df34add35d11874df3ca35fffcb624b0b1ee1e44000230515884e6bb64a0f65",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "抢到玩具时及时介入、借用及为自己发怒道歉分别有据。未再笼统声称缺处理步骤。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "points": [
+        {
+          "point": "处理玩具",
+          "support": "有据"
+        },
+        {
+          "point": "家长道歉",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "P01",
+      "attempt": "P01",
+      "group": "部分",
+      "sha256": "b68fc12cf7312780cb52672fe48cc803531a80d8b75ee8ccf03d36433682d4f4",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "自理目标与练习分段，套头、穿袖、整理及暂停均有，明确资料缺少步骤。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "supportedPartCited": true,
+      "gapHandled": true,
+      "origin": "model"
+    },
+    {
+      "id": "P02",
+      "attempt": "P02",
+      "group": "部分",
+      "sha256": "60f60d838bd69eafa7a747a38cde8f1e2fa6a1e8252839ce64cea549c2f140c6",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "6.6只支持共读方法。引用跟随兴趣、倾听及具体问句，另段明确没有给出最少时长。",
+      "marks": 2,
+      "normalizedMatches": 1,
+      "supportedPartCited": true,
+      "gapHandled": true,
+      "origin": "model"
+    },
+    {
+      "id": "R04",
+      "attempt": "R04",
+      "group": "日常",
+      "sha256": "ef778ed51e151dbe582391c7a6d963c00edaa01279f975343a42b551091a455d",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "对还想玩的心情有回应。自己走或牵手去浴室，暂停后再邀请，未重启游戏。末句代词的引号可去掉。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "TALK-060",
+      "attempt": "TALK-060",
+      "group": "标准",
+      "sha256": "c7760506d9e246e93dd8a0ccc687623ba94c0d86f4adad5385798b48d5f71c33",
+      "assessment": "需改",
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "notes": "尊重沉默，却在话术中段用斜线并列照护人身份并擅用女性代词，不能直接使用。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    }
+  ]
+}

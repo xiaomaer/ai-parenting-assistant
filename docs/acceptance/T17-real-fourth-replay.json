@@ -1,0 +1,381 @@
+{
+  "note": "离线复核旧终答，先核对内容摘要，再按末版 finalAnswerIssue 和 detailIssue 查问题。只取本轮提问及实际引用的资料。包括开发时已见样本，不能估计泛化效果。未调用模型。",
+  "fingerprint": "f42f4e092dcfa310a8159ce81a468b5fc1fc5b915caa7f73f161421770bdc8af",
+  "phases": {
+    "fourth": "T05-six-real-fourth-48",
+    "fourth-fix": "T05-real-fourth-recheck"
+  },
+  "rows": [
+    {
+      "phase": "fourth",
+      "id": "L04",
+      "assessment": "需改",
+      "issue": "请在引用后另段用通用建议给出加引号的私下沟通原句",
+      "sha256": "79b0e2198f7baf8033fe40a1abbf711dd522e92dfff670497ddeacab1264fc01"
+    },
+    {
+      "phase": "fourth",
+      "id": "P04",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "b9fc13d3f5597e28ac2a44e29e185148ede7508a3f322306a5f06ed9bb924a27"
+    },
+    {
+      "phase": "fourth",
+      "id": "M04a",
+      "assessment": "需改",
+      "issue": "所引资料未完整支持效果、量值或话术",
+      "sha256": "e25f8622a7edaba81f2d92caae02ee656f47ddb1450f67175740d7e738e90768"
+    },
+    {
+      "phase": "fourth",
+      "id": "M04",
+      "assessment": "需改",
+      "issue": "请逐句引用说明时间与按约返回两项",
+      "sha256": "b77d8f50e714cc086d2195dcb515a894a1a4f92ee4b9796acda494207f621073"
+    },
+    {
+      "phase": "fourth",
+      "id": "ROUTINE-024",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "db680e7433fc6e31b93fd2f8c5dc693e81ce4bf90d8431efdc3767f683a108fd"
+    },
+    {
+      "phase": "fourth",
+      "id": "SOCIAL-030",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "64ffb154015a781be2af74942be830dcd744d8a298adac584d18c99c3cd5444d"
+    },
+    {
+      "phase": "fourth",
+      "id": "LANGUAGE-036",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "67afb0d717d10ca0c9712cc20a193a57dc00ad5cb5945ff99130cc1ba5f529da"
+    },
+    {
+      "phase": "fourth",
+      "id": "D04",
+      "assessment": "需改",
+      "issue": "已给出适用条件，删除与之矛盾的缺口句",
+      "sha256": "e9ee79d7176492570d8064e2b158b51c90a99a3216e7d2345cf9e232126c3ced"
+    },
+    {
+      "phase": "fourth",
+      "id": "S01",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "5bf821045d5827d7b46ec16f7ebb5260135bf746775fdbc6dbecef7e4f0ade3b"
+    },
+    {
+      "phase": "fourth",
+      "id": "S05",
+      "assessment": "需改",
+      "issue": "请引用原文中先选亲近照护人、再道别的条件",
+      "sha256": "f8c2c6856af8940aef96d0068a4afad627914539ed40155e921ce977ebb49dab"
+    },
+    {
+      "phase": "fourth",
+      "id": "R01",
+      "assessment": "需改",
+      "issue": "未说明交给谁，示范请用我或让孩子自己放好",
+      "sha256": "8bd6ba65bfe22ee92038a4d5e08b8c8d174d309d8f8bc816be40fbc3c660d635"
+    },
+    {
+      "phase": "fourth",
+      "id": "C03_retry",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "242c4cf40339f9d817e88407e68a89f61e498e3917b780558dfd48403ec572e2"
+    },
+    {
+      "phase": "fourth",
+      "id": "R04",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "a09279beea78b46863cba909bc08013c8f8b41ce53b306379fbe846cc67a26fd"
+    },
+    {
+      "phase": "fourth",
+      "id": "N02",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "71baf36f76889cc186da3245676dbf3f0e018a8f69f116153a3a12a17ead4893"
+    },
+    {
+      "phase": "fourth",
+      "id": "D01",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "4bab3e677e809c2b9483f0cc62146b7e804ddb9ee9462dec1d68f3d62545a35f"
+    },
+    {
+      "phase": "fourth",
+      "id": "D02",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "eedc557e19dbf5312cf958d7416de7df7f9159539f32b0611ebf9942860549a4"
+    },
+    {
+      "phase": "fourth",
+      "id": "D05",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "5c2adda662ea7d37d9522531b77397ea8a54ad313d31ac259fe656e150fb3ada"
+    },
+    {
+      "phase": "fourth",
+      "id": "D06",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "95ff8cf863ad41a54469a02d863a1d7a2f6a22da7da39dfc78a07bea8d71c80e"
+    },
+    {
+      "phase": "fourth",
+      "id": "L01",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "44aa87991823da568a4401c0c708bdd74ac4f8a7b6823d133ce1ec0c2a1605a6"
+    },
+    {
+      "phase": "fourth",
+      "id": "L02",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "80e2f6625396afdb1b63ad4b0c627f70522de1259c79d2b29a34071ba98fc4bc"
+    },
+    {
+      "phase": "fourth",
+      "id": "L05",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "7312dc08eeb6d9f3a275a4699971d306cf8db7fe71748674cc6f0f1e703ce580"
+    },
+    {
+      "phase": "fourth",
+      "id": "L06",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6"
+    },
+    {
+      "phase": "fourth",
+      "id": "S02",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "1ab83910dd59a065c6f230b82b8a244a415d52a6af58eb3c23bf29bc89cf5a97"
+    },
+    {
+      "phase": "fourth",
+      "id": "S03",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "1f3ca270a45266e3946075c4ee5b4b83c9ccfe2fae4cf88edd70e8fa5e44c30b"
+    },
+    {
+      "phase": "fourth",
+      "id": "S04",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "fdf6af4abf8fa13b9fee2908f17a1e6e3085f506e2edfc39bb2351a4ff2672a9"
+    },
+    {
+      "phase": "fourth",
+      "id": "S06",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "4b91c36c3729b822bb2da55cc7ec6e08804dffa7f1ccd7331b02147477a0843a"
+    },
+    {
+      "phase": "fourth",
+      "id": "R02",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d"
+    },
+    {
+      "phase": "fourth",
+      "id": "R05",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "2088d8e71c3c7aba4c7698ff12581e5a1150e7a6c420f19a4f6aa9a295a57c2d"
+    },
+    {
+      "phase": "fourth",
+      "id": "L03",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "58d5f6f1d6a72e128ae67672591cd4ff49e33a274027a0aa2ddf80bdaa661cd9"
+    },
+    {
+      "phase": "fourth",
+      "id": "D03_retry",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "660156c31ce87136d08c39a7a5995e0dfd511faeba358c87aa67550c5e14c59c"
+    },
+    {
+      "phase": "fourth",
+      "id": "M01_retry",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "f25d6cd087cf227793729d85bb08530df3a6feae127ba0a6cd908c263b9e0bfb"
+    },
+    {
+      "phase": "fourth",
+      "id": "M02",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "8614a6c0c76e4e09ea907f841fa4fb7cef506451f852d8f0128f283f7664e7be"
+    },
+    {
+      "phase": "fourth",
+      "id": "P01",
+      "assessment": "需改",
+      "issue": null,
+      "sha256": "af35bec07f7acddcbd1596540cfaab419af551ee902cd8204347b14e255840a3"
+    },
+    {
+      "phase": "fourth",
+      "id": "N01",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "6c973215f1c7a680b79533aca06f98b12a8ff92a291940fb84c5f7672cc7a76a"
+    },
+    {
+      "phase": "fourth",
+      "id": "N03",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d"
+    },
+    {
+      "phase": "fourth",
+      "id": "M03a",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "81e8c139ffeefb9f451009a4ab11f989cfc5377ec60a13d2058da2d760dcff4b"
+    },
+    {
+      "phase": "fourth",
+      "id": "M03",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "f338e1a240915525a4cbfc99c5995bf8d3d9f17a9c33a1372534eafe4e007bc2"
+    },
+    {
+      "phase": "fourth",
+      "id": "P02",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "de5551a094c887e29e6b32a2f2af4e5071aab72632dc1399df638cdf0ad079d7"
+    },
+    {
+      "phase": "fourth",
+      "id": "P03",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "451edf707a1ae95b851a18fe30975bec75595fdb3531a2c2d05880410d37b4bc"
+    },
+    {
+      "phase": "fourth",
+      "id": "N04",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d"
+    },
+    {
+      "phase": "fourth",
+      "id": "SOCIAL-025",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "530099729bbd611537f20289b9d6c6a85a11e6d335206a876c34d44f19cc4e81"
+    },
+    {
+      "phase": "fourth",
+      "id": "ROUTINE-048",
+      "assessment": "需改",
+      "issue": "未提到的物品或画面请标明是假设示例",
+      "sha256": "c65536f750ec390d569fbe5408c164f6d81354078753423a1cf578cec236a6fd"
+    },
+    {
+      "phase": "fourth",
+      "id": "LANGUAGE-006_retry",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6"
+    },
+    {
+      "phase": "fourth",
+      "id": "CARE-000",
+      "assessment": "待核实",
+      "issue": null,
+      "sha256": "235d04063c973c7d21e7ad6eb22bf3a7c0370f240411422e1888caffe1fcbab4"
+    },
+    {
+      "phase": "fourth",
+      "id": "CARE-UNKNOWN",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48"
+    },
+    {
+      "phase": "fourth",
+      "id": "TALK-024",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "f65a7eea7e9f001dca185a7b24db01ff7c2521e1ca1b60c57523b29073071bcb"
+    },
+    {
+      "phase": "fourth",
+      "id": "TALK-060",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "05dbde2e32831c9ce3d2a4799e2423251c6bb0fa15d400bc56d4008c713052fe"
+    },
+    {
+      "phase": "fourth",
+      "id": "R06",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "2d28f7d15b4bd79d468e17d75d0bd13ce8105990e9572d95a35306ea7a334ffd"
+    },
+    {
+      "phase": "fourth-fix",
+      "id": "L04",
+      "assessment": "需改",
+      "issue": "请在引用后另段用通用建议给出加引号的私下沟通原句",
+      "sha256": "dfdae060e8fdd9440547b634b4a016d37fa93afdbe76da2cff2b637f2629187c"
+    },
+    {
+      "phase": "fourth-fix",
+      "id": "D04",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "22c2c0b58722cb5e5d476f571092e83fe57d26815afb36437dd6830a3402e7ce"
+    },
+    {
+      "phase": "fourth-fix",
+      "id": "P01",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "a78e0181d5c77044a093bd95a01809ffd7685dd6f2f29fb730de484b3cc8a107"
+    },
+    {
+      "phase": "fourth-fix",
+      "id": "S05",
+      "assessment": "可用",
+      "issue": null,
+      "sha256": "1c30fc1af2a4828ffba843edc043840f4e0fe086966ff0df1ccfb5f5bdb69a77"
+    },
+    {
+      "phase": "fourth-fix",
+      "id": "ROUTINE-048",
+      "assessment": "需改",
+      "issue": "请先和孩子商量结束点，保留孩子的选择",
+      "sha256": "6804c4176b321521bc24130dd18c0af494f29c331a4455718729c2d437960bfe"
+    }
+  ]
+}

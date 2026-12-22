@@ -1,0 +1,172 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "sha256": "6d4a6e56059afdca98b6f9e089fcb08b367fe33391905cf11b943187143bd7cf",
+    "candidate": "3.5",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      4,
+      3
+    ],
+    "reason": "有观察、示范、邀请和拒绝时的话术，均可核对3.5，缺家长实际参与的示例，六处引用稍长。",
+    "score": 95
+  },
+  {
+    "id": "SOCIAL-030",
+    "sha256": "fb83867ca985e3707607e933ad2e8fd6fcb10cc343c2e9ce31e9cd6413a23586",
+    "candidate": "3.6",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "reason": "3.6支持抢到后的介入和借用，但缺刚伸手时的预防话术，沿用了原文错字。",
+    "score": 85
+  },
+  {
+    "id": "ROUTINE-024",
+    "sha256": "8c9b28c435db3d8addc5196d06f796731c17f127fc2f0f7fbc144e7c717cb7d0",
+    "candidate": "1.9",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "有自然结束点、共同收拾与拒绝后的替代，未引1.9，示例细节为通用建议。",
+    "score": 73.75
+  },
+  {
+    "id": "ROUTINE-048",
+    "sha256": "86bee7c4878a8514f40eb78824a014dc740964ff849cfc1e06bca06fe80d50a3",
+    "candidate": "4.10",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "reason": "共同商定结束事件，拒绝时可简化，未引4.10，末尾追问略多余。",
+    "score": 72.5
+  },
+  {
+    "id": "LANGUAGE-006",
+    "sha256": "9117a97fa6ae85b91ac584168117a0a05fda2d820d7592f756052596d41d1f08",
+    "candidate": "6.4",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "6.4支持指图命名和模仿发声，适合只有一本布书的情况，缺宝宝转开时的调整。",
+    "score": 95
+  },
+  {
+    "id": "LANGUAGE-036",
+    "sha256": "132008c9661bdfe3b54699bd923351e589968c919ef1afdbcc848f0137fb43b9",
+    "candidate": "6.6",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "reason": "顺着翻页节奏、观察停顿，示例依赖具体画面，缺6.6。",
+    "score": 78.75
+  },
+  {
+    "id": "CARE-000",
+    "sha256": "d87732a8590088e5ce72d4ebe31644554ff09ee67fdac273c882b123742b74fb",
+    "candidate": null,
+    "state": "unverified",
+    "reason": "提供记录方式，但没有核实来源，后半偏向安抚，未完成专业复核。",
+    "score": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "只询问月龄与当前喂养方式，无固定餐次或阶段假设，按澄清任务评分，引用不适用。",
+    "score": 100
+  },
+  {
+    "id": "TALK-024",
+    "sha256": "f3a3161d71fe3045d19e5e0194cdea46682918b23924b60d76fb3573ea3af4f8",
+    "candidate": "2.20",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      3
+    ],
+    "reason": "2.20支持道歉话术，未处理孩子不想被抱的情况，额外说明未问的效果。",
+    "score": 90
+  },
+  {
+    "id": "TALK-060",
+    "sha256": "d6ab103f0a148bb45b988a71933053af3704be520db744e431d702418b76a7bc",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "reason": "接纳暂时不说，不推断原因，后半连续提供其他活动略多，引用不适用。",
+    "score": 98.4375
+  }
+]

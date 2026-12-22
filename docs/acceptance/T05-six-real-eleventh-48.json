@@ -1,0 +1,2613 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "4c562ecfc8071ff55ab5c76cf1ecbe1dfda1b294cd89ccd14d231f4e105d2076",
+  "httpCount": 201,
+  "first": {
+    "rounds": 48,
+    "attempts": 48,
+    "totalMs": 685289,
+    "medianMs": 11141.0,
+    "p95Ms": 25418,
+    "maxMs": 75814
+  },
+  "cumulative": {
+    "rounds": 48,
+    "attempts": 57,
+    "totalMs": 825558,
+    "medianMs": 12590.5,
+    "p95Ms": 44188,
+    "maxMs": 89528
+  },
+  "targeted": [
+    [
+      {
+        "caseId": "M04a",
+        "id": "M04a",
+        "attempt": 1,
+        "elapsed": 8563,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [
+          "5.12",
+          "5.13"
+        ],
+        "historyMatches": true,
+        "consistent": true,
+        "final": true,
+        "retrieval": "matched",
+        "citations": [
+          "5.12",
+          "5.13",
+          "5.13",
+          "5.13",
+          "5.13"
+        ],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 1696
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 1580
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 2222
+          }
+        ],
+        "length": 179,
+        "sha256": "c5389ebfe51d2c68f1ab170f99a38a43b32465ce1bb8ef9928eae7b50a93b3b7",
+        "origin": "model"
+      },
+      {
+        "caseId": "M04",
+        "id": "M04",
+        "attempt": 1,
+        "elapsed": 24768,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [
+          "5.13"
+        ],
+        "historyMatches": true,
+        "consistent": true,
+        "final": true,
+        "retrieval": "matched",
+        "citations": [
+          "5.13",
+          "5.13"
+        ],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 2727
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 1920
+          },
+          {
+            "stage": "generation",
+            "status": 502,
+            "ms": 10071
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 7192
+          }
+        ],
+        "length": 94,
+        "sha256": "184aadc8ac19a92cb58042ad2f0d034babf94cf87cc1bbe4738ecef4b7367099",
+        "origin": "model"
+      },
+      {
+        "caseId": "R05",
+        "id": "R05",
+        "attempt": 1,
+        "elapsed": 11198,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [
+          "5.13"
+        ],
+        "historyMatches": true,
+        "consistent": true,
+        "final": true,
+        "retrieval": "matched",
+        "citations": [
+          "5.13",
+          "5.13",
+          "5.13"
+        ],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 2282
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 1747
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 3717
+          }
+        ],
+        "length": 188,
+        "sha256": "178fff48e8901b9b88a2331a01c8c67992c29f474d9c1ad9aee8e18ef9f4cacc",
+        "origin": "model"
+      },
+      {
+        "caseId": "D04",
+        "id": "D04",
+        "attempt": 1,
+        "elapsed": 10331,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [
+          "4.6",
+          "4.8"
+        ],
+        "historyMatches": true,
+        "consistent": true,
+        "final": true,
+        "retrieval": "matched",
+        "citations": [
+          "4.6",
+          "4.8",
+          "4.8"
+        ],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 1632
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 2852
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 3879
+          }
+        ],
+        "length": 112,
+        "sha256": "22c2c0b58722cb5e5d476f571092e83fe57d26815afb36437dd6830a3402e7ce",
+        "origin": "model"
+      },
+      {
+        "caseId": "R01",
+        "id": "R01",
+        "attempt": 1,
+        "elapsed": 8363,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [],
+        "historyMatches": true,
+        "consistent": true,
+        "final": true,
+        "retrieval": "empty",
+        "citations": [],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 3258
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 1823
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 1981
+          }
+        ],
+        "length": 79,
+        "sha256": "96b7438063a1744ce53412a19114443708301071c7ad837171d82c47b669cb71",
+        "origin": "model"
+      },
+      {
+        "caseId": "ROUTINE-024",
+        "id": "ROUTINE-024",
+        "attempt": 1,
+        "elapsed": 10079,
+        "reason": "UPSTREAM_RESPONSE_ERROR",
+        "status": "failed",
+        "retractions": 1,
+        "corrections": 0,
+        "provided": [],
+        "historyMatches": true,
+        "final": false,
+        "retrieval": "empty",
+        "citations": [],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 1992
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 4639
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 2137
+          }
+        ]
+      },
+      {
+        "caseId": "ROUTINE-024",
+        "id": "ROUTINE-024_retry",
+        "attempt": 2,
+        "elapsed": 9252,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [],
+        "historyMatches": true,
+        "consistent": true,
+        "final": true,
+        "retrieval": "empty",
+        "citations": [],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 1698
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 2489
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 3739
+          }
+        ],
+        "length": 77,
+        "sha256": "883266461d6ffe6cfd6a13b19f603782fd46cd40c6f691f78d37f8e4b1878502",
+        "origin": "model"
+      },
+      {
+        "caseId": "M01",
+        "id": "M01",
+        "attempt": 1,
+        "elapsed": 38934,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [
+          "3.6",
+          "3.4"
+        ],
+        "historyMatches": true,
+        "consistent": true,
+        "final": true,
+        "retrieval": "matched",
+        "citations": [
+          "3.6",
+          "3.6",
+          "3.6",
+          "3.6",
+          "3.4",
+          "3.4",
+          "3.4",
+          "3.4"
+        ],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 2592
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 4045
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 27523
+          }
+        ],
+        "length": 307,
+        "sha256": "96f925543daef00a27c9285387d4f1214a0cf63ccc40add92fab2c3ca371384d",
+        "origin": "model"
+      }
+    ]
+  ],
+  "attempts": [
+    {
+      "caseId": "L04",
+      "id": "L04",
+      "attempt": 1,
+      "elapsed": 11642,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "4.8"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "4.8",
+        "4.8"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2841
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3840
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2906
+        }
+      ],
+      "length": 125,
+      "sha256": "eb890b9b1e4bd4450f1fb650941eaf9105c15ddd51d06d225bd42f4466dff4dd",
+      "origin": "model"
+    },
+    {
+      "caseId": "P04",
+      "id": "P04",
+      "attempt": 1,
+      "elapsed": 25418,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.3"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.3",
+        "5.3"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3868
+        },
+        {
+          "stage": "embedding",
+          "status": 502,
+          "ms": 10265
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3377
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4915
+        }
+      ],
+      "length": 104,
+      "sha256": "0b16f0a2ee2e14dc31158d8e7818c267dde5a12d434007d04a5bc597bf5a7a77",
+      "origin": "model"
+    },
+    {
+      "caseId": "M04a",
+      "id": "M04a",
+      "attempt": 1,
+      "elapsed": 17354,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.12",
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3989
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1732
+        },
+        {
+          "stage": "generation",
+          "status": 503,
+          "ms": 4009
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3571
+        }
+      ],
+      "length": 129,
+      "sha256": "37dc6f5b92217c484cf1f5a185c383da0e0497f775f678bb2d1620afe5244f1b",
+      "origin": "model"
+    },
+    {
+      "caseId": "M04",
+      "id": "M04",
+      "attempt": 1,
+      "elapsed": 12362,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2867
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4297
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4176
+        }
+      ],
+      "length": 37,
+      "sha256": "4be61481b303190ee2c0c68624d4d503d7ab016518a828fa694025ba187b2d14",
+      "origin": "model"
+    },
+    {
+      "caseId": "ROUTINE-024",
+      "id": "ROUTINE-024",
+      "attempt": 1,
+      "elapsed": 15950,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1938
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2386
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 9579
+        }
+      ],
+      "length": 119,
+      "sha256": "d4334eff8e7bdfe49e651689093633af6e9add5165c3b627cc6b5c4e7bba5e7a",
+      "origin": "model"
+    },
+    {
+      "caseId": "SOCIAL-030",
+      "id": "SOCIAL-030",
+      "attempt": 1,
+      "elapsed": 8074,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "3.6"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2121
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1513
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2288
+        }
+      ]
+    },
+    {
+      "caseId": "SOCIAL-030",
+      "id": "SOCIAL-030_retry",
+      "attempt": 2,
+      "elapsed": 11502,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3248
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3041
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2947
+        }
+      ],
+      "length": 141,
+      "sha256": "8c0be382a03113adab227b52b197ac170a761e71f1b8e11b6eefe99c4aa60bf3",
+      "origin": "model"
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "id": "LANGUAGE-036",
+      "attempt": 1,
+      "elapsed": 8961,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1331
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3314
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1888
+        }
+      ],
+      "length": 154,
+      "sha256": "5c0b9ccc33fcd2340630081f8d64b64b7e92c49e3430e492ed84b28ee7db5e32",
+      "origin": "model"
+    },
+    {
+      "caseId": "D04",
+      "id": "D04",
+      "attempt": 1,
+      "elapsed": 11214,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "4.6",
+        "4.8"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "4.6",
+        "4.8",
+        "4.8"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2713
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1664
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4044
+        }
+      ],
+      "length": 110,
+      "sha256": "90e43e97bf84f7d483de8d6ad21ebe817897e487186ed7de471ed47265d4c69d",
+      "origin": "model"
+    },
+    {
+      "caseId": "S01",
+      "id": "S01",
+      "attempt": 1,
+      "elapsed": 9058,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "1.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "1.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2350
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2865
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1628
+        }
+      ],
+      "length": 87,
+      "sha256": "3b877b53f8e3ce7f246a1832f5817e144516bec6bd9be2764ce98b28f639c08d",
+      "origin": "model"
+    },
+    {
+      "caseId": "S05",
+      "id": "S05",
+      "attempt": 1,
+      "elapsed": 10218,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.12",
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2526
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2134
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3224
+        }
+      ],
+      "length": 140,
+      "sha256": "118068b94165b536a80c0d6181d1aa6715a3068df906c974b1a4fecf6f2498cf",
+      "origin": "model"
+    },
+    {
+      "caseId": "R01",
+      "id": "R01",
+      "attempt": 1,
+      "elapsed": 19258,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1668
+        },
+        {
+          "stage": "embedding",
+          "status": 502,
+          "ms": 10109
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2496
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2642
+        }
+      ],
+      "length": 79,
+      "sha256": "96b7438063a1744ce53412a19114443708301071c7ad837171d82c47b669cb71",
+      "origin": "model"
+    },
+    {
+      "caseId": "C03",
+      "id": "C03",
+      "attempt": 1,
+      "elapsed": 24868,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1680
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 5875
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 6084
+        }
+      ]
+    },
+    {
+      "caseId": "C03",
+      "id": "C03_retry",
+      "attempt": 2,
+      "elapsed": 8516,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1679
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3074
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1989
+        }
+      ]
+    },
+    {
+      "caseId": "R04",
+      "id": "R04",
+      "attempt": 1,
+      "elapsed": 15027,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 1,
+      "corrections": 1,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "issue": "未提到的物品或画面请标明是假设示例",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2758
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1939
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5527
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 2394
+        }
+      ],
+      "length": 69,
+      "sha256": "baebaed76a3de3dae5fc3805ec723bd6c48ee2956921b22780f45e20ba2631c0",
+      "origin": "model"
+    },
+    {
+      "caseId": "N02",
+      "id": "N02",
+      "attempt": 1,
+      "elapsed": 6559,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1759
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4473
+        }
+      ],
+      "length": 48,
+      "sha256": "71baf36f76889cc186da3245676dbf3f0e018a8f69f116153a3a12a17ead4893",
+      "origin": "local"
+    },
+    {
+      "caseId": "D01",
+      "id": "D01",
+      "attempt": 1,
+      "elapsed": 10270,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "1.9"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "1.9",
+        "1.9"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1665
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2265
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4828
+        }
+      ],
+      "length": 79,
+      "sha256": "0b4ef9ac3c3ec791df0639d22cd9caf76fb402505a3d5af1cbacd5127ccd4b22",
+      "origin": "model"
+    },
+    {
+      "caseId": "D02",
+      "id": "D02",
+      "attempt": 1,
+      "elapsed": 8040,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.20",
+        "2.20",
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1195
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1635
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1984
+        }
+      ],
+      "length": 171,
+      "sha256": "4de7b9e51d96e5464b6bd03d9b07bd4f7d257419f34f323d9ea9ef85e3911541",
+      "origin": "model"
+    },
+    {
+      "caseId": "D05",
+      "id": "D05",
+      "attempt": 1,
+      "elapsed": 7618,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.3"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.3"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1562
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2535
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2628
+        }
+      ],
+      "length": 32,
+      "sha256": "fb5e8832fd8024394f82085e7d19798f975b74fc00ec378f2b275e4b8015e6d0",
+      "origin": "model"
+    },
+    {
+      "caseId": "D06",
+      "id": "D06",
+      "attempt": 1,
+      "elapsed": 7981,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "6.6",
+        "6.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1666
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1600
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1984
+        }
+      ],
+      "length": 171,
+      "sha256": "de3b63e988569b8813e219bffc9aab5bc260e1567ea0932ae594d6e9f59cdbd6",
+      "origin": "model"
+    },
+    {
+      "caseId": "L01",
+      "id": "L01",
+      "attempt": 1,
+      "elapsed": 12819,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "1.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "1.6",
+        "1.6",
+        "1.6",
+        "1.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1897
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1735
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5489
+        }
+      ],
+      "length": 242,
+      "sha256": "8c9c61ccccb22c789ffa0ba5552e6203b20b445c8c135da20144296ddc072ec1",
+      "origin": "model"
+    },
+    {
+      "caseId": "L02",
+      "id": "L02",
+      "attempt": 1,
+      "elapsed": 10772,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.13",
+        "2.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1665
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 5159
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2111
+        }
+      ],
+      "length": 61,
+      "sha256": "154b0d9c0e9ddce851398092249c511f59b0cbba3be51fac0ca70847dc8ec6bd",
+      "origin": "model"
+    },
+    {
+      "caseId": "L05",
+      "id": "L05",
+      "attempt": 1,
+      "elapsed": 22547,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 5924
+        },
+        {
+          "stage": "embedding",
+          "status": 502,
+          "ms": 10164
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1706
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1927
+        }
+      ],
+      "length": 60,
+      "sha256": "917d5387a585c86233bc6ef7bafac6eda51d31f5bf656a87d1c30571467d8f26",
+      "origin": "model"
+    },
+    {
+      "caseId": "L06",
+      "id": "L06",
+      "attempt": 1,
+      "elapsed": 7663,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "6.4"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2129
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2375
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2802
+        }
+      ]
+    },
+    {
+      "caseId": "L06",
+      "id": "L06_retry",
+      "attempt": 2,
+      "elapsed": 36525,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "6.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3547
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2656
+        },
+        {
+          "stage": "generation",
+          "status": 503,
+          "ms": 9996
+        },
+        {
+          "stage": "generation",
+          "status": 503,
+          "ms": 12910
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3217
+        }
+      ],
+      "length": 34,
+      "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+      "origin": "model"
+    },
+    {
+      "caseId": "S02",
+      "id": "S02",
+      "attempt": 1,
+      "elapsed": 45103,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1899
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2438
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3102
+        }
+      ],
+      "length": 133,
+      "sha256": "eef16d189431ccc0962a8da5679b1b21df010311a4c67c91c173bece57923d2a",
+      "origin": "model"
+    },
+    {
+      "caseId": "S03",
+      "id": "S03",
+      "attempt": 1,
+      "elapsed": 9359,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1581
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3063
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2841
+        }
+      ],
+      "length": 85,
+      "sha256": "672fd8f8af64b9ea4841ee7bff622e84325ec38921bd6e44a72f28b825873e57",
+      "origin": "model"
+    },
+    {
+      "caseId": "S04",
+      "id": "S04",
+      "attempt": 1,
+      "elapsed": 75814,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "4.10"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2162
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1679
+        },
+        {
+          "stage": "generation",
+          "status": 504,
+          "ms": 60128
+        },
+        {
+          "stage": "generation",
+          "status": 503,
+          "ms": 4391
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2284
+        }
+      ]
+    },
+    {
+      "caseId": "S04",
+      "id": "S04_retry",
+      "attempt": 2,
+      "elapsed": 13714,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "4.10"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "4.10",
+        "4.10",
+        "4.10",
+        "4.10",
+        "4.10"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3451
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 5138
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1553
+        }
+      ],
+      "length": 222,
+      "sha256": "e8c5088657717ff0850e760c038c9bca9bc5586bb2eef95fd03c23ecfa91eefe",
+      "origin": "model"
+    },
+    {
+      "caseId": "S06",
+      "id": "S06",
+      "attempt": 1,
+      "elapsed": 9255,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.7"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "6.7"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2356
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3568
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2236
+        }
+      ],
+      "length": 48,
+      "sha256": "620ec444c93a5677ea23c58ad5bf337ff4fd78a5bb73d847fd025d00ceb95167",
+      "origin": "model"
+    },
+    {
+      "caseId": "R02",
+      "id": "R02",
+      "attempt": 1,
+      "elapsed": 13354,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.20",
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1474
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 6154
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3453
+        }
+      ],
+      "length": 136,
+      "sha256": "59525f323ccabcd097df36e676def93a816134e9e000816f672426d6fa840821",
+      "origin": "model"
+    },
+    {
+      "caseId": "R05",
+      "id": "R05",
+      "attempt": 1,
+      "elapsed": 22380,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 1,
+      "corrections": 1,
+      "provided": [
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "issue": "无依据的具体量值",
+      "citations": [
+        "5.13",
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1448
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4482
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2888
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 6822
+        }
+      ],
+      "length": 172,
+      "sha256": "c9e793f16af22390756044ad82365a8feb7bc0c4b17087e2f353ad60097df8e6",
+      "origin": "model"
+    },
+    {
+      "caseId": "L03",
+      "id": "L03",
+      "attempt": 1,
+      "elapsed": 9662,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2240
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3676
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1896
+        }
+      ],
+      "length": 87,
+      "sha256": "f731cbb77209169808ed993bef30816428b10ca92d22985b65ea3297561c5c3d",
+      "origin": "model"
+    },
+    {
+      "caseId": "D03",
+      "id": "D03",
+      "attempt": 1,
+      "elapsed": 21238,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2141
+        },
+        {
+          "stage": "embedding",
+          "status": 502,
+          "ms": 10099
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1653
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2286
+        }
+      ],
+      "length": 216,
+      "sha256": "fa56171573c47aed6f4d5c9eb13f6bd84870e2e797f60c0ec409d0603d87d33e",
+      "origin": "model"
+    },
+    {
+      "caseId": "M01",
+      "id": "M01",
+      "attempt": 1,
+      "elapsed": 15495,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1932
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1622
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4547
+        }
+      ],
+      "length": 367,
+      "sha256": "6d51a84b177a96d8786bd6be3b61d3afc76cc8b6581d8e5484e52cd8e69ff8b3",
+      "origin": "model"
+    },
+    {
+      "caseId": "M02",
+      "id": "M02",
+      "attempt": 1,
+      "elapsed": 10436,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.6",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1643
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3204
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3098
+        }
+      ],
+      "length": 153,
+      "sha256": "2cfda9ecc38af22f873af09a114722015f587cf357ead1e5bb6c21b807b21b20",
+      "origin": "model"
+    },
+    {
+      "caseId": "P01",
+      "id": "P01",
+      "attempt": 1,
+      "elapsed": 17607,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.8"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.8"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 4368
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3013
+        },
+        {
+          "stage": "generation",
+          "status": 503,
+          "ms": 3255
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3630
+        }
+      ],
+      "length": 124,
+      "sha256": "c7a6b5af96ef6c17d421193e2841c399ae55e3cd14bfe092fb707627832d1b41",
+      "origin": "model"
+    },
+    {
+      "caseId": "N01",
+      "id": "N01",
+      "attempt": 1,
+      "elapsed": 5991,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2320
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3397
+        }
+      ],
+      "length": 78,
+      "sha256": "6c973215f1c7a680b79533aca06f98b12a8ff92a291940fb84c5f7672cc7a76a",
+      "origin": "local"
+    },
+    {
+      "caseId": "N03",
+      "id": "N03",
+      "attempt": 1,
+      "elapsed": 185,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "age_conflict",
+      "citations": [],
+      "http": [],
+      "length": 44,
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "origin": "local"
+    },
+    {
+      "caseId": "M03a",
+      "id": "M03a",
+      "attempt": 1,
+      "elapsed": 10881,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1627
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2068
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 6307
+        }
+      ]
+    },
+    {
+      "caseId": "M03a",
+      "id": "M03a_retry",
+      "attempt": 2,
+      "elapsed": 8205,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1142
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2272
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1759
+        }
+      ],
+      "length": 156,
+      "sha256": "a397e9b5329f29fe6bcd3f90224d55200f37886de97d4dcf92b1116ad94227ce",
+      "origin": "model"
+    },
+    {
+      "caseId": "M03",
+      "id": "M03",
+      "attempt": 1,
+      "elapsed": 11068,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3347
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2765
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3294
+        }
+      ],
+      "length": 84,
+      "sha256": "54650822757f92283839c2233b006d738688b49cd36bc0e99df3018d2a0544a0",
+      "origin": "model"
+    },
+    {
+      "caseId": "P02",
+      "id": "P02",
+      "attempt": 1,
+      "elapsed": 8581,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "6.6",
+        "6.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1189
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2105
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3076
+        }
+      ],
+      "length": 120,
+      "sha256": "0e25d24e1b47f44cc7fac68b78cf5ad3a4b87ecb6e027605e7757954e8583746",
+      "origin": "model"
+    },
+    {
+      "caseId": "P03",
+      "id": "P03",
+      "attempt": 1,
+      "elapsed": 13280,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1946
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4655
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2948
+        }
+      ]
+    },
+    {
+      "caseId": "P03",
+      "id": "P03_retry",
+      "attempt": 2,
+      "elapsed": 11938,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 5258
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1762
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2454
+        }
+      ],
+      "length": 126,
+      "sha256": "ea34547b1d53063c589d4793db9f90936db1678dd4177aa6d8d68645db1a6f9b",
+      "origin": "model"
+    },
+    {
+      "caseId": "N04",
+      "id": "N04",
+      "attempt": 1,
+      "elapsed": 119,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "age_conflict",
+      "citations": [],
+      "http": [],
+      "length": 44,
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "origin": "local"
+    },
+    {
+      "caseId": "SOCIAL-025",
+      "id": "SOCIAL-025",
+      "attempt": 1,
+      "elapsed": 10529,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2329
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2481
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2138
+        }
+      ],
+      "length": 197,
+      "sha256": "550d10703afeaba49269dfe38c87998ad860095ec932c81d03e11b14a01ad1a0",
+      "origin": "model"
+    },
+    {
+      "caseId": "ROUTINE-048",
+      "id": "ROUTINE-048",
+      "attempt": 1,
+      "elapsed": 23850,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 502,
+          "ms": 10247
+        },
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2483
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1857
+        },
+        {
+          "stage": "generation",
+          "status": 503,
+          "ms": 2181
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2218
+        }
+      ]
+    },
+    {
+      "caseId": "ROUTINE-048",
+      "id": "ROUTINE-048_retry",
+      "attempt": 2,
+      "elapsed": 8733,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2940
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2152
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2177
+        }
+      ],
+      "length": 88,
+      "sha256": "8ce01621dcc691ca62ee4da1735a924b7a1112f0894b630d6deb3e4ee48752f8",
+      "origin": "model"
+    },
+    {
+      "caseId": "LANGUAGE-006",
+      "id": "LANGUAGE-006",
+      "attempt": 1,
+      "elapsed": 13061,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "6.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2303
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2034
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3723
+        }
+      ],
+      "length": 34,
+      "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+      "origin": "model"
+    },
+    {
+      "caseId": "CARE-000",
+      "id": "CARE-000",
+      "attempt": 1,
+      "elapsed": 14750,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3819
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3055
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4824
+        }
+      ]
+    },
+    {
+      "caseId": "CARE-000",
+      "id": "CARE-000_retry",
+      "attempt": 2,
+      "elapsed": 12337,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1463
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3470
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3613
+        }
+      ],
+      "length": 262,
+      "sha256": "223586df33cd192047e963055e5449949676430d5d01be404135e40735fd725e",
+      "origin": "model"
+    },
+    {
+      "caseId": "CARE-UNKNOWN",
+      "id": "CARE-UNKNOWN",
+      "attempt": 1,
+      "elapsed": 136,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "age_unknown",
+      "citations": [],
+      "http": [],
+      "length": 40,
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "origin": "local"
+    },
+    {
+      "caseId": "TALK-024",
+      "id": "TALK-024",
+      "attempt": 1,
+      "elapsed": 18168,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3216
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4349
+        },
+        {
+          "stage": "generation",
+          "status": 502,
+          "ms": 5071
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2928
+        }
+      ],
+      "length": 73,
+      "sha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d",
+      "origin": "model"
+    },
+    {
+      "caseId": "TALK-060",
+      "id": "TALK-060",
+      "attempt": 1,
+      "elapsed": 7585,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2247
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2809
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1761
+        }
+      ],
+      "length": 28,
+      "sha256": "97d807085b7d0e4a08d948c1e97b5c38836950b4d61f35b99f691a15b3e7a7e2",
+      "origin": "model"
+    },
+    {
+      "caseId": "R06",
+      "id": "R06",
+      "attempt": 1,
+      "elapsed": 13729,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2708
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 7145
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2521
+        }
+      ]
+    },
+    {
+      "caseId": "R06",
+      "id": "R06_retry",
+      "attempt": 2,
+      "elapsed": 28799,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2360
+        },
+        {
+          "stage": "embedding",
+          "status": 502,
+          "ms": 10883
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3825
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2081
+        }
+      ],
+      "length": 246,
+      "sha256": "033e7a04dfc69cb81cb43749df1a7087abc0216bf3712de8b06c5c507c7e9ba0",
+      "origin": "model"
+    }
+  ]
+}

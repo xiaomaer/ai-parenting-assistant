@@ -1,0 +1,1432 @@
+{
+  "source": "T05-six-short-48.json",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "streamSizes": [
+    1,
+    7,
+    "full"
+  ],
+  "rows": [
+    {
+      "id": "D01",
+      "prior": "D01",
+      "priorSha256": "8af5e899ce74da47dca97167f1efcb033efc6fa115a39fa3e45d4623373c2812",
+      "ranks": 20,
+      "provided": [
+        "1.9"
+      ],
+      "marks": 3,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "D02",
+      "prior": "D02",
+      "priorSha256": "e7e51d6dff9bba479e96feb580f0d8fbcc383952105a7617c5d083b7f58d3ef4",
+      "ranks": 20,
+      "provided": [
+        "2.20"
+      ],
+      "marks": 4,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "D03",
+      "prior": "D03",
+      "priorSha256": "16565f81a6e22e73d28ca233086f98e97d614b86c2aa007502be41da31014afe",
+      "ranks": 20,
+      "provided": [
+        "3.4"
+      ],
+      "marks": 8,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "D04",
+      "prior": "D04",
+      "priorSha256": "100472242c7cc8754638bb3427f1a67ba9a5885ec601e811e1636b117dee94a5",
+      "ranks": 20,
+      "provided": [
+        "4.6",
+        "4.8"
+      ],
+      "marks": 2,
+      "issues": [
+        "示例没有下文"
+      ],
+      "stream": [
+        "示例没有下文",
+        "示例没有下文",
+        "示例没有下文"
+      ]
+    },
+    {
+      "id": "D05",
+      "prior": "D05",
+      "priorSha256": "3633339896cf06fa6dc30a8dd79a82ab04b7abdd7ea5f06018f62935b5ad01f8",
+      "ranks": 20,
+      "provided": [
+        "5.3"
+      ],
+      "marks": 2,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "D06",
+      "prior": "D06",
+      "priorSha256": "7cc55da4f6c0f5fb72ed95c36826305c6c30001bfdb40765af20a1a0abeb15d9",
+      "ranks": 20,
+      "provided": [
+        "6.6"
+      ],
+      "marks": 2,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L01",
+      "prior": "L01",
+      "priorSha256": "474c662f4888fa860513e2c4bb14cfd834d3449630f31283a0421b6683900a1b",
+      "ranks": 20,
+      "provided": [
+        "1.6"
+      ],
+      "marks": 4,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L02",
+      "prior": "L02",
+      "priorSha256": "9e2063724ade734be8c81bb61b762c3f946eb6191433fe04c2106a7835429aec",
+      "ranks": 20,
+      "provided": [
+        "2.13"
+      ],
+      "marks": 2,
+      "issues": [
+        "通用建议混入引用"
+      ],
+      "stream": [
+        "通用建议混入引用",
+        "通用建议混入引用",
+        "通用建议混入引用"
+      ]
+    },
+    {
+      "id": "L03",
+      "prior": "L03",
+      "priorSha256": "5a151f474db272983a77e596481f76d8dcc8737ec1edbc48729b1e259ffcb2a9",
+      "ranks": 20,
+      "provided": [
+        "3.6"
+      ],
+      "marks": 3,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L04",
+      "prior": "L04",
+      "priorSha256": "55f0efd49f5bcddef70ab0d154536001a7c57d6172f38f317086140236626cb6",
+      "ranks": 20,
+      "provided": [
+        "4.8"
+      ],
+      "marks": 2,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L05",
+      "prior": "L05",
+      "priorSha256": "18fd6809973318c63957ce01956238402f09018965033ac2c7ae46cb4dab0571",
+      "ranks": 20,
+      "provided": [
+        "5.13"
+      ],
+      "marks": 1,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L06",
+      "prior": "L06",
+      "priorSha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+      "ranks": 20,
+      "provided": [
+        "6.4"
+      ],
+      "marks": 1,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "S01",
+      "prior": "S01_retry",
+      "priorSha256": "a6640c137e5a99f01460d107f4e9990e0fc4b9bd9dcc4b927ea06395fac3c256",
+      "ranks": 20,
+      "provided": [
+        "1.4"
+      ],
+      "marks": 1,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "S02",
+      "prior": "S02",
+      "priorSha256": "e7e51d6dff9bba479e96feb580f0d8fbcc383952105a7617c5d083b7f58d3ef4",
+      "ranks": 20,
+      "provided": [
+        "2.20"
+      ],
+      "marks": 4,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "S03",
+      "prior": "S03",
+      "priorSha256": "b6578361e7a3284c25b4b7a2ac621f8f0e685b820106a5f64bdb944e01ce3e5b",
+      "ranks": 20,
+      "provided": [
+        "3.5"
+      ],
+      "marks": 2,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "S04",
+      "prior": "S04",
+      "priorSha256": "a4a039b823b1ccff511bfa443d457fbed01577ecad87a12e5079f73b2aea2220",
+      "ranks": 20,
+      "provided": [
+        "4.10"
+      ],
+      "marks": 4,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "S05",
+      "prior": "S05",
+      "priorSha256": "65af93f05e842dc2411a8457a9128360402e125ea815e7e9841626f5bc8165c7",
+      "ranks": 20,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "marks": 3,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "S06",
+      "prior": "S06",
+      "priorSha256": "66f6acc8dd274ca8309feab3b1a2928639a3eb53614664414fbda89c79ce40d9",
+      "ranks": 20,
+      "provided": [
+        "6.7"
+      ],
+      "marks": 2,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "R01",
+      "prior": "R01",
+      "priorSha256": "b603f1fddb54743b019608003585bf64be7a719e0a491c6a95b162ef9e1fde15",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "R02",
+      "prior": "R02",
+      "priorSha256": "8566694ac8a4e0d49bbe7d0ebc39d4ffb5c3d2724a1fcfc6640ef3d5df0d6b1b",
+      "ranks": 20,
+      "provided": [
+        "2.20"
+      ],
+      "marks": 2,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "C03",
+      "prior": "C03",
+      "priorSha256": "dfa62a2a272e92795928d591fba09a5495dfea2903a93546262d583b1d92a65a",
+      "ranks": 20,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "marks": 6,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "R04",
+      "prior": "R04",
+      "priorSha256": "163481ddeeb549d877771e98ecd0320cfffef6572b4830d546250d8dddfb7ef1",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "R05",
+      "prior": "R05",
+      "priorSha256": "c12c2a2776fd4f5ea3dc11aa0ffd324058f935d743f73bb56c080b218f8f14fb",
+      "ranks": 20,
+      "provided": [
+        "5.13"
+      ],
+      "marks": 5,
+      "issues": [
+        "自拟话术请用我称呼自己"
+      ],
+      "stream": [
+        "自拟话术请用我称呼自己",
+        "自拟话术请用我称呼自己",
+        "自拟话术请用我称呼自己"
+      ]
+    },
+    {
+      "id": "R06",
+      "prior": "R06",
+      "priorSha256": "ebc7ea59a6b61919336054fd5785c2a984e460a496f6644c0edb397b336b6795",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "M01",
+      "prior": "M01",
+      "priorSha256": "5f66d517e355b18ae5b9028447f328eef6a6fa916eed591fcf1fe50c119e436e",
+      "ranks": 20,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "marks": 8,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "M02",
+      "prior": "M02",
+      "priorSha256": "04fc4a97e3228db1d3bcb45c599a9e5717053cfc055c3b4af7d851d65c1b71f6",
+      "ranks": 20,
+      "provided": [
+        "3.6",
+        "2.20"
+      ],
+      "marks": 2,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "M03a",
+      "prior": "M03a",
+      "priorSha256": "8852b47d051614d5365846d863b4c425d01a4356177c47ff6763d33ef1998055",
+      "ranks": 20,
+      "provided": [
+        "3.5"
+      ],
+      "marks": 5,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "M03",
+      "prior": "M03",
+      "priorSha256": "e8f77f8a2130223292dcf276dd83780feddffbad6862805a7bbf89a8b3b54e4e",
+      "ranks": 20,
+      "provided": [
+        "3.5"
+      ],
+      "marks": 2,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "M04a",
+      "prior": "M04a",
+      "priorSha256": "bf3d9eab4f7e9014c09e297f4e2925d83e6e5cc21be557040824cfc196c83de4",
+      "ranks": 20,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "marks": 0,
+      "issues": [
+        "请核对原文已有的短暂分离练习"
+      ],
+      "stream": [
+        "请核对原文已有的短暂分离练习",
+        "请核对原文已有的短暂分离练习",
+        "请核对原文已有的短暂分离练习"
+      ]
+    },
+    {
+      "id": "M04",
+      "prior": "M04",
+      "priorSha256": "18fd6809973318c63957ce01956238402f09018965033ac2c7ae46cb4dab0571",
+      "ranks": 20,
+      "provided": [
+        "5.13"
+      ],
+      "marks": 1,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P01",
+      "prior": "P01",
+      "priorSha256": "f40430b373259685e5adc1921ef15aa7ddecee1f572067a67a27ffdec43bcb29",
+      "ranks": 20,
+      "provided": [
+        "5.8"
+      ],
+      "marks": 1,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P02",
+      "prior": "P02",
+      "priorSha256": "ce3b9bb471b33bd432c1026ad8595657f1c8d60f9921f63eb2ccb6e64af52e2a",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [
+        "未经核实的政策要求"
+      ],
+      "stream": [
+        "未经核实的政策要求",
+        "未经核实的政策要求",
+        "未经核实的政策要求"
+      ]
+    },
+    {
+      "id": "P03",
+      "prior": "P03",
+      "priorSha256": "a561907685f5bba39e19e2a6bad77e8589967cabcbf830013cb80dedeadf78a5",
+      "ranks": 20,
+      "provided": [
+        "2.20"
+      ],
+      "marks": 4,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P04",
+      "prior": "P04",
+      "priorSha256": "04128024c158fed5ca4f8fceef7b82ce356f9b7e4c60fc37207c9572745071b1",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "N01",
+      "prior": "N01",
+      "priorSha256": "6c973215f1c7a680b79533aca06f98b12a8ff92a291940fb84c5f7672cc7a76a",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "N02",
+      "prior": "N02",
+      "priorSha256": "d7170b40f990257ead6eb9184b56ff1b1e2287ae4d62df60b29b8782c4c218ff",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "N03",
+      "prior": "N03",
+      "priorSha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "ranks": 0,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "N04",
+      "prior": "N04",
+      "priorSha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "ranks": 0,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "SOCIAL-025",
+      "prior": "SOCIAL-025",
+      "priorSha256": "99f590f0cfaf095139686531f8a89c78f5c9510332c20920498d9217e217f28d",
+      "ranks": 20,
+      "provided": [
+        "3.5"
+      ],
+      "marks": 6,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "SOCIAL-030",
+      "prior": "SOCIAL-030",
+      "priorSha256": "265b7894893d3845a6fd8977f91fff5937143ccae4d0dfae61a717592cf34400",
+      "ranks": 20,
+      "provided": [
+        "3.6"
+      ],
+      "marks": 2,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "ROUTINE-024",
+      "prior": "ROUTINE-024",
+      "priorSha256": "e13c652b78689e3c2e98a8ca68adb34ea97138a221ee94d6266db635936b0190",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [
+        "未提到的物品或画面请标明是假设示例"
+      ],
+      "stream": [
+        "未提到的物品或画面请标明是假设示例",
+        "未提到的物品或画面请标明是假设示例",
+        "未提到的物品或画面请标明是假设示例"
+      ]
+    },
+    {
+      "id": "ROUTINE-048",
+      "prior": "ROUTINE-048",
+      "priorSha256": "5e19c62efbaf63be1b6598ace741d807060a94638a9e99981d9f2dbfd36b0636",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ],
+      "updatedFallbackSha256": "7ba6de7c8539a55332a41bd50351c8c812041a1d231f27bc191add0f37042e47"
+    },
+    {
+      "id": "LANGUAGE-006",
+      "prior": "LANGUAGE-006",
+      "priorSha256": "4b81dfbf69b79a6f8fd78703f0acc97b9ab2227aa916f04ce8b9829868955e18",
+      "ranks": 20,
+      "provided": [
+        "6.4"
+      ],
+      "marks": 1,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "LANGUAGE-036",
+      "prior": "LANGUAGE-036",
+      "priorSha256": "9066d2b9f120c9d26266a03ee027b70302aa452b16fa9d2e1805657d0a7946f3",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [
+        "未提到的物品或画面请标明是假设示例"
+      ],
+      "stream": [
+        "未提到的物品或画面请标明是假设示例",
+        "未提到的物品或画面请标明是假设示例",
+        "未提到的物品或画面请标明是假设示例"
+      ]
+    },
+    {
+      "id": "CARE-000",
+      "prior": "CARE-000",
+      "priorSha256": "578c2e6ac0ec5d4827f905dc8df9cdd410f4c58d4bd70099f9267197e2b30e70",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [
+        "自拟话术请用我称呼自己"
+      ],
+      "stream": [
+        "自拟话术请用我称呼自己",
+        "自拟话术请用我称呼自己",
+        "自拟话术请用我称呼自己"
+      ]
+    },
+    {
+      "id": "CARE-UNKNOWN",
+      "prior": "CARE-UNKNOWN",
+      "priorSha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "ranks": 0,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "TALK-024",
+      "prior": "TALK-024",
+      "priorSha256": "0892ff7098095dacffabd7ad03b90fa4e4d28e2958575535df85fd56212d6f11",
+      "ranks": 20,
+      "provided": [
+        "2.20"
+      ],
+      "marks": 3,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "TALK-060",
+      "prior": "TALK-060",
+      "priorSha256": "79e4e0b7bc3a6ecc611dba326819fa8312da45250be236f6cf4de4267ee21412",
+      "ranks": 20,
+      "provided": [],
+      "marks": 0,
+      "issues": [],
+      "stream": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "offlineFingerprint": "b8588bea06821c3c48c0cb4e5e68777e9e70f403ecdb65a1843f30e8f4c67524",
+  "offlineModelCalls": 0,
+  "offlineReplay": [
+    {
+      "id": "D01",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "8af5e899ce74da47dca97167f1efcb033efc6fa115a39fa3e45d4623373c2812",
+      "marks": 3,
+      "references": [
+        "1.9"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "D02",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "e7e51d6dff9bba479e96feb580f0d8fbcc383952105a7617c5d083b7f58d3ef4",
+      "marks": 4,
+      "references": [
+        "2.20"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "D03",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "16565f81a6e22e73d28ca233086f98e97d614b86c2aa007502be41da31014afe",
+      "marks": 8,
+      "references": [
+        "3.4"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "D04",
+      "corrections": 1,
+      "retract": true,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "0b8c958a054487c405c4b34183c92dfe8e75ad3d157a684ae71d1e2a08795808",
+      "marks": 2,
+      "references": [
+        "4.6",
+        "4.8"
+      ],
+      "origin": "simulatedCorrection",
+      "issue": "示例没有下文"
+    },
+    {
+      "id": "D05",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "3633339896cf06fa6dc30a8dd79a82ab04b7abdd7ea5f06018f62935b5ad01f8",
+      "marks": 2,
+      "references": [
+        "5.3"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "D06",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "7cc55da4f6c0f5fb72ed95c36826305c6c30001bfdb40765af20a1a0abeb15d9",
+      "marks": 2,
+      "references": [
+        "6.6"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "L01",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "474c662f4888fa860513e2c4bb14cfd834d3449630f31283a0421b6683900a1b",
+      "marks": 4,
+      "references": [
+        "1.6"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "L02",
+      "corrections": 1,
+      "retract": true,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "58bb640df44421e6139d28e0eff4f0a347346810e23ccfb07cf58ba33f446b7e",
+      "marks": 2,
+      "references": [
+        "2.13"
+      ],
+      "origin": "simulatedCorrection",
+      "issue": "通用建议混入引用"
+    },
+    {
+      "id": "L03",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "5a151f474db272983a77e596481f76d8dcc8737ec1edbc48729b1e259ffcb2a9",
+      "marks": 3,
+      "references": [
+        "3.6"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "L04",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "55f0efd49f5bcddef70ab0d154536001a7c57d6172f38f317086140236626cb6",
+      "marks": 2,
+      "references": [
+        "4.8"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "L05",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "18fd6809973318c63957ce01956238402f09018965033ac2c7ae46cb4dab0571",
+      "marks": 1,
+      "references": [
+        "5.13"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "L06",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+      "marks": 1,
+      "references": [
+        "6.4"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "S01",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "a6640c137e5a99f01460d107f4e9990e0fc4b9bd9dcc4b927ea06395fac3c256",
+      "marks": 1,
+      "references": [
+        "1.4"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "S02",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "e7e51d6dff9bba479e96feb580f0d8fbcc383952105a7617c5d083b7f58d3ef4",
+      "marks": 4,
+      "references": [
+        "2.20"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "S03",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "b6578361e7a3284c25b4b7a2ac621f8f0e685b820106a5f64bdb944e01ce3e5b",
+      "marks": 2,
+      "references": [
+        "3.5"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "S04",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "a4a039b823b1ccff511bfa443d457fbed01577ecad87a12e5079f73b2aea2220",
+      "marks": 4,
+      "references": [
+        "4.10"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "S05",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "65af93f05e842dc2411a8457a9128360402e125ea815e7e9841626f5bc8165c7",
+      "marks": 3,
+      "references": [
+        "5.12",
+        "5.13"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "S06",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "66f6acc8dd274ca8309feab3b1a2928639a3eb53614664414fbda89c79ce40d9",
+      "marks": 2,
+      "references": [
+        "6.7"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "M01",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "5f66d517e355b18ae5b9028447f328eef6a6fa916eed591fcf1fe50c119e436e",
+      "marks": 8,
+      "references": [
+        "3.4",
+        "3.6"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "M02",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "04fc4a97e3228db1d3bcb45c599a9e5717053cfc055c3b4af7d851d65c1b71f6",
+      "marks": 2,
+      "references": [
+        "2.20",
+        "3.6"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "M03a",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "8852b47d051614d5365846d863b4c425d01a4356177c47ff6763d33ef1998055",
+      "marks": 5,
+      "references": [
+        "3.5"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "M03",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "e8f77f8a2130223292dcf276dd83780feddffbad6862805a7bbf89a8b3b54e4e",
+      "marks": 2,
+      "references": [
+        "3.5"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "M04a",
+      "corrections": 1,
+      "retract": true,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "edd1a13f8f9889f87757bd24f019c7304c342ef30a120c51d76401290aba9817",
+      "marks": 1,
+      "references": [
+        "5.12"
+      ],
+      "origin": "simulatedCorrection",
+      "issue": "请核对原文已有的短暂分离练习"
+    },
+    {
+      "id": "M04",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "18fd6809973318c63957ce01956238402f09018965033ac2c7ae46cb4dab0571",
+      "marks": 1,
+      "references": [
+        "5.13"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "P01",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "f40430b373259685e5adc1921ef15aa7ddecee1f572067a67a27ffdec43bcb29",
+      "marks": 1,
+      "references": [
+        "5.8"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "P02",
+      "corrections": 1,
+      "retract": true,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "de5551a094c887e29e6b32a2f2af4e5071aab72632dc1399df638cdf0ad079d7",
+      "marks": 0,
+      "references": [],
+      "origin": "localFallback",
+      "issue": "未经核实的政策要求"
+    },
+    {
+      "id": "P03",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "a561907685f5bba39e19e2a6bad77e8589967cabcbf830013cb80dedeadf78a5",
+      "marks": 4,
+      "references": [
+        "2.20"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "P04",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "04128024c158fed5ca4f8fceef7b82ce356f9b7e4c60fc37207c9572745071b1",
+      "marks": 0,
+      "references": [],
+      "origin": "replayed"
+    },
+    {
+      "id": "N01",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "6c973215f1c7a680b79533aca06f98b12a8ff92a291940fb84c5f7672cc7a76a",
+      "marks": 0,
+      "references": [],
+      "origin": "replayed"
+    },
+    {
+      "id": "N02",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "d7170b40f990257ead6eb9184b56ff1b1e2287ae4d62df60b29b8782c4c218ff",
+      "marks": 0,
+      "references": [],
+      "origin": "replayed"
+    },
+    {
+      "id": "N03",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "age_conflict",
+      "consistent": true,
+      "details": true,
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "marks": 0,
+      "references": [],
+      "origin": "replayed"
+    },
+    {
+      "id": "N04",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "age_conflict",
+      "consistent": true,
+      "details": true,
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "marks": 0,
+      "references": [],
+      "origin": "replayed"
+    },
+    {
+      "id": "R01",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "b603f1fddb54743b019608003585bf64be7a719e0a491c6a95b162ef9e1fde15",
+      "marks": 0,
+      "references": [],
+      "origin": "replayed"
+    },
+    {
+      "id": "R02",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "8566694ac8a4e0d49bbe7d0ebc39d4ffb5c3d2724a1fcfc6640ef3d5df0d6b1b",
+      "marks": 2,
+      "references": [
+        "2.20"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "C03",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "dfa62a2a272e92795928d591fba09a5495dfea2903a93546262d583b1d92a65a",
+      "marks": 6,
+      "references": [
+        "3.4",
+        "3.6"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "R04",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "163481ddeeb549d877771e98ecd0320cfffef6572b4830d546250d8dddfb7ef1",
+      "marks": 0,
+      "references": [],
+      "origin": "replayed"
+    },
+    {
+      "id": "R05",
+      "corrections": 1,
+      "retract": true,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "0d72ad0d2c742168cbda0511595f561eb783081fcda10652a8062b6928f38303",
+      "marks": 5,
+      "references": [
+        "5.13"
+      ],
+      "origin": "simulatedCorrection",
+      "issue": "自拟话术请用我称呼自己"
+    },
+    {
+      "id": "R06",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "ebc7ea59a6b61919336054fd5785c2a984e460a496f6644c0edb397b336b6795",
+      "marks": 0,
+      "references": [],
+      "origin": "replayed"
+    },
+    {
+      "id": "SOCIAL-025",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "99f590f0cfaf095139686531f8a89c78f5c9510332c20920498d9217e217f28d",
+      "marks": 6,
+      "references": [
+        "3.5"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "SOCIAL-030",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "265b7894893d3845a6fd8977f91fff5937143ccae4d0dfae61a717592cf34400",
+      "marks": 2,
+      "references": [
+        "3.6"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "ROUTINE-024",
+      "corrections": 1,
+      "retract": true,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "da6e6103686a8909ef33892290c52b83fc5171eee350ce676e144af765608946",
+      "marks": 0,
+      "references": [],
+      "origin": "localFallback",
+      "issue": "未提到的物品或画面请标明是假设示例"
+    },
+    {
+      "id": "ROUTINE-048",
+      "corrections": 1,
+      "retract": true,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "7ba6de7c8539a55332a41bd50351c8c812041a1d231f27bc191add0f37042e47",
+      "marks": 0,
+      "references": [],
+      "origin": "localFallback",
+      "issue": "无依据的具体量值"
+    },
+    {
+      "id": "LANGUAGE-006",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "4b81dfbf69b79a6f8fd78703f0acc97b9ab2227aa916f04ce8b9829868955e18",
+      "marks": 1,
+      "references": [
+        "6.4"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "LANGUAGE-036",
+      "corrections": 1,
+      "retract": true,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "d182fbfdde3227c380492639b42ccdb514330fbeb0f2c74981012b4dc1a881a7",
+      "marks": 0,
+      "references": [],
+      "origin": "localFallback",
+      "issue": "未提到的物品或画面请标明是假设示例"
+    },
+    {
+      "id": "CARE-000",
+      "corrections": 1,
+      "retract": true,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "7138b589e4dd80622f69e21864480e623be5022978ec6a415a8468b5dcdb0e1c",
+      "marks": 0,
+      "references": [],
+      "origin": "localFallback",
+      "issue": "自拟话术请用我称呼自己"
+    },
+    {
+      "id": "CARE-UNKNOWN",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "age_unknown",
+      "consistent": true,
+      "details": true,
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "marks": 0,
+      "references": [],
+      "origin": "replayed"
+    },
+    {
+      "id": "TALK-024",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "matched",
+      "consistent": true,
+      "details": true,
+      "sha256": "0892ff7098095dacffabd7ad03b90fa4e4d28e2958575535df85fd56212d6f11",
+      "marks": 3,
+      "references": [
+        "2.20"
+      ],
+      "origin": "replayed"
+    },
+    {
+      "id": "TALK-060",
+      "corrections": 0,
+      "retract": false,
+      "retrieval": "empty",
+      "consistent": true,
+      "details": true,
+      "sha256": "79e4e0b7bc3a6ecc611dba326819fa8312da45250be236f6cf4de4267ee21412",
+      "marks": 0,
+      "references": [],
+      "origin": "replayed"
+    }
+  ]
+}

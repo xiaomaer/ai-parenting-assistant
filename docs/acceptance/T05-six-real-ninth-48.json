@@ -1,0 +1,2165 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "a30d231b3e2be9b65451ce2fe6b6a8387a5b5e80b981f6fd11e4c072783beb51",
+  "httpCount": 168,
+  "first": {
+    "rounds": 48,
+    "attempts": 48,
+    "totalMs": 557944,
+    "medianMs": 11284.5,
+    "p95Ms": 22689,
+    "maxMs": 29687
+  },
+  "cumulative": {
+    "rounds": 48,
+    "attempts": 50,
+    "totalMs": 590197,
+    "medianMs": 11339.0,
+    "p95Ms": 24976,
+    "maxMs": 29687
+  },
+  "targeted": [
+    [
+      {
+        "caseId": "L01",
+        "id": "L01",
+        "attempt": 1,
+        "elapsed": 18206,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 1,
+        "corrections": 1,
+        "provided": [
+          "1.6"
+        ],
+        "consistent": true,
+        "final": true,
+        "retrieval": "matched",
+        "issue": "所引资料未完整支持效果、量值或话术",
+        "citations": [
+          "1.6",
+          "1.6",
+          "1.6"
+        ],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 3865
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 1700
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 3486
+          },
+          {
+            "stage": "correction",
+            "status": 200,
+            "ms": 4590
+          }
+        ],
+        "sha256": "93e9fb6a92d40913872435f29d3c31d4cb93a70c22d1c13438f276b61713e038",
+        "origin": "model"
+      },
+      {
+        "caseId": "ROUTINE-048",
+        "id": "ROUTINE-048",
+        "attempt": 1,
+        "elapsed": 9886,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [],
+        "consistent": true,
+        "final": true,
+        "retrieval": "empty",
+        "citations": [],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 2153
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 3059
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 2644
+          }
+        ],
+        "sha256": "be6d631568bbe90fc7603ea4e8e95ee00676303cdbf29e7a5236a920f72ceae1",
+        "origin": "model"
+      }
+    ],
+    [
+      {
+        "caseId": "L01",
+        "id": "L01",
+        "attempt": 1,
+        "elapsed": 10328,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [
+          "1.6"
+        ],
+        "consistent": true,
+        "final": true,
+        "retrieval": "matched",
+        "citations": [
+          "1.6",
+          "1.6",
+          "1.6",
+          "1.6"
+        ],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 2559
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 2749
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 1795
+          }
+        ],
+        "sha256": "c9479770a4abf537881c93c54f76eef1ad8e8b8421d9f5ac6d489f5d1b3dfdd2",
+        "origin": "model"
+      },
+      {
+        "caseId": "ROUTINE-048",
+        "id": "ROUTINE-048",
+        "attempt": 1,
+        "elapsed": 8912,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [],
+        "consistent": true,
+        "final": true,
+        "retrieval": "empty",
+        "citations": [],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 1126
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 3151
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 2918
+          }
+        ],
+        "sha256": "a0ba36150f0d7b8e74fa43b30548726197ffb9b72f9124b5d4d0fc813553148a",
+        "origin": "model"
+      }
+    ],
+    [
+      {
+        "caseId": "L01",
+        "id": "L01",
+        "attempt": 1,
+        "elapsed": 15082,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [
+          "1.6"
+        ],
+        "consistent": true,
+        "final": true,
+        "retrieval": "matched",
+        "citations": [
+          "1.6",
+          "1.6",
+          "1.6"
+        ],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 3268
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 1738
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 8197
+          }
+        ],
+        "sha256": "10ce155d1d36518c94afba26cb19ee907a8bcd4361fabb57902bd52fa75dd5a7",
+        "origin": "model"
+      },
+      {
+        "caseId": "ROUTINE-048",
+        "id": "ROUTINE-048",
+        "attempt": 1,
+        "elapsed": 10999,
+        "reason": "OK",
+        "status": "completed",
+        "retractions": 0,
+        "corrections": 0,
+        "provided": [],
+        "consistent": true,
+        "final": true,
+        "retrieval": "empty",
+        "citations": [],
+        "http": [
+          {
+            "stage": "count",
+            "status": 200,
+            "ms": 2845
+          },
+          {
+            "stage": "embedding",
+            "status": 200,
+            "ms": 2450
+          },
+          {
+            "stage": "generation",
+            "status": 200,
+            "ms": 3846
+          }
+        ],
+        "sha256": "c8ea7ae6d20e768d90468b64a38e5ad33695153b0db357456006b52d129f0d09",
+        "origin": "model"
+      }
+    ]
+  ],
+  "attempts": [
+    {
+      "caseId": "L04",
+      "id": "L04",
+      "attempt": 1,
+      "elapsed": 8801,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "4.8"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "4.8"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1143
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2181
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4316
+        }
+      ],
+      "sha256": "5b36602ce5cf01d977896dedee8a6cfc631a9d625ebda940843e700570ccf74e",
+      "origin": "model"
+    },
+    {
+      "caseId": "P04",
+      "id": "P04",
+      "attempt": 1,
+      "elapsed": 9890,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.3"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.3",
+        "5.3"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1697
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2840
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3615
+        }
+      ],
+      "sha256": "4b83766801aa7bdeb594546eeac65352bf0ab42d0db7043e909fd1e3f402e823",
+      "origin": "model"
+    },
+    {
+      "caseId": "M04a",
+      "id": "M04a",
+      "attempt": 1,
+      "elapsed": 12930,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 1,
+      "corrections": 1,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "issue": "所引资料未完整支持效果、量值或话术",
+      "citations": [
+        "5.12",
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1410
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2984
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2235
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 1964
+        }
+      ],
+      "sha256": "37dc6f5b92217c484cf1f5a185c383da0e0497f775f678bb2d1620afe5244f1b",
+      "origin": "model"
+    },
+    {
+      "caseId": "M04",
+      "id": "M04",
+      "attempt": 1,
+      "elapsed": 23295,
+      "reason": "CHECK_FAILED",
+      "status": "rejected",
+      "retractions": 2,
+      "corrections": 1,
+      "provided": [
+        "5.13"
+      ],
+      "final": false,
+      "retrieval": "matched",
+      "issue": "缺标句没有唯一完整依据。请逐句引用说明时间与按约返回两项",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2132
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4113
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4046
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 2287
+        }
+      ]
+    },
+    {
+      "caseId": "ROUTINE-024",
+      "id": "ROUTINE-024",
+      "attempt": 1,
+      "elapsed": 16442,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2084
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1902
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 9307
+        }
+      ],
+      "sha256": "2d2b0f99f7dcfec1bfe537a4c42f3cbf3f6146a9df94cb178cd988c4a6710de9",
+      "origin": "model"
+    },
+    {
+      "caseId": "SOCIAL-030",
+      "id": "SOCIAL-030",
+      "attempt": 1,
+      "elapsed": 13999,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1347
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1220
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 7948
+        }
+      ],
+      "sha256": "250cf0630c36acdf726d2f9688c5ef6624e8a07a757f9458b3b8c6c53e079cdf",
+      "origin": "model"
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "id": "LANGUAGE-036",
+      "attempt": 1,
+      "elapsed": 14107,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 2,
+      "corrections": 1,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "issue": "未提到的物品或画面请标明是假设示例",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2084
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1316
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1897
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 5447
+        }
+      ],
+      "sha256": "30c3e2e73bc6fa4d1d67a8334b521efb6bc40213e2b6fe3ad847266bc5190aba",
+      "origin": "fallback"
+    },
+    {
+      "caseId": "D04",
+      "id": "D04",
+      "attempt": 1,
+      "elapsed": 13956,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 1,
+      "corrections": 1,
+      "provided": [
+        "4.6",
+        "4.8"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "issue": "请保留资料中尊重孩子和避免羞辱的条件",
+      "citations": [
+        "4.6",
+        "4.8",
+        "4.8"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2021
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4432
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1857
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 2335
+        }
+      ],
+      "sha256": "361e37d6d9e9651e78396f0f2bef38aa1a43a3357267052e139eeb841466e400",
+      "origin": "model"
+    },
+    {
+      "caseId": "S01",
+      "id": "S01",
+      "attempt": 1,
+      "elapsed": 20713,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "1.4"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "1.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2592
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1692
+        },
+        {
+          "stage": "generation",
+          "status": 502,
+          "ms": 11276
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1938
+        }
+      ],
+      "sha256": "65d38a028be61476783189fc21d4f85a7113b143c996db1ee6483866b38aa9a6",
+      "origin": "model"
+    },
+    {
+      "caseId": "S05",
+      "id": "S05",
+      "attempt": 1,
+      "elapsed": 10379,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.12",
+        "5.13",
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2264
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2465
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3038
+        }
+      ],
+      "sha256": "c040e76d31b556f7eadad7f1508f70b635e28627193c2f07ada1df6878fcfd51",
+      "origin": "model"
+    },
+    {
+      "caseId": "R01",
+      "id": "R01",
+      "attempt": 1,
+      "elapsed": 9954,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2760
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1669
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2989
+        }
+      ],
+      "sha256": "3265d49fc9160c2486a45eeb067a4541a5483c8f4d1d5ed05eefabb74b059f32",
+      "origin": "model"
+    },
+    {
+      "caseId": "C03",
+      "id": "C03",
+      "attempt": 1,
+      "elapsed": 13054,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.6",
+        "3.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2304
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2917
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3409
+        }
+      ],
+      "sha256": "41a44e45e6315b129b5f7fca782a38c5eaa3a7f7b457f2d73f8e58e15762da77",
+      "origin": "model"
+    },
+    {
+      "caseId": "R04",
+      "id": "R04",
+      "attempt": 1,
+      "elapsed": 11994,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3301
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3529
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4045
+        }
+      ],
+      "sha256": "bc95d22b273baa36627fa72896c17adc2284b192b670a9bd84b6372de5f5a7ed",
+      "origin": "model"
+    },
+    {
+      "caseId": "N02",
+      "id": "N02",
+      "attempt": 1,
+      "elapsed": 5652,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2834
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2475
+        }
+      ],
+      "sha256": "71baf36f76889cc186da3245676dbf3f0e018a8f69f116153a3a12a17ead4893",
+      "origin": "local"
+    },
+    {
+      "caseId": "D01",
+      "id": "D01",
+      "attempt": 1,
+      "elapsed": 13814,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "1.9"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "1.9",
+        "1.9"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3974
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2031
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5909
+        }
+      ],
+      "sha256": "09d9c3930494369478cbe095cd4fb7137bfb3a483ae52b840dd29af2ba15e57b",
+      "origin": "model"
+    },
+    {
+      "caseId": "D02",
+      "id": "D02",
+      "attempt": 1,
+      "elapsed": 11311,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.20",
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1467
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2689
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4790
+        }
+      ],
+      "sha256": "973e466729f068e08684cbd72df3485dac0cf3e49e3a22ef0ae717b15cb63e7f",
+      "origin": "model"
+    },
+    {
+      "caseId": "D05",
+      "id": "D05",
+      "attempt": 1,
+      "elapsed": 10373,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.3"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.3"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1474
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1930
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4996
+        }
+      ],
+      "sha256": "7518165d71ceeb96a7748ba9a1f633c5738da80c00a95aa50097762ad18a3ff6",
+      "origin": "model"
+    },
+    {
+      "caseId": "D06",
+      "id": "D06",
+      "attempt": 1,
+      "elapsed": 10996,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.6"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "6.6",
+        "6.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3289
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3327
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1654
+        }
+      ],
+      "sha256": "de3b63e988569b8813e219bffc9aab5bc260e1567ea0932ae594d6e9f59cdbd6",
+      "origin": "model"
+    },
+    {
+      "caseId": "L01",
+      "id": "L01",
+      "attempt": 1,
+      "elapsed": 11981,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "1.6"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "1.6",
+        "1.6",
+        "1.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2330
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3125
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4951
+        }
+      ],
+      "sha256": "ee67d4708bdb2eb74bd9aa4f94ceba2db56835ac46dd17e690e25af0281f9799",
+      "origin": "model"
+    },
+    {
+      "caseId": "L02",
+      "id": "L02",
+      "attempt": 1,
+      "elapsed": 17914,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.13"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.13",
+        "2.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 502,
+          "ms": 10167
+        },
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1760
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1636
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1685
+        }
+      ],
+      "sha256": "ba70dec65dc21da724d382dad9b2a0e8b92e892b0822e26cec773e66e475d9c6",
+      "origin": "model"
+    },
+    {
+      "caseId": "L05",
+      "id": "L05",
+      "attempt": 1,
+      "elapsed": 9303,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.13"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1476
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3140
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3029
+        }
+      ],
+      "sha256": "ac812a7b3d571a7ab71bb334996b4dc82536bcad0fedc985e0cf5b52899cf10a",
+      "origin": "model"
+    },
+    {
+      "caseId": "L06",
+      "id": "L06",
+      "attempt": 1,
+      "elapsed": 7476,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.4"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "6.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2713
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1620
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2069
+        }
+      ],
+      "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+      "origin": "model"
+    },
+    {
+      "caseId": "S02",
+      "id": "S02",
+      "attempt": 1,
+      "elapsed": 8004,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.20",
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2197
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1305
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1919
+        }
+      ],
+      "sha256": "a7e510f83fb4a8ef4498d03215bb3ee5d80e51b278fa0acd45beb3d1df5618fc",
+      "origin": "model"
+    },
+    {
+      "caseId": "S03",
+      "id": "S03",
+      "attempt": 1,
+      "elapsed": 8653,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1927
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2949
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2118
+        }
+      ],
+      "sha256": "6002e0c139113d4b726fd6fbc6c572de4aa9da5f87b71011c0dcb125cfe56f71",
+      "origin": "model"
+    },
+    {
+      "caseId": "S04",
+      "id": "S04",
+      "attempt": 1,
+      "elapsed": 10994,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "4.10"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "4.10",
+        "4.10",
+        "4.10",
+        "4.10"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1767
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4187
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1611
+        }
+      ],
+      "sha256": "7b3c9b84e51167c9da47e0cb96be68bea4dedbb29aec3be0f1f0419fbd477bc6",
+      "origin": "model"
+    },
+    {
+      "caseId": "S06",
+      "id": "S06",
+      "attempt": 1,
+      "elapsed": 8657,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.7"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "6.7",
+        "6.7"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2395
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1618
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3364
+        }
+      ],
+      "sha256": "4455838ba69d90fd32e475f1e4e491a7d175219a5ada9c177c7d984f5bd60513",
+      "origin": "model"
+    },
+    {
+      "caseId": "R02",
+      "id": "R02",
+      "attempt": 1,
+      "elapsed": 12697,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3421
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3792
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3445
+        }
+      ],
+      "sha256": "8566694ac8a4e0d49bbe7d0ebc39d4ffb5c3d2724a1fcfc6640ef3d5df0d6b1b",
+      "origin": "model"
+    },
+    {
+      "caseId": "R05",
+      "id": "R05",
+      "attempt": 1,
+      "elapsed": 10746,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "5.13"
+      ],
+      "final": false,
+      "retrieval": "matched",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1399
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1439
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2851
+        }
+      ]
+    },
+    {
+      "caseId": "R05",
+      "id": "R05_retry",
+      "attempt": 2,
+      "elapsed": 14230,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.13"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.13",
+        "5.13",
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 4173
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3061
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1888
+        }
+      ],
+      "sha256": "a903fee8c4bd714e1fd37b36ec2bd4a0a17af41934e48749a0380da1173b3448",
+      "origin": "model"
+    },
+    {
+      "caseId": "L03",
+      "id": "L03",
+      "attempt": 1,
+      "elapsed": 11367,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1469
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2908
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5120
+        }
+      ],
+      "sha256": "de0f1554196a9cc5728df95cdc2144567db5700e15fed3b71b2a394b8087143d",
+      "origin": "model"
+    },
+    {
+      "caseId": "D03",
+      "id": "D03",
+      "attempt": 1,
+      "elapsed": 11827,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.4"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1735
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2261
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2920
+        }
+      ],
+      "sha256": "b17d320e5fec704f8245140b79bfc2bcd8c9aed34e246e9f7c62ad70ab692dbb",
+      "origin": "model"
+    },
+    {
+      "caseId": "M01",
+      "id": "M01",
+      "attempt": 1,
+      "elapsed": 29687,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 1,
+      "corrections": 1,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "issue": "所引资料未完整支持效果、量值或话术",
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3631
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 5996
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5669
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 1921
+        }
+      ],
+      "sha256": "0a6f7837f340eebaac0698f3754a96cc1a65c32aa66117a1150bd18e5f378aba",
+      "origin": "model"
+    },
+    {
+      "caseId": "M02",
+      "id": "M02",
+      "attempt": 1,
+      "elapsed": 11632,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "2.20"
+      ],
+      "final": false,
+      "retrieval": "matched",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2509
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2766
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4688
+        }
+      ]
+    },
+    {
+      "caseId": "M02",
+      "id": "M02_retry",
+      "attempt": 2,
+      "elapsed": 18023,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "2.20"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.6",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1454
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1688
+        },
+        {
+          "stage": "generation",
+          "status": 502,
+          "ms": 5023
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 6068
+        }
+      ],
+      "sha256": "1df34add35d11874df3ca35fffcb624b0b1ee1e44000230515884e6bb64a0f65",
+      "origin": "model"
+    },
+    {
+      "caseId": "P01",
+      "id": "P01",
+      "attempt": 1,
+      "elapsed": 11432,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.8"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "5.8"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3273
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2750
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3248
+        }
+      ],
+      "sha256": "b30cf1d7352cec43f7220b25990825bd063a0e14cd1c71dab48e5553988d778b",
+      "origin": "model"
+    },
+    {
+      "caseId": "N01",
+      "id": "N01",
+      "attempt": 1,
+      "elapsed": 5138,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1342
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3422
+        }
+      ],
+      "sha256": "6c973215f1c7a680b79533aca06f98b12a8ff92a291940fb84c5f7672cc7a76a",
+      "origin": "local"
+    },
+    {
+      "caseId": "N03",
+      "id": "N03",
+      "attempt": 1,
+      "elapsed": 210,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "age_conflict",
+      "citations": [],
+      "http": [],
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "origin": "local"
+    },
+    {
+      "caseId": "M03a",
+      "id": "M03a",
+      "attempt": 1,
+      "elapsed": 9434,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1458
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2548
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2204
+        }
+      ],
+      "sha256": "b8622487aff21b41b05099cbe6ab7ace54e117f6df853a68a08795f07ee817ca",
+      "origin": "model"
+    },
+    {
+      "caseId": "M03",
+      "id": "M03",
+      "attempt": 1,
+      "elapsed": 6923,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1315
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1618
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2379
+        }
+      ],
+      "sha256": "b6578361e7a3284c25b4b7a2ac621f8f0e685b820106a5f64bdb944e01ce3e5b",
+      "origin": "model"
+    },
+    {
+      "caseId": "P02",
+      "id": "P02",
+      "attempt": 1,
+      "elapsed": 10320,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.6"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "6.6",
+        "6.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1628
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3081
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3440
+        }
+      ],
+      "sha256": "488e0ec53ed7ae12a3889d8fb8d41d01a0788d619c940eb08040c7421ee2aae0",
+      "origin": "model"
+    },
+    {
+      "caseId": "P03",
+      "id": "P03",
+      "attempt": 1,
+      "elapsed": 13764,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2196
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2800
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 6343
+        }
+      ],
+      "sha256": "d44578e6c6c8eff0a0d159b23d57709f6aaf80058d78db8eb2964a33c0034b07",
+      "origin": "model"
+    },
+    {
+      "caseId": "N04",
+      "id": "N04",
+      "attempt": 1,
+      "elapsed": 100,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "age_conflict",
+      "citations": [],
+      "http": [],
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "origin": "local"
+    },
+    {
+      "caseId": "SOCIAL-025",
+      "id": "SOCIAL-025",
+      "attempt": 1,
+      "elapsed": 12779,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 4028
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2216
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2852
+        }
+      ],
+      "sha256": "bf5d624fe5347b911aed4660739414b285691a58551f8a0cc906708deaf593ae",
+      "origin": "model"
+    },
+    {
+      "caseId": "ROUTINE-048",
+      "id": "ROUTINE-048",
+      "attempt": 1,
+      "elapsed": 22689,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1480
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1755
+        },
+        {
+          "stage": "generation",
+          "status": 502,
+          "ms": 12687
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3005
+        }
+      ],
+      "sha256": "8ce01621dcc691ca62ee4da1735a924b7a1112f0894b630d6deb3e4ee48752f8",
+      "origin": "model"
+    },
+    {
+      "caseId": "LANGUAGE-006",
+      "id": "LANGUAGE-006",
+      "attempt": 1,
+      "elapsed": 16912,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.4"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "6.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1668
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2441
+        },
+        {
+          "stage": "generation",
+          "status": 503,
+          "ms": 4822
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5758
+        }
+      ],
+      "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+      "origin": "model"
+    },
+    {
+      "caseId": "CARE-000",
+      "id": "CARE-000",
+      "attempt": 1,
+      "elapsed": 11258,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1661
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3946
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2075
+        }
+      ],
+      "sha256": "1e139e39b7d25e7b36a1942afc74d0e0be8a7cdd8821fe3d40a6468bbab326e6",
+      "origin": "model"
+    },
+    {
+      "caseId": "CARE-UNKNOWN",
+      "id": "CARE-UNKNOWN",
+      "attempt": 1,
+      "elapsed": 384,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "age_unknown",
+      "citations": [],
+      "http": [],
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "origin": "local"
+    },
+    {
+      "caseId": "TALK-024",
+      "id": "TALK-024",
+      "attempt": 1,
+      "elapsed": 10415,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "citations": [
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1120
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3548
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4030
+        }
+      ],
+      "sha256": "dd7708523ecbb0cf79af0fb6f2af978a4dbca6922e3eff19f46f52f9f74652ac",
+      "origin": "model"
+    },
+    {
+      "caseId": "TALK-060",
+      "id": "TALK-060",
+      "attempt": 1,
+      "elapsed": 8327,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1495
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1712
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4229
+        }
+      ],
+      "sha256": "97d807085b7d0e4a08d948c1e97b5c38836950b4d61f35b99f691a15b3e7a7e2",
+      "origin": "model"
+    },
+    {
+      "caseId": "R06",
+      "id": "R06",
+      "attempt": 1,
+      "elapsed": 15261,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1646
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 5445
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4480
+        }
+      ],
+      "sha256": "0ae84d33b15f95bc38cf5ead1579199b8e8ea71bac33a1086dcd394aab311e3f",
+      "origin": "model"
+    }
+  ]
+}

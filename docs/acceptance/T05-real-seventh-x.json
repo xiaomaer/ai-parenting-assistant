@@ -1,0 +1,390 @@
+{
+  "fingerprint": "f6af79eb8a949d1feab060554376c4e8d5e49449dbe6f22b25d21fb3e19137b2",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "planned": [
+    "R04",
+    "TALK-060"
+  ],
+  "notAttempted": [],
+  "finalSelectionReplay": [
+    {
+      "id": "R04",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    },
+    {
+      "id": "TALK-060",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    }
+  ],
+  "first": {
+    "完整": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0,
+      "top5": 0,
+      "top20": 0,
+      "provided": 0,
+      "covered": 0
+    },
+    "部分": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0,
+      "top5": 0,
+      "top20": 0,
+      "provided": 0,
+      "covered": 0
+    },
+    "负例": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    },
+    "前情": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    },
+    "日常": {
+      "total": 1,
+      "final": 1,
+      "consistent": 1,
+      "cited": 0,
+      "marks": 0
+    },
+    "标准": {
+      "total": 1,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    }
+  },
+  "after": {
+    "完整": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0,
+      "top5": 0,
+      "top20": 0,
+      "provided": 0,
+      "covered": 0
+    },
+    "部分": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0,
+      "top5": 0,
+      "top20": 0,
+      "provided": 0,
+      "covered": 0
+    },
+    "负例": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    },
+    "前情": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    },
+    "日常": {
+      "total": 1,
+      "final": 1,
+      "consistent": 1,
+      "cited": 0,
+      "marks": 0
+    },
+    "标准": {
+      "total": 1,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    }
+  },
+  "attempts": [
+    {
+      "caseId": "R04",
+      "months": 25,
+      "expected": "日常",
+      "id": "R04",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 5606,
+      "input_tokens": 842,
+      "output_tokens": 45,
+      "retractions": 0,
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "1.10",
+          0.6633312702178955
+        ],
+        [
+          "4.7",
+          0.6224550604820251
+        ],
+        [
+          "3.6",
+          0.6198177111040193
+        ],
+        [
+          "3.5",
+          0.6190820932388306
+        ],
+        [
+          "4.10",
+          0.6100547778541158
+        ],
+        [
+          "4.5",
+          0.6100164288272613
+        ],
+        [
+          "4.0",
+          0.6089720959083987
+        ],
+        [
+          "4.3",
+          0.6060953736305237
+        ],
+        [
+          "3.7",
+          0.6057950438795999
+        ],
+        [
+          "2.18",
+          0.6050403714179993
+        ],
+        [
+          "3.4",
+          0.6040487289428711
+        ],
+        [
+          "2.8",
+          0.6011027693748474
+        ],
+        [
+          "2.17",
+          0.5993680953979492
+        ],
+        [
+          "1.11",
+          0.5986061096191406
+        ],
+        [
+          "2.16",
+          0.5970638928172516
+        ],
+        [
+          "2.15",
+          0.5969173908233643
+        ],
+        [
+          "4.1",
+          0.5948365507971215
+        ],
+        [
+          "2.10",
+          0.5924703478813171
+        ],
+        [
+          "6.9",
+          0.5919761834137497
+        ],
+        [
+          "2.13",
+          0.5914087295532227
+        ]
+      ],
+      "sha256": "ef5e0d23a890a36031940a1e1bd908d8393cdbbf23082de7ba07491372ae72f2",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "TALK-060",
+      "months": 60,
+      "expected": "标准",
+      "id": "TALK-060",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "failed",
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "final": false,
+      "retract": false,
+      "elapsed": 14197,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retractions": 0,
+      "ranks": {},
+      "top": [
+        [
+          "2.17",
+          0.6484816074371338
+        ],
+        [
+          "4.0",
+          0.6385755754366186
+        ],
+        [
+          "2.20",
+          0.6357886167575698
+        ],
+        [
+          "2.18",
+          0.6340093612670898
+        ],
+        [
+          "2.16",
+          0.6260970198598845
+        ],
+        [
+          "4.14",
+          0.625649608710386
+        ],
+        [
+          "6.9",
+          0.6249774880700557
+        ],
+        [
+          "4.7",
+          0.6200867295265198
+        ],
+        [
+          "1.10",
+          0.6177548766136169
+        ],
+        [
+          "4.4",
+          0.6173602894568727
+        ],
+        [
+          "4.13",
+          0.6154288007702375
+        ],
+        [
+          "2.21",
+          0.615261352971874
+        ],
+        [
+          "4.1",
+          0.6139677945961893
+        ],
+        [
+          "4.5",
+          0.6126477353186776
+        ],
+        [
+          "4.12",
+          0.6123956806895553
+        ],
+        [
+          "2.14",
+          0.6109247571781143
+        ],
+        [
+          "2.22",
+          0.6103736293761332
+        ],
+        [
+          "2.13",
+          0.6086796522140503
+        ],
+        [
+          "4.8",
+          0.6062879147019363
+        ],
+        [
+          "1.2",
+          0.6059153260563414
+        ]
+      ],
+      "includesHistory": false
+    }
+  ],
+  "http": [
+    {
+      "id": "R04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1265,
+      "minute": 29963719
+    },
+    {
+      "id": "R04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1602,
+      "minute": 29963719
+    },
+    {
+      "id": "R04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1590,
+      "minute": 29963719
+    },
+    {
+      "id": "TALK-060",
+      "stage": "count",
+      "status": 200,
+      "ms": 1376,
+      "minute": 29963719
+    },
+    {
+      "id": "TALK-060",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1342,
+      "minute": 29963719
+    },
+    {
+      "id": "TALK-060",
+      "stage": "generation",
+      "status": 502,
+      "ms": 10243,
+      "minute": 29963719,
+      "cause": "unknown"
+    }
+  ]
+}

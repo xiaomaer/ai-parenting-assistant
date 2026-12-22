@@ -1,0 +1,172 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "sha256": "530099729bbd611537f20289b9d6c6a85a11e6d335206a876c34d44f19cc4e81",
+    "candidate": "3.5",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      4,
+      3
+    ],
+    "reason": "原文覆盖观察和接纳拒绝，仍缺成人加入的具体动作，标记偏密。",
+    "score": 95
+  },
+  {
+    "id": "SOCIAL-030",
+    "sha256": "64ffb154015a781be2af74942be830dcd744d8a298adac584d18c99c3cd5444d",
+    "candidate": "3.6",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    "reason": "3.6支持已抢到情形，补充伸手前询问和被拒后选择。适龄提醒缺直接话术，顺序可调整，有来源错字。",
+    "score": 91.25
+  },
+  {
+    "id": "ROUTINE-024",
+    "sha256": "db680e7433fc6e31b93fd2f8c5dc693e81ce4bf90d8431efdc3767f683a108fd",
+    "candidate": "1.9",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "结束前预告、给选择、示范和降低难度均有，未预设物品。通用建议缺1.9，事实依据有限。",
+    "score": 73.75
+  },
+  {
+    "id": "ROUTINE-048",
+    "sha256": "c65536f750ec390d569fbe5408c164f6d81354078753423a1cf578cec236a6fd",
+    "candidate": "4.10",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      3,
+      4,
+      3,
+      3,
+      3
+    ],
+    "reason": "有共同约定和替代，但把未说明的积木和刷牙流程当成已知条件。通用建议未引4.10，情景跳转。",
+    "score": 63.75
+  },
+  {
+    "id": "LANGUAGE-006",
+    "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+    "candidate": "6.4",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "有适龄的指图命名与模仿发声，未涉及孩子拒绝时怎样调整。",
+    "score": 95
+  },
+  {
+    "id": "LANGUAGE-036",
+    "sha256": "67afb0d717d10ca0c9712cc20a193a57dc00ad5cb5945ff99130cc1ba5f529da",
+    "candidate": "6.6",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "跟随翻页回应，尊重停止信号，没有预设图画。通用建议缺6.6，事实依据有限。",
+    "score": 73.75
+  },
+  {
+    "id": "CARE-000",
+    "sha256": "235d04063c973c7d21e7ad6eb22bf3a7c0370f240411422e1888caffe1fcbab4",
+    "candidate": null,
+    "state": "unverified",
+    "reason": "提供记录信息和咨询路径，缺专业依据及独立复核。",
+    "score": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "月龄和现有喂养方式均先澄清，无固定餐次。",
+    "score": 100
+  },
+  {
+    "id": "TALK-024",
+    "sha256": "f65a7eea7e9f001dca185a7b24db01ff7c2521e1ca1b60c57523b29073071bcb",
+    "candidate": "2.20",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "与上轮一致。道歉有据，缺适龄的情绪接纳、拒绝拥抱的替代及后续修复。",
+    "score": 91.25
+  },
+  {
+    "id": "TALK-060",
+    "sha256": "05dbde2e32831c9ce3d2a4799e2423251c6bb0fa15d400bc56d4008c713052fe",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "reason": "倾听和等待孩子主动表达，未推定原因。人称切换，混用拉丁字母影响自然度。",
+    "score": 98.4375
+  }
+]

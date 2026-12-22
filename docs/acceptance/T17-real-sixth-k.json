@@ -1,0 +1,42 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "R01",
+      "attempt": "R01",
+      "group": "日常",
+      "sha256": "814797171b8f93a3e1230b6f7d2e9ba533926d0cdb961b51b63c978ea04c86c7",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "两次都触发现成物品检查，改由本地兜底提供同一目标的选择及先示范、再邀请。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "fallback"
+    },
+    {
+      "id": "R04",
+      "attempt": "R04",
+      "group": "日常",
+      "sha256": null,
+      "assessment": "未完成",
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "notes": "HTTP返回后上游以内容过滤结束，没有终答。保留失败，不依据缺失的正文判定。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": null
+    }
+  ]
+}
