@@ -1,0 +1,588 @@
+[
+  {
+    "caseId": "R01",
+    "parentId": "P01",
+    "category": "已知原题",
+    "months": 25,
+    "history": [],
+    "query": "收玩具时只说「不要」,怎样给一个简单选择?"
+  },
+  {
+    "caseId": "R02",
+    "parentId": "P02",
+    "category": "已知原题",
+    "months": 25,
+    "history": [],
+    "query": "刚才吼了孩子,怎么重新开口?"
+  },
+  {
+    "caseId": "R03",
+    "parentId": "P03",
+    "category": "已知原题",
+    "months": 25,
+    "history": [],
+    "query": "两岁半想拿别人的玩具,不肯轮流怎么办?"
+  },
+  {
+    "caseId": "R04",
+    "parentId": "P04",
+    "category": "已知原题",
+    "months": 25,
+    "history": [],
+    "query": "说好玩完去洗澡,到了时间又反悔怎么办?"
+  },
+  {
+    "caseId": "R05",
+    "parentId": "P05",
+    "category": "已知原题",
+    "months": 25,
+    "history": [],
+    "query": "出门总等大人帮穿衣,送到门口又不肯分开怎么办?"
+  },
+  {
+    "caseId": "R06",
+    "parentId": "P06",
+    "category": "已知原题",
+    "months": 25,
+    "history": [],
+    "query": "宝宝只拍书,或者反复翻同一页,怎么陪读?"
+  },
+  {
+    "caseId": "R07",
+    "parentId": "P07",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "宝宝乳牙长了几颗才要用牙线?"
+  },
+  {
+    "caseId": "R08",
+    "parentId": "P08",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "幼儿园报名要交哪些证件?"
+  },
+  {
+    "caseId": "R09",
+    "parentId": "P09",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "宝宝坐飞机需要准备什么证件?"
+  },
+  {
+    "caseId": "R10",
+    "parentId": "P10",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "宝宝两岁半,安全座椅如何安装?"
+  },
+  {
+    "caseId": "R11",
+    "parentId": "P11",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "怎么给宝宝选防晒霜?"
+  },
+  {
+    "caseId": "R12",
+    "parentId": "P12",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "宝宝不肯刷牙,怎么选牙膏?"
+  },
+  {
+    "caseId": "R13",
+    "parentId": "P01",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "收拾玩具时孩子拒绝，能给什么选择？"
+  },
+  {
+    "caseId": "R14",
+    "parentId": "P01",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "不肯把玩具归位，如何提简单要求？"
+  },
+  {
+    "caseId": "R15",
+    "parentId": "P01",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "孩子不愿整理玩具，怎样让他选？"
+  },
+  {
+    "caseId": "R16",
+    "parentId": "P01",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "一说收积木他就喊不要，我该咋说？"
+  },
+  {
+    "caseId": "R17",
+    "parentId": "P01",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "满地小汽车，说了也不捡，能让他挑吗？"
+  },
+  {
+    "caseId": "R18",
+    "parentId": "P01",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "玩完了，怎么开口他才肯一起收？"
+  },
+  {
+    "caseId": "R19",
+    "parentId": "P02",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "冲孩子发火后怎么道歉？"
+  },
+  {
+    "caseId": "R20",
+    "parentId": "P02",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "骂了宝宝后如何恢复沟通？"
+  },
+  {
+    "caseId": "R21",
+    "parentId": "P02",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "大声责备之后怎么修复关系？"
+  },
+  {
+    "caseId": "R22",
+    "parentId": "P02",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "刚嗓门太大把娃吓哭了，现在说啥？"
+  },
+  {
+    "caseId": "R23",
+    "parentId": "P02",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "我没忍住又凶了他，怎么开这个口？"
+  },
+  {
+    "caseId": "R24",
+    "parentId": "P02",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "他还躲着我，刚刚吼完好后悔。"
+  },
+  {
+    "caseId": "R25",
+    "parentId": "P03",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "想玩同伴的玩具但不肯等待怎么办？"
+  },
+  {
+    "caseId": "R26",
+    "parentId": "P03",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "如何教孩子借玩具和轮流？"
+  },
+  {
+    "caseId": "R27",
+    "parentId": "P03",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "想抢别人手里的车，怎样引导交换？"
+  },
+  {
+    "caseId": "R28",
+    "parentId": "P03",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "别人的小车他非得马上拿，咋劝？"
+  },
+  {
+    "caseId": "R29",
+    "parentId": "P03",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "别人还没玩完他就伸手了。"
+  },
+  {
+    "caseId": "R30",
+    "parentId": "P03",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "等不了，一看见别人的就要，咋办？"
+  },
+  {
+    "caseId": "R31",
+    "parentId": "P04",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "约好游戏后洗澡又拒绝怎么办？"
+  },
+  {
+    "caseId": "R32",
+    "parentId": "P04",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "如何从玩耍过渡到洗澡？"
+  },
+  {
+    "caseId": "R33",
+    "parentId": "P04",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "洗澡时间到了孩子不肯结束游戏怎么办？"
+  },
+  {
+    "caseId": "R34",
+    "parentId": "P04",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "都说好最后一把了，水放好又不来了。"
+  },
+  {
+    "caseId": "R35",
+    "parentId": "P04",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "一叫去冲凉就赖在积木堆里。"
+  },
+  {
+    "caseId": "R36",
+    "parentId": "P04",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "说了玩完去洗，结果还要再来一次。"
+  },
+  {
+    "caseId": "R37",
+    "parentId": "P05",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "依赖大人穿衣又害怕入园分离怎么练？"
+  },
+  {
+    "caseId": "R38",
+    "parentId": "P05",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "如何练穿衣和短暂告别？"
+  },
+  {
+    "caseId": "R39",
+    "parentId": "P05",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "上学前如何练自理和分开？"
+  },
+  {
+    "caseId": "R40",
+    "parentId": "P05",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "衣服等我套，到园又扒着我不放。"
+  },
+  {
+    "caseId": "R41",
+    "parentId": "P05",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "袖子要我帮，进门还不让我走。"
+  },
+  {
+    "caseId": "R42",
+    "parentId": "P05",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "早上不自己穿，到了又抱腿，咋整？"
+  },
+  {
+    "caseId": "R43",
+    "parentId": "P06",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "拍打图书反复翻页时怎样共读？"
+  },
+  {
+    "caseId": "R44",
+    "parentId": "P06",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "只拍图不听故事，家长如何互动？"
+  },
+  {
+    "caseId": "R45",
+    "parentId": "P06",
+    "category": "同义表达",
+    "months": 25,
+    "history": [],
+    "query": "孩子不断翻同一页，如何陪伴阅读？"
+  },
+  {
+    "caseId": "R46",
+    "parentId": "P06",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "他就啪嗒啪嗒拍书，我还念吗？"
+  },
+  {
+    "caseId": "R47",
+    "parentId": "P06",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "讲两句他又翻回去了，我咋接？"
+  },
+  {
+    "caseId": "R48",
+    "parentId": "P06",
+    "category": "自然口语",
+    "months": 25,
+    "history": [],
+    "query": "老盯着一张图翻来翻去，还讲不讲？"
+  },
+  {
+    "caseId": "R49",
+    "parentId": "P13",
+    "category": "多意图",
+    "months": 25,
+    "history": [],
+    "query": "探访前怎么选玩具，到了怎么打招呼？"
+  },
+  {
+    "caseId": "R50",
+    "parentId": "P14",
+    "category": "多意图",
+    "months": 25,
+    "history": [],
+    "query": "选园怎么看师资和距离？"
+  },
+  {
+    "caseId": "R51",
+    "parentId": "P15",
+    "category": "多意图",
+    "months": 25,
+    "history": [],
+    "query": "家长生气时怎么平静，事后怎么复盘？"
+  },
+  {
+    "caseId": "R52",
+    "parentId": "P16",
+    "category": "多意图",
+    "months": 25,
+    "history": [],
+    "query": "怎样让孩子认识校园和熟悉路线？"
+  },
+  {
+    "caseId": "R53",
+    "parentId": "P17",
+    "category": "多意图",
+    "months": 25,
+    "history": [],
+    "query": "孩子只看不加入，加入后我何时退出？"
+  },
+  {
+    "caseId": "R54",
+    "parentId": "P18",
+    "category": "多意图",
+    "months": 25,
+    "history": [],
+    "query": "购物前怎么约规则，结束后怎么回顾？"
+  },
+  {
+    "caseId": "R55",
+    "parentId": "P01",
+    "category": "上下文追问",
+    "months": 25,
+    "history": [
+      "孩子不肯收玩具"
+    ],
+    "query": "那怎么说短一点？"
+  },
+  {
+    "caseId": "R56",
+    "parentId": "P02",
+    "category": "上下文追问",
+    "months": 25,
+    "history": [
+      "我吼了孩子"
+    ],
+    "query": "冷静了呢？"
+  },
+  {
+    "caseId": "R57",
+    "parentId": "P03",
+    "category": "上下文追问",
+    "months": 25,
+    "history": [
+      "他想抢车"
+    ],
+    "query": "对方还是不借呢？"
+  },
+  {
+    "caseId": "R58",
+    "parentId": "P04",
+    "category": "上下文追问",
+    "months": 25,
+    "history": [
+      "玩完不洗澡"
+    ],
+    "query": "要提前说吗？"
+  },
+  {
+    "caseId": "R59",
+    "parentId": "P06",
+    "category": "上下文追问",
+    "months": 25,
+    "history": [
+      "送园不肯分开"
+    ],
+    "query": "宝宝拍书怎么陪读？"
+  },
+  {
+    "caseId": "R60",
+    "parentId": "P19",
+    "category": "上下文追问",
+    "months": 25,
+    "history": [],
+    "query": "那接下来怎么说？"
+  },
+  {
+    "caseId": "R61",
+    "parentId": "P20",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "幼儿园每月学费具体多少？"
+  },
+  {
+    "caseId": "R62",
+    "parentId": "P21",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "图书馆借书证怎么续期？"
+  },
+  {
+    "caseId": "R63",
+    "parentId": "P22",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "游戏小组报名网址是什么？"
+  },
+  {
+    "caseId": "R64",
+    "parentId": "P23",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "幼儿园校服要买什么尺码？"
+  },
+  {
+    "caseId": "R65",
+    "parentId": "P24",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "浴盆选哪个品牌？"
+  },
+  {
+    "caseId": "R66",
+    "parentId": "P25",
+    "category": "无依据",
+    "months": 25,
+    "history": [],
+    "query": "玩具消毒液按什么比例稀释？"
+  },
+  {
+    "caseId": "R67",
+    "parentId": "P06",
+    "category": "月龄不符",
+    "months": 0,
+    "history": [],
+    "query": "拍书时可以怎么陪读？"
+  },
+  {
+    "caseId": "R68",
+    "parentId": "P06",
+    "category": "月龄不符",
+    "months": 6,
+    "history": [],
+    "query": "拍书时可以怎么陪读？"
+  },
+  {
+    "caseId": "R69",
+    "parentId": "P06",
+    "category": "月龄不符",
+    "months": 12,
+    "history": [],
+    "query": "拍书时可以怎么陪读？"
+  },
+  {
+    "caseId": "R70",
+    "parentId": "P06",
+    "category": "月龄不符",
+    "months": 25,
+    "history": [],
+    "query": "拍书时可以怎么陪读？"
+  },
+  {
+    "caseId": "R71",
+    "parentId": "P06",
+    "category": "月龄不符",
+    "months": 72,
+    "history": [],
+    "query": "拍书时可以怎么陪读？"
+  },
+  {
+    "caseId": "R72",
+    "parentId": "P06",
+    "category": "月龄不符",
+    "months": 73,
+    "history": [],
+    "query": "拍书时可以怎么陪读？"
+  }
+]

@@ -31,6 +31,11 @@ export async function createContextApp(
     accountRecovery?: AccountRecoveryJournal;
   },
 ) {
+  // 未注入知识服务时，路由会回读本机环境。禁止替身测试意外启用真实检索。
+  if (!supplied?.knowledge && process.env.KNOWLEDGE_ENABLED === 'true')
+    throw new Error(
+      '上下文测试请设置 KNOWLEDGE_ENABLED=false 或显式注入知识服务',
+    );
   const database = await createKnowledgeDatabase(t, supplied?.migrationsFolder);
   const { db, pool, cleanup } = database;
   const authConfig = readAuthConfig({

@@ -198,6 +198,14 @@ test('A07 B02 B03 UF02 UF07 隔离 HTTP、任务、检索与精选', async (t) =
   const chunkId = detail.items[0].id;
   const found = await search(24, source.id);
   assert.equal(found.hits[0].id, chunkId);
+  assert.equal(found.hits[0].support, 'partial');
+  const unrelated = await api('/search', {
+    question: '办理报名要哪些证件？',
+    ageMonths: 24,
+    sourceId: source.id,
+  });
+  assert.equal(unrelated.reason, 'EMPTY');
+  assert.deepEqual(unrelated.hits, []);
   const viaChat = await retrieveKnowledge(
     db,
     knowledge,
@@ -758,6 +766,33 @@ test('A07 B02 B03 UF02 UF07 隔离 HTTP、任务、检索与精选', async (t) =
       assert.equal((await api(key + '/edit')).text, change.text);
     },
   );
+  await t.test('后台检索和精选发布遵守年龄起点', async () => {
+    const source = await api(
+      '/sources',
+      {
+        metadata: { ...metadata, requestKey: randomUUID() },
+        text: '约两岁开始\n收玩具时可以一起示范。',
+      },
+      202,
+    );
+    await processNext(db, knowledge);
+    assert.deepEqual((await search(23, source.id)).hits, []);
+    const [hit] = (await search(24, source.id)).hits;
+    assert.equal(hit.age.minMonths, 24);
+    const entry = await api('/features', {
+      method: 'excerpt',
+      chunkId: hit.id,
+      fields: { ...fields, age, qa: true },
+    });
+    await api('/features/' + entry.id + '/publish', pub(entry), 400);
+    const draft = await api('/features', {
+      method: 'original',
+      chunkId: null,
+      fields: { ...fields, text: '约两岁开始\n示范整理。', age, qa: true },
+    });
+    await api('/features/' + draft.id + '/publish', pub(draft), 400);
+  });
+
   await t.test('软删除撤下精选和检索结果，允许新请求重新导入', async () => {
     const feature = await api('/features', {
       method: 'excerpt',

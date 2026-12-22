@@ -1,15 +1,16 @@
+import {
+  isGeneralAdviceParagraph,
+  publicationIssue,
+} from '../knowledge/publication.js';
 import type { AnswerCitation } from '@parenting/contracts';
 import type { SubtopicEvidence } from './subtopics.js';
-import { CitationCoverage, CitationIssue } from './citation-coverage.js';
+import {
+  CitationCoverage,
+  CitationIssue,
+  PublicationIssue,
+} from './citation-coverage.js';
 
 export type CitationPart = { delta: string } | { citation: AnswerCitation };
-
-function isGeneralAdviceParagraph(text: string) {
-  const paragraph = text.split(/\r?\n[ \t]*\r?\n/u).at(-1)!;
-  return /^(?:#{1,6}[ \t]+)?(?:\*{1,2}|_{1,2})?通用建议(?:\*{1,2}|_{1,2})?(?:[：:]|\s|$)/u.test(
-    paragraph.trimStart(),
-  );
-}
 
 export class CitationParser {
   text = '';
@@ -22,6 +23,7 @@ export class CitationParser {
   constructor(
     private readonly referenceIds: readonly string[],
     sources?: readonly string[],
+    private readonly general = false,
   ) {
     if (sources?.length) this.coverage = new CitationCoverage(sources);
   }
@@ -37,6 +39,12 @@ export class CitationParser {
     if (!final && /[\uD800-\uDBFF]$/.test(this.buffer)) {
       this.unicodeTail = this.buffer.slice(-1);
       this.buffer = this.buffer.slice(0, -1);
+    }
+    if (this.general && !this.text) {
+      this.buffer = this.buffer.trimStart();
+      if (!final && '通用建议'.startsWith(this.buffer)) return [];
+      if (this.buffer && !/^通用建议[：:\s]/u.test(this.buffer))
+        this.buffer = '通用建议：' + this.buffer;
     }
     const output: CitationPart[] = [];
 
@@ -118,6 +126,13 @@ export class CitationParser {
       const gap = this.coverage?.finish(emit);
       cite(Number(match[1]) - 1, gap);
     }
+    // 返回增量前检查累计正文，最终空增量也复核全文。
+    if (this.general || this.coverage) {
+      const issue = publicationIssue(this.text, this.general);
+      if (issue) throw new PublicationIssue(issue);
+    }
+    if (this.general && /\[\d+\]/u.test(this.text))
+      throw new CitationIssue('引用不属于本轮资料');
     if (final && this.coverage) {
       complete();
       this.coverage.validate();

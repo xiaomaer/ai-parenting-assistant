@@ -1,4 +1,10 @@
-import { CitationIssue } from './citation-coverage.js';
+import { publicationIssue } from '../knowledge/publication.js';
+import {
+  professionalGuidance,
+  policyGuidance,
+  correctionFallback,
+} from '../knowledge/answer-boundaries.js';
+import { CitationIssue, PublicationIssue } from './citation-coverage.js';
 import { detailIssue } from '../knowledge/claim-checks.js';
 import { ActivityTracker } from './activity-tracker.js';
 import { waitWithAbort } from './abort.js';
@@ -259,12 +265,30 @@ export function createRunner(
         );
         const subtopics =
           typeof context === 'string' ? undefined : context.knowledgeSubtopics;
-        const localAnswer =
-          subtopics?.every((topic) => topic === null) ?? false;
+        const status =
+          typeof context === 'string' ? undefined : context.knowledgeStatus;
+        const general =
+          status === 'empty' ||
+          status === 'unavailable' ||
+          status === 'age_unknown';
         const weather =
           typeof context !== 'string' &&
           options.weatherEnabled &&
           needsWeather(context);
+        const guidance = general
+          ? (professionalGuidance(initial.inputText ?? '') ??
+            (!weather && !subtopics
+              ? policyGuidance(initial.inputText ?? '')
+              : undefined))
+          : undefined;
+        let fixedReply =
+          typeof context !== 'string' && status === 'age_conflict'
+            ? `这次提到的年龄和会话记录的${context.ageMonths}个月不一致。你想问的是哪位孩子？请确认这次要按多大来讨论。`
+            : guidance
+              ? '通用建议：' + guidance
+              : undefined;
+        const localAnswer =
+          !!fixedReply || subtopics?.every((topic) => topic === null);
 
         const createParser = () =>
           knowledgeMode && typeof context !== 'string'
@@ -278,6 +302,7 @@ export function createRunner(
                   !weather && !safety && context.knowledgeStatus === 'matched'
                     ? context.knowledge?.map((chunk) => chunk.text)
                     : undefined,
+                  general && !fixedReply && !weather,
                 )
             : null;
 
@@ -286,6 +311,7 @@ export function createRunner(
         if (weather) requestLimit = 4;
         if (
           options.contextSummaryEnabled &&
+          !fixedReply &&
           !subtopics &&
           initial.inputText !== null &&
           typeof context !== 'string' &&
@@ -422,6 +448,18 @@ export function createRunner(
         let citations = createParser();
         let correction: string | undefined;
         for (;;) {
+          if (fixedReply) {
+            if (!checkText(fixedReply) || publicationIssue(fixedReply, true))
+              throw new RunStopped('CHECK_FAILED', 'rejected');
+            await guard({ status: 'streaming' });
+            text = fixedReply;
+            hasDeltas = true;
+            yield event({
+              type: 'answer.delta',
+              answerVersion: 1,
+              delta: text,
+            });
+          }
           iterator = startGeneration?.(correction);
           try {
             while (iterator) {
@@ -590,16 +628,18 @@ export function createRunner(
                 attempt: correction ? 2 : 1,
               }),
             );
+            const fallback =
+              correction && general && error instanceof PublicationIssue;
             if (
-              correction ||
+              (correction && !fallback) ||
               !startGeneration ||
               weather ||
               safety ||
               subtopics ||
               typeof context === 'string' ||
-              context.knowledgeStatus !== 'matched' ||
-              !context.knowledge?.length ||
-              requests >= requestLimit
+              (!general &&
+                (status !== 'matched' || !context.knowledge?.length)) ||
+              (!fallback && requests >= requestLimit)
             )
               throw new RunStopped('CHECK_FAILED', 'rejected');
             correction = error.message;
@@ -616,6 +656,12 @@ export function createRunner(
             const previous = iterator;
             if (previous?.return)
               await waitWithAbort(() => previous.return!(), signal);
+            if (fallback) {
+              fixedReply =
+                '通用建议：' + correctionFallback(initial.inputText ?? '');
+              startGeneration = undefined;
+              continue;
+            }
             await reserveAdditional();
             yield event({ type: 'run.progress', phase: 'correcting' });
             await guard();

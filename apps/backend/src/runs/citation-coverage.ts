@@ -1,3 +1,4 @@
+import type { publicationIssue } from '../knowledge/publication.js';
 import type { detailIssue } from '../knowledge/claim-checks.js';
 
 export class CitationIssue extends Error {
@@ -6,11 +7,14 @@ export class CitationIssue extends Error {
       | '引用不属于本轮资料'
       | '引用标记未闭合'
       | '缺标句没有唯一完整依据'
+      | NonNullable<ReturnType<typeof publicationIssue>>
       | NonNullable<ReturnType<typeof detailIssue>>,
   ) {
     super(reason);
   }
 }
+
+export class PublicationIssue extends CitationIssue {}
 
 const closing = new Map([
   ['“', '”'],

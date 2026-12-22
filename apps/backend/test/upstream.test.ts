@@ -40,6 +40,7 @@ function stream(text = '成功。') {
 test('503退避后恢复，逐次预留且只记录允许字段', async (t) => {
   const logs: string[] = [];
   t.mock.method(console, 'warn', (value: string) => logs.push(value));
+  t.mock.method(console, 'info', (value: string) => logs.push(value));
   const reserved: number[] = [];
   const times: number[] = [];
   const runId = randomUUID();
@@ -47,7 +48,10 @@ test('503退避后恢复，逐次预留且只记录允许字段', async (t) => {
     async () => {
       times.push(Date.now());
       return times.length === 1
-        ? new Response('secret body', { status: 503 })
+        ? new Response('secret body', {
+            status: 503,
+            headers: { 'content-type': 'text/html; private=secret' },
+          })
         : new Response('ok');
     },
     'https://example.invalid/private-key',
@@ -63,7 +67,12 @@ test('503退避后恢复，逐次预留且只记录允许字段', async (t) => {
   assert.equal(await result.text(), 'ok');
   assert.deepEqual(reserved, [1, 2]);
   assert.ok(times[1]! - times[0]! >= 1000);
-  assert.deepEqual(JSON.parse(logs[0]!), {
+  assert.equal(logs.length, 2);
+  const { elapsedMs, retryDelayMs, ...failure } = JSON.parse(logs[0]!);
+  assert.ok(Number.isInteger(elapsedMs) && elapsedMs >= 0);
+  assert.ok(retryDelayMs >= 1000 && retryDelayMs <= 1250);
+  assert.deepEqual(failure, {
+    responseKind: 'html',
     event: 'upstream.failure',
     stage: 'generation',
     category: 'busy',
@@ -72,12 +81,21 @@ test('503退避后恢复，逐次预留且只记录允许字段', async (t) => {
     statusCode: 503,
     runId,
   });
+  const { elapsedMs: retryMs, ...retry } = JSON.parse(logs[1]!);
+  assert.ok(Number.isInteger(retryMs) && retryMs >= 0);
+  assert.deepEqual(retry, {
+    event: 'upstream.retry_response',
+    stage: 'generation',
+    attempt: 2,
+    statusCode: 200,
+    runId,
+  });
   assert.doesNotMatch(logs.join(''), /secret|private|https/);
 });
 
-test('持续503最多三次，429及配置错误不重试，过长Retry-After不提前重试', async (t) => {
+test('持续502或503最多三次，429及配置错误不重试，过长Retry-After不提前重试', async (t) => {
   t.mock.method(console, 'warn', () => {});
-  for (const status of [503, 429, 400, 401, 403, 404]) {
+  for (const status of [502, 503, 429, 400, 401, 403, 404]) {
     let calls = 0;
     await assert.rejects(
       fetchUpstream(
@@ -91,7 +109,7 @@ test('持续503最多三次，429及配置错误不重试，过长Retry-After不
       ),
       (error) => error instanceof UpstreamError && error.statusCode === status,
     );
-    assert.equal(calls, status === 503 ? 3 : 1);
+    assert.equal(calls, status >= 500 ? 3 : 1);
   }
   let calls = 0;
   await assert.rejects(
@@ -188,32 +206,33 @@ test('追加预留失败时零额外请求；成功响应的流错误不重放',
   assert.equal(calls, 1);
 });
 
-test('实际Google SDK在同一生成内503恢复，输出唯一正文且只追加一次预留', async (t) => {
-  t.mock.method(console, 'warn', () => {});
-  let calls = 0,
-    reservations = 0;
-  const model = createModels(config, async () =>
-    ++calls === 1 ? new Response(null, { status: 503 }) : stream(),
-  );
-  const parts = [];
-  for await (const part of model.generate(
-    input,
-    AbortSignal.timeout(6000),
-    async () => {},
-    {
-      beforeRetry: async () => {
-        reservations++;
+for (const status of [502, 503])
+  test(`实际Google SDK在同一生成内${status}恢复，输出唯一正文且只追加一次预留`, async (t) => {
+    t.mock.method(console, 'warn', () => {});
+    let calls = 0,
+      reservations = 0;
+    const model = createModels(config, async () =>
+      ++calls === 1 ? new Response(null, { status }) : stream(),
+    );
+    const parts = [];
+    for await (const part of model.generate(
+      input,
+      AbortSignal.timeout(6000),
+      async () => {},
+      {
+        beforeRetry: async () => {
+          reservations++;
+        },
       },
-    },
-  ))
-    parts.push(part);
-  assert.equal(calls, 2);
-  assert.equal(reservations, 1);
-  assert.equal(
-    parts.map((part) => ('delta' in part ? part.delta : '')).join(''),
-    '成功。',
-  );
-});
+    ))
+      parts.push(part);
+    assert.equal(calls, 2);
+    assert.equal(reservations, 1);
+    assert.equal(
+      parts.map((part) => ('delta' in part ? part.delta : '')).join(''),
+      '成功。',
+    );
+  });
 
 test('生成响应开始后中断不重试，取消阻止迟到请求', async (t) => {
   t.mock.method(console, 'warn', () => {});

@@ -1,3 +1,4 @@
+import { selectEvidence } from './admission.js';
 import type { ActivityReporter } from '../runs/activity.js';
 import {
   validateRetrievalQuery,
@@ -131,20 +132,14 @@ export async function retrieveKnowledge(
       ? await activity.run('reranking', rank)
       : await rank();
   await guard();
-  const selected: (typeof hits)[number]['chunk'][] = [];
-  const hashes = new Set<string>();
-  for (const rank of [...ranks].sort(
-    (a, b) => b.score - a.score || a.index - b.index,
-  )) {
-    const chunk = hits[rank.index]!.chunk;
-    if (rank.score < services.minimumScore || hashes.has(chunk.textHash))
-      continue;
-    selected.push(chunk);
-    hashes.add(chunk.textHash);
-    if (selected.length === 5) break;
-  }
+  const admitted = ranks.filter((rank) => rank.score >= services.minimumScore);
+  const selected = selectEvidence(
+    query,
+    admitted.map((rank) => ({ ...rank, chunk: hits[rank.index]!.chunk })),
+  );
   if (!selected.length) {
-    if (scope) scope.best = Math.max(...ranks.map((rank) => rank.score));
+    if (scope && !admitted.length)
+      scope.best = Math.max(...ranks.map((rank) => rank.score));
     throw new KnowledgeError('NO_KNOWLEDGE', '当前资料不足以支持本轮回答');
   }
 

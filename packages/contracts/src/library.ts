@@ -101,6 +101,7 @@ export type LibrarySearch = {
     author: string;
     score: number;
     method: 'rerank' | 'cosine';
+    support: 'direct' | 'partial';
     feature: boolean;
   })[];
   excludedByAge: number;

@@ -1,0 +1,132 @@
+{
+  "scope": "四份历史验收记录的 http 数组，按实际请求计数，含补测。HTTP 200 不代表流和回答完成。",
+  "batches": [
+    {
+      "source": "T05-vector-chat-12.json",
+      "stages": {
+        "count": {
+          "requests": 13,
+          "http200": 12,
+          "http502": 1
+        },
+        "embedding": {
+          "requests": 12,
+          "http200": 12,
+          "http502": 0
+        },
+        "generation": {
+          "requests": 12,
+          "http200": 12,
+          "http502": 0
+        }
+      },
+      "failures": [
+        {
+          "id": "R10",
+          "stage": "count",
+          "status": 502,
+          "ms": 10307
+        }
+      ]
+    },
+    {
+      "source": "T05-answer-boundaries-14.json",
+      "stages": {
+        "count": {
+          "requests": 12,
+          "http200": 12,
+          "http502": 0
+        },
+        "embedding": {
+          "requests": 12,
+          "http200": 12,
+          "http502": 0
+        },
+        "generation": {
+          "requests": 8,
+          "http200": 7,
+          "http502": 1
+        }
+      },
+      "failures": [
+        {
+          "id": "R01",
+          "stage": "generation",
+          "status": 502,
+          "ms": 11637
+        }
+      ]
+    },
+    {
+      "source": "T05-publication-chat-14.json",
+      "stages": {
+        "count": {
+          "requests": 12,
+          "http200": 12,
+          "http502": 0
+        },
+        "embedding": {
+          "requests": 12,
+          "http200": 12,
+          "http502": 0
+        },
+        "generation": {
+          "requests": 8,
+          "http200": 8,
+          "http502": 0
+        },
+        "correction": {
+          "requests": 2,
+          "http200": 2,
+          "http502": 0
+        }
+      },
+      "failures": []
+    },
+    {
+      "source": "T05-practical-chat-6.json",
+      "stages": {
+        "count": {
+          "requests": 6,
+          "http200": 6,
+          "http502": 0
+        },
+        "embedding": {
+          "requests": 6,
+          "http200": 5,
+          "http502": 1
+        },
+        "generation": {
+          "requests": 5,
+          "http200": 3,
+          "http502": 2
+        },
+        "correction": {
+          "requests": 1,
+          "http200": 1,
+          "http502": 0
+        }
+      },
+      "failures": [
+        {
+          "id": "C03",
+          "stage": "embedding",
+          "status": 502,
+          "ms": 5044
+        },
+        {
+          "id": "R04",
+          "stage": "generation",
+          "status": 502,
+          "ms": 5020
+        },
+        {
+          "id": "R06",
+          "stage": "generation",
+          "status": 502,
+          "ms": 11248
+        }
+      ]
+    }
+  ]
+}

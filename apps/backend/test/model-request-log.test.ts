@@ -119,7 +119,7 @@ test('权限 / 额度拒绝和取消没有请求日志，替身及非模型传�
 });
 
 test('每次真实重试各有一条配置日志，attempt 和运行编号与请求对应', async (t) => {
-  const logs: { attempt: number; runId: string }[] = [];
+  const logs: { event: string; attempt: number; runId: string }[] = [];
   t.mock.method(console, 'info', (line: string) => logs.push(JSON.parse(line)));
   t.mock.method(console, 'warn', () => {});
   let calls = 0;
@@ -132,8 +132,12 @@ test('每次真实重试各有一条配置日志，attempt 和运行编号与请
   );
   assert.equal(calls, 2);
   assert.deepEqual(
-    logs.map((line) => line.attempt),
-    [1, 2],
+    logs.map(({ event, attempt }) => [event, attempt]),
+    [
+      ['model.request', 1],
+      ['model.request', 2],
+      ['upstream.retry_response', 2],
+    ],
   );
   assert.ok(logs.every((line) => line.runId === runId));
 });

@@ -1,0 +1,633 @@
+{
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "months": 25,
+  "counts": {
+    "allowed": 82,
+    "excluded": 5
+  },
+  "excluded": [
+    "6.8",
+    "6.4",
+    "6.5",
+    "6.7",
+    "6.3"
+  ],
+  "http": 0,
+  "cases": [
+    {
+      "caseId": "R01",
+      "A": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false
+        ],
+        "unmarked": []
+      },
+      "C": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false
+        ],
+        "unmarked": []
+      },
+      "D": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false
+        ],
+        "unmarked": []
+      },
+      "E": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false
+        ],
+        "unmarked": []
+      }
+    },
+    {
+      "caseId": "R02",
+      "A": {
+        "before": [
+          "2.20"
+        ],
+        "after": [
+          [
+            "2.20",
+            "direct"
+          ]
+        ],
+        "missing": [],
+        "covered": [
+          true
+        ],
+        "unmarked": []
+      },
+      "C": {
+        "before": [
+          "2.20"
+        ],
+        "after": [
+          [
+            "2.20",
+            "direct"
+          ]
+        ],
+        "missing": [],
+        "covered": [
+          true
+        ],
+        "unmarked": []
+      },
+      "D": {
+        "before": [
+          "2.20"
+        ],
+        "after": [
+          [
+            "2.20",
+            "direct"
+          ]
+        ],
+        "missing": [],
+        "covered": [
+          true
+        ],
+        "unmarked": []
+      },
+      "E": {
+        "before": [
+          "2.20"
+        ],
+        "after": [
+          [
+            "2.20",
+            "direct"
+          ]
+        ],
+        "missing": [],
+        "covered": [
+          true
+        ],
+        "unmarked": []
+      }
+    },
+    {
+      "caseId": "R03",
+      "A": {
+        "before": [
+          "3.6"
+        ],
+        "after": [
+          [
+            "3.6",
+            "partial"
+          ]
+        ],
+        "missing": [],
+        "covered": [
+          false,
+          true
+        ],
+        "unmarked": []
+      },
+      "C": {
+        "before": [
+          "3.6"
+        ],
+        "after": [
+          [
+            "3.6",
+            "partial"
+          ]
+        ],
+        "missing": [],
+        "covered": [
+          false,
+          true
+        ],
+        "unmarked": []
+      },
+      "D": {
+        "before": [
+          "3.5",
+          "3.7",
+          "3.3",
+          "3.4",
+          "3.2"
+        ],
+        "after": [
+          [
+            "3.7",
+            "partial"
+          ],
+          [
+            "3.4",
+            "partial"
+          ],
+          [
+            "3.6",
+            "partial"
+          ],
+          [
+            "3.0",
+            "partial"
+          ]
+        ],
+        "missing": [
+          "3.5",
+          "3.3",
+          "3.2",
+          "4.7",
+          "3.1",
+          "1.11"
+        ],
+        "covered": [
+          true,
+          true
+        ],
+        "unmarked": [
+          "3.7",
+          "3.0"
+        ]
+      },
+      "E": {
+        "before": [
+          "3.5",
+          "3.7",
+          "3.3",
+          "3.4",
+          "3.2"
+        ],
+        "after": [
+          [
+            "3.7",
+            "partial"
+          ],
+          [
+            "3.4",
+            "partial"
+          ],
+          [
+            "3.6",
+            "partial"
+          ],
+          [
+            "3.0",
+            "partial"
+          ]
+        ],
+        "missing": [
+          "3.5",
+          "3.3",
+          "3.2",
+          "4.7",
+          "3.1",
+          "1.11"
+        ],
+        "covered": [
+          true,
+          true
+        ],
+        "unmarked": [
+          "3.7",
+          "3.0"
+        ]
+      }
+    },
+    {
+      "caseId": "R04",
+      "A": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false,
+          false
+        ],
+        "unmarked": []
+      },
+      "C": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false,
+          false
+        ],
+        "unmarked": []
+      },
+      "D": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false,
+          false
+        ],
+        "unmarked": []
+      },
+      "E": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false,
+          false
+        ],
+        "unmarked": []
+      }
+    },
+    {
+      "caseId": "R05",
+      "A": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false,
+          false
+        ],
+        "unmarked": []
+      },
+      "C": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false,
+          false
+        ],
+        "unmarked": []
+      },
+      "D": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false,
+          false
+        ],
+        "unmarked": []
+      },
+      "E": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false,
+          false
+        ],
+        "unmarked": []
+      }
+    },
+    {
+      "caseId": "R06",
+      "A": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false
+        ],
+        "unmarked": []
+      },
+      "C": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [
+          false
+        ],
+        "unmarked": []
+      },
+      "D": {
+        "before": [
+          "6.4",
+          "6.2",
+          "6.5",
+          "6.1",
+          "6.6"
+        ],
+        "after": [
+          [
+            "6.2",
+            "partial"
+          ],
+          [
+            "6.1",
+            "partial"
+          ],
+          [
+            "6.6",
+            "partial"
+          ],
+          [
+            "6.0",
+            "partial"
+          ]
+        ],
+        "missing": [
+          "1.9",
+          "1.4"
+        ],
+        "covered": [
+          true
+        ],
+        "unmarked": [
+          "6.2",
+          "6.1",
+          "6.0"
+        ]
+      },
+      "E": {
+        "before": [
+          "6.4",
+          "6.2",
+          "6.5",
+          "6.6",
+          "6.1"
+        ],
+        "after": [
+          [
+            "6.2",
+            "partial"
+          ],
+          [
+            "6.6",
+            "partial"
+          ],
+          [
+            "6.1",
+            "partial"
+          ],
+          [
+            "6.0",
+            "partial"
+          ]
+        ],
+        "missing": [
+          "1.4"
+        ],
+        "covered": [
+          true
+        ],
+        "unmarked": [
+          "6.2",
+          "6.1",
+          "6.0"
+        ]
+      }
+    },
+    {
+      "caseId": "R07",
+      "A": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "C": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "D": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "E": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      }
+    },
+    {
+      "caseId": "R08",
+      "A": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "C": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "D": {
+        "before": [
+          "5.6",
+          "5.2",
+          "5.4"
+        ],
+        "after": [],
+        "missing": [
+          "5.6",
+          "5.2",
+          "5.4"
+        ],
+        "covered": [],
+        "unmarked": []
+      },
+      "E": {
+        "before": [
+          "5.6",
+          "5.2",
+          "5.4"
+        ],
+        "after": [],
+        "missing": [
+          "5.6",
+          "5.2",
+          "5.4"
+        ],
+        "covered": [],
+        "unmarked": []
+      }
+    },
+    {
+      "caseId": "R09",
+      "A": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "C": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "D": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "E": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      }
+    },
+    {
+      "caseId": "R10",
+      "A": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "C": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "D": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "E": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      }
+    },
+    {
+      "caseId": "R11",
+      "A": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "C": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "D": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "E": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      }
+    },
+    {
+      "caseId": "R12",
+      "A": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "C": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "D": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      },
+      "E": {
+        "before": [],
+        "after": [],
+        "missing": [],
+        "covered": [],
+        "unmarked": []
+      }
+    }
+  ]
+}

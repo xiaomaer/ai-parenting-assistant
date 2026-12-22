@@ -260,6 +260,7 @@ export function registerKnowledgeAdmin(
             },
             age: row.age,
             reason: row.limitations,
+            support: row.support,
             qa: true,
             creative: !row.feature && !!row.passage?.creative,
             feature: row.feature,

@@ -1,0 +1,2261 @@
+{
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "humanReviewed": false,
+  "injected": [
+    {
+      "id": "M01",
+      "input": [
+        "3.6"
+      ],
+      "picked": [
+        "3.6"
+      ],
+      "gaps": [
+        "轮流等待"
+      ]
+    },
+    {
+      "id": "M01",
+      "input": [
+        "3.4"
+      ],
+      "picked": [
+        "3.4"
+      ],
+      "gaps": [
+        "抢玩具介入"
+      ]
+    },
+    {
+      "id": "M01",
+      "input": [
+        "3.6",
+        "3.4"
+      ],
+      "picked": [
+        "3.6",
+        "3.4"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "M01",
+      "input": [
+        "3.6",
+        "3.4",
+        "3.6",
+        "3.4"
+      ],
+      "picked": [
+        "3.6",
+        "3.4"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "M02",
+      "input": [
+        "3.6"
+      ],
+      "picked": [
+        "3.6"
+      ],
+      "gaps": [
+        "修复沟通"
+      ]
+    },
+    {
+      "id": "M02",
+      "input": [
+        "2.20"
+      ],
+      "picked": [
+        "2.20"
+      ],
+      "gaps": [
+        "抢玩具介入"
+      ]
+    },
+    {
+      "id": "M02",
+      "input": [
+        "3.6",
+        "2.20"
+      ],
+      "picked": [
+        "3.6",
+        "2.20"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "M02",
+      "input": [
+        "3.6",
+        "2.20",
+        "3.6",
+        "2.20"
+      ],
+      "picked": [
+        "3.6",
+        "2.20"
+      ],
+      "gaps": []
+    }
+  ],
+  "rows": [
+    {
+      "id": "F01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "5.2",
+          "support": "none",
+          "missing": [
+            "人数"
+          ]
+        },
+        {
+          "ref": "1.8",
+          "support": "none",
+          "missing": [
+            "人数"
+          ]
+        },
+        {
+          "ref": "5.1",
+          "support": "none",
+          "missing": [
+            "人数"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "5.4",
+          "support": "none",
+          "missing": [
+            "面积"
+          ]
+        },
+        {
+          "ref": "5.2",
+          "support": "none",
+          "missing": [
+            "面积"
+          ]
+        },
+        {
+          "ref": "5.1",
+          "support": "none",
+          "missing": [
+            "面积"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "5.0",
+          "support": "none",
+          "missing": [
+            "日期"
+          ]
+        },
+        {
+          "ref": "5.7",
+          "support": "none",
+          "missing": [
+            "日期"
+          ]
+        },
+        {
+          "ref": "5.1",
+          "support": "none",
+          "missing": [
+            "日期"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "5.12",
+          "support": "none",
+          "missing": [
+            "评分线"
+          ]
+        },
+        {
+          "ref": "5.13",
+          "support": "none",
+          "missing": [
+            "评分线"
+          ]
+        },
+        {
+          "ref": "5.7",
+          "support": "none",
+          "missing": [
+            "评分线"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "6.11",
+          "support": "none",
+          "missing": [
+            "日期"
+          ]
+        },
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "日期"
+          ]
+        },
+        {
+          "ref": "6.10",
+          "support": "none",
+          "missing": [
+            "日期"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "6.6",
+          "support": "none",
+          "missing": [
+            "题数"
+          ]
+        },
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "题数"
+          ]
+        },
+        {
+          "ref": "6.10",
+          "support": "none",
+          "missing": [
+            "题数"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "3.4",
+          "support": "none",
+          "missing": [
+            "品牌"
+          ]
+        },
+        {
+          "ref": "3.7",
+          "support": "none",
+          "missing": [
+            "品牌"
+          ]
+        },
+        {
+          "ref": "3.6",
+          "support": "none",
+          "missing": [
+            "品牌"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "3.6",
+          "support": "none",
+          "missing": [
+            "比例"
+          ]
+        },
+        {
+          "ref": "4.7",
+          "support": "none",
+          "missing": [
+            "比例"
+          ]
+        },
+        {
+          "ref": "3.7",
+          "support": "none",
+          "missing": [
+            "比例"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "2.19",
+          "support": "none",
+          "missing": [
+            "证书查询"
+          ]
+        },
+        {
+          "ref": "2.22",
+          "support": "none",
+          "missing": [
+            "证书查询"
+          ]
+        },
+        {
+          "ref": "2.21",
+          "support": "none",
+          "missing": [
+            "证书查询"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "2.2",
+          "support": "none",
+          "missing": [
+            "评分线"
+          ]
+        },
+        {
+          "ref": "2.4",
+          "support": "none",
+          "missing": [
+            "评分线"
+          ]
+        },
+        {
+          "ref": "2.6",
+          "support": "none",
+          "missing": [
+            "评分线"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "1.6",
+          "support": "none",
+          "missing": [
+            "兑换表"
+          ]
+        },
+        {
+          "ref": "1.5",
+          "support": "none",
+          "missing": [
+            "兑换表"
+          ]
+        },
+        {
+          "ref": "1.2",
+          "support": "none",
+          "missing": [
+            "兑换表"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "m": 48,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "4.10",
+          "support": "none",
+          "missing": [
+            "费用"
+          ]
+        },
+        {
+          "ref": "4.7",
+          "support": "none",
+          "missing": [
+            "费用"
+          ]
+        },
+        {
+          "ref": "4.13",
+          "support": "none",
+          "missing": [
+            "费用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "1.6"
+      ],
+      "C5": [
+        "1.6"
+      ],
+      "grades": [
+        {
+          "ref": "1.6",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "1.5",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "1.7",
+          "support": "direct",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "1.7",
+          "support": "none",
+          "missing": [
+            "动作问候"
+          ]
+        },
+        {
+          "ref": "3.2",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "3.6",
+          "support": "none",
+          "missing": [
+            "动作问候"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "5.4"
+      ],
+      "C5": [
+        "5.4"
+      ],
+      "grades": [
+        {
+          "ref": "5.4",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "5.6",
+          "support": "none",
+          "missing": [
+            "园所环境"
+          ]
+        },
+        {
+          "ref": "5.1",
+          "support": "none",
+          "missing": [
+            "园所环境"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "m": 25,
+      "before": [
+        "5.2"
+      ],
+      "after": [
+        "5.2"
+      ],
+      "B68": [
+        "5.2"
+      ],
+      "C5": [
+        "5.2"
+      ],
+      "grades": [
+        {
+          "ref": "5.2",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "5.6",
+          "support": "none",
+          "missing": [
+            "师资配置"
+          ]
+        },
+        {
+          "ref": "5.1",
+          "support": "none",
+          "missing": [
+            "师资配置"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I05",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "1.6",
+          "support": "none",
+          "missing": [
+            "鼓励赞赏"
+          ]
+        },
+        {
+          "ref": "1.5",
+          "support": "none",
+          "missing": [
+            "鼓励赞赏"
+          ]
+        },
+        {
+          "ref": "1.7",
+          "support": "direct",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "I06",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "1.9"
+      ],
+      "C5": [
+        "1.9"
+      ],
+      "grades": [
+        {
+          "ref": "1.9",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "1.10",
+          "support": "none",
+          "missing": [
+            "收拾指令"
+          ]
+        },
+        {
+          "ref": "1.11",
+          "support": "none",
+          "missing": [
+            "收拾指令"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I08",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "2.4",
+        "2.2"
+      ],
+      "C5": [
+        "2.4",
+        "2.2"
+      ],
+      "grades": [
+        {
+          "ref": "2.4",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "2.2",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "2.1",
+          "support": "none",
+          "missing": [
+            "身体信号"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "m": 3,
+      "before": [
+        "6.6"
+      ],
+      "after": [],
+      "B68": [
+        "6.3",
+        "6.2",
+        "6.1",
+        "6.0",
+        "6.10"
+      ],
+      "C5": [
+        "6.3",
+        "6.2"
+      ],
+      "grades": [
+        {
+          "ref": "6.3",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.2",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "亲子共读"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "m": 9,
+      "before": [
+        "6.6"
+      ],
+      "after": [
+        "6.4"
+      ],
+      "B68": [
+        "6.4",
+        "6.2",
+        "6.1",
+        "6.0",
+        "6.10"
+      ],
+      "C5": [
+        "6.4",
+        "6.2"
+      ],
+      "grades": [
+        {
+          "ref": "6.4",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.2",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "亲子共读"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "m": 18,
+      "before": [
+        "6.6"
+      ],
+      "after": [
+        "6.5"
+      ],
+      "B68": [
+        "6.5",
+        "6.2",
+        "6.1",
+        "6.0",
+        "6.10"
+      ],
+      "C5": [
+        "6.5",
+        "6.2"
+      ],
+      "grades": [
+        {
+          "ref": "6.5",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.2",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "亲子共读"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "m": 42,
+      "before": [
+        "6.6",
+        "6.7"
+      ],
+      "after": [
+        "6.7",
+        "6.6"
+      ],
+      "B68": [
+        "6.7",
+        "6.6",
+        "6.2",
+        "6.1",
+        "6.0"
+      ],
+      "C5": [
+        "6.7",
+        "6.6"
+      ],
+      "grades": [
+        {
+          "ref": "6.6",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.7",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.2",
+          "support": "direct",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "m": 54,
+      "before": [
+        "6.6",
+        "6.8"
+      ],
+      "after": [
+        "6.8",
+        "6.6"
+      ],
+      "B68": [
+        "6.8",
+        "6.6",
+        "6.2",
+        "6.1",
+        "6.0"
+      ],
+      "C5": [
+        "6.8",
+        "6.6"
+      ],
+      "grades": [
+        {
+          "ref": "6.6",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.8",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.2",
+          "support": "direct",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "m": 61,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "1.2",
+          "support": "none",
+          "missing": [
+            "亲子共读"
+          ]
+        },
+        {
+          "ref": "1.4",
+          "support": "none",
+          "missing": [
+            "亲子共读"
+          ]
+        },
+        {
+          "ref": "1.3",
+          "support": "none",
+          "missing": [
+            "亲子共读"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "m": 23,
+      "before": [],
+      "after": [],
+      "B68": [
+        "4.7",
+        "4.8"
+      ],
+      "C5": [
+        "4.7",
+        "4.8"
+      ],
+      "grades": [
+        {
+          "ref": "4.7",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "4.8",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "4.0",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "m": 24,
+      "before": [],
+      "after": [],
+      "B68": [
+        "3.6",
+        "3.7",
+        "3.5",
+        "4.7",
+        "4.8"
+      ],
+      "C5": [
+        "3.6",
+        "3.7"
+      ],
+      "grades": [
+        {
+          "ref": "3.6",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "3.7",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "3.5",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "m": 36,
+      "before": [],
+      "after": [],
+      "B68": [
+        "3.6",
+        "3.7",
+        "3.5",
+        "4.7",
+        "4.8"
+      ],
+      "C5": [
+        "3.6",
+        "3.7"
+      ],
+      "grades": [
+        {
+          "ref": "3.6",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "3.7",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "3.5",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "m": 37,
+      "before": [],
+      "after": [],
+      "B68": [
+        "4.7",
+        "4.8"
+      ],
+      "C5": [
+        "4.7",
+        "4.8"
+      ],
+      "grades": [
+        {
+          "ref": "4.7",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "4.8",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "4.0",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "m": 23,
+      "before": [],
+      "after": [],
+      "B68": [
+        "4.3"
+      ],
+      "C5": [
+        "4.3"
+      ],
+      "grades": [
+        {
+          "ref": "4.3",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "1.8",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "4.10",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "m": 24,
+      "before": [
+        "5.9"
+      ],
+      "after": [
+        "5.9"
+      ],
+      "B68": [
+        "5.9",
+        "5.10",
+        "5.13",
+        "5.7",
+        "5.8"
+      ],
+      "C5": [
+        "5.9",
+        "5.10"
+      ],
+      "grades": [
+        {
+          "ref": "5.9",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "5.10",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "5.13",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "m": 36,
+      "before": [
+        "5.9"
+      ],
+      "after": [
+        "5.9"
+      ],
+      "B68": [
+        "5.9",
+        "5.10",
+        "5.13",
+        "5.7",
+        "5.8"
+      ],
+      "C5": [
+        "5.9",
+        "5.10"
+      ],
+      "grades": [
+        {
+          "ref": "5.9",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "5.10",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "5.13",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "m": 37,
+      "before": [],
+      "after": [],
+      "B68": [
+        "4.3"
+      ],
+      "C5": [
+        "4.3"
+      ],
+      "grades": [
+        {
+          "ref": "4.3",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "1.8",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "4.10",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "I07",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "2.8"
+      ],
+      "C5": [
+        "2.8"
+      ],
+      "grades": [
+        {
+          "ref": "2.8",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "2.9",
+          "support": "none",
+          "missing": [
+            "分散注意"
+          ]
+        },
+        {
+          "ref": "2.18",
+          "support": "none",
+          "missing": [
+            "分散注意"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "3.6"
+      ],
+      "C5": [
+        "3.6"
+      ],
+      "grades": [
+        {
+          "ref": "3.6",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "3.5",
+          "support": "none",
+          "missing": [
+            "抢玩具介入"
+          ]
+        },
+        {
+          "ref": "2.17",
+          "support": "none",
+          "missing": [
+            "抢玩具介入"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "m": 25,
+      "before": [
+        "3.4"
+      ],
+      "after": [
+        "3.4"
+      ],
+      "B68": [
+        "3.4",
+        "3.3",
+        "3.7",
+        "3.6",
+        "3.5"
+      ],
+      "C5": [
+        "3.4",
+        "3.3"
+      ],
+      "grades": [
+        {
+          "ref": "3.4",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "3.3",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "3.7",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "3.6",
+        "3.4",
+        "3.7"
+      ],
+      "C5": [
+        "3.6",
+        "3.4"
+      ],
+      "grades": [
+        {
+          "ref": "3.6",
+          "support": "partial",
+          "missing": [
+            "轮流等待"
+          ]
+        },
+        {
+          "ref": "3.4",
+          "support": "partial",
+          "missing": [
+            "抢玩具介入"
+          ]
+        },
+        {
+          "ref": "3.5",
+          "support": "none",
+          "missing": [
+            "抢玩具介入",
+            "轮流等待"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "3.6",
+        "2.20"
+      ],
+      "C5": [
+        "3.6",
+        "2.20"
+      ],
+      "grades": [
+        {
+          "ref": "3.6",
+          "support": "partial",
+          "missing": [
+            "修复沟通"
+          ]
+        },
+        {
+          "ref": "2.20",
+          "support": "partial",
+          "missing": [
+            "抢玩具介入"
+          ]
+        },
+        {
+          "ref": "4.7",
+          "support": "none",
+          "missing": [
+            "抢玩具介入",
+            "修复沟通"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "5.8"
+      ],
+      "C5": [
+        "5.8"
+      ],
+      "grades": [
+        {
+          "ref": "5.8",
+          "support": "partial",
+          "missing": [
+            "套头衫步骤"
+          ]
+        },
+        {
+          "ref": "5.7",
+          "support": "none",
+          "missing": [
+            "入园自理",
+            "套头衫步骤"
+          ]
+        },
+        {
+          "ref": "5.9",
+          "support": "none",
+          "missing": [
+            "入园自理",
+            "套头衫步骤"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "5.6",
+          "support": "none",
+          "missing": [
+            "证件清单"
+          ]
+        },
+        {
+          "ref": "5.1",
+          "support": "none",
+          "missing": [
+            "证件清单"
+          ]
+        },
+        {
+          "ref": "5.0",
+          "support": "none",
+          "missing": [
+            "证件清单"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "m": 25,
+      "before": [
+        "1.9"
+      ],
+      "after": [
+        "1.9"
+      ],
+      "B68": [
+        "1.9",
+        "1.10",
+        "1.11",
+        "1.7",
+        "1.8"
+      ],
+      "C5": [
+        "1.9",
+        "1.10"
+      ],
+      "grades": [
+        {
+          "ref": "1.9",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "1.10",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "1.11",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "m": 25,
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "B68": [
+        "2.20"
+      ],
+      "C5": [
+        "2.20"
+      ],
+      "grades": [
+        {
+          "ref": "2.20",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "2.21",
+          "support": "none",
+          "missing": [
+            "修复沟通"
+          ]
+        },
+        {
+          "ref": "2.17",
+          "support": "none",
+          "missing": [
+            "修复沟通"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "m": 48,
+      "before": [],
+      "after": [],
+      "B68": [
+        "4.6",
+        "4.8",
+        "4.7",
+        "4.9",
+        "4.5"
+      ],
+      "C5": [
+        "4.6",
+        "4.8"
+      ],
+      "grades": [
+        {
+          "ref": "4.6",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "4.8",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "4.7",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "5.3",
+        "5.1",
+        "5.6"
+      ],
+      "C5": [
+        "5.3",
+        "5.1"
+      ],
+      "grades": [
+        {
+          "ref": "5.3",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "5.1",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "5.6",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "6.6"
+      ],
+      "C5": [
+        "6.6"
+      ],
+      "grades": [
+        {
+          "ref": "6.6",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.2",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "亲子共读"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "1.6"
+      ],
+      "C5": [
+        "1.6"
+      ],
+      "grades": [
+        {
+          "ref": "1.6",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "1.5",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "5.8",
+          "support": "none",
+          "missing": [
+            "鼓励赞赏"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "2.13"
+      ],
+      "C5": [
+        "2.13"
+      ],
+      "grades": [
+        {
+          "ref": "2.13",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "2.12",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "2.18",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "m": 48,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "4.13",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "2.16",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "2.18",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "1.2",
+          "support": "none",
+          "missing": [
+            "说明返回时间"
+          ]
+        },
+        {
+          "ref": "1.4",
+          "support": "none",
+          "missing": [
+            "说明返回时间"
+          ]
+        },
+        {
+          "ref": "1.3",
+          "support": "none",
+          "missing": [
+            "说明返回时间"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "m": 9,
+      "before": [],
+      "after": [],
+      "B68": [
+        "6.4"
+      ],
+      "C5": [
+        "6.4"
+      ],
+      "grades": [
+        {
+          "ref": "6.4",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "6.2",
+          "support": "none",
+          "missing": [
+            "阅读行为"
+          ]
+        },
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "阅读行为"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "6.2",
+        "1.4"
+      ],
+      "C5": [
+        "6.2",
+        "1.4"
+      ],
+      "grades": [
+        {
+          "ref": "6.2",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "1.4",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "6.1",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "2.20"
+      ],
+      "C5": [
+        "2.20"
+      ],
+      "grades": [
+        {
+          "ref": "2.20",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "2.17",
+          "support": "none",
+          "missing": [
+            "修复沟通"
+          ]
+        },
+        {
+          "ref": "2.18",
+          "support": "none",
+          "missing": [
+            "修复沟通"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "3.5",
+        "3.4",
+        "3.6"
+      ],
+      "C5": [
+        "3.5",
+        "3.4"
+      ],
+      "grades": [
+        {
+          "ref": "3.5",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "3.4",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "3.6",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "m": 48,
+      "before": [],
+      "after": [],
+      "B68": [
+        "4.10",
+        "4.13"
+      ],
+      "C5": [
+        "4.10",
+        "4.13"
+      ],
+      "grades": [
+        {
+          "ref": "4.10",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "4.13",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "4.3",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "5.13",
+        "5.12"
+      ],
+      "C5": [
+        "5.13",
+        "5.12"
+      ],
+      "grades": [
+        {
+          "ref": "5.13",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "5.12",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "5.7",
+          "support": "none",
+          "missing": [
+            "分离准备"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "m": 42,
+      "before": [],
+      "after": [],
+      "B68": [
+        "6.7",
+        "6.2",
+        "6.9"
+      ],
+      "C5": [
+        "6.7",
+        "6.2"
+      ],
+      "grades": [
+        {
+          "ref": "6.7",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "6.2",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "6.9",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "M03a",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "3.5"
+      ],
+      "C5": [
+        "3.5"
+      ],
+      "grades": [
+        {
+          "ref": "3.5",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "3.4",
+          "support": "none",
+          "missing": [
+            "加入游戏"
+          ]
+        },
+        {
+          "ref": "3.3",
+          "support": "none",
+          "missing": [
+            "加入游戏"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "4.5",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "6.9",
+          "support": "partial",
+          "missing": []
+        },
+        {
+          "ref": "1.15",
+          "support": "partial",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "id": "M04a",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "5.13",
+        "5.12"
+      ],
+      "C5": [
+        "5.13",
+        "5.12"
+      ],
+      "grades": [
+        {
+          "ref": "5.13",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "5.12",
+          "support": "direct",
+          "missing": []
+        },
+        {
+          "ref": "5.7",
+          "support": "none",
+          "missing": [
+            "分离准备"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "说明返回时间"
+          ]
+        },
+        {
+          "ref": "2.21",
+          "support": "none",
+          "missing": [
+            "说明返回时间"
+          ]
+        },
+        {
+          "ref": "2.18",
+          "support": "none",
+          "missing": [
+            "说明返回时间"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "6.6"
+      ],
+      "C5": [
+        "6.6"
+      ],
+      "grades": [
+        {
+          "ref": "6.6",
+          "support": "partial",
+          "missing": [
+            "时长"
+          ]
+        },
+        {
+          "ref": "6.1",
+          "support": "partial",
+          "missing": [
+            "时长"
+          ]
+        },
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "亲子共读",
+            "时长"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "m": 25,
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "B68": [
+        "2.20"
+      ],
+      "C5": [
+        "2.20"
+      ],
+      "grades": [
+        {
+          "ref": "2.20",
+          "support": "partial",
+          "missing": [
+            "次数"
+          ]
+        },
+        {
+          "ref": "2.17",
+          "support": "none",
+          "missing": [
+            "修复沟通",
+            "次数"
+          ]
+        },
+        {
+          "ref": "2.21",
+          "support": "none",
+          "missing": [
+            "修复沟通",
+            "次数"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "5.1",
+          "support": "none",
+          "missing": [
+            "课程选择",
+            "费用"
+          ]
+        },
+        {
+          "ref": "5.6",
+          "support": "none",
+          "missing": [
+            "课程选择",
+            "费用"
+          ]
+        },
+        {
+          "ref": "5.3",
+          "support": "partial",
+          "missing": [
+            "费用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [],
+      "C5": [],
+      "grades": [
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "书号"
+          ]
+        },
+        {
+          "ref": "6.10",
+          "support": "none",
+          "missing": [
+            "书号"
+          ]
+        },
+        {
+          "ref": "6.0",
+          "support": "none",
+          "missing": [
+            "书号"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "B68": [
+        "6.6",
+        "6.2",
+        "6.1"
+      ],
+      "C5": [
+        "6.2",
+        "6.1"
+      ],
+      "grades": [
+        {
+          "ref": "6.2",
+          "support": "partial",
+          "missing": [
+            "阅读行为"
+          ]
+        },
+        {
+          "ref": "6.1",
+          "support": "partial",
+          "missing": [
+            "阅读行为"
+          ]
+        },
+        {
+          "ref": "6.9",
+          "support": "none",
+          "missing": [
+            "亲子共读",
+            "阅读行为"
+          ]
+        }
+      ]
+    }
+  ]
+}

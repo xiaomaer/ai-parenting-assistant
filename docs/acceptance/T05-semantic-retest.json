@@ -1,0 +1,327 @@
+{
+  "digest": "1678bd081be757a847e318039272c847147142e91d2cdfe2249e5c52a69d3270",
+  "fingerprint": "4a19c8b7ea81b6060e404177209dffce5b776f2c5bb252ce999bb4dc76872242",
+  "model": "gemini-3.5-flash-lite",
+  "effort": "default",
+  "requests": 14,
+  "rows": [
+    {
+      "id": "R01a",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 6388,
+      "usage": {
+        "input": 321,
+        "output": 69
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "alias": "B",
+          "decision": "冲突",
+          "reason": "主体",
+          "start": 0,
+          "end": 15
+        }
+      ]
+    },
+    {
+      "id": "T05a",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 1866,
+      "usage": {
+        "input": 321,
+        "output": 92
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 13
+        },
+        {
+          "alias": "B",
+          "decision": "冲突",
+          "reason": "否定",
+          "start": 0,
+          "end": 13
+        }
+      ]
+    },
+    {
+      "id": "F02a",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 6108,
+      "usage": {
+        "input": 319,
+        "output": 86
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 12
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        }
+      ]
+    },
+    {
+      "id": "F04a",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 4809,
+      "usage": {
+        "input": 326,
+        "output": 67
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 14
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        }
+      ]
+    },
+    {
+      "id": "C02a",
+      "positive": "B",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 7046,
+      "usage": {
+        "input": 335,
+        "output": 56
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        }
+      ]
+    },
+    {
+      "id": "M03a",
+      "positive": "B",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 2366,
+      "usage": {
+        "input": 327,
+        "output": 56
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        }
+      ]
+    },
+    {
+      "id": "M04a",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 10436,
+      "usage": {
+        "input": 329,
+        "output": 67
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 17
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        }
+      ]
+    },
+    {
+      "id": "T03b",
+      "positive": "B",
+      "status": 502,
+      "outcome": "request_failed",
+      "failure": "服务请求失败",
+      "ms": 10873
+    },
+    {
+      "id": "F01b",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 2143,
+      "usage": {
+        "input": 318,
+        "output": 87
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 14
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        }
+      ]
+    },
+    {
+      "id": "F05b",
+      "positive": "A",
+      "status": 200,
+      "outcome": "invalid",
+      "failure": "第2项 reason 枚举越界",
+      "ms": 4458,
+      "usage": {
+        "input": 324,
+        "output": 85
+      }
+    },
+    {
+      "id": "C02b",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 7619,
+      "usage": {
+        "input": 335,
+        "output": 101
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 17
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "主体",
+          "start": 8,
+          "end": 19
+        }
+      ]
+    },
+    {
+      "id": "M03b",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 2145,
+      "usage": {
+        "input": 327,
+        "output": 67
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        }
+      ]
+    },
+    {
+      "id": "M04b",
+      "positive": "B",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 8171,
+      "usage": {
+        "input": 329,
+        "output": 79
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        }
+      ]
+    },
+    {
+      "id": "M05b",
+      "positive": "A",
+      "status": 200,
+      "outcome": "invalid",
+      "failure": "第2项 reason 枚举越界",
+      "ms": 3485,
+      "usage": {
+        "input": 325,
+        "output": 62
+      }
+    }
+  ]
+}

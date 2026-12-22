@@ -1,7 +1,8 @@
+import { supportsFactClaim } from './fact-evidence.js';
 import type { AnswerCitation } from '@parenting/contracts';
 import { contradictsSource, supportedEffects } from './claim-semantics.js';
 
-type Source = { id: string; text: string };
+type Source = { id: string; text: string; missing?: string[] };
 
 function compact(value: string) {
   return value.normalize('NFKC').replace(/[\s*_\u200b]/gu, '');
@@ -23,7 +24,7 @@ function chineseNumber(value: string) {
 }
 
 // 完整量值作比较，范围端点不单独作为建议。排除“下一次”等顺序词。
-function quantities(text: string) {
+export function quantities(text: string) {
   const normalized = compact(text.replace(/^[ \t]*\d+[.、)]\s+/gmu, ''))
     .replace(/(?:上|下|这|那|前|后|每)一次/gu, '')
     .replace(/百分之([零〇一二两三四五六七八九十百\d]+)/gu, '$1%')
@@ -74,6 +75,8 @@ export function detailIssue(
     chunks.map((c) => [
       c.id,
       {
+        raw: c.text,
+        missing: c.missing,
         body: compact(c.text),
         prose: compact(c.text.replace(quotes, '。')),
         values: new Set(quantities(c.text)),
@@ -118,6 +121,7 @@ export function detailIssue(
         const source = sources.get(id);
         return (
           source &&
+          supportsFactClaim(prose, source.raw, source.missing) &&
           supportedEffects(prose, source.prose) &&
           values.every((v) => source.values.has(v)) &&
           words.every((w) => source.body.includes(w))

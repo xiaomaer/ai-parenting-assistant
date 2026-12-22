@@ -1,0 +1,6536 @@
+{
+  "input": "ddbef1f397fa64c4b251d92bc2c9c9ee1132e15893fbd1d3c418cfa3d0bf318e",
+  "paired": 12,
+  "p50": 431.41812500001106,
+  "p95": 689.858499999973,
+  "D": {
+    "original": {
+      "recall20": [
+        6,
+        6
+      ],
+      "hit1": [
+        5,
+        6
+      ],
+      "hit5": [
+        5,
+        6
+      ],
+      "admitted": [
+        1.5,
+        6
+      ],
+      "complete": [
+        0,
+        1
+      ],
+      "falseAccept": [
+        0,
+        6
+      ],
+      "wrong": 0,
+      "excluded": 0
+    },
+    "negativeOnly": {
+      "summary": {
+        "recall20": [
+          6,
+          6
+        ],
+        "hit1": [
+          2,
+          6
+        ],
+        "hit5": [
+          6,
+          6
+        ],
+        "admitted": [
+          2.5,
+          6
+        ],
+        "complete": [
+          0,
+          1
+        ],
+        "falseAccept": [
+          1,
+          6
+        ],
+        "wrong": 11,
+        "excluded": 1
+      },
+      "records": [
+        {
+          "caseId": "R01",
+          "labels": {
+            "groups": [
+              [
+                "1.9"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "3.6",
+                "score": 0.02663676254451275,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.9",
+                "score": 0.024878239259123802,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.0247475765645504,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.02165002003312111,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.012990950606763363,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.8",
+                "score": 0.01047029159963131,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.010275103151798248,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.0096006253734231,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.004655918572098017,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.0010683235013857484,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.0010237741516903043,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.0006363049033097923,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.0006359193357639015,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00041138759115710855,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.00023481434618588537,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0002320576022611931,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.0001528400316601619,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.00011381895455997437,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.7",
+                "score": 0.00009009170753415674,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.00007690620986977592,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              false
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R02",
+          "labels": {
+            "groups": [
+              [
+                "2.20"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "2.20",
+                "score": 0.7107415199279785,
+                "reason": "selected"
+              },
+              {
+                "id": "2.16",
+                "score": 0.09311611205339432,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.08329014480113983,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.4",
+                "score": 0.06747560948133469,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.050569478422403336,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.03826155886054039,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.21",
+                "score": 0.03269251808524132,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.9",
+                "score": 0.02903478406369686,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.6",
+                "score": 0.028202161192893982,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.01610291190445423,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.015535521320998669,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.012813033536076546,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.15",
+                "score": 0.011685225181281567,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.14",
+                "score": 0.010950612835586071,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.7",
+                "score": 0.01017814315855503,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.19",
+                "score": 0.008275670930743217,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.13",
+                "score": 0.004528457298874855,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.13",
+                "score": 0.004430059809237719,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.12",
+                "score": 0.001599599840119481,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.0008220741292461753,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              true
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              true
+            ],
+            "selected": [
+              "2.20"
+            ],
+            "lost": [
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R03",
+          "labels": {
+            "groups": [
+              [
+                "3.4"
+              ],
+              [
+                "3.6"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "3.5",
+                "score": 0.9924131035804749,
+                "reason": "selected"
+              },
+              {
+                "id": "3.7",
+                "score": 0.9650141000747681,
+                "reason": "selected"
+              },
+              {
+                "id": "3.3",
+                "score": 0.948890745639801,
+                "reason": "selected"
+              },
+              {
+                "id": "3.4",
+                "score": 0.8361315131187439,
+                "reason": "selected"
+              },
+              {
+                "id": "3.2",
+                "score": 0.7869160175323486,
+                "reason": "selected"
+              },
+              {
+                "id": "3.6",
+                "score": 0.5803686380386353,
+                "reason": "limit"
+              },
+              {
+                "id": "4.7",
+                "score": 0.4315963089466095,
+                "reason": "limit"
+              },
+              {
+                "id": "3.1",
+                "score": 0.2090693861246109,
+                "reason": "limit"
+              },
+              {
+                "id": "3.0",
+                "score": 0.1491846889257431,
+                "reason": "limit"
+              },
+              {
+                "id": "1.11",
+                "score": 0.13363826274871826,
+                "reason": "limit"
+              },
+              {
+                "id": "4.8",
+                "score": 0.09955988824367523,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.05636671930551529,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.055457137525081635,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.022713787853717804,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.022076601162552834,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.014336491003632545,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.012931703589856625,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.01218721829354763,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.005784912500530481,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00234642974101007,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              false
+            ],
+            "top5": [
+              true,
+              false
+            ],
+            "final": [
+              true,
+              false
+            ],
+            "selected": [
+              "3.5",
+              "3.7",
+              "3.3",
+              "3.4",
+              "3.2"
+            ],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [
+              "3.5",
+              "3.7",
+              "3.3",
+              "3.2"
+            ],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R04",
+          "labels": {
+            "groups": [
+              [
+                "4.3"
+              ],
+              [
+                "4.3",
+                "1.10"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "1.10",
+                "score": 0.04452277719974518,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.003240269608795643,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.0016429501120001078,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.0013165114214643836,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.0008902416448108852,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.000696907751262188,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.000454817054560408,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.0004215503577142954,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.00039711486897431314,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.0003538895398378372,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.1",
+                "score": 0.0002465713769197464,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0001502365485066548,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.00013526799739338458,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000100425721029751,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.00009855828830040991,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.00008539576083421707,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.00006860593566671014,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.15",
+                "score": 0.000038789803511463106,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.13",
+                "score": 0.000032983774872263893,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.000017335212760372087,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              true
+            ],
+            "top5": [
+              true,
+              true
+            ],
+            "final": [
+              false,
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R05",
+          "labels": {
+            "groups": [
+              [
+                "5.8"
+              ],
+              [
+                "5.12",
+                "5.13"
+              ]
+            ],
+            "excluded": [],
+            "multi": true
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "1.7",
+                "score": 0.01981053687632084,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.12",
+                "score": 0.016084713861346245,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.011794555000960827,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.01070625614374876,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.8",
+                "score": 0.007781125605106354,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.007688979152590036,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.0049479054287076,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.004812471568584442,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.14",
+                "score": 0.0033864181023091078,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.0033374906051903963,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.10",
+                "score": 0.0029287294019013643,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.002603707602247596,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.0016730934148654342,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00099808385130018,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.0009417381370440125,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0008551697828806937,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.3",
+                "score": 0.0008007708238437772,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.0006002717418596148,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.00041524472180753946,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.0003161947533953935,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              false
+            ],
+            "top5": [
+              true,
+              true
+            ],
+            "final": [
+              false,
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R06",
+          "labels": {
+            "groups": [
+              [
+                "6.6"
+              ]
+            ],
+            "excluded": [
+              "6.4"
+            ],
+            "multi": false
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "6.4",
+                "score": 0.823725163936615,
+                "reason": "selected"
+              },
+              {
+                "id": "6.2",
+                "score": 0.6877357363700867,
+                "reason": "selected"
+              },
+              {
+                "id": "6.5",
+                "score": 0.47477567195892334,
+                "reason": "selected"
+              },
+              {
+                "id": "6.1",
+                "score": 0.4295949637889862,
+                "reason": "selected"
+              },
+              {
+                "id": "6.6",
+                "score": 0.4242042303085327,
+                "reason": "selected"
+              },
+              {
+                "id": "6.8",
+                "score": 0.36987361311912537,
+                "reason": "limit"
+              },
+              {
+                "id": "6.7",
+                "score": 0.35147836804389954,
+                "reason": "limit"
+              },
+              {
+                "id": "6.3",
+                "score": 0.2920413315296173,
+                "reason": "limit"
+              },
+              {
+                "id": "1.9",
+                "score": 0.23738817870616913,
+                "reason": "limit"
+              },
+              {
+                "id": "1.4",
+                "score": 0.18312892317771912,
+                "reason": "limit"
+              },
+              {
+                "id": "6.0",
+                "score": 0.1687958538532257,
+                "reason": "limit"
+              },
+              {
+                "id": "1.7",
+                "score": 0.02852196991443634,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.0249683428555727,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.021991800516843796,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.012406881898641586,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.011661411263048649,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.10",
+                "score": 0.011038434691727161,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.010283146984875202,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.11",
+                "score": 0.006922405678778887,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.003398782340809703,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              false
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              true
+            ],
+            "selected": [
+              "6.4",
+              "6.2",
+              "6.5",
+              "6.1",
+              "6.6"
+            ],
+            "lost": [
+              false
+            ],
+            "wrong": [
+              "6.4",
+              "6.2",
+              "6.5",
+              "6.1"
+            ],
+            "excluded": [
+              "6.4"
+            ]
+          }
+        },
+        {
+          "caseId": "R07",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "6.11",
+                "score": 0.0002492037892807275,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00015401198470499367,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.3",
+                "score": 0.0001272329973289743,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00010760639270301908,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.8",
+                "score": 0.00008251580584328622,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.00007425835792673752,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.5",
+                "score": 0.00006355739606078714,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.00005851370224263519,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.000057194247347069904,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.4",
+                "score": 0.000054501782869920135,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.00005269356188364327,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.5",
+                "score": 0.00002988861160702072,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.000028786453185603023,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.8",
+                "score": 0.00002339899401704315,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.7",
+                "score": 0.00002173674693040084,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.000019646658984129317,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000017617905541555956,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.00001682185029494576,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.00001642713505134452,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.000016374862752854824,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R08",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.019744237884879112,
+          "result": {
+            "trace": [
+              {
+                "id": "5.6",
+                "score": 0.11274044215679169,
+                "reason": "selected"
+              },
+              {
+                "id": "5.2",
+                "score": 0.08035538345575333,
+                "reason": "selected"
+              },
+              {
+                "id": "5.4",
+                "score": 0.02992108277976513,
+                "reason": "selected"
+              },
+              {
+                "id": "5.5",
+                "score": 0.014957963488996029,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.011733481660485268,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.006614718586206436,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.3",
+                "score": 0.003227142384275794,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.9",
+                "score": 0.0026278444565832615,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.002484484575688839,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.8",
+                "score": 0.0016125875990837812,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.0013850141549482942,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.1",
+                "score": 0.0012289879377931356,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00038552662590518594,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.10",
+                "score": 0.00028528826078400016,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.00027072400553151965,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.16",
+                "score": 0.0001925518299685791,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.0",
+                "score": 0.00018213705334346741,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.12",
+                "score": 0.00007447430107276887,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00006823500734753907,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.000018951299352920614,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [
+              "5.6",
+              "5.2",
+              "5.4"
+            ],
+            "lost": [],
+            "wrong": [
+              "5.6",
+              "5.2",
+              "5.4"
+            ],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R09",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "5.5",
+                "score": 0.008090021088719368,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.4",
+                "score": 0.004259755369275808,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.0016689690528437495,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.0014204720500856638,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.0013787065399810672,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.8",
+                "score": 0.0012325793504714966,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.0005343662924133241,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.2",
+                "score": 0.00047442945651710033,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.10",
+                "score": 0.00034246413270011544,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.00024037869297899306,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.000051661274483194575,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.10",
+                "score": 0.00003293561894679442,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.000029866760087315924,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00002538120315875858,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.3",
+                "score": 0.00001884022458398249,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.0",
+                "score": 0.00001836974661273416,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.000018043712771032006,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.000017837686755228788,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000016631138350930996,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.000016556825357838534,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R10",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "3.7",
+                "score": 0.0155351422727108,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.012595915235579014,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.0031045349314808846,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.9",
+                "score": 0.0030888167675584555,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.002906039822846651,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.3",
+                "score": 0.002404189435765147,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.0015983445337042212,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.7",
+                "score": 0.0007954085594974458,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.0006816467503085732,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.0005359516362659633,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.0003964914649259299,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00037330720806494355,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.0",
+                "score": 0.0002634853881318122,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00013219490938354284,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.0000773403444327414,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.00007261476275743917,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.00007059145718812943,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.00006488025246653706,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.000043021515011787415,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000033863707358250394,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R11",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "1.7",
+                "score": 0.0004263435839675367,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.8",
+                "score": 0.00030837362282909453,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.4",
+                "score": 0.0002909644681494683,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.00015897784032858908,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00013767353084404022,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.00012407347094267607,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.00012228975538164377,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.00011796935723396018,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.00011133031512144953,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.00008829888247419149,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.00008819032518658787,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.0000629962160019204,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.00005420752495410852,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.000051621431339299306,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.1",
+                "score": 0.000049124733777716756,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.5",
+                "score": 0.000042483152355998755,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000038992864574538544,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.0",
+                "score": 0.000026904488549917005,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.13",
+                "score": 0.000025261000700993463,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.00001757414429448545,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R12",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11274044215679169,
+          "result": {
+            "trace": [
+              {
+                "id": "1.8",
+                "score": 0.019744237884879112,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.00600550277158618,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.004189612343907356,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.0029259638395160437,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.6",
+                "score": 0.0022034894209355116,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.002112430287525058,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0012929091462865472,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.001178854494355619,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.001094795181415975,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.0009274751064367592,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0008398711797781289,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.0004937010235153139,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.3",
+                "score": 0.00046362224384211004,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.00035394757287576795,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00018407183233648539,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.00017928249144461006,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.0001765982451615855,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.00004330243245931342,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.00003239139186916873,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.000030296052500489168,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        }
+      ]
+    },
+    "strict": {
+      "summary": {
+        "recall20": [
+          6,
+          6
+        ],
+        "hit1": [
+          2,
+          6
+        ],
+        "hit5": [
+          6,
+          6
+        ],
+        "admitted": [
+          0.5,
+          6
+        ],
+        "complete": [
+          0,
+          1
+        ],
+        "falseAccept": [
+          0,
+          6
+        ],
+        "wrong": 3,
+        "excluded": 0
+      },
+      "records": [
+        {
+          "caseId": "R01",
+          "labels": {
+            "groups": [
+              [
+                "1.9"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "3.6",
+                "score": 0.02663676254451275,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.9",
+                "score": 0.024878239259123802,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.0247475765645504,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.02165002003312111,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.012990950606763363,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.8",
+                "score": 0.01047029159963131,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.010275103151798248,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.0096006253734231,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.004655918572098017,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.0010683235013857484,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.0010237741516903043,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.0006363049033097923,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.0006359193357639015,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00041138759115710855,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.00023481434618588537,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0002320576022611931,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.0001528400316601619,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.00011381895455997437,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.7",
+                "score": 0.00009009170753415674,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.00007690620986977592,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              false
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R02",
+          "labels": {
+            "groups": [
+              [
+                "2.20"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "2.20",
+                "score": 0.7107415199279785,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.09311611205339432,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.08329014480113983,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.4",
+                "score": 0.06747560948133469,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.050569478422403336,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.03826155886054039,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.21",
+                "score": 0.03269251808524132,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.9",
+                "score": 0.02903478406369686,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.6",
+                "score": 0.028202161192893982,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.01610291190445423,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.015535521320998669,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.012813033536076546,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.15",
+                "score": 0.011685225181281567,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.14",
+                "score": 0.010950612835586071,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.7",
+                "score": 0.01017814315855503,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.19",
+                "score": 0.008275670930743217,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.13",
+                "score": 0.004528457298874855,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.13",
+                "score": 0.004430059809237719,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.12",
+                "score": 0.001599599840119481,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.0008220741292461753,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              true
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R03",
+          "labels": {
+            "groups": [
+              [
+                "3.4"
+              ],
+              [
+                "3.6"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.823725163936615,
+          "result": {
+            "trace": [
+              {
+                "id": "3.5",
+                "score": 0.9924131035804749,
+                "reason": "selected"
+              },
+              {
+                "id": "3.7",
+                "score": 0.9650141000747681,
+                "reason": "selected"
+              },
+              {
+                "id": "3.3",
+                "score": 0.948890745639801,
+                "reason": "selected"
+              },
+              {
+                "id": "3.4",
+                "score": 0.8361315131187439,
+                "reason": "selected"
+              },
+              {
+                "id": "3.2",
+                "score": 0.7869160175323486,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.5803686380386353,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.4315963089466095,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.2090693861246109,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.0",
+                "score": 0.1491846889257431,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.13363826274871826,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.8",
+                "score": 0.09955988824367523,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.05636671930551529,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.055457137525081635,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.022713787853717804,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.022076601162552834,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.014336491003632545,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.012931703589856625,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.01218721829354763,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.005784912500530481,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00234642974101007,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              false
+            ],
+            "top5": [
+              true,
+              false
+            ],
+            "final": [
+              true,
+              false
+            ],
+            "selected": [
+              "3.5",
+              "3.7",
+              "3.3",
+              "3.4"
+            ],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [
+              "3.5",
+              "3.7",
+              "3.3"
+            ],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R04",
+          "labels": {
+            "groups": [
+              [
+                "4.3"
+              ],
+              [
+                "4.3",
+                "1.10"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "1.10",
+                "score": 0.04452277719974518,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.003240269608795643,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.0016429501120001078,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.0013165114214643836,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.0008902416448108852,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.000696907751262188,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.000454817054560408,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.0004215503577142954,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.00039711486897431314,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.0003538895398378372,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.1",
+                "score": 0.0002465713769197464,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0001502365485066548,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.00013526799739338458,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000100425721029751,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.00009855828830040991,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.00008539576083421707,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.00006860593566671014,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.15",
+                "score": 0.000038789803511463106,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.13",
+                "score": 0.000032983774872263893,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.000017335212760372087,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              true
+            ],
+            "top5": [
+              true,
+              true
+            ],
+            "final": [
+              false,
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R05",
+          "labels": {
+            "groups": [
+              [
+                "5.8"
+              ],
+              [
+                "5.12",
+                "5.13"
+              ]
+            ],
+            "excluded": [],
+            "multi": true
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "1.7",
+                "score": 0.01981053687632084,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.12",
+                "score": 0.016084713861346245,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.011794555000960827,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.01070625614374876,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.8",
+                "score": 0.007781125605106354,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.007688979152590036,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.0049479054287076,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.004812471568584442,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.14",
+                "score": 0.0033864181023091078,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.0033374906051903963,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.10",
+                "score": 0.0029287294019013643,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.002603707602247596,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.0016730934148654342,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00099808385130018,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.0009417381370440125,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0008551697828806937,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.3",
+                "score": 0.0008007708238437772,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.0006002717418596148,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.00041524472180753946,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.0003161947533953935,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              false
+            ],
+            "top5": [
+              true,
+              true
+            ],
+            "final": [
+              false,
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R06",
+          "labels": {
+            "groups": [
+              [
+                "6.6"
+              ]
+            ],
+            "excluded": [
+              "6.4"
+            ],
+            "multi": false
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "6.4",
+                "score": 0.823725163936615,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.6877357363700867,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.5",
+                "score": 0.47477567195892334,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.4295949637889862,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.4242042303085327,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.8",
+                "score": 0.36987361311912537,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.7",
+                "score": 0.35147836804389954,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.3",
+                "score": 0.2920413315296173,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.9",
+                "score": 0.23738817870616913,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.18312892317771912,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.0",
+                "score": 0.1687958538532257,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.02852196991443634,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.0249683428555727,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.021991800516843796,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.012406881898641586,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.011661411263048649,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.10",
+                "score": 0.011038434691727161,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.010283146984875202,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.11",
+                "score": 0.006922405678778887,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.003398782340809703,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              false
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R07",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "6.11",
+                "score": 0.0002492037892807275,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00015401198470499367,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.3",
+                "score": 0.0001272329973289743,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00010760639270301908,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.8",
+                "score": 0.00008251580584328622,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.00007425835792673752,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.5",
+                "score": 0.00006355739606078714,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.00005851370224263519,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.000057194247347069904,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.4",
+                "score": 0.000054501782869920135,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.00005269356188364327,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.5",
+                "score": 0.00002988861160702072,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.000028786453185603023,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.8",
+                "score": 0.00002339899401704315,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.7",
+                "score": 0.00002173674693040084,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.000019646658984129317,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000017617905541555956,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.00001682185029494576,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.00001642713505134452,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.000016374862752854824,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R08",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "5.6",
+                "score": 0.11274044215679169,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.2",
+                "score": 0.08035538345575333,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.4",
+                "score": 0.02992108277976513,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.5",
+                "score": 0.014957963488996029,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.011733481660485268,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.006614718586206436,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.3",
+                "score": 0.003227142384275794,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.9",
+                "score": 0.0026278444565832615,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.002484484575688839,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.8",
+                "score": 0.0016125875990837812,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.0013850141549482942,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.1",
+                "score": 0.0012289879377931356,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00038552662590518594,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.10",
+                "score": 0.00028528826078400016,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.00027072400553151965,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.16",
+                "score": 0.0001925518299685791,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.0",
+                "score": 0.00018213705334346741,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.12",
+                "score": 0.00007447430107276887,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00006823500734753907,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.000018951299352920614,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R09",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "5.5",
+                "score": 0.008090021088719368,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.4",
+                "score": 0.004259755369275808,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.0016689690528437495,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.0014204720500856638,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.0013787065399810672,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.8",
+                "score": 0.0012325793504714966,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.0005343662924133241,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.2",
+                "score": 0.00047442945651710033,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.10",
+                "score": 0.00034246413270011544,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.00024037869297899306,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.000051661274483194575,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.10",
+                "score": 0.00003293561894679442,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.000029866760087315924,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00002538120315875858,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.3",
+                "score": 0.00001884022458398249,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.0",
+                "score": 0.00001836974661273416,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.000018043712771032006,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.000017837686755228788,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000016631138350930996,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.000016556825357838534,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R10",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "3.7",
+                "score": 0.0155351422727108,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.012595915235579014,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.0031045349314808846,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.9",
+                "score": 0.0030888167675584555,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.002906039822846651,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.3",
+                "score": 0.002404189435765147,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.0015983445337042212,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.7",
+                "score": 0.0007954085594974458,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.0006816467503085732,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.0005359516362659633,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.0003964914649259299,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00037330720806494355,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.0",
+                "score": 0.0002634853881318122,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00013219490938354284,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.0000773403444327414,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.00007261476275743917,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.00007059145718812943,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.00006488025246653706,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.000043021515011787415,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000033863707358250394,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R11",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "1.7",
+                "score": 0.0004263435839675367,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.8",
+                "score": 0.00030837362282909453,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.4",
+                "score": 0.0002909644681494683,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.00015897784032858908,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00013767353084404022,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.00012407347094267607,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.00012228975538164377,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.00011796935723396018,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.00011133031512144953,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.00008829888247419149,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.00008819032518658787,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.0000629962160019204,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.00005420752495410852,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.000051621431339299306,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.1",
+                "score": 0.000049124733777716756,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.5",
+                "score": 0.000042483152355998755,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000038992864574538544,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.0",
+                "score": 0.000026904488549917005,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.13",
+                "score": 0.000025261000700993463,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.00001757414429448545,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R12",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9924131035804749,
+          "result": {
+            "trace": [
+              {
+                "id": "1.8",
+                "score": 0.019744237884879112,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.00600550277158618,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.004189612343907356,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.0029259638395160437,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.6",
+                "score": 0.0022034894209355116,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.002112430287525058,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0012929091462865472,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.001178854494355619,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.001094795181415975,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.0009274751064367592,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0008398711797781289,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.0004937010235153139,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.3",
+                "score": 0.00046362224384211004,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.00035394757287576795,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00018407183233648539,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.00017928249144461006,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.0001765982451615855,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.00004330243245931342,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.00003239139186916873,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.000030296052500489168,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        }
+      ]
+    }
+  },
+  "E": {
+    "original": {
+      "recall20": [
+        6,
+        6
+      ],
+      "hit1": [
+        2,
+        6
+      ],
+      "hit5": [
+        4,
+        6
+      ],
+      "admitted": [
+        1.5,
+        6
+      ],
+      "complete": [
+        0,
+        1
+      ],
+      "falseAccept": [
+        0,
+        6
+      ],
+      "wrong": 0,
+      "excluded": 0
+    },
+    "negativeOnly": {
+      "summary": {
+        "recall20": [
+          6,
+          6
+        ],
+        "hit1": [
+          3,
+          6
+        ],
+        "hit5": [
+          6,
+          6
+        ],
+        "admitted": [
+          2.5,
+          6
+        ],
+        "complete": [
+          0,
+          1
+        ],
+        "falseAccept": [
+          1,
+          6
+        ],
+        "wrong": 11,
+        "excluded": 1
+      },
+      "records": [
+        {
+          "caseId": "R01",
+          "labels": {
+            "groups": [
+              [
+                "1.9"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "3.6",
+                "score": 0.026188017800450325,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.9",
+                "score": 0.025699280202388763,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.024836217984557152,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.02089008130133152,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.013023040257394314,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.8",
+                "score": 0.010372462682425976,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.010344883427023888,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.009556402452290058,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.00460083968937397,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.0038321977481245995,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.0024187657982110977,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.002219528192654252,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.6",
+                "score": 0.001559492782689631,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.0010766079649329185,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.0006618636543862522,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.0006357862730510533,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.0004087482229806483,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.0",
+                "score": 0.00026405451353639364,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.00023574483930133283,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.1",
+                "score": 0.00011117733811261132,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              false
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R02",
+          "labels": {
+            "groups": [
+              [
+                "2.20"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "2.20",
+                "score": 0.7107357382774353,
+                "reason": "selected"
+              },
+              {
+                "id": "2.16",
+                "score": 0.09420819580554962,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.08104598522186279,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.4",
+                "score": 0.06687532365322113,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.0495479591190815,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.03750007227063179,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.21",
+                "score": 0.03269307315349579,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.9",
+                "score": 0.02868868038058281,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.017216309905052185,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.014801863580942154,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.01317328866571188,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.012582466006278992,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.15",
+                "score": 0.011340111494064331,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.19",
+                "score": 0.008556469343602657,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.007545265834778547,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.13",
+                "score": 0.004557850304991007,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.9",
+                "score": 0.003978506196290255,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.001593963010236621,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.9",
+                "score": 0.0006135411676950753,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.00020407274132594466,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              true
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              true
+            ],
+            "selected": [
+              "2.20"
+            ],
+            "lost": [
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R03",
+          "labels": {
+            "groups": [
+              [
+                "3.4"
+              ],
+              [
+                "3.6"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "3.5",
+                "score": 0.9926832318305969,
+                "reason": "selected"
+              },
+              {
+                "id": "3.7",
+                "score": 0.9656310677528381,
+                "reason": "selected"
+              },
+              {
+                "id": "3.3",
+                "score": 0.948890745639801,
+                "reason": "selected"
+              },
+              {
+                "id": "3.4",
+                "score": 0.8349674344062805,
+                "reason": "selected"
+              },
+              {
+                "id": "3.2",
+                "score": 0.7878454923629761,
+                "reason": "selected"
+              },
+              {
+                "id": "3.6",
+                "score": 0.5802374482154846,
+                "reason": "limit"
+              },
+              {
+                "id": "4.7",
+                "score": 0.4350292980670929,
+                "reason": "limit"
+              },
+              {
+                "id": "3.1",
+                "score": 0.21045802533626556,
+                "reason": "limit"
+              },
+              {
+                "id": "3.0",
+                "score": 0.15067967772483826,
+                "reason": "limit"
+              },
+              {
+                "id": "1.11",
+                "score": 0.13371838629245758,
+                "reason": "limit"
+              },
+              {
+                "id": "4.8",
+                "score": 0.09865204244852066,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.05636671930551529,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.05227481573820114,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.023402240127325058,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.02191814035177231,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.01293848641216755,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.01153579168021679,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.0063768113031983376,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.13",
+                "score": 0.004879134241491556,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.0023404587991535664,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              false
+            ],
+            "top5": [
+              true,
+              false
+            ],
+            "final": [
+              true,
+              false
+            ],
+            "selected": [
+              "3.5",
+              "3.7",
+              "3.3",
+              "3.4",
+              "3.2"
+            ],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [
+              "3.5",
+              "3.7",
+              "3.3",
+              "3.2"
+            ],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R04",
+          "labels": {
+            "groups": [
+              [
+                "4.3"
+              ],
+              [
+                "4.3",
+                "1.10"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "1.10",
+                "score": 0.04344436153769493,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.0032141124829649925,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.0016157497884705663,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.0008990219212137163,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.0007067769765853882,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.000700418371707201,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.000445695681264624,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.0004061750369146466,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.00039929154445417225,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.0003474234545137733,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.00020027261052746326,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0001483041123719886,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00010159776138607413,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.00009631011198507622,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.00008539576083421707,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.00006771211337763816,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.00006611554272240028,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.16",
+                "score": 0.00003278270014561713,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.3",
+                "score": 0.00002887749178626109,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.000016098660125862807,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              true
+            ],
+            "top5": [
+              true,
+              true
+            ],
+            "final": [
+              false,
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R05",
+          "labels": {
+            "groups": [
+              [
+                "5.8"
+              ],
+              [
+                "5.12",
+                "5.13"
+              ]
+            ],
+            "excluded": [],
+            "multi": true
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "5.12",
+                "score": 0.016469039022922516,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.011794555000960827,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.01067917887121439,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.8",
+                "score": 0.007730646524578333,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.007601324934512377,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.004955642856657505,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.0048072380013763905,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.003534977324306965,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.14",
+                "score": 0.00345152011141181,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.0034057428129017353,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.10",
+                "score": 0.002916218712925911,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.0026004852261394262,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.0017300613690167665,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0009893130045384169,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.0009417381370440125,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0008828557329252362,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.3",
+                "score": 0.0007992244209162891,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.0006028279894962907,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.000417763163568452,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.00030716677429154515,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              true
+            ],
+            "top5": [
+              true,
+              true
+            ],
+            "final": [
+              false,
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R06",
+          "labels": {
+            "groups": [
+              [
+                "6.6"
+              ]
+            ],
+            "excluded": [
+              "6.4"
+            ],
+            "multi": false
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "6.4",
+                "score": 0.823725163936615,
+                "reason": "selected"
+              },
+              {
+                "id": "6.2",
+                "score": 0.6877357363700867,
+                "reason": "selected"
+              },
+              {
+                "id": "6.5",
+                "score": 0.47477567195892334,
+                "reason": "selected"
+              },
+              {
+                "id": "6.6",
+                "score": 0.4341892898082733,
+                "reason": "selected"
+              },
+              {
+                "id": "6.1",
+                "score": 0.430571973323822,
+                "reason": "selected"
+              },
+              {
+                "id": "6.8",
+                "score": 0.3704867660999298,
+                "reason": "limit"
+              },
+              {
+                "id": "6.7",
+                "score": 0.3489542007446289,
+                "reason": "limit"
+              },
+              {
+                "id": "6.3",
+                "score": 0.29107627272605896,
+                "reason": "limit"
+              },
+              {
+                "id": "1.4",
+                "score": 0.18055230379104614,
+                "reason": "limit"
+              },
+              {
+                "id": "6.0",
+                "score": 0.17026005685329437,
+                "reason": "limit"
+              },
+              {
+                "id": "3.4",
+                "score": 0.04283999651670456,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.03230500966310501,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.028998829424381256,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.025373326614499092,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.021831290796399117,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.014098009094595909,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.011518822982907295,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.10",
+                "score": 0.01110973209142685,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.010035168379545212,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.13",
+                "score": 0.005345415789633989,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              false
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              true
+            ],
+            "selected": [
+              "6.4",
+              "6.2",
+              "6.5",
+              "6.6",
+              "6.1"
+            ],
+            "lost": [
+              false
+            ],
+            "wrong": [
+              "6.4",
+              "6.2",
+              "6.5",
+              "6.1"
+            ],
+            "excluded": [
+              "6.4"
+            ]
+          }
+        },
+        {
+          "caseId": "R07",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "6.11",
+                "score": 0.0002554052334744483,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0001595763606019318,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.00015127890219446272,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.0001372750266455114,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.3",
+                "score": 0.00013416146975941956,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.6",
+                "score": 0.00012445739412214607,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00010627906885929406,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.8",
+                "score": 0.00008029033779166639,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.00007490356074413285,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.5",
+                "score": 0.00006699532241327688,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.00005896512811887078,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.00005782271909993142,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.4",
+                "score": 0.000055580807384103537,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.000028541584470076486,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.8",
+                "score": 0.00002337704790988937,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.7",
+                "score": 0.000021803452909807675,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.000019386521671549417,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000017637306882534176,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.00001679930937825702,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.000016419335224782117,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R08",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.019415825605392456,
+          "result": {
+            "trace": [
+              {
+                "id": "5.6",
+                "score": 0.11012440174818039,
+                "reason": "selected"
+              },
+              {
+                "id": "5.2",
+                "score": 0.0812707394361496,
+                "reason": "selected"
+              },
+              {
+                "id": "5.4",
+                "score": 0.03092544712126255,
+                "reason": "selected"
+              },
+              {
+                "id": "5.5",
+                "score": 0.014541549608111382,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.011731368489563465,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.006636685226112604,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.3",
+                "score": 0.0033802634570747614,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.9",
+                "score": 0.0026278444565832615,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.002484484575688839,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.0014025430427864194,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.1",
+                "score": 0.00122215470764786,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00037693101330660284,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.0002692190173547715,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.0",
+                "score": 0.00017778598703444004,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.0000874310135259293,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.00002890496216423344,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.6",
+                "score": 0.00002169940671592485,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.00002049085742328316,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00001899450580822304,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.000016776897609815933,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [
+              "5.6",
+              "5.2",
+              "5.4"
+            ],
+            "lost": [],
+            "wrong": [
+              "5.6",
+              "5.2",
+              "5.4"
+            ],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R09",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "5.5",
+                "score": 0.008203490637242794,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.0016968139680102468,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.0014518711250275373,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.0013787065399810672,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.8",
+                "score": 0.00124331412371248,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.0005143657326698303,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.10",
+                "score": 0.00033467941102571785,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.0003075011190958321,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.0002457094087731093,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.00019272061763331294,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.00017500044486951083,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.9",
+                "score": 0.00011587380868149921,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00005181289088795893,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.00005033853085478768,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.13",
+                "score": 0.00003716274295584299,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.000030335024348460138,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.000018023178199655376,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.000018003938748734072,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.000016563268218305893,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.12",
+                "score": 0.00001629539838177152,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R10",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "3.7",
+                "score": 0.015783250331878662,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.01266009733080864,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.9",
+                "score": 0.0031297362875193357,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.00304575078189373,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.002987480955198407,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.3",
+                "score": 0.002307298593223095,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.002291884971782565,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.0015983445337042212,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.000693201320245862,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.0005401423550210893,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.00038780097384005785,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.00037529741530306637,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00037330720806494355,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0001314556720899418,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.00012684524699579924,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.00007180662942118943,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.00006957443110877648,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.5",
+                "score": 0.000039687914977548644,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.4",
+                "score": 0.000037483252526726574,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00003383191506145522,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R11",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "3.4",
+                "score": 0.0008585794130340219,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.0004224534786771983,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.4",
+                "score": 0.00028033493435941637,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.00019051939307246357,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.0001680599234532565,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.00015767513832543045,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00013483440852724016,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.00012142152991145849,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.00012082186731277034,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.00012070856610080227,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.00011356137110851705,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.00009155290172202513,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.00008615331898909062,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.00006549330282723531,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.000054704967624275014,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.000052977484301663935,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.1",
+                "score": 0.000049523798224981874,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000038510126614710316,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.0",
+                "score": 0.000026632338631316088,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.00001757414429448545,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R12",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.11012440174818039,
+          "result": {
+            "trace": [
+              {
+                "id": "4.3",
+                "score": 0.019415825605392456,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.005861908663064241,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.004189612343907356,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.002883031964302063,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.0026375753805041313,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.00229815230704844,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.0021233067382127047,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.0019954340532422066,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.001806601881980896,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0013363995822146535,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.0011709538521245122,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.0010760988807305694,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0008565958123654127,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.000515808176714927,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.00017928249144461006,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.00017920370737556368,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00017519411630928516,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.00004349351365817711,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.00003290529639343731,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.00003065959390369244,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        }
+      ]
+    },
+    "strict": {
+      "summary": {
+        "recall20": [
+          6,
+          6
+        ],
+        "hit1": [
+          3,
+          6
+        ],
+        "hit5": [
+          6,
+          6
+        ],
+        "admitted": [
+          0.5,
+          6
+        ],
+        "complete": [
+          0,
+          1
+        ],
+        "falseAccept": [
+          0,
+          6
+        ],
+        "wrong": 3,
+        "excluded": 0
+      },
+      "records": [
+        {
+          "caseId": "R01",
+          "labels": {
+            "groups": [
+              [
+                "1.9"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "3.6",
+                "score": 0.026188017800450325,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.9",
+                "score": 0.025699280202388763,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.024836217984557152,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.02089008130133152,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.013023040257394314,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.8",
+                "score": 0.010372462682425976,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.010344883427023888,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.009556402452290058,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.00460083968937397,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.0038321977481245995,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.0024187657982110977,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.002219528192654252,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.6",
+                "score": 0.001559492782689631,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.0010766079649329185,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.0006618636543862522,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.0006357862730510533,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.0004087482229806483,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.0",
+                "score": 0.00026405451353639364,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.00023574483930133283,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.1",
+                "score": 0.00011117733811261132,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              false
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R02",
+          "labels": {
+            "groups": [
+              [
+                "2.20"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "2.20",
+                "score": 0.7107357382774353,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.09420819580554962,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.08104598522186279,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.4",
+                "score": 0.06687532365322113,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.0495479591190815,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.03750007227063179,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.21",
+                "score": 0.03269307315349579,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.9",
+                "score": 0.02868868038058281,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.017216309905052185,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.014801863580942154,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.01317328866571188,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.012582466006278992,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.15",
+                "score": 0.011340111494064331,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.19",
+                "score": 0.008556469343602657,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.007545265834778547,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.13",
+                "score": 0.004557850304991007,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.9",
+                "score": 0.003978506196290255,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.001593963010236621,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.9",
+                "score": 0.0006135411676950753,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.00020407274132594466,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              true
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R03",
+          "labels": {
+            "groups": [
+              [
+                "3.4"
+              ],
+              [
+                "3.6"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.823725163936615,
+          "result": {
+            "trace": [
+              {
+                "id": "3.5",
+                "score": 0.9926832318305969,
+                "reason": "selected"
+              },
+              {
+                "id": "3.7",
+                "score": 0.9656310677528381,
+                "reason": "selected"
+              },
+              {
+                "id": "3.3",
+                "score": 0.948890745639801,
+                "reason": "selected"
+              },
+              {
+                "id": "3.4",
+                "score": 0.8349674344062805,
+                "reason": "selected"
+              },
+              {
+                "id": "3.2",
+                "score": 0.7878454923629761,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.5802374482154846,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.4350292980670929,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.21045802533626556,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.0",
+                "score": 0.15067967772483826,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.13371838629245758,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.8",
+                "score": 0.09865204244852066,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.05636671930551529,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.05227481573820114,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.023402240127325058,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.02191814035177231,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.01293848641216755,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.16",
+                "score": 0.01153579168021679,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.0063768113031983376,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.13",
+                "score": 0.004879134241491556,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.0023404587991535664,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              false
+            ],
+            "top5": [
+              true,
+              false
+            ],
+            "final": [
+              true,
+              false
+            ],
+            "selected": [
+              "3.5",
+              "3.7",
+              "3.3",
+              "3.4"
+            ],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [
+              "3.5",
+              "3.7",
+              "3.3"
+            ],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R04",
+          "labels": {
+            "groups": [
+              [
+                "4.3"
+              ],
+              [
+                "4.3",
+                "1.10"
+              ]
+            ],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "1.10",
+                "score": 0.04344436153769493,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.0032141124829649925,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.0016157497884705663,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.0008990219212137163,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.0007067769765853882,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.000700418371707201,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.000445695681264624,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.0004061750369146466,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.00039929154445417225,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.0003474234545137733,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.00020027261052746326,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0001483041123719886,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00010159776138607413,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.8",
+                "score": 0.00009631011198507622,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.00008539576083421707,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.00006771211337763816,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.00006611554272240028,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.16",
+                "score": 0.00003278270014561713,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.3",
+                "score": 0.00002887749178626109,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.000016098660125862807,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              true
+            ],
+            "top5": [
+              true,
+              true
+            ],
+            "final": [
+              false,
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R05",
+          "labels": {
+            "groups": [
+              [
+                "5.8"
+              ],
+              [
+                "5.12",
+                "5.13"
+              ]
+            ],
+            "excluded": [],
+            "multi": true
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "5.12",
+                "score": 0.016469039022922516,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.011794555000960827,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.01067917887121439,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.8",
+                "score": 0.007730646524578333,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.007601324934512377,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.004955642856657505,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.0048072380013763905,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.003534977324306965,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.14",
+                "score": 0.00345152011141181,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.0034057428129017353,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.10",
+                "score": 0.002916218712925911,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.0026004852261394262,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.0017300613690167665,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0009893130045384169,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.0009417381370440125,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0008828557329252362,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.3",
+                "score": 0.0007992244209162891,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.0006028279894962907,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.000417763163568452,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.00030716677429154515,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true,
+              true
+            ],
+            "top1": [
+              false,
+              true
+            ],
+            "top5": [
+              true,
+              true
+            ],
+            "final": [
+              false,
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false,
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R06",
+          "labels": {
+            "groups": [
+              [
+                "6.6"
+              ]
+            ],
+            "excluded": [
+              "6.4"
+            ],
+            "multi": false
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "6.4",
+                "score": 0.823725163936615,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.6877357363700867,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.5",
+                "score": 0.47477567195892334,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.4341892898082733,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.430571973323822,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.8",
+                "score": 0.3704867660999298,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.7",
+                "score": 0.3489542007446289,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.3",
+                "score": 0.29107627272605896,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.18055230379104614,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.0",
+                "score": 0.17026005685329437,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.04283999651670456,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.03230500966310501,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.028998829424381256,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.025373326614499092,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.021831290796399117,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.014098009094595909,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.011518822982907295,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.10",
+                "score": 0.01110973209142685,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.010035168379545212,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.13",
+                "score": 0.005345415789633989,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [
+              true
+            ],
+            "top1": [
+              false
+            ],
+            "top5": [
+              true
+            ],
+            "final": [
+              false
+            ],
+            "selected": [],
+            "lost": [
+              false
+            ],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R07",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "6.11",
+                "score": 0.0002554052334744483,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0001595763606019318,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.7",
+                "score": 0.00015127890219446272,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.0001372750266455114,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.3",
+                "score": 0.00013416146975941956,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.6",
+                "score": 0.00012445739412214607,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00010627906885929406,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.8",
+                "score": 0.00008029033779166639,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.00007490356074413285,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.5",
+                "score": 0.00006699532241327688,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.00005896512811887078,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.00005782271909993142,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.4",
+                "score": 0.000055580807384103537,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.000028541584470076486,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.8",
+                "score": 0.00002337704790988937,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.7",
+                "score": 0.000021803452909807675,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.000019386521671549417,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000017637306882534176,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.00001679930937825702,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.000016419335224782117,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R08",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "5.6",
+                "score": 0.11012440174818039,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.2",
+                "score": 0.0812707394361496,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.4",
+                "score": 0.03092544712126255,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.5",
+                "score": 0.014541549608111382,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.011731368489563465,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.006636685226112604,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.3",
+                "score": 0.0033802634570747614,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.9",
+                "score": 0.0026278444565832615,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.002484484575688839,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.0014025430427864194,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.1",
+                "score": 0.00122215470764786,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.00037693101330660284,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.0002692190173547715,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.0",
+                "score": 0.00017778598703444004,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.0000874310135259293,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.00002890496216423344,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.6",
+                "score": 0.00002169940671592485,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.00002049085742328316,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00001899450580822304,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.000016776897609815933,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R09",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "5.5",
+                "score": 0.008203490637242794,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.7",
+                "score": 0.0016968139680102468,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.0014518711250275373,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.11",
+                "score": 0.0013787065399810672,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.8",
+                "score": 0.00124331412371248,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.0005143657326698303,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.10",
+                "score": 0.00033467941102571785,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.0003075011190958321,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.13",
+                "score": 0.0002457094087731093,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.00019272061763331294,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.00017500044486951083,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.9",
+                "score": 0.00011587380868149921,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00005181289088795893,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.00005033853085478768,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.13",
+                "score": 0.00003716274295584299,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.000030335024348460138,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.000018023178199655376,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.000018003938748734072,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.000016563268218305893,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.12",
+                "score": 0.00001629539838177152,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R10",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "3.7",
+                "score": 0.015783250331878662,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.01266009733080864,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.9",
+                "score": 0.0031297362875193357,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.1",
+                "score": 0.00304575078189373,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.002987480955198407,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.3",
+                "score": 0.002307298593223095,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.002291884971782565,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.3",
+                "score": 0.0015983445337042212,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.0",
+                "score": 0.000693201320245862,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.0005401423550210893,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.00038780097384005785,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.6",
+                "score": 0.00037529741530306637,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00037330720806494355,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0001314556720899418,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.13",
+                "score": 0.00012684524699579924,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.17",
+                "score": 0.00007180662942118943,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.00006957443110877648,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.5",
+                "score": 0.000039687914977548644,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.4",
+                "score": 0.000037483252526726574,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00003383191506145522,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R11",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "3.4",
+                "score": 0.0008585794130340219,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.0004224534786771983,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.4",
+                "score": 0.00028033493435941637,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.00019051939307246357,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.0001680599234532565,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.11",
+                "score": 0.00015767513832543045,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.00013483440852724016,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.3",
+                "score": 0.00012142152991145849,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.00012082186731277034,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.00012070856610080227,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.00011356137110851705,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.4",
+                "score": 0.00009155290172202513,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.00008615331898909062,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.00006549330282723531,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.000054704967624275014,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.000052977484301663935,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.1",
+                "score": 0.000049523798224981874,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.000038510126614710316,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.0",
+                "score": 0.000026632338631316088,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.00001757414429448545,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        },
+        {
+          "caseId": "R12",
+          "labels": {
+            "groups": [],
+            "excluded": [],
+            "multi": false
+          },
+          "lowerBound": 0.9926832318305969,
+          "result": {
+            "trace": [
+              {
+                "id": "4.3",
+                "score": 0.019415825605392456,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.15",
+                "score": 0.005861908663064241,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.7",
+                "score": 0.004189612343907356,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.10",
+                "score": 0.002883031964302063,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.2",
+                "score": 0.0026375753805041313,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.7",
+                "score": 0.00229815230704844,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.10",
+                "score": 0.0021233067382127047,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.5",
+                "score": 0.0019954340532422066,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.4",
+                "score": 0.001806601881980896,
+                "reason": "threshold"
+              },
+              {
+                "id": "3.6",
+                "score": 0.0013363995822146535,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.5",
+                "score": 0.0011709538521245122,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.18",
+                "score": 0.0010760988807305694,
+                "reason": "threshold"
+              },
+              {
+                "id": "1.2",
+                "score": 0.0008565958123654127,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.10",
+                "score": 0.000515808176714927,
+                "reason": "threshold"
+              },
+              {
+                "id": "2.22",
+                "score": 0.00017928249144461006,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.1",
+                "score": 0.00017920370737556368,
+                "reason": "threshold"
+              },
+              {
+                "id": "4.0",
+                "score": 0.00017519411630928516,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.9",
+                "score": 0.00004349351365817711,
+                "reason": "threshold"
+              },
+              {
+                "id": "6.2",
+                "score": 0.00003290529639343731,
+                "reason": "threshold"
+              },
+              {
+                "id": "5.6",
+                "score": 0.00003065959390369244,
+                "reason": "threshold"
+              }
+            ],
+            "coverage": [],
+            "top1": [],
+            "top5": [],
+            "final": [],
+            "selected": [],
+            "lost": [],
+            "wrong": [],
+            "excluded": []
+          }
+        }
+      ]
+    }
+  }
+}

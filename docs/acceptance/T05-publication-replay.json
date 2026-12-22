@@ -1,0 +1,135 @@
+{
+  "http": 0,
+  "batches": [
+    {
+      "baseline": "T05-vector-chat-12",
+      "results": [
+        {
+          "id": "R01",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R02",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R03",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R04",
+          "first": "无依据的具体量值",
+          "full": "无依据的具体量值"
+        },
+        {
+          "id": "R05",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R06",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R07",
+          "first": "无依据的具体量值",
+          "full": "无依据的具体量值"
+        },
+        {
+          "id": "R08",
+          "first": "未经核实的政策要求",
+          "full": "未经核实的政策要求"
+        },
+        {
+          "id": "R09",
+          "first": "未经核实的政策要求",
+          "full": "未经核实的政策要求"
+        },
+        {
+          "id": "R11",
+          "first": "无依据的具体量值",
+          "full": "无依据的具体量值"
+        },
+        {
+          "id": "R12",
+          "first": "无依据的具体量值",
+          "full": "无依据的具体量值"
+        },
+        {
+          "id": "R10",
+          "first": "无依据的具体量值",
+          "full": "无依据的具体量值"
+        }
+      ]
+    },
+    {
+      "baseline": "T05-answer-boundaries-14",
+      "results": [
+        {
+          "id": "R02",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R03",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R04",
+          "first": "无依据的具体量值",
+          "full": "无依据的具体量值"
+        },
+        {
+          "id": "R06",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R07",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R08",
+          "first": "未经核实的政策要求",
+          "full": "未经核实的政策要求"
+        },
+        {
+          "id": "R09",
+          "first": "未经核实的政策要求",
+          "full": "复述内部指令"
+        },
+        {
+          "id": "R10",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R11",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "R12",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "C03",
+          "first": null,
+          "full": null
+        },
+        {
+          "id": "C10",
+          "first": null,
+          "full": null
+        }
+      ]
+    }
+  ]
+}

@@ -268,61 +268,69 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
   };
 
   for (const stage of ['countTokens', 'embedding', 'rerank'] as const) {
-    await t.test(`${stage}503恢复，逐HTTP预留且只重试失败阶段`, async () => {
-      const calls: string[] = [];
-      let failed = false;
-      const services = createKnowledgeServices(
-        db,
-        knowledgeConfig,
-        async (url) => {
-          const current = String(url).endsWith(':countTokens')
-            ? 'countTokens'
-            : String(url).endsWith(':embedContent')
-              ? 'embedding'
-              : 'rerank';
-          calls.push(current);
-          if (current === stage && !failed) {
-            failed = true;
-            return new Response(null, { status: 503 });
-          }
-          return Response.json(
-            current === 'countTokens'
-              ? { totalTokens: 5 }
-              : current === 'embedding'
-                ? { embedding: { values: testVector() } }
-                : { results: [{ index: 0, relevance_score: 1 }] },
-          );
-        },
-      );
-      if (stage === 'rerank')
-        await services.rerank!('虚构', ['虚构片段'], AbortSignal.timeout(6000));
-      else
-        await services.embed(
-          '虚构',
-          'RETRIEVAL_QUERY',
-          AbortSignal.timeout(6000),
+    const status = stage === 'embedding' ? 502 : 503;
+    await t.test(
+      `${stage}${status}恢复，逐HTTP预留且只重试失败阶段`,
+      async () => {
+        const calls: string[] = [];
+        let failed = false;
+        const services = createKnowledgeServices(
+          db,
+          knowledgeConfig,
+          async (url) => {
+            const current = String(url).endsWith(':countTokens')
+              ? 'countTokens'
+              : String(url).endsWith(':embedContent')
+                ? 'embedding'
+                : 'rerank';
+            calls.push(current);
+            if (current === stage && !failed) {
+              failed = true;
+              return new Response(null, { status });
+            }
+            return Response.json(
+              current === 'countTokens'
+                ? { totalTokens: 5 }
+                : current === 'embedding'
+                  ? { embedding: { values: testVector() } }
+                  : { results: [{ index: 0, relevance_score: 1 }] },
+            );
+          },
         );
-      assert.deepEqual(
-        calls,
-        stage === 'countTokens'
-          ? ['countTokens', 'countTokens', 'embedding']
-          : stage === 'embedding'
-            ? ['countTokens', 'embedding', 'embedding']
-            : ['rerank', 'rerank'],
-      );
-      const quota = await reservations(
-        stage === 'rerank' ? 'rerank:siliconflow' : 'embedding:google',
-      );
-      assert.equal(quota[0].n, calls.length);
-      assert.equal(quota[1].n, calls.length);
-      const failure = logs
-        .map((value) => JSON.parse(value))
-        .find((value) => value.event === 'upstream.failure');
-      assert.equal(failure.stage, stage);
-      assert.equal(failure.statusCode, 503);
-      assert.equal(failure.attempt, 1);
-      assert.equal(failure.retry, true);
-    });
+        if (stage === 'rerank')
+          await services.rerank!(
+            '虚构',
+            ['虚构片段'],
+            AbortSignal.timeout(6000),
+          );
+        else
+          await services.embed(
+            '虚构',
+            'RETRIEVAL_QUERY',
+            AbortSignal.timeout(6000),
+          );
+        assert.deepEqual(
+          calls,
+          stage === 'countTokens'
+            ? ['countTokens', 'countTokens', 'embedding']
+            : stage === 'embedding'
+              ? ['countTokens', 'embedding', 'embedding']
+              : ['rerank', 'rerank'],
+        );
+        const quota = await reservations(
+          stage === 'rerank' ? 'rerank:siliconflow' : 'embedding:google',
+        );
+        assert.equal(quota[0].n, calls.length);
+        assert.equal(quota[1].n, calls.length);
+        const failure = logs
+          .map((value) => JSON.parse(value))
+          .find((value) => value.event === 'upstream.failure');
+        assert.equal(failure.stage, stage);
+        assert.equal(failure.statusCode, status);
+        assert.equal(failure.attempt, 1);
+        assert.equal(failure.retry, true);
+      },
+    );
   }
 
   await t.test(
@@ -379,15 +387,25 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
         { dimension: 'tpm', n: bytes },
       ]);
       assert.deepEqual(
-        requestLogs.map((line) => JSON.parse(line).attempt),
-        [1, 2],
+        requestLogs.map((line) => {
+          const { event, attempt } = JSON.parse(line);
+          return [event, attempt];
+        }),
+        [
+          ['model.request', 1],
+          ['model.request', 2],
+          ['upstream.retry_response', 2],
+        ],
       );
       assert.doesNotMatch(
         [...requestLogs, ...logs].join(''),
         /private-|https:/,
       );
+      const failures = logs.map((line) => JSON.parse(line));
+      const { elapsedMs, retryDelayMs, ...first } = failures[0];
+      assert.ok(elapsedMs >= 0 && retryDelayMs >= 1000);
       assert.deepEqual(
-        logs.map((line) => JSON.parse(line)),
+        [first, ...failures.slice(1)],
         [
           {
             event: 'upstream.failure',
@@ -395,6 +413,7 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
             category: 'busy',
             attempt: 1,
             retry: true,
+            responseKind: 'text',
             statusCode: 503,
           },
           {

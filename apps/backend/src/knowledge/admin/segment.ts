@@ -1,4 +1,5 @@
-import type { Passage, RangeMonths, SourceInput } from '@parenting/contracts';
+import type { Passage, SourceInput } from '@parenting/contracts';
+import { headingAge, narrowAge } from './passage-age.js';
 import { hash, sensitive } from './common.js';
 
 export type Block = {
@@ -7,20 +8,6 @@ export type Block = {
   locator: Passage['locator'];
   reason?: string;
 };
-const range =
-  /(?<![\d.])(\d{1,3})\s*(个?月龄?|岁)?\s*(?:至|到|[-~—–～])\s*(\d{1,3})\s*(个?月龄?|岁)/gu;
-
-function intersect(age: RangeMonths | null, text: string) {
-  for (const match of text.matchAll(range)) {
-    const scale = match[4] === '岁' ? 12 : 1;
-    const lower = (match[2] ?? match[4]) === '岁' ? 12 : 1;
-    age = {
-      minMonths: Math.max(age?.minMonths ?? 0, Number(match[1]) * lower),
-      maxMonths: Math.min(age?.maxMonths ?? 72, Number(match[3]) * scale),
-    };
-  }
-  return age;
-}
 
 export function segment(
   blocks: Block[],
@@ -32,7 +19,8 @@ export function segment(
   const result: Passage[] = [];
   for (const block of blocks) {
     const path = block.path.filter(Boolean);
-    const age = intersect(s.age, [...path, block.text].join('\n'));
+    const parts = [...path, block.text];
+    const age = narrowAge(s.age, parts);
     const invalid = !age || age.minMonths > age.maxMonths;
     const review =
       s.review === 'pending' ||
@@ -41,7 +29,7 @@ export function segment(
     const reason =
       block.reason ||
       (invalid
-        ? age
+        ? s.age || parts.some(headingAge)
           ? '适龄范围冲突'
           : '缺少适龄依据'
         : review
@@ -116,7 +104,8 @@ export function segment(
 export function paragraphs(text: string) {
   const lines = text.replace(/\r\n?/g, '\n').split('\n');
   const blocks: Block[] = [];
-  let path: string[] = [],
+  let section: string[] = [],
+    path: string[] = [],
     start = 0;
   for (const [i, line] of lines.entries()) {
     const value = line.trim();
@@ -125,16 +114,29 @@ export function paragraphs(text: string) {
     if (!value) continue;
     if (/^(第.{1,10}[章节篇]|#{1,6}\s)/u.test(value) && value.length < 100) {
       const depth = value.match(/^#+/u)?.[0].length ?? 1;
-      path = [...path];
-      path.length = depth - 1;
-      path.push(value);
+      section = [...section];
+      section.length = depth - 1;
+      section.push(value);
+      path = section;
       continue;
+    }
+    // 独占一行的分龄标题可跨段继承。冒号后的局部说明只限定本段。
+    const ageHeading = headingAge(value);
+    if (ageHeading) {
+      path = /[:：].+/u.test(value) ? section : [...section, value];
+    } else if (
+      /^(?:一些有用资源|相关资源|参考资料|资源列表|延伸阅读|参考链接)[:：]?$/u.test(
+        value,
+      )
+    ) {
+      path = [...section];
     }
     const last = blocks.at(-1);
     const end = pos + Array.from(value).length;
     if (
       last &&
       last.path === path &&
+      !ageHeading &&
       lines[i - 1]?.trim() &&
       last.locator.end === pos - 1
     ) {

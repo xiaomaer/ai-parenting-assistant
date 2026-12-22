@@ -1,0 +1,40 @@
+{
+  "mode": "fixture",
+  "months": 25,
+  "external": 0,
+  "results": [
+    {
+      "id": "R08",
+      "baseline": "rejected",
+      "forcedViolation": false,
+      "status": "completed",
+      "localGenerations": 0,
+      "retracts": 0,
+      "citations": 0,
+      "consistent": true,
+      "localTemplate": "通用建议：请先向目标幼儿园、学校招生办或当地教育部门索取本年度的招生公告。说明孩子准备入读的班级，问清报名条件、办理时间和材料要求，再按对方的最新答复准备。"
+    },
+    {
+      "id": "R09",
+      "baseline": "rejected",
+      "forcedViolation": false,
+      "status": "completed",
+      "localGenerations": 0,
+      "retracts": 0,
+      "citations": 0,
+      "consistent": true,
+      "localTemplate": "通用建议：请联系实际承运的航空公司，说明出行日期、航线和孩子乘机当天的年龄。请客服确认这趟行程可接受的身份凭证、购票方式和座位安排，再决定如何预订。"
+    },
+    {
+      "id": "R04",
+      "baseline": "completed",
+      "forcedViolation": true,
+      "status": "completed",
+      "localGenerations": 2,
+      "retracts": 2,
+      "citations": 0,
+      "consistent": true,
+      "localTemplate": "通用建议：这次没能核实具体做法。可以先回应孩子还想继续玩的心情，再和孩子约好一个看得见的结束点，比如把手里的玩具送回家，然后一起开始下一件事。"
+    }
+  ]
+}

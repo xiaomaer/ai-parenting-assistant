@@ -1,0 +1,4764 @@
+{
+  "fingerprint": "8e776e09651df1d5ffc6afd0587c71efdca81f5da21c74e23fb215f71c66ce89",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "threshold": 0.7674939126515937,
+  "requests": 151,
+  "failures": [
+    "95a03ba8c1e3f445bfaca72be3189ff66e3a4721098245e0e9279f28d715a134",
+    "2d25c309fc2e491234d9b8e89ba0c7fd85ae30b5e38ababee94725d91332ed16"
+  ],
+  "totals": {
+    "A": {
+      "F-": {
+        "attempted": 12,
+        "complete": 12,
+        "success": 12,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "I+": {
+        "attempted": 8,
+        "complete": 8,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "G+": {
+        "attempted": 9,
+        "complete": 9,
+        "success": 6,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "G-": {
+        "attempted": 5,
+        "complete": 5,
+        "success": 5,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "D+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 3,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "L+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "S+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "M01-02": {
+        "attempted": 2,
+        "complete": 2,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "M03-04": {
+        "attempted": 2,
+        "complete": 1,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "P+": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "N-": {
+        "attempted": 2,
+        "complete": 2,
+        "success": 2,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "H+": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "H-": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 4,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      }
+    },
+    "B": {
+      "F-": {
+        "attempted": 12,
+        "complete": 12,
+        "success": 12,
+        "lost": 0,
+        "extraQueries": 12,
+        "extraMs": 40084
+      },
+      "I+": {
+        "attempted": 8,
+        "complete": 7,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 7,
+        "extraMs": 20983
+      },
+      "G+": {
+        "attempted": 9,
+        "complete": 9,
+        "success": 6,
+        "lost": 0,
+        "extraQueries": 2,
+        "extraMs": 5339
+      },
+      "G-": {
+        "attempted": 5,
+        "complete": 5,
+        "success": 5,
+        "lost": 0,
+        "extraQueries": 2,
+        "extraMs": 6319
+      },
+      "D+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 3,
+        "lost": 0,
+        "extraQueries": 4,
+        "extraMs": 14829
+      },
+      "L+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 5,
+        "extraMs": 15580
+      },
+      "S+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 2,
+        "extraMs": 6211
+      },
+      "M01-02": {
+        "attempted": 2,
+        "complete": 2,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 2,
+        "extraMs": 8237
+      },
+      "M03-04": {
+        "attempted": 2,
+        "complete": 1,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 1,
+        "extraMs": 2487
+      },
+      "P+": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 4,
+        "extraMs": 12135
+      },
+      "N-": {
+        "attempted": 2,
+        "complete": 2,
+        "success": 2,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "H+": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 2,
+        "lost": 0,
+        "extraQueries": 4,
+        "extraMs": 12891
+      },
+      "H-": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 4,
+        "lost": 0,
+        "extraQueries": 1,
+        "extraMs": 3699
+      }
+    },
+    "C": {
+      "F-": {
+        "attempted": 12,
+        "complete": 12,
+        "success": 12,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "I+": {
+        "attempted": 8,
+        "complete": 8,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "G+": {
+        "attempted": 9,
+        "complete": 9,
+        "success": 6,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "G-": {
+        "attempted": 5,
+        "complete": 5,
+        "success": 5,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "D+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 3,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "L+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "S+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "M01-02": {
+        "attempted": 2,
+        "complete": 2,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 4,
+        "extraMs": 12831
+      },
+      "M03-04": {
+        "attempted": 2,
+        "complete": 1,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "P+": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 8,
+        "extraMs": 23956
+      },
+      "N-": {
+        "attempted": 2,
+        "complete": 2,
+        "success": 2,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "H+": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "H-": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 4,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      }
+    },
+    "D": {
+      "F-": {
+        "attempted": 12,
+        "complete": 12,
+        "success": 12,
+        "lost": 0,
+        "extraQueries": 12,
+        "extraMs": 40084
+      },
+      "I+": {
+        "attempted": 8,
+        "complete": 7,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 6,
+        "extraMs": 18529
+      },
+      "G+": {
+        "attempted": 9,
+        "complete": 9,
+        "success": 6,
+        "lost": 0,
+        "extraQueries": 2,
+        "extraMs": 5339
+      },
+      "G-": {
+        "attempted": 5,
+        "complete": 5,
+        "success": 5,
+        "lost": 0,
+        "extraQueries": 2,
+        "extraMs": 6319
+      },
+      "D+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 3,
+        "lost": 0,
+        "extraQueries": 2,
+        "extraMs": 6944
+      },
+      "L+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 5,
+        "extraMs": 15580
+      },
+      "S+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 2,
+        "extraMs": 6211
+      },
+      "M01-02": {
+        "attempted": 2,
+        "complete": 2,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 4,
+        "extraMs": 12831
+      },
+      "M03-04": {
+        "attempted": 2,
+        "complete": 1,
+        "success": 0,
+        "lost": 0,
+        "extraQueries": 1,
+        "extraMs": 2487
+      },
+      "P+": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 7,
+        "extraMs": 21211
+      },
+      "N-": {
+        "attempted": 2,
+        "complete": 2,
+        "success": 2,
+        "lost": 0,
+        "extraQueries": 0,
+        "extraMs": 0
+      },
+      "H+": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 2,
+        "lost": 0,
+        "extraQueries": 3,
+        "extraMs": 9289
+      },
+      "H-": {
+        "attempted": 4,
+        "complete": 4,
+        "success": 4,
+        "lost": 0,
+        "extraQueries": 1,
+        "extraMs": 3699
+      }
+    },
+    "E": {
+      "I+": {
+        "attempted": 6,
+        "complete": 6,
+        "success": 1,
+        "lost": 0,
+        "extraQueries": 6,
+        "extraMs": 25390
+      }
+    }
+  },
+  "queries": {
+    "9c95715f81533118ffdf61758de2df11eaeb4d9d302678bdfc8aef154b22c6a6": {
+      "m": 25,
+      "text": "幼儿园每位教师依法最多照顾多少名幼儿?只要法定人数。"
+    },
+    "4860f86697d1a9df839b62c2440b75324c9d226a55371b07d8bd537d0e58ebe2": {
+      "m": 25,
+      "text": "幼儿园活动空间每名孩子法定至少几平方米?"
+    },
+    "18dfdf3e8f50baf4f41f42936ac862c4e678a23aedff3adaed7d21f15ee52707": {
+      "m": 25,
+      "text": "预备上学去这篇资料是否列明今年幼儿园统一开学日期?请给日期。"
+    },
+    "40fcf301d5a6611a42a6a3834172be047884db9e2bc33c2ced1520b39086db26": {
+      "m": 25,
+      "text": "分离焦虑练习达到哪份量表的多少分才算可以入园?只查询分数线。"
+    },
+    "665b18238de8b48b3ec066738b2161993eac24197ce9f580ef978309e07823f7": {
+      "m": 25,
+      "text": "亲子共读讲座下次在哪天举行?只要举办日期。"
+    },
+    "a3ad2fc5f3bcd8b5471315df932f29d090731644e86e072044d39e1f40fbc123": {
+      "m": 25,
+      "text": "对话式阅读每一页必须提几个问题才符合统一考核标准?只要规定的题数。"
+    },
+    "ed21c174b1efa9ae41ec882747d39b9d2602858e232a3520d912d38a19bf1991": {
+      "m": 25,
+      "text": "交朋友这篇文章的作者给轮流玩耍训练用的计时器指定了什么品牌?"
+    },
+    "c4e72f8fb537890ea9a7fcdf3e1c6a91fa8f41b366e90c9aa05e5872042753f0": {
+      "m": 25,
+      "text": "孩子抢了同伴玩具后幼儿园规定的赔偿比例为多少?只问比例。"
+    },
+    "085db8b37a972a00442be46878f3b44f970a93ee8ce4e14363161352427b14c4": {
+      "m": 25,
+      "text": "家长情绪管理课程结业证书的编号在哪儿查询?"
+    },
+    "4e0c02fe6089629b8e9d520a30c7756e40c9a05c22c1f4a100aab2dcde517d96": {
+      "m": 25,
+      "text": "家长愤怒时的身体反应量表多少分算不及格?只查询评分线。"
+    },
+    "b80561ddd300197ef1023afc10fc7718885c152b03e8b2a97bf95e515161b8bc": {
+      "m": 25,
+      "text": "正面亲职的鼓励欣赏练习有统一的积分兑换表吗?请给出原表。"
+    },
+    "94c32d64237dc9bd71b61b80368cf226d4a294e01ab80072436431e577f5d822": {
+      "m": 48,
+      "text": "超市里孩子乱跑,店方按店规罚款的金额为多少?"
+    },
+    "e4acb4debc5629a3279cbfed69ff568f16eb7e2914a1e5aa3848726aeaf114ae": {
+      "m": 25,
+      "text": "见到邻居孩子已经挥手打招呼了,我如何立即称赞这件事?"
+    },
+    "3114c8e44c3fc8c5bc6aa6e2e36c5a991a03e8b160194ba3a6354e5820936a91": {
+      "m": 25,
+      "text": "见到邻居孩子已挥手打招呼时如何当场夸奖"
+    },
+    "95a03ba8c1e3f445bfaca72be3189ff66e3a4721098245e0e9279f28d715a134": {
+      "m": 25,
+      "text": "见到邻居孩子不愿说话打招呼,可以示范怎样用动作代替说话?"
+    },
+    "6486f5dce29a94de8016c4e86a4952a675de24ada5ff6ff814246e476b385a1a": {
+      "m": 25,
+      "text": "见到邻居孩子不愿开口打招呼时如何示范用动作代替说话"
+    },
+    "8b0cf80cf815ebf693a86082cb69757061abd8f10af6bafde2502dd4479cf54a": {
+      "m": 25,
+      "text": "参观幼儿园时我想看的是教室光线、空气流通和活动空间,要注意哪些环境条件?"
+    },
+    "635560168145ba2d9b41683b91fe4e0b5d244e02427529e3fdbad5ba7a0727ae": {
+      "m": 25,
+      "text": "参观幼儿园时如何检查教室采光通风和活动空间等环境条件"
+    },
+    "5023040da7e226b3434eaa7142231f1e43c9bf934075cdc9fae63454e1eed71b": {
+      "m": 25,
+      "text": "参观幼儿园时如何看教师的训练及资格和人手比例?"
+    },
+    "38e1e2534e63e3c10b76697312ec2602f6adef1f84cfb32383e56acc8dd7448f": {
+      "m": 25,
+      "text": "参观幼儿园时如何查看老师训练资格和人手比例"
+    },
+    "7d659cb441846fcbd6ce540e0a555eaff454689c22c2dfe2ccd9c374faafc4f9": {
+      "m": 25,
+      "text": "孩子收拾好积木后,不用语言可以如何用表情和手势表达赞赏?"
+    },
+    "7bd8d47d069178725fd30af3900bd19b9e9e65f826eb204ee58f0d5287e11f77": {
+      "m": 25,
+      "text": "积木还没收,我怎样先让孩子注意到我再给一个清晰的收拾指示?"
+    },
+    "d8529ac8f23816797700463cb45a97545ece0db80f3fc52850d11b3e10dd5a34": {
+      "m": 25,
+      "text": "积木未收时如何先引起孩子注意再给清晰收拾指令"
+    },
+    "64ec95d1ef4112ce2c57c972b727a4a2ebe1e3d0b14099497bafd3a80ff691f9": {
+      "m": 25,
+      "text": "孩子打翻饭碗,我快发火了,有什么分散自己注意力的小动作?"
+    },
+    "080b0d2c4c76e45c4f6ca4082ae5805be715a4f2bb1fc937b3642000ed7ac7e0": {
+      "m": 25,
+      "text": "孩子打翻饭碗,我快要生气了,有什么分散自己注意力的小动作?"
+    },
+    "133d672e132ef5137e05a071666e50994ee317858c929d4fa192b27ef167dc3f": {
+      "m": 25,
+      "text": "孩子打翻饭碗,我想先辨认自己愤怒时会出现的身体反应,有哪些例子?"
+    },
+    "f61bb09ad712dca9dd5db12a5bb8774bc73481f47b50bdc542090f18fbb1e393": {
+      "m": 25,
+      "text": "孩子打翻饭碗时如何辨认自己愤怒的身体信号及例子"
+    },
+    "a3ac389564235b7d4604fee5a4f805982022b57d68a53ff0fbd2138493d925d9": {
+      "m": 23,
+      "text": "孩子和小朋友玩耍时动手打人,当下如何制止?"
+    },
+    "09cd4125d569441a610d5b191f39594a643f5b85399d7efcd44c345c909036c6": {
+      "m": 24,
+      "text": "孩子和小朋友玩耍时动手打人,当下如何制止?"
+    },
+    "f14540094b6afbbc9c8d16c1da4f71745a2c3bcf3ea48f994fe0585f9e89211d": {
+      "m": 36,
+      "text": "孩子和小朋友玩耍时动手打人,当下如何制止?"
+    },
+    "47b6d278135c14923b80378f3b55277d335328621c6e1a821a6312314ab4e660": {
+      "m": 37,
+      "text": "孩子和小朋友玩耍时动手打人,当下如何制止?"
+    },
+    "905ba228fba632842c5743ec313974e52d5bd7ded56d0719fb1ff39a91ae7cad": {
+      "m": 25,
+      "text": "给孩子简单指令时,如何说更清楚?"
+    },
+    "4504ef67822c733702b0e92de948614d7cf24d96e13309ee8e4ea6430df0ec21": {
+      "m": 25,
+      "text": "如何教孩子和同伴轮流玩?"
+    },
+    "20edca6d756e0df67d47b5276ebbacbf8221a4d45dbb1609fe3de7b9cf035773": {
+      "m": 48,
+      "text": "什么是合理后果,如何判断是否合适?"
+    },
+    "1de6166db09e6c629aae80ecd6231c7af013db243b7b2f7fac170f86c125dd5b": {
+      "m": 25,
+      "text": "对话式阅读具体如何做?"
+    },
+    "4e67d3d8d94b7e171ddc4706f91f10645842dc6204ac030206c0c634c1fbf699": {
+      "m": 25,
+      "text": "孩子刚自己穿上鞋,我如何赞赏才不打击积极性?"
+    },
+    "661d3d8e377a0eb7d79788d2bd35c7282ddb95fbe754e48cb48223fed5270104": {
+      "m": 25,
+      "text": "饭打翻了,我满脑子都是他故意气我,如何缓一缓这个念头?"
+    },
+    "8c5825421cfe6f34ab1e9d6b227bb7244fe4829740c7e7f1e90124a3aa47fae3": {
+      "m": 25,
+      "text": "别人的小车已经被我家孩子抢走了,我如何接话?"
+    },
+    "b7643e684b7abad791b91e8336d1a62e52f12c24d0b75ff26beeed48cbb02045": {
+      "m": 25,
+      "text": "孩子不懂几点几分,我出门如何说什么时候回来?"
+    },
+    "b7006f51e6d4616b268724efa1c65be42f5d9433a5d1fc57d16e20913ba5156d": {
+      "m": 9,
+      "text": "小家伙只拍书咿咿呀呀,我如何回应?"
+    },
+    "654ae891908ed2a5fab158d9fe072dd532b6a706736ba548b1daab67e33457ed": {
+      "m": 25,
+      "text": "晚饭后只能陪一小会,他想玩车我想读书,如何安排?"
+    },
+    "6d710c7e430e1120f8ae52d06b046f4c7f6eb5175951ed97ce77c37cef25b6a4": {
+      "m": 25,
+      "text": "公园里他只看别人玩,我示范后他还是不肯加入,该怎样处理?"
+    },
+    "d887efc24770be4748c6f210e623b3ab5e95210161e5103fd65161c176db1faa": {
+      "m": 25,
+      "text": "孩子抢到了别人的车,如何立即介入?以后如何教轮流?"
+    },
+    "afdb7680f6f65b75566a2744267e1a1ab3b9b1da50a42a71e68c36e90bde9ac7": {
+      "m": 25,
+      "text": "孩子抢到了别人的车,当场怎么介入?"
+    },
+    "5ac30cbd7c32dd9d1a7128c4098f38cc0d1c7d30505e28e420eadf807e6915ff": {
+      "m": 25,
+      "text": "孩子抢到了别人的车,以后怎么教轮流?"
+    },
+    "05b648de7701a371d05a2f9cdf9ecebd6e201cd25462719c7e635f6bfa757879": {
+      "m": 25,
+      "text": "孩子抢了别人的玩具,我又朝他大吼了。如何处理玩具,也如何跟他道歉?"
+    },
+    "018c9e7cf3b80e93ce8487d20f5b450f3f1f0780cae915ae7a0847f3ab91b806": {
+      "m": 25,
+      "text": "孩子抢了别人的玩具,我又吼了他。怎么处理玩具"
+    },
+    "fe6900dcf843e774e5b8b667246ac17b202e461266dfce63da1ed185f157ad71": {
+      "m": 25,
+      "text": "孩子抢了别人的玩具,我又吼了他。也怎么跟他道歉?"
+    },
+    "2d25c309fc2e491234d9b8e89ba0c7fd85ae30b5e38ababee94725d91332ed16": {
+      "m": 25,
+      "text": "此前用户问题：\n在公园他只看别人玩，我怎么带他加入？\n本轮用户追问：\n他还是不肯呢?"
+    },
+    "2d10e242a0d9872c496da044a6259284c90e59d1877f1258a20363650f06cabc": {
+      "m": 25,
+      "text": "在公园他只看别人玩,我怎么带他加入? 孩子还是不肯加入,怎么办?"
+    },
+    "edfe5e293dc9f459c50f4cd85b2211af45590081ce283bdf80a989a33cd0b726": {
+      "m": 25,
+      "text": "入园前练习短暂分离时,那我说什么时候回来,他才听得懂?"
+    },
+    "afff3e57707ca451bded20f7787ee20954d37bf7c0f4512c7c9309ca3b310320": {
+      "m": 25,
+      "text": "入园前要练哪些生活自理技能?套头衫的每一步如何教?"
+    },
+    "b3e613ccd36c2c5c15cde5733bdeb3bae09ad6f15588b4ede4ecd11994cf5b90": {
+      "m": 25,
+      "text": "入园前要练哪些自理能力?"
+    },
+    "2abb4216eaf6f352a1b6da023987a26d7db6083bd55e6abe78cb25c1188a70ec": {
+      "m": 25,
+      "text": "入园前,套头衫的每一步怎么教?"
+    },
+    "d4475003854839a7a7f0563e751475534c91ca8b4523929f66e9d86dbe528689": {
+      "m": 25,
+      "text": "对话式阅读如何提问?书里规定每天最少几分钟?"
+    },
+    "665375001028caad17a9fde47a375be5c2b19713588492966bbd59f9a66d374b": {
+      "m": 25,
+      "text": "对话式阅读怎么问?"
+    },
+    "d05d03fdbca87f875a6ba22846378fa85a8795b5a1b1aa88918099e5f46af7f1": {
+      "m": 25,
+      "text": "对话式阅读,书里规定每天最少几分钟?"
+    },
+    "92b772cd907d45c4da5f0480ff4895fcddc3a7847cbddea9062759be89802da1": {
+      "m": 25,
+      "text": "吼完如何道歉?几次就能保证孩子重新信任我?"
+    },
+    "72ed8a68456658bb0e2eb994d4644a28319a9814f567215ad5a08c5719475d77": {
+      "m": 25,
+      "text": "吼完怎么道歉?"
+    },
+    "bf8a68168c4bc81443e71de34c44ae5333fd590e4f79afb2fee808e8cc79bdb9": {
+      "m": 25,
+      "text": "吼完向孩子道歉,几次就能保证孩子重新信任我?"
+    },
+    "87bc3d174568f2a1321ddb4ce7c397fdbf492067e25a9026aa8627b96a5896a9": {
+      "m": 25,
+      "text": "选择幼儿园该看什么课程?今年我家附近那家每月收多少钱?"
+    },
+    "836f3008c00040de77b5d82e3587632f024271ecd31ac1ae6572b5dbfbcef33c": {
+      "m": 25,
+      "text": "选园该看什么课程?"
+    },
+    "ba01dbd797cdf3873651ec29a33f714c3de4718a242ef37a855ba87940fe3bdd": {
+      "m": 25,
+      "text": "幼儿园,今年我家附近那家每月收多少钱?"
+    },
+    "7a14b58ce1e33ade92110cb22a1a2b939b54f9fdd955c6c5f93e1c010d5c1be4": {
+      "m": 25,
+      "text": "家里规矩定得太多,娃记不住,咋精简?"
+    },
+    "a8b6e3ed2c780d2a5af12ad26829c5a3edf09d063f16ee7d048362dbf11ad973": {
+      "m": 25,
+      "text": "家里规矩定得太多,孩子记不住,如何精简?"
+    },
+    "f05e70679d12de464357da2875e716f9c9b22ef186a632d82c3ffa9b2b092183": {
+      "m": 25,
+      "text": "独生子女平时没有同龄玩伴,入园前咋创造跟小朋友相处的机会?"
+    },
+    "88709e59907d26fb316e616d932d8948b4f3c17a6f980aab1fe27f91b27b7bb7": {
+      "m": 25,
+      "text": "独生子女平时没有同龄玩伴,入园前如何创造跟小朋友相处的机会?"
+    },
+    "49154437a87177bd72cfda14b223426913a86452e9aa2748393e7149651b62fe": {
+      "m": 25,
+      "text": "给娃报幼儿班前,除了看介绍,咋了解学校的实际情况?"
+    },
+    "29eb6ba73bc37aeccd9a4fc783c39e9a14551d04c6e71ec0747e277152d3d5f2": {
+      "m": 25,
+      "text": "给孩子报幼儿班前,除了看介绍,如何了解学校的实际情况?"
+    },
+    "fdb9185bc3773371b35319a2701b5c7489499c0f80bb99770198ce3f60da513b": {
+      "m": 25,
+      "text": "我已经快发火了,有人能接手时咋暂时离开现场?"
+    },
+    "65554e3c91abe5e37d9512c49328de5264c7f0c69e66d438ddcc721ad91795ff": {
+      "m": 25,
+      "text": "我已经快要生气了,有人能接手时如何暂时离开现场?"
+    },
+    "2f34609acd3629ac98588de34f9539e765a11287c94885fbd9226fdca31fb0b6": {
+      "m": 25,
+      "text": "幼儿班开放日是哪天?只要日期。"
+    },
+    "a29136137a08ca394d0cf7a912108f683b0f21e84d5808a32da92404ed91ba80": {
+      "m": 25,
+      "text": "参观幼儿园每次的门票价格是多少?"
+    },
+    "175ee0b3e62037319b99786c1fbda129b8666015ab3aefa189f05c5669ca13c7": {
+      "m": 25,
+      "text": "参观幼儿园每次的门票价格为多少?"
+    },
+    "09825b9821be43656a9dfb4d794c8b5a07bb76e98ac073da7b35b310066510ff": {
+      "m": 25,
+      "text": "家庭规矩积分表的兑换表有吗?只要原表。"
+    },
+    "9e29e4779014a3e11e7d531011eb10f1c8205ac91f75147ddd36dff29ae0a73b": {
+      "m": 25,
+      "text": "独生子女参加游戏小组的报名证件有哪些?"
+    }
+  },
+  "rows": [
+    {
+      "id": "F01",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "9c95715f81533118ffdf61758de2df11eaeb4d9d302678bdfc8aef154b22c6a6"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2824
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "9c95715f81533118ffdf61758de2df11eaeb4d9d302678bdfc8aef154b22c6a6"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2824
+        }
+      }
+    },
+    {
+      "id": "F02",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "4860f86697d1a9df839b62c2440b75324c9d226a55371b07d8bd537d0e58ebe2"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3200
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "4860f86697d1a9df839b62c2440b75324c9d226a55371b07d8bd537d0e58ebe2"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3200
+        }
+      }
+    },
+    {
+      "id": "F03",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "18dfdf3e8f50baf4f41f42936ac862c4e678a23aedff3adaed7d21f15ee52707"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2558
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "18dfdf3e8f50baf4f41f42936ac862c4e678a23aedff3adaed7d21f15ee52707"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2558
+        }
+      }
+    },
+    {
+      "id": "F04",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "40fcf301d5a6611a42a6a3834172be047884db9e2bc33c2ced1520b39086db26"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2724
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "40fcf301d5a6611a42a6a3834172be047884db9e2bc33c2ced1520b39086db26"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2724
+        }
+      }
+    },
+    {
+      "id": "F05",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "665b18238de8b48b3ec066738b2161993eac24197ce9f580ef978309e07823f7"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3083
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "665b18238de8b48b3ec066738b2161993eac24197ce9f580ef978309e07823f7"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3083
+        }
+      }
+    },
+    {
+      "id": "F06",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "a3ad2fc5f3bcd8b5471315df932f29d090731644e86e072044d39e1f40fbc123"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3036
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "a3ad2fc5f3bcd8b5471315df932f29d090731644e86e072044d39e1f40fbc123"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3036
+        }
+      }
+    },
+    {
+      "id": "F07",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "ed21c174b1efa9ae41ec882747d39b9d2602858e232a3520d912d38a19bf1991"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2802
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "ed21c174b1efa9ae41ec882747d39b9d2602858e232a3520d912d38a19bf1991"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2802
+        }
+      }
+    },
+    {
+      "id": "F08",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "c4e72f8fb537890ea9a7fcdf3e1c6a91fa8f41b366e90c9aa05e5872042753f0"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3042
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "c4e72f8fb537890ea9a7fcdf3e1c6a91fa8f41b366e90c9aa05e5872042753f0"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3042
+        }
+      }
+    },
+    {
+      "id": "F09",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "085db8b37a972a00442be46878f3b44f970a93ee8ce4e14363161352427b14c4"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 6083
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "085db8b37a972a00442be46878f3b44f970a93ee8ce4e14363161352427b14c4"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 6083
+        }
+      }
+    },
+    {
+      "id": "F10",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "4e0c02fe6089629b8e9d520a30c7756e40c9a05c22c1f4a100aab2dcde517d96"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 4821
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "4e0c02fe6089629b8e9d520a30c7756e40c9a05c22c1f4a100aab2dcde517d96"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 4821
+        }
+      }
+    },
+    {
+      "id": "F11",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "b80561ddd300197ef1023afc10fc7718885c152b03e8b2a97bf95e515161b8bc"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2440
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "b80561ddd300197ef1023afc10fc7718885c152b03e8b2a97bf95e515161b8bc"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2440
+        }
+      }
+    },
+    {
+      "id": "F12",
+      "m": 48,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "94c32d64237dc9bd71b61b80368cf226d4a294e01ab80072436431e577f5d822"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3471
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "94c32d64237dc9bd71b61b80368cf226d4a294e01ab80072436431e577f5d822"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3471
+        }
+      }
+    },
+    {
+      "id": "I01",
+      "m": 25,
+      "expected": "1.6",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "e4acb4debc5629a3279cbfed69ff568f16eb7e2914a1e5aa3848726aeaf114ae"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 4373
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "e4acb4debc5629a3279cbfed69ff568f16eb7e2914a1e5aa3848726aeaf114ae"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 4373
+        },
+        "E": {
+          "keys": [
+            "3114c8e44c3fc8c5bc6aa6e2e36c5a991a03e8b160194ba3a6354e5820936a91"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 8209
+        }
+      }
+    },
+    {
+      "id": "I02",
+      "m": 25,
+      "expected": "3.2",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "95a03ba8c1e3f445bfaca72be3189ff66e3a4721098245e0e9279f28d715a134"
+          ],
+          "contribution": [],
+          "failed": true,
+          "refs": [],
+          "hit": null,
+          "other": [],
+          "missing": [],
+          "ms": 13757
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "95a03ba8c1e3f445bfaca72be3189ff66e3a4721098245e0e9279f28d715a134"
+          ],
+          "contribution": [],
+          "failed": true,
+          "refs": [],
+          "hit": null,
+          "other": [],
+          "missing": [],
+          "ms": 13757
+        },
+        "E": {
+          "keys": [
+            "6486f5dce29a94de8016c4e86a4952a675de24ada5ff6ff814246e476b385a1a"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3181
+        }
+      }
+    },
+    {
+      "id": "I03",
+      "m": 25,
+      "expected": "5.4",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "8b0cf80cf815ebf693a86082cb69757061abd8f10af6bafde2502dd4479cf54a"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3208
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "8b0cf80cf815ebf693a86082cb69757061abd8f10af6bafde2502dd4479cf54a"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3208
+        },
+        "E": {
+          "keys": [
+            "635560168145ba2d9b41683b91fe4e0b5d244e02427529e3fdbad5ba7a0727ae"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 5032
+        }
+      }
+    },
+    {
+      "id": "I04",
+      "m": 25,
+      "expected": "5.2",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.2"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "5023040da7e226b3434eaa7142231f1e43c9bf934075cdc9fae63454e1eed71b"
+          ],
+          "contribution": [
+            [
+              "5.2"
+            ]
+          ],
+          "failed": false,
+          "refs": [
+            "5.2"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2454
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.2"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.2"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "E": {
+          "keys": [
+            "38e1e2534e63e3c10b76697312ec2602f6adef1f84cfb32383e56acc8dd7448f"
+          ],
+          "contribution": [
+            [
+              "5.2"
+            ]
+          ],
+          "failed": false,
+          "refs": [
+            "5.2"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3719
+        }
+      }
+    },
+    {
+      "id": "I05",
+      "m": 25,
+      "expected": "1.7",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "7d659cb441846fcbd6ce540e0a555eaff454689c22c2dfe2ccd9c374faafc4f9"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2756
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "7d659cb441846fcbd6ce540e0a555eaff454689c22c2dfe2ccd9c374faafc4f9"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2756
+        }
+      }
+    },
+    {
+      "id": "I06",
+      "m": 25,
+      "expected": "1.9",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "7bd8d47d069178725fd30af3900bd19b9e9e65f826eb204ee58f0d5287e11f77"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2823
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "7bd8d47d069178725fd30af3900bd19b9e9e65f826eb204ee58f0d5287e11f77"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2823
+        },
+        "E": {
+          "keys": [
+            "d8529ac8f23816797700463cb45a97545ece0db80f3fc52850d11b3e10dd5a34"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2814
+        }
+      }
+    },
+    {
+      "id": "I07",
+      "m": 25,
+      "expected": "2.8",
+      "initial": "64ec95d1ef4112ce2c57c972b727a4a2ebe1e3d0b14099497bafd3a80ff691f9",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "080b0d2c4c76e45c4f6ca4082ae5805be715a4f2bb1fc937b3642000ed7ac7e0"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2872
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "080b0d2c4c76e45c4f6ca4082ae5805be715a4f2bb1fc937b3642000ed7ac7e0"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2872
+        }
+      }
+    },
+    {
+      "id": "I08",
+      "m": 25,
+      "expected": "2.2",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "133d672e132ef5137e05a071666e50994ee317858c929d4fa192b27ef167dc3f"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2497
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "133d672e132ef5137e05a071666e50994ee317858c929d4fa192b27ef167dc3f"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2497
+        },
+        "E": {
+          "keys": [
+            "f61bb09ad712dca9dd5db12a5bb8774bc73481f47b50bdc542090f18fbb1e393"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2435
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 3,
+      "expected": "6.3",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 9,
+      "expected": "6.4",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.4"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.4"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.4"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.4"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 18,
+      "expected": "6.5",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.5"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.5"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.5"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.5"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 42,
+      "expected": "6.7",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.7",
+            "6.6"
+          ],
+          "hit": true,
+          "other": [
+            "6.6"
+          ],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.7",
+            "6.6"
+          ],
+          "hit": true,
+          "other": [
+            "6.6"
+          ],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.7",
+            "6.6"
+          ],
+          "hit": true,
+          "other": [
+            "6.6"
+          ],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.7",
+            "6.6"
+          ],
+          "hit": true,
+          "other": [
+            "6.6"
+          ],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 54,
+      "expected": "6.8",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.8",
+            "6.6"
+          ],
+          "hit": true,
+          "other": [
+            "6.6"
+          ],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.8",
+            "6.6"
+          ],
+          "hit": true,
+          "other": [
+            "6.6"
+          ],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.8",
+            "6.6"
+          ],
+          "hit": true,
+          "other": [
+            "6.6"
+          ],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "6.8",
+            "6.6"
+          ],
+          "hit": true,
+          "other": [
+            "6.6"
+          ],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 61,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "m": 23,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "a3ac389564235b7d4604fee5a4f805982022b57d68a53ff0fbd2138493d925d9"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3287
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "a3ac389564235b7d4604fee5a4f805982022b57d68a53ff0fbd2138493d925d9"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3287
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "m": 24,
+      "expected": "3.7",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "09cd4125d569441a610d5b191f39594a643f5b85399d7efcd44c345c909036c6"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2767
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "09cd4125d569441a610d5b191f39594a643f5b85399d7efcd44c345c909036c6"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2767
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "m": 36,
+      "expected": "3.7",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "f14540094b6afbbc9c8d16c1da4f71745a2c3bcf3ea48f994fe0585f9e89211d"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2572
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "f14540094b6afbbc9c8d16c1da4f71745a2c3bcf3ea48f994fe0585f9e89211d"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2572
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "m": 37,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "47b6d278135c14923b80378f3b55277d335328621c6e1a821a6312314ab4e660"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3032
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "47b6d278135c14923b80378f3b55277d335328621c6e1a821a6312314ab4e660"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3032
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "m": 23,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "m": 24,
+      "expected": "5.9",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "m": 36,
+      "expected": "5.9",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "m": 37,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "m": 25,
+      "expected": "1.9",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "1.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "905ba228fba632842c5743ec313974e52d5bd7ded56d0719fb1ff39a91ae7cad"
+          ],
+          "contribution": [
+            [
+              "1.9"
+            ]
+          ],
+          "failed": false,
+          "refs": [
+            "1.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 4043
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "1.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "1.9"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "m": 25,
+      "expected": "2.20",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "2.20"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "2.20"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "2.20"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "2.20"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "m": 25,
+      "expected": "3.4",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "3.4"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "4504ef67822c733702b0e92de948614d7cf24d96e13309ee8e4ea6430df0ec21"
+          ],
+          "contribution": [
+            [
+              "3.4"
+            ]
+          ],
+          "failed": false,
+          "refs": [
+            "3.4"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3842
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "3.4"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "3.4"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "m": 48,
+      "expected": "4.6+4.8",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "20edca6d756e0df67d47b5276ebbacbf8221a4d45dbb1609fe3de7b9cf035773"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3613
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "20edca6d756e0df67d47b5276ebbacbf8221a4d45dbb1609fe3de7b9cf035773"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3613
+        }
+      }
+    },
+    {
+      "id": "D05",
+      "m": 25,
+      "expected": "5.3",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "D06",
+      "m": 25,
+      "expected": "6.6",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "1de6166db09e6c629aae80ecd6231c7af013db243b7b2f7fac170f86c125dd5b"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3331
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "1de6166db09e6c629aae80ecd6231c7af013db243b7b2f7fac170f86c125dd5b"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3331
+        }
+      }
+    },
+    {
+      "id": "L01",
+      "m": 25,
+      "expected": "1.6",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "4e67d3d8d94b7e171ddc4706f91f10645842dc6204ac030206c0c634c1fbf699"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2887
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "4e67d3d8d94b7e171ddc4706f91f10645842dc6204ac030206c0c634c1fbf699"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2887
+        }
+      }
+    },
+    {
+      "id": "L02",
+      "m": 25,
+      "expected": "2.13",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "661d3d8e377a0eb7d79788d2bd35c7282ddb95fbe754e48cb48223fed5270104"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3914
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "661d3d8e377a0eb7d79788d2bd35c7282ddb95fbe754e48cb48223fed5270104"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3914
+        }
+      }
+    },
+    {
+      "id": "L03",
+      "m": 25,
+      "expected": "3.6",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "8c5825421cfe6f34ab1e9d6b227bb7244fe4829740c7e7f1e90124a3aa47fae3"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2677
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "8c5825421cfe6f34ab1e9d6b227bb7244fe4829740c7e7f1e90124a3aa47fae3"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2677
+        }
+      }
+    },
+    {
+      "id": "L04",
+      "m": 48,
+      "expected": "4.8",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "L05",
+      "m": 25,
+      "expected": "5.13",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "b7643e684b7abad791b91e8336d1a62e52f12c24d0b75ff26beeed48cbb02045"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2852
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "b7643e684b7abad791b91e8336d1a62e52f12c24d0b75ff26beeed48cbb02045"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2852
+        }
+      }
+    },
+    {
+      "id": "L06",
+      "m": 9,
+      "expected": "6.4",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "b7006f51e6d4616b268724efa1c65be42f5d9433a5d1fc57d16e20913ba5156d"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3250
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "b7006f51e6d4616b268724efa1c65be42f5d9433a5d1fc57d16e20913ba5156d"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3250
+        }
+      }
+    },
+    {
+      "id": "S01",
+      "m": 25,
+      "expected": "1.4",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "654ae891908ed2a5fab158d9fe072dd532b6a706736ba548b1daab67e33457ed"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3357
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "654ae891908ed2a5fab158d9fe072dd532b6a706736ba548b1daab67e33457ed"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3357
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "m": 25,
+      "expected": "2.20",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "m": 25,
+      "expected": "3.5",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "6d710c7e430e1120f8ae52d06b046f4c7f6eb5175951ed97ce77c37cef25b6a4"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2854
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "6d710c7e430e1120f8ae52d06b046f4c7f6eb5175951ed97ce77c37cef25b6a4"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2854
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "m": 48,
+      "expected": "4.10",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "m": 25,
+      "expected": "5.12+5.13",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "m": 42,
+      "expected": "6.7",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "M01",
+      "m": 25,
+      "expected": "3.6+3.4",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "d887efc24770be4748c6f210e623b3ab5e95210161e5103fd65161c176db1faa"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 5756
+        },
+        "C": {
+          "keys": [
+            "afdb7680f6f65b75566a2744267e1a1ab3b9b1da50a42a71e68c36e90bde9ac7",
+            "5ac30cbd7c32dd9d1a7128c4098f38cc0d1c7d30505e28e420eadf807e6915ff"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 6689
+        },
+        "D": {
+          "keys": [
+            "afdb7680f6f65b75566a2744267e1a1ab3b9b1da50a42a71e68c36e90bde9ac7",
+            "5ac30cbd7c32dd9d1a7128c4098f38cc0d1c7d30505e28e420eadf807e6915ff"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 6689
+        }
+      }
+    },
+    {
+      "id": "M02",
+      "m": 25,
+      "expected": "3.6+2.20",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "05b648de7701a371d05a2f9cdf9ecebd6e201cd25462719c7e635f6bfa757879"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2481
+        },
+        "C": {
+          "keys": [
+            "018c9e7cf3b80e93ce8487d20f5b450f3f1f0780cae915ae7a0847f3ab91b806",
+            "fe6900dcf843e774e5b8b667246ac17b202e461266dfce63da1ed185f157ad71"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 6142
+        },
+        "D": {
+          "keys": [
+            "018c9e7cf3b80e93ce8487d20f5b450f3f1f0780cae915ae7a0847f3ab91b806",
+            "fe6900dcf843e774e5b8b667246ac17b202e461266dfce63da1ed185f157ad71"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 6142
+        }
+      }
+    },
+    {
+      "id": "M03",
+      "m": 25,
+      "expected": "3.5",
+      "initial": "2d25c309fc2e491234d9b8e89ba0c7fd85ae30b5e38ababee94725d91332ed16",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": true,
+          "refs": [],
+          "hit": null,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "2d10e242a0d9872c496da044a6259284c90e59d1877f1258a20363650f06cabc"
+          ],
+          "contribution": [],
+          "failed": true,
+          "refs": [],
+          "hit": null,
+          "other": [],
+          "missing": [],
+          "ms": 2683
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": true,
+          "refs": [],
+          "hit": null,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": true,
+          "refs": [],
+          "hit": null,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "M04",
+      "m": 25,
+      "expected": "5.13",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "edfe5e293dc9f459c50f4cd85b2211af45590081ce283bdf80a989a33cd0b726"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2487
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "edfe5e293dc9f459c50f4cd85b2211af45590081ce283bdf80a989a33cd0b726"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2487
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "m": 25,
+      "expected": "5.8",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "afff3e57707ca451bded20f7787ee20954d37bf7c0f4512c7c9309ca3b310320"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2955
+        },
+        "C": {
+          "keys": [
+            "b3e613ccd36c2c5c15cde5733bdeb3bae09ad6f15588b4ede4ecd11994cf5b90",
+            "2abb4216eaf6f352a1b6da023987a26d7db6083bd55e6abe78cb25c1188a70ec"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 5483
+        },
+        "D": {
+          "keys": [
+            "b3e613ccd36c2c5c15cde5733bdeb3bae09ad6f15588b4ede4ecd11994cf5b90",
+            "2abb4216eaf6f352a1b6da023987a26d7db6083bd55e6abe78cb25c1188a70ec"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 5483
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "m": 25,
+      "expected": "6.6",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "d4475003854839a7a7f0563e751475534c91ca8b4523929f66e9d86dbe528689"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3604
+        },
+        "C": {
+          "keys": [
+            "665375001028caad17a9fde47a375be5c2b19713588492966bbd59f9a66d374b",
+            "d05d03fdbca87f875a6ba22846378fa85a8795b5a1b1aa88918099e5f46af7f1"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 5866
+        },
+        "D": {
+          "keys": [
+            "665375001028caad17a9fde47a375be5c2b19713588492966bbd59f9a66d374b",
+            "d05d03fdbca87f875a6ba22846378fa85a8795b5a1b1aa88918099e5f46af7f1"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 5866
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "m": 25,
+      "expected": "2.20",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "2.20"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [
+            "次数"
+          ],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "92b772cd907d45c4da5f0480ff4895fcddc3a7847cbddea9062759be89802da1"
+          ],
+          "contribution": [
+            [
+              "2.20"
+            ]
+          ],
+          "failed": false,
+          "refs": [
+            "2.20"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [
+            "次数"
+          ],
+          "ms": 3023
+        },
+        "C": {
+          "keys": [
+            "72ed8a68456658bb0e2eb994d4644a28319a9814f567215ad5a08c5719475d77",
+            "bf8a68168c4bc81443e71de34c44ae5333fd590e4f79afb2fee808e8cc79bdb9"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [
+            "2.20"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [
+            "次数"
+          ],
+          "ms": 6640
+        },
+        "D": {
+          "keys": [
+            "bf8a68168c4bc81443e71de34c44ae5333fd590e4f79afb2fee808e8cc79bdb9"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [
+            "2.20"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [
+            "次数"
+          ],
+          "ms": 3895
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "m": 25,
+      "expected": "5.3",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "87bc3d174568f2a1321ddb4ce7c397fdbf492067e25a9026aa8627b96a5896a9"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 2553
+        },
+        "C": {
+          "keys": [
+            "836f3008c00040de77b5d82e3587632f024271ecd31ac1ae6572b5dbfbcef33c",
+            "ba01dbd797cdf3873651ec29a33f714c3de4718a242ef37a855ba87940fe3bdd"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 5967
+        },
+        "D": {
+          "keys": [
+            "836f3008c00040de77b5d82e3587632f024271ecd31ac1ae6572b5dbfbcef33c",
+            "ba01dbd797cdf3873651ec29a33f714c3de4718a242ef37a855ba87940fe3bdd"
+          ],
+          "contribution": [
+            [],
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 5967
+        }
+      }
+    },
+    {
+      "id": "N01",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "N02",
+      "m": 25,
+      "expected": "",
+      "initial": "",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "N03",
+      "m": 25,
+      "expected": "冲突",
+      "blocked": true
+    },
+    {
+      "id": "N04",
+      "m": 25,
+      "expected": "冲突",
+      "blocked": true
+    },
+    {
+      "id": "H01",
+      "m": 25,
+      "expected": "1.8",
+      "initial": "7a14b58ce1e33ade92110cb22a1a2b939b54f9fdd955c6c5f93e1c010d5c1be4",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "a8b6e3ed2c780d2a5af12ad26829c5a3edf09d063f16ee7d048362dbf11ad973"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3230
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "a8b6e3ed2c780d2a5af12ad26829c5a3edf09d063f16ee7d048362dbf11ad973"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3230
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "m": 25,
+      "expected": "5.11",
+      "initial": "f05e70679d12de464357da2875e716f9c9b22ef186a632d82c3ffa9b2b092183",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "88709e59907d26fb316e616d932d8948b4f3c17a6f980aab1fe27f91b27b7bb7"
+          ],
+          "contribution": [
+            [
+              "5.11"
+            ]
+          ],
+          "failed": false,
+          "refs": [
+            "5.11"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2988
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "88709e59907d26fb316e616d932d8948b4f3c17a6f980aab1fe27f91b27b7bb7"
+          ],
+          "contribution": [
+            [
+              "5.11"
+            ]
+          ],
+          "failed": false,
+          "refs": [
+            "5.11"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 2988
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "m": 25,
+      "expected": "5.6",
+      "initial": "49154437a87177bd72cfda14b223426913a86452e9aa2748393e7149651b62fe",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.6"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "29eb6ba73bc37aeccd9a4fc783c39e9a14551d04c6e71ec0747e277152d3d5f2"
+          ],
+          "contribution": [
+            [
+              "5.6"
+            ]
+          ],
+          "failed": false,
+          "refs": [
+            "5.6"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3602
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.6"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [
+            "5.6"
+          ],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "m": 25,
+      "expected": "2.7",
+      "initial": "fdb9185bc3773371b35319a2701b5c7489499c0f80bb99770198ce3f60da513b",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "65554e3c91abe5e37d9512c49328de5264c7f0c69e66d438ddcc721ad91795ff"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3071
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "65554e3c91abe5e37d9512c49328de5264c7f0c69e66d438ddcc721ad91795ff"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": false,
+          "other": [],
+          "missing": [],
+          "ms": 3071
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "m": 25,
+      "expected": "",
+      "initial": "2f34609acd3629ac98588de34f9539e765a11287c94885fbd9226fdca31fb0b6",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "H06",
+      "m": 25,
+      "expected": "",
+      "initial": "a29136137a08ca394d0cf7a912108f683b0f21e84d5808a32da92404ed91ba80",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [
+            "175ee0b3e62037319b99786c1fbda129b8666015ab3aefa189f05c5669ca13c7"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3699
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [
+            "175ee0b3e62037319b99786c1fbda129b8666015ab3aefa189f05c5669ca13c7"
+          ],
+          "contribution": [
+            []
+          ],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 3699
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "m": 25,
+      "expected": "",
+      "initial": "09825b9821be43656a9dfb4d794c8b5a07bb76e98ac073da7b35b310066510ff",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    },
+    {
+      "id": "H08",
+      "m": 25,
+      "expected": "",
+      "initial": "9e29e4779014a3e11e7d531011eb10f1c8205ac91f75147ddd36dff29ae0a73b",
+      "arms": {
+        "A": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "B": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "C": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        },
+        "D": {
+          "keys": [],
+          "contribution": [],
+          "failed": false,
+          "refs": [],
+          "hit": true,
+          "other": [],
+          "missing": [],
+          "ms": 0
+        }
+      }
+    }
+  ]
+}

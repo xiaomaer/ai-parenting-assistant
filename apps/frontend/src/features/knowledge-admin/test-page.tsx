@@ -117,7 +117,7 @@ export function KnowledgeTestPage() {
                         '，未达到门槛 ' +
                         result.scores.minimum.toFixed(5)
                       : result.reason === 'EMPTY'
-                        ? '暂无合格依据，可调整问题或补充资料'
+                        ? '缺少依据，可调整问题或补充资料'
                         : '命中 ' + result.hits.length + ' 条'}
               </p>
               {result.excludedByAge > 0 && (
@@ -129,6 +129,7 @@ export function KnowledgeTestPage() {
                     {row.title} · {row.author}
                   </h3>
                   <p className="text-sm text-muted-foreground">
+                    {row.support === 'direct' ? '直接支持' : '部分支持'} ·{' '}
                     {months(row.age)} · {row.locator.label} ·{' '}
                     {row.method === 'rerank' ? '重排得分' : '余弦相似度'}{' '}
                     {row.score.toFixed(3)}

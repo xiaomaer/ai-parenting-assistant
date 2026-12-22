@@ -1,3 +1,4 @@
+import { ageConflict } from '../knowledge/answer-boundaries.js';
 import type { ActivityReporter } from './activity.js';
 import { waitWithAbort } from './abort.js';
 import {
@@ -192,6 +193,8 @@ export function withKnowledge(
 
           if (safety) status = 'skipped';
           else if (context.ageMonths === null) status = 'age_unknown';
+          else if (ageConflict(row.inputText, context.ageMonths))
+            status = 'age_conflict';
           else {
             try {
               hits = (await retrieve(context.query, signal, 0)).chunks;

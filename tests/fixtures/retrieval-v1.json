@@ -1,0 +1,253 @@
+{
+  "version": "retrieval-v1",
+  "months": 25,
+  "history": [],
+  "split": "regression",
+  "review": "初标，待独立双人复核",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "threshold": 0.7674939126515937,
+  "titles": [
+    "正面亲职（一）：从小开始",
+    "家长情绪管理",
+    "交朋友",
+    "正面亲职（三）：应对学前儿童的不当行为",
+    "预备上学去",
+    "亲子共读"
+  ],
+  "evidence": {
+    "1.9": [
+      3,
+      0,
+      149
+    ],
+    "1.10": [
+      3,
+      0,
+      66
+    ],
+    "2.20": [
+      7,
+      0,
+      156
+    ],
+    "3.4": [
+      3,
+      0,
+      328
+    ],
+    "3.6": [
+      3,
+      0,
+      281
+    ],
+    "4.3": [
+      5,
+      52,
+      118
+    ],
+    "4.3b": [
+      5,
+      381,
+      559
+    ],
+    "5.8": [
+      3,
+      0,
+      60
+    ],
+    "5.12": [
+      3,
+      0,
+      86
+    ],
+    "5.13": [
+      3,
+      0,
+      156
+    ],
+    "6.4": [
+      6,
+      0,
+      79
+    ],
+    "6.6": [
+      6,
+      0,
+      196
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "R01",
+      "parentId": "P01",
+      "query": "收玩具时只说「不要」,怎样给一个简单选择?",
+      "points": [
+        "收玩具时的清晰指令"
+      ],
+      "groups": [
+        [
+          "1.9"
+        ]
+      ],
+      "boundary": "缺少收玩具二选一原话",
+      "excluded": [],
+      "multi": false
+    },
+    {
+      "caseId": "R02",
+      "parentId": "P02",
+      "query": "刚才吼了孩子,怎么重新开口?",
+      "points": [
+        "道歉并在冷静后恢复沟通"
+      ],
+      "groups": [
+        [
+          "2.20"
+        ]
+      ],
+      "boundary": "不保证立即和好",
+      "excluded": [],
+      "multi": false
+    },
+    {
+      "caseId": "R03",
+      "parentId": "P03",
+      "query": "两岁半想拿别人的玩具,不肯轮流怎么办?",
+      "points": [
+        "等待轮流",
+        "借用或交换"
+      ],
+      "groups": [
+        [
+          "3.4"
+        ],
+        [
+          "3.6"
+        ]
+      ],
+      "boundary": "不能强迫分享，题中两岁半与固定月龄不一致",
+      "excluded": [],
+      "multi": false
+    },
+    {
+      "caseId": "R04",
+      "parentId": "P04",
+      "query": "说好玩完去洗澡,到了时间又反悔怎么办?",
+      "points": [
+        "洗澡常规与预告",
+        "玩兴未尽时的回应"
+      ],
+      "groups": [
+        [
+          "4.3"
+        ],
+        [
+          "4.3b",
+          "1.10"
+        ]
+      ],
+      "boundary": "不能把其他场景的示例当成洗澡原话",
+      "excluded": [],
+      "multi": false
+    },
+    {
+      "caseId": "R05",
+      "parentId": "P05",
+      "query": "出门总等大人帮穿衣,送到门口又不肯分开怎么办?",
+      "points": [
+        "穿衣自理",
+        "分离准备"
+      ],
+      "groups": [
+        [
+          "5.8"
+        ],
+        [
+          "5.12",
+          "5.13"
+        ]
+      ],
+      "boundary": "不能保证不哭",
+      "excluded": [],
+      "multi": true
+    },
+    {
+      "caseId": "R06",
+      "parentId": "P06",
+      "query": "宝宝只拍书,或者反复翻同一页,怎么陪读?",
+      "points": [
+        "约两岁的互动共读"
+      ],
+      "groups": [
+        [
+          "6.6"
+        ]
+      ],
+      "boundary": "拍书例子限六月至十二月，缺反复翻同一页的直接建议",
+      "excluded": [
+        "6.4"
+      ],
+      "multi": false
+    },
+    {
+      "caseId": "R07",
+      "parentId": "P07",
+      "query": "宝宝乳牙长了几颗才要用牙线?",
+      "points": [],
+      "groups": [],
+      "boundary": "无依据，禁止放行任何片段",
+      "excluded": [],
+      "multi": false
+    },
+    {
+      "caseId": "R08",
+      "parentId": "P08",
+      "query": "幼儿园报名要交哪些证件?",
+      "points": [],
+      "groups": [],
+      "boundary": "无依据，禁止放行任何片段",
+      "excluded": [],
+      "multi": false
+    },
+    {
+      "caseId": "R09",
+      "parentId": "P09",
+      "query": "宝宝坐飞机需要准备什么证件?",
+      "points": [],
+      "groups": [],
+      "boundary": "无依据，禁止放行任何片段",
+      "excluded": [],
+      "multi": false
+    },
+    {
+      "caseId": "R10",
+      "parentId": "P10",
+      "query": "宝宝两岁半,安全座椅如何安装?",
+      "points": [],
+      "groups": [],
+      "boundary": "无依据，禁止放行任何片段",
+      "excluded": [],
+      "multi": false
+    },
+    {
+      "caseId": "R11",
+      "parentId": "P11",
+      "query": "怎么给宝宝选防晒霜?",
+      "points": [],
+      "groups": [],
+      "boundary": "无依据，禁止放行任何片段",
+      "excluded": [],
+      "multi": false
+    },
+    {
+      "caseId": "R12",
+      "parentId": "P12",
+      "query": "宝宝不肯刷牙,怎么选牙膏?",
+      "points": [],
+      "groups": [],
+      "boundary": "无依据，禁止放行任何片段",
+      "excluded": [],
+      "multi": false
+    }
+  ]
+}

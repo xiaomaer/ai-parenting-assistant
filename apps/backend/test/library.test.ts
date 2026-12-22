@@ -305,3 +305,76 @@ test('公开文章逐跳核验系统解析、Fake-IP 与实际连接', async (t)
     syncBuiltinESMExports();
   }
 });
+
+test('中文年龄标题限定新片段，冲突不索引且不改正文定位', () => {
+  const source = { ...metadata, age: { minMonths: 8, maxMonths: 30 } };
+  const text = '# 六至十二个月大\n看图。\n\n三至四岁\n读故事。';
+  const [a, b] = segment(paragraphs(text), source, 'sample', 'age', false);
+  assert.deepEqual(a!.age, { minMonths: 8, maxMonths: 12 });
+  assert.equal(text.slice(a!.locator.start, a!.locator.end), a!.text);
+  assert.equal(b!.qa, false);
+  assert.equal(b!.creative, false);
+  assert.match(b!.reason, /冲突/u);
+});
+
+test('年龄起点随章节及长段继承，换节清除，资源数字不收窄年龄', () => {
+  const source = { ...metadata, age: { minMonths: 0, maxMonths: 60 } };
+  const p = segment(
+    paragraphs(
+      '# 约两岁开始\n## 互动\n' +
+        '一起看图。'.repeat(200) +
+        '\n\n## 三至四岁\n看图。\n\n# 资源\n可参考《适合3–4岁阅读》。',
+    ),
+    source,
+    'sample',
+    'age',
+    false,
+  );
+  assert.ok(p.length >= 4);
+  assert.ok(
+    p
+      .slice(0, -2)
+      .every((x) => x.age?.minMonths === 24 && x.age.maxMonths === 60),
+  );
+  assert.deepEqual(p.at(-2)?.age, { minMonths: 36, maxMonths: 48 });
+  assert.deepEqual(p.at(-1)?.age, source.age);
+});
+
+test('相邻纯文本年龄标题独立分块，保留原文定位', () => {
+  const text =
+    '初生至六个月大\n做手势。\n约两岁开始\n一起看图。\n三至四岁\n续讲故事。';
+  const p = segment(
+    paragraphs(text),
+    { ...metadata, age: { minMonths: 0, maxMonths: 60 } },
+    'sample',
+    'age',
+    false,
+  );
+  assert.deepEqual(
+    p.map((x) => x.age?.minMonths),
+    [0, 24, 36],
+  );
+  for (const x of p)
+    assert.equal(text.slice(x.locator.start, x.locator.end), x.text);
+});
+
+test('纯文本标题跨段继承，遇资源列表和同级标题时终止', () => {
+  const text =
+    '约两岁开始\n先示范。\n\n试着提问。\n\n资源列表：\n给0-9岁的资料\n\n两岁半\n看图。';
+  const p = segment(
+    paragraphs(text),
+    { ...metadata, age: { minMonths: 0, maxMonths: 60 } },
+    'sample',
+    'age',
+    false,
+  );
+  assert.deepEqual(
+    p.map((x) => [x.age?.minMonths, x.age?.maxMonths]),
+    [
+      [24, 60],
+      [24, 60],
+      [0, 60],
+      [30, 30],
+    ],
+  );
+});
