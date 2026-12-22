@@ -232,3 +232,163 @@ test('未查到规定不能扩大为没有规定，已完成的动作不套用�
     { support: 'partial', missing: ['时长'] },
   );
 });
+
+test('把想拿、当众纠正和短时陪伴的情境示范与有据原话分开', () => {
+  for (const q of [
+    '看到同伴的玩具想拿，怎么办？',
+    '她想拿别人的小车，怎么教轮流？',
+    '当众批评孩子，有别的说法吗？',
+    '只能陪一小会，她想搭塔，我想唱歌。',
+  ]) {
+    assert.match(
+      enhancedKnowledgePrompt([], 'matched', true, q),
+      /情境示范.*通用建议/u,
+    );
+  }
+  for (const q of [
+    '已经抢走了玩具怎么处理？',
+    '只要原话，想拿别人的玩具怎么办？',
+  ]) {
+    assert.doesNotMatch(
+      enhancedKnowledgePrompt([], 'matched', true, q),
+      /情境示范/u,
+    );
+  }
+});
+
+test('日常指导保留当前目标，缺口仅是次数时不另外虚构练习', () => {
+  const prompt = (q: string) => enhancedKnowledgePrompt([], 'empty', true, q);
+
+  assert.match(prompt('说好玩完去洗澡，又反悔怎么办？'), /浴室/u);
+  assert.match(prompt('孩子不愿收玩具，如何给一个简单选择？'), /同一件/u);
+  assert.match(prompt('只愿翻页，如何共读？'), /继续翻页/u);
+
+  const matched = (q: string) =>
+    enhancedKnowledgePrompt([], 'matched', true, q);
+
+  assert.match(matched('孩子想拿别人的玩具怎么提醒？'), /不承诺/u);
+  assert.match(matched('他做错了，想当众批评，有别的说法吗？'), /我们.*一旁/u);
+  assert.match(
+    matched('怎么讲什么时候回来？'),
+    /第一句.*活动.*第二句.*按约返回/u,
+  );
+  assert.doesNotMatch(matched('怎么给孩子讲故事？'), /第二句.*按约返回/u);
+});
+
+test('道歉次数缺口单独成句，逐字经过引用解析仍只给有据句编号', async () => {
+  const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
+  const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
+  const { CitationParser } = await import('../src/runs/citations.js');
+  const q = '刚才吼了，怎么道歉？几次能保证重新信任我？';
+  const text = '先为自己发怒的行为向孩子道歉。';
+  const { missing } = assessEvidence(q, text);
+  const chunk = prepareKnowledgeChunks(approvedKnowledge('repair-gap'))[0]!;
+  const prompt = enhancedKnowledgePrompt(
+    [{ ...chunk, text, missing }],
+    'matched',
+    true,
+    q,
+  );
+  const gap = '资料中没有说明需要道歉几次。';
+  assert.ok(prompt.includes(gap));
+  assert.doesNotMatch(prompt, /另起空行.*练习/u);
+  const parser = new CitationParser([chunk.id], [text]);
+  parser.push(text + '[cite:K1]\n\n' + gap, true);
+  assert.equal(parser.text, text + '[1]\n\n' + gap);
+  const unsafe = new CitationParser([chunk.id], [text]);
+  assert.throws(
+    () =>
+      unsafe.push(
+        text + '[cite:K1]\n\n资料没有说明次数，但三次就能恢复信任。',
+        true,
+      ),
+    /缺标句/u,
+  );
+});
+
+test('表扬时区分原句和家长话术，翻页时示范怎样回应孩子', () => {
+  const prompt = (q: string) => enhancedKnowledgePrompt([], 'matched', true, q);
+
+  const q = '孩子刚自己穿好鞋，怎么表扬？';
+  assert.match(prompt(q), /情境示范/u);
+  for (const limit of [
+    '只要原话',
+    '不要举例',
+    '不要示范',
+    '不说话',
+    '只看原文',
+  ]) {
+    assert.doesNotMatch(prompt(limit + q), /情境示范/u);
+  }
+  assert.doesNotMatch(prompt('孩子自己做不到，怎么夸他？'), /情境示范/u);
+  assert.match(prompt('孩子刚试着穿鞋，怎么夸？'), /尝试/u);
+  const reading = enhancedKnowledgePrompt([], 'empty', true, '只翻页怎么聊？');
+  assert.match(reading, /指向/u);
+  assert.match(reading, /说出.*名称/u);
+});
+
+test('明确示范的听者、完成状态，游戏提示与读书分开', () => {
+  for (const status of ['matched', 'empty'] as const) {
+    const prompt = (q: string) => enhancedKnowledgePrompt([], status, true, q);
+
+    assert.match(prompt('娃刚自己穿上鞋，我咋夸才不扫兴？'), /「你自己.*鞋/u);
+    assert.match(prompt('孩子还在试着穿鞋，怎么夸？'), /「我看到你.*试/u);
+    assert.doesNotMatch(prompt('娃刚穿上鞋，如何无声表扬？'), /「你自己/u);
+    assert.doesNotMatch(
+      prompt('睡前总想再玩，怎么一起约定结束？'),
+      /页面|看书/u,
+    );
+  }
+});
+
+test('返回时间单来源追问明确两处标记，收玩具不重复通用步骤', async () => {
+  const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
+  const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
+  const chunk = prepareKnowledgeChunks(approvedKnowledge('time'))[0]!;
+  const question = '那我说什么时候回来，他才听得懂？';
+  const text = '把时间联系到活动或常规。你一定要遵守诺言，依时返回。';
+
+  const prompt = (body: string) =>
+    enhancedKnowledgePrompt(
+      [{ ...chunk, text: body }],
+      'matched',
+      true,
+      question,
+    );
+
+  assert.match(prompt(text), /活动.*\[cite:K1\].*守约.*\[cite:K1\]/u);
+  assert.doesNotMatch(
+    prompt('没有相关说明。'),
+    /活动.*\[cite:K1\].*守约.*\[cite:K1\]/u,
+  );
+  const tidy = enhancedKnowledgePrompt([], 'empty', true, '收玩具怎么给选择？');
+  assert.match(tidy, /自己放好.*一起放/u);
+  assert.doesNotMatch(tidy, /孩子拒绝或转身/u);
+});
+
+test('合理后果和分离只提示本轮实际支持该步骤的别名', async () => {
+  const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
+  const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
+  const chunk = prepareKnowledgeChunks(approvedKnowledge('conditions'))[0]!;
+
+  const prompt = (question: string, texts: string[]) =>
+    enhancedKnowledgePrompt(
+      texts.map((text) => ({ ...chunk, text })),
+      'matched',
+      true,
+      question,
+    );
+
+  const q = '什么是合理后果，怎么判断是否合适？';
+  const respect = '尊重孩子，避免责怪、羞辱孩子。';
+  const definition = '合理后果是与行为相关的后果。';
+  assert.match(prompt(q, [definition, respect]), /避免羞辱的原句\[cite:K2\]/u);
+  assert.match(prompt(q, [respect, definition]), /避免羞辱的原句\[cite:K1\]/u);
+  assert.doesNotMatch(prompt(q, [definition]), /避免羞辱的原句\[cite:/u);
+  const mixed = '出门总等大人帮穿衣,送到门口又不肯分开怎么办?';
+  assert.match(
+    prompt(mixed, ['投入活动时才道别。说明返回时间。遵守诺言，依时返回。']),
+    /道别.*\[cite:K1\].*返回.*\[cite:K1\].*称谓/u,
+  );
+  assert.doesNotMatch(prompt(mixed, [definition]), /道别.*\[cite:K1\].*返回/u);
+});

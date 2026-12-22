@@ -122,11 +122,17 @@ try {
       continue;
     }
     const turns = input.split(' → ');
-    const q = variants(
-      turns.at(-1)!,
-      m,
-      turns.length === 2 ? [{ text: turns[0]!, usable: true }] : [],
-    )!.original;
+    // 回放原向量必须用当时的检索串，不把新版追问拼接冒充旧候选。
+    const saved = prior.attempts.find(
+      (r) => r.id === id && r.months === m && r.top,
+    );
+    const q =
+      (!record.initial && saved?.search) ||
+      variants(
+        turns.at(-1)!,
+        m,
+        turns.length === 2 ? [{ text: turns[0]!, usable: true }] : [],
+      )!.original;
     if (record.initial)
       assert.equal(record.initial, hash(JSON.stringify([m, q])));
     const top = record.initial

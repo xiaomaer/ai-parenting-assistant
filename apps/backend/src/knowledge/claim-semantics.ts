@@ -23,7 +23,10 @@ export function contradictsSource(sentence: string, source: string) {
   const claim = actionText(sentence);
   const body = actionText(source);
   // “如果孩子不愿意”描述前提，不代表禁止“愿意”。
-  const instructions = body.replace(/(?:如果|若|只有)[^,。;:!?]+,/gu, ',');
+  // “不守规的后果”是行为描述，不能据此否定同句的“遵守规则”。
+  const instructions = body
+    .replace(/不(?:守规矩?|遵守规则)的后果/gu, '违规的后果')
+    .replace(/(?:如果|若|只有)[^,。;:!?]+,/gu, ',');
   for (const [, action] of instructions.matchAll(restricted)) {
     for (
       let i = claim.indexOf(action!);
@@ -63,7 +66,7 @@ export function contradictsSource(sentence: string, source: string) {
 }
 
 const effect =
-  /有助于|能(?:够)?让|就会|保证|一定(?:能|会)|必然|显著|提升|提高|增强|促进|改善|减少|缓解|更(?:快|好|早|容易|愿意|配合|专注|主动|有效|安心|顺利)/u;
+  /建立(?=.{0,12}信心)|有助于|能(?:够)?让|就会|保证|一定(?:能|会)|必然|显著|提升|提高|增强|促进|改善|减少|缓解|更(?:快|好|早|容易|愿意|配合|专注|主动|有效|安心|顺利)/u;
 
 // 取同一小句的前半段，或紧邻逗号前的动作，不跨句借用相同效果。
 function effects(text: string) {

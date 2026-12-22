@@ -2,9 +2,10 @@ import {
   assessEvidence,
   careTopics,
   selectEvidence,
+  supplementMethods,
 } from '../../src/knowledge/admission.js';
 
-export const arms = ['A', 'B', 'C', 'D'] as const;
+export const arms = ['A', 'B', 'C', 'D', 'E'] as const;
 const observations = new Set([
   '身体信号',
   '园所环境',
@@ -25,10 +26,8 @@ type Hit = {
 
 // 输入已经做过权限及年龄校验，按原始向量排名排列。策略看不到目标编号。
 export function gates(q: string, hits: Hit[], threshold: number) {
-  const base = selectEvidence(
-    q,
-    hits.filter((h) => h.score >= threshold),
-  );
+  const admitted = hits.filter((h) => h.score >= threshold);
+  const base = selectEvidence(q, admitted);
   const needs = assessEvidence(q, '').missing;
   const topics = careTopics(q);
   const facts = needs.filter((n) => !topics.includes(n));
@@ -39,12 +38,18 @@ export function gates(q: string, hits: Hit[], threshold: number) {
     .map((h) => ({ ...h, ...assessEvidence(q, h.chunk.text, h.chunk) }));
 
   const outcome = (arm: (typeof arms)[number]) => {
-    const chosen = [...base];
+    const chosen =
+      arm === 'E'
+        ? selectEvidence(q, [
+            ...admitted,
+            ...supplementMethods(q, hits, admitted),
+          ])
+        : [...base];
 
     const gaps = () =>
       needs.filter((name) => chosen.every((c) => c.missing.includes(name)));
 
-    if (arm !== 'A') {
+    if (arm !== 'A' && arm !== 'E') {
       for (const hit of lower) {
         if (chosen.length === 5) break;
         if (
@@ -73,5 +78,11 @@ export function gates(q: string, hits: Hit[], threshold: number) {
     return { refs: chosen.map((c) => c.ref), missing: gaps() };
   };
 
-  return { A: outcome('A'), B: outcome('B'), C: outcome('C'), D: outcome('D') };
+  return {
+    A: outcome('A'),
+    B: outcome('B'),
+    C: outcome('C'),
+    D: outcome('D'),
+    E: outcome('E'),
+  };
 }

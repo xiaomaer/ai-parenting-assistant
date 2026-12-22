@@ -64,6 +64,7 @@ export function createGoogleModel(
         throw new MemoryInputLimitError();
       let streamError: unknown;
       let requestAttempt = 0;
+      let responseStatus: number | undefined;
       const result = streamText({
         model: createSingleRequestModel(
           config,
@@ -79,6 +80,9 @@ export function createGoogleModel(
               : input.knowledgeStatus || input.knowledge?.length
                 ? 'knowledge-answer'
                 : 'chat',
+          (status) => {
+            responseStatus = status;
+          },
         ),
         ...options,
         maxOutputTokens: config.maxOutputTokens,
@@ -124,7 +128,16 @@ export function createGoogleModel(
           () => 'unknown',
         );
         logIncompleteModel(error, finishReason);
-        const failure = classifyUpstream(error, 'generation');
+        const classified = classifyUpstream(error, 'generation');
+        const failure =
+          responseStatus && !classified.statusCode
+            ? new UpstreamError(
+                'generation',
+                classified.category,
+                responseStatus,
+                classified.networkCode,
+              )
+            : classified;
         if (!(error instanceof UpstreamError))
           logUpstream(failure, requestAttempt, false, attempts?.runId);
         throw failure;
@@ -215,13 +228,14 @@ function createSingleRequestModel(
     | 'weather-answer'
     | 'weather-planning'
     | 'demo' = 'chat',
+  onResponse?: (status: number) => void,
 ) {
   let requests = 0;
   const transport = providerFetch ?? globalThis.fetch;
   // provider 的 CONTINUATION 仍禁止；仅包装器可在首响应前重试并逐次预留。
   return createChatLanguageModel(config, async (input, init) => {
     if (++requests > 1) throw new Error('本轮模型请求上限已到达');
-    return fetchUpstream(transport, input, init, {
+    const response = await fetchUpstream(transport, input, init, {
       stage: 'generation',
       model: {
         protocol: config.protocol,
@@ -238,6 +252,8 @@ function createSingleRequestModel(
         onAttempt?.(attempt);
       },
     });
+    onResponse?.(response.status);
+    return response;
   });
 }
 

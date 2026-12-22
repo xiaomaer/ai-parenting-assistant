@@ -224,3 +224,408 @@ test('办理问题已有直接证据时保留引用', async (t) => {
   assert.equal(answer.text, source + '[1]');
   assert.equal(answer.citations.length, 1);
 });
+
+test('短暂分离已有做法时撤回全盘否认，原文与引用完整保留', async (t) => {
+  const source = '可以在平日尝试与孩子作短暂的分离。';
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      yield {
+        delta: input.citationCorrection
+          ? source + '[cite:K1]'
+          : '资料中没有说明在家练习短暂分离的具体做法。',
+      };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  await fx.seed('separation', source);
+  const id = await fx.conversation(30);
+  const events = readFrames(
+    (
+      await fx.call(
+        'POST',
+        '/api/conversations/' + id + '/runs',
+        fx.request('孩子要入园，怎么在家练习短暂分离？'),
+      )
+    ).body,
+  );
+  assert.equal(events.filter((e) => e.type === 'answer.retract').length, 1);
+  const final = events.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(final?.answerType === 'knowledge-chat');
+  assert.equal(final.text, source + '[1]');
+  assert.equal(final.citations[0]?.start, source.length);
+  assert.deepEqual(
+    (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result,
+    final,
+  );
+});
+
+test('自拟话术跨增量假定身份，两次失败后保留共同商量和孩子拒绝时的做法', async (t) => {
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(_input, _signal, usage) {
+      yield { delta: '试着说「妈' };
+      yield { delta: '妈陪你再玩。」' };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  const id = await fx.conversation(48);
+  const events = readFrames(
+    (
+      await fx.call(
+        'POST',
+        '/api/conversations/' + id + '/runs',
+        fx.request('睡前总想再玩，怎么一起约定结束？'),
+      )
+    ).body,
+  );
+  assert.equal(events.filter((e) => e.type === 'answer.retract').length, 2);
+  const final = events.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(final?.answerType === 'knowledge-chat');
+  assert.match(final.text, /一起商量.*不愿/);
+  assert.doesNotMatch(final.text, /妈妈|爸爸|分钟/);
+  assert.deepEqual(final.citations, []);
+  const last = events.map((e) => e.type).lastIndexOf('answer.retract');
+  assert.equal(
+    events
+      .slice(last + 1)
+      .flatMap((e) => (e.type === 'answer.delta' ? [e.delta] : []))
+      .join(''),
+    final.text,
+  );
+});
+
+test('通用建议两稿分别预设物品和画面时只发布本地方法', async (t) => {
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      yield {
+        delta: input.citationCorrection
+          ? '指着当前页说「我看到小'
+          : '拿起手边的积',
+      };
+      yield { delta: input.citationCorrection ? '狗了。」' : '木。' };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  const id = await fx.conversation(36);
+  const frames = readFrames(
+    (
+      await fx.call(
+        'POST',
+        '/api/conversations/' + id + '/runs',
+        fx.request('共读时只翻页该怎么聊？'),
+      )
+    ).body,
+  );
+  assert.equal(frames.filter((e) => e.type === 'answer.retract').length, 2);
+  const answer = frames.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(answer?.answerType === 'knowledge-chat');
+  assert.match(answer.text, /翻页.*暂停/);
+  assert.doesNotMatch(answer.text, /积木|小狗/);
+  assert.deepEqual(answer.citations, []);
+  assert.deepEqual(
+    (await fx.call('GET', '/api/runs/' + frames[0]!.runId)).json().result,
+    answer,
+  );
+});
+
+test('资料原则和私下话术分段，撤回只替家长描述做法的回答', async (t) => {
+  const source =
+    '用平和的方式说明后果，与行为相关、程度相称，避免当众指责孩子。';
+  const tip = '我们到一旁单独说说刚才的事，好吗？我们一起想想怎么补救。';
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      yield { delta: source + '[cite:K1]\n\n通用建议：' };
+      yield {
+        delta: input.citationCorrection
+          ? '可以说「' + tip + '」'
+          : '带到一旁说清楚。',
+      };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  await fx.seed('private-talk', source);
+  const id = await fx.conversation(48);
+  const events = readFrames(
+    (
+      await fx.call(
+        'POST',
+        '/api/conversations/' + id + '/runs',
+        fx.request('想当众数落他，有别的说法吗？'),
+      )
+    ).body,
+  );
+  assert.equal(events.filter((e) => e.type === 'answer.retract').length, 1);
+  const answer = events.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(answer?.answerType === 'knowledge-chat');
+  assert.equal(answer.text, source + '[1]\n\n通用建议：可以说「' + tip + '」');
+  assert.equal(answer.citations.length, 1);
+  assert.deepEqual(
+    (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result,
+    answer,
+  );
+});
+
+test('返回时间首稿缺标时一次纠正同时要求守约和逐句引用，第二稿仍须核实', async (t) => {
+  const timing = '把返回时间联系到熟悉的活动或常规。';
+  const promise = '你一定要遵守诺言，依时返回。';
+  const seen: string[] = [];
+  let omit = false;
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      seen.push(input.citationCorrection ?? '');
+      yield {
+        delta: !input.citationCorrection
+          ? '试着给孩子一个活动提示。'
+          : timing + '[cite:K1]' + (omit ? '' : promise + '[cite:K1]'),
+      };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  await fx.seed('return-time', timing + promise);
+  for (omit of [false, true]) {
+    const id = await fx.conversation(25);
+    const events = readFrames(
+      (
+        await fx.call(
+          'POST',
+          '/api/conversations/' + id + '/runs',
+          fx.request('怎么说明什么时候回来？'),
+        )
+      ).body,
+    );
+    const final = events.find((e) => e.type === 'answer.final')?.result;
+    assert.equal(
+      events.filter((e) => e.type === 'answer.retract').length,
+      omit ? 2 : 1,
+    );
+    assert.equal(
+      events.filter(
+        (e) => e.type === 'run.progress' && e.phase === 'correcting',
+      ).length,
+      1,
+    );
+    const view = (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json();
+    if (omit) {
+      assert.equal(final, undefined);
+      assert.equal(view.reason, 'CHECK_FAILED');
+      assert.ok(!view.result);
+    } else {
+      assert.ok(final?.answerType === 'knowledge-chat');
+      assert.equal(final.text, timing + '[1]' + promise + '[1]');
+      assert.deepEqual(view.result, final);
+    }
+  }
+  assert.equal(seen.length, 4);
+  for (const message of [seen[1]!, seen[3]!]) {
+    assert.match(message, /缺标.*逐句.*按约返回/u);
+    assert.doesNotMatch(message, /活动提示|依时返回/u);
+  }
+});
+
+test('洗澡过渡复述篇幅指令时撤回，纠正后只交付实际说法', async (t) => {
+  const reply =
+    '该去洗澡了，想自己走还是和我牵手走？不愿意就先停一下，再伸手邀请。';
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      yield { delta: reply };
+      if (!input.citationCorrection) {
+        yield { delta: '只说这三步，' };
+        yield { delta: '到此结束。' };
+      } else assert.equal(input.citationCorrection, '复述内部指令');
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  const id = await fx.conversation(25);
+  const events = readFrames(
+    (
+      await fx.call(
+        'POST',
+        `/api/conversations/${id}/runs`,
+        fx.request('说好玩完洗澡，到时间反悔怎么办？'),
+      )
+    ).body,
+  );
+  assert.equal(events.filter((e) => e.type === 'answer.retract').length, 1);
+  const answer = events.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(answer?.answerType === 'knowledge-chat');
+  assert.equal(answer.text, '通用建议：' + reply);
+  assert.deepEqual(
+    (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result,
+    answer,
+  );
+});
+
+test('表扬对象错误时撤回，只将对孩子说的话和有据句保存到历史', async (t) => {
+  const source = '看到孩子自己穿鞋时可以立即称赞他。';
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      yield { delta: source + '[cite:K1]\n\n通用建议：' };
+      if (input.citationCorrection) {
+        assert.match(input.citationCorrection, /直接对孩子说/u);
+        yield { delta: '「你自己把鞋穿好啦！」' };
+      } else {
+        yield { delta: '你注意到孩子' };
+        yield { delta: '自己穿上鞋，真细心。' };
+      }
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  await fx.seed('shoes', source);
+  const id = await fx.conversation(25);
+  const events = readFrames(
+    (
+      await fx.call(
+        'POST',
+        '/api/conversations/' + id + '/runs',
+        fx.request('娃刚自己穿上鞋，我咋夸才不扫兴？'),
+      )
+    ).body,
+  );
+  assert.equal(events.filter((e) => e.type === 'answer.retract').length, 1);
+  const final = events.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(final?.answerType === 'knowledge-chat');
+  assert.equal(final.citations.length, 1);
+  assert.equal(final.text, source + '[1]\n\n通用建议：「你自己把鞋穿好啦！」');
+  assert.deepEqual(
+    (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result,
+    final,
+  );
+});
+
+test('穿袖拒绝后的代穿建议跨增量撤回，历史只留暂停和再次邀请', async (t) => {
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      yield { delta: '扶住袖口问「想伸手吗？」如果孩子拒绝穿衣，' };
+      if (input.citationCorrection) {
+        assert.match(input.citationCorrection, /停下/u);
+        yield { delta: '先停下，等他愿意再试。' };
+      } else {
+        yield { delta: '把衣服套进' };
+        yield { delta: '他的一只手后停顿。' };
+      }
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  const id = await fx.conversation(25);
+  const frames = readFrames(
+    (
+      await fx.call(
+        'POST',
+        '/api/conversations/' + id + '/runs',
+        fx.request('出门总等大人帮穿衣怎么办？'),
+      )
+    ).body,
+  );
+  assert.equal(frames.filter((e) => e.type === 'answer.retract').length, 1);
+  const answer = frames.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(answer?.answerType === 'knowledge-chat');
+  assert.match(answer.text, /先停下.*愿意/u);
+  assert.doesNotMatch(answer.text, /套进/u);
+  assert.deepEqual(
+    (await fx.call('GET', '/api/runs/' + frames[0]!.runId)).json().result,
+    answer,
+  );
+});
+
+test('收玩具首稿复述指令，纠正仍只有选择时仅保存完整兜底', async (t) => {
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      if (!input.citationCorrection) yield { delta: '只写一个短段，直接问' };
+      else assert.equal(input.citationCorrection, '复述内部指令');
+      yield { delta: '这件玩具，你想自己放好还是和我一起放？' };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  const id = await fx.conversation(25);
+  const events = readFrames(
+    (
+      await fx.call(
+        'POST',
+        '/api/conversations/' + id + '/runs',
+        fx.request('每次结束游戏都不愿意收拾玩具，怎么办？'),
+      )
+    ).body,
+  );
+  assert.equal(events.filter((e) => e.type === 'answer.retract').length, 2);
+  const final = events.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(final?.answerType === 'knowledge-chat');
+  assert.match(final.text, /选自己放.*一起放.*示范/u);
+  assert.doesNotMatch(final.text, /短段/u);
+  assert.deepEqual(
+    (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result,
+    final,
+  );
+});
+
+test('后果漏掉避免羞辱、分离引用未闭合时只保存合格纠正稿', async (t) => {
+  const definition = '合理后果是指成人因应孩子的不当行为而施加的相关后果。';
+  const condition = '选择后果要与行为相关、程度相称。';
+  const respect = '尊重孩子，避免责怪、羞辱孩子。';
+  const goodbye = '孩子和喜欢亲近的人一起投入活动时，才与孩子道别。';
+  const promise = '道别时说明什么时候回来，遵守诺言，依时返回。';
+  const advice =
+    '\n\n资料中没有说明穿衣步骤。\n\n通用建议：扶住袖口问「我扶着，你想伸手吗？」不愿意就先停下，等孩子愿意再试。';
+  for (const [name, q, source, bad, good, reason] of [
+    [
+      'consequence',
+      '什么是合理后果，怎么判断是否合适？',
+      definition + condition + respect,
+      definition + '[cite:K1]' + condition + '[cite:K1]',
+      definition +
+        '[cite:K1]' +
+        condition +
+        '[cite:K1]' +
+        respect +
+        '[cite:K1]',
+      /羞辱/u,
+    ],
+    [
+      'goodbye',
+      '出门总等大人帮穿衣,送到门口又不肯分开怎么办?',
+      goodbye + promise,
+      goodbye + '[cite:K1',
+      goodbye + '[cite:K1]' + promise + '[cite:K1]' + advice,
+      /未闭合/u,
+    ],
+  ] as const) {
+    const fx = await createExcerptApp(t, undefined, {
+      async *generate(input, _signal, usage) {
+        assert.ok(typeof input !== 'string');
+        if (input.citationCorrection)
+          assert.match(input.citationCorrection, reason);
+        yield { delta: input.citationCorrection ? good : bad };
+        await usage({ inputTokens: 10, outputTokens: 10 });
+      },
+    });
+    await fx.seed(name, source);
+    const id = await fx.conversation(25);
+    const events = readFrames(
+      (
+        await fx.call(
+          'POST',
+          '/api/conversations/' + id + '/runs',
+          fx.request(q),
+        )
+      ).body,
+    );
+    const final = events.find((e) => e.type === 'answer.final')?.result;
+    assert.equal(
+      events.filter((e) => e.type === 'answer.retract').length,
+      1,
+      name,
+    );
+    assert.ok(final?.answerType === 'knowledge-chat', name);
+    assert.equal(final.text, good.replaceAll('[cite:K1]', '[1]'));
+    assert.deepEqual(
+      (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result,
+      final,
+    );
+  }
+});

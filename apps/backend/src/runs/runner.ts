@@ -1,6 +1,12 @@
-import { publicationIssue } from '../knowledge/publication.js';
+import {
+  finalAnswerIssue,
+  needsReturnPromise,
+  publicationIssue,
+  returnReminder,
+} from '../knowledge/publication.js';
 import {
   professionalGuidance,
+  mealClarification,
   policyGuidance,
   correctionFallback,
 } from '../knowledge/answer-boundaries.js';
@@ -278,7 +284,9 @@ export function createRunner(
         const guidance = general
           ? (professionalGuidance(initial.inputText ?? '') ??
             (!weather && !subtopics
-              ? policyGuidance(initial.inputText ?? '')
+              ? ((status === 'age_unknown'
+                  ? mealClarification(initial.inputText ?? '')
+                  : undefined) ?? policyGuidance(initial.inputText ?? ''))
               : undefined))
           : undefined;
         let fixedReply =
@@ -608,6 +616,24 @@ export function createRunner(
               throw new RunStopped('CHECK_FAILED', 'rejected');
             if (
               citations &&
+              !fixedReply &&
+              !safety &&
+              !weather &&
+              !subtopics &&
+              (general || status === 'matched') &&
+              typeof context !== 'string'
+            ) {
+              const issue = finalAnswerIssue(
+                text,
+                context.messages
+                  .filter((m) => m.role === 'user')
+                  .map((m) => m.content),
+                context.knowledge ?? [],
+              );
+              if (issue) throw new PublicationIssue(issue);
+            }
+            if (
+              citations &&
               typeof context !== 'string' &&
               context.knowledge?.length
             ) {
@@ -643,6 +669,15 @@ export function createRunner(
             )
               throw new RunStopped('CHECK_FAILED', 'rejected');
             correction = error.message;
+            // 覆盖检查先于终答核对。一次纠正同时保留资料中的履约条件。
+            if (
+              correction === '缺标句没有唯一完整依据' &&
+              needsReturnPromise(
+                initial.inputText ?? '',
+                context.knowledge ?? [],
+              )
+            )
+              correction += '。' + returnReminder;
             yield event({
               type: 'answer.retract',
               answerVersion: 1,

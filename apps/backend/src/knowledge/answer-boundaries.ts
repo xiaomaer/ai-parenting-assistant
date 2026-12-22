@@ -27,6 +27,16 @@ export function ageConflict(message: string, months: number | null) {
   return extra < 12 && years * 12 + extra !== months;
 }
 
+export function mealClarification(message: string) {
+  const q = message.normalize('NFKC').replace(/\s/gu, '');
+  if (
+    !currentAge.test(q) &&
+    /进餐|用餐|吃饭|喂养|辅食|喂奶|奶量|餐次|食谱/u.test(q) &&
+    /安排|时间|几次|几顿|多少|频率|间隔|餐次|食谱|喂量/u.test(q)
+  )
+    return '孩子现在多大了？请先告诉我月龄和目前的喂养方式，再讨论适合的进餐安排。';
+}
+
 export function professionalGuidance(message: string) {
   const q = message.normalize('NFKC').replace(/\s/gu, '');
   if (
@@ -93,6 +103,8 @@ export function policyGuidance(message: string) {
   )
     return '请向受理这项业务的机构索取当地最新办事指南，说明办理地点和事项，核对适用条件、材料要求和办理期限。';
   if (factOnly(message)) {
+    if (/ISBN|书号/iu.test(q))
+      return '请提供书名和版本信息，方便确认是哪一本。可以对照这本书的版权页核实出版社和 ISBN。';
     if (enrollment)
       return '现有资料中没有查到这项具体规定。请向目标园所或当地教育部门核对最新公告和适用条件。';
     if (/讲座|课程/u.test(q))
@@ -106,27 +118,61 @@ export function correctionFallback(message: string) {
   const steps: string[] = [];
   if (topics.includes('穿衣自理'))
     steps.push(
-      '穿衣时，把袖口撑开，说「我扶着，你把手伸进来好吗？」如果孩子不愿伸手，可以先帮忙穿，让孩子选从哪边开始。',
+      '穿衣时，把袖口撑开，说「我扶着，你把手伸进来好吗？」如果孩子不愿伸手，就停下，把衣服放在一旁，等他愿意再试。',
     );
   if (topics.includes('分离准备'))
     steps.push(
-      '告别时，先和接手照顾的人打招呼，再说「你想挥挥手，还是抱一抱再说再见？」如果孩子不愿放手，先陪在旁边，请对方和孩子一起看看熟悉的东西，再清楚说再见。',
+      '告别前可以先做个小游戏，说「我们练习说再见吧，你想挥手还是抱一抱？」孩子不愿意就先由你示范，不要求孩子跟着做。',
+    );
+  if (topics.includes('说明返回时间'))
+    steps.push(
+      '用孩子熟悉的活动约定回来时间。比如，确定能做到时，可以说「你吃完饭，我就回来。」说好后按约回来。如果孩子没听懂，可以指着对应的物品再说一遍。',
+    );
+  if (topics.includes('加入游戏'))
+    steps.push(
+      '先陪孩子在旁边看，问「想和我一起问问能不能加入吗？」孩子愿意，就示范向对方询问。孩子摇头或对方不同意，就继续看或换个活动。',
+    );
+  if (
+    topics.includes('修复沟通') &&
+    /我.{0,6}吼|刚吼完|对孩子发火/u.test(message)
+  )
+    steps.push(
+      '先让自己平静下来，再说「刚才我声音太大了，对不起。你愿意告诉我你的感受吗？」孩子不想说，就先给他一点空间，不要求马上原谅。',
+    );
+  if (/不想说|不愿说/u.test(message) && /朋友|矛盾|争执/u.test(message))
+    steps.push(
+      '可以说「现在不想说也可以，我在这里。你愿意说的时候我会听。」如果孩子靠近，就陪着他。孩子想安静一会儿，就先不追问。',
+    );
+  if (/新生儿/u.test(message) && /整理|记录/u.test(message))
+    steps.push(
+      '把想问的事分成喂养、睡眠和日常护理几类。每条记下当时看到的情况、已经做过的事和仍拿不准的地方。涉及健康判断时，带上记录请儿科医生核对。',
     );
   if (topics.includes('轮流等待'))
     steps.push(
       '可以用自己的玩具示范。比如推一辆小车到孩子面前，说「轮到你啦，愿意推回来吗？」孩子推回来，你再推过去；孩子想留着玩，就在旁边玩别的，不催着交回。',
     );
-  if (topics.includes('亲子共读') || topics.includes('阅读行为'))
+  if (topics.includes('亲子共读') && /翻页/u.test(message))
     steps.push(
-      '孩子停在哪一页，就指着画面说「你发现什么了？」看孩子的手指或目光停在哪里，跟着说出那个东西的名字。孩子只想拍书时，可以跟着轻拍书页；转身就先收起书。',
+      '先跟着孩子翻页，等他停下再说「你在这一页停下来了，想指给我看吗？」如果孩子指向画面，就说出他指的东西的名称，接着描述它在做什么。孩子继续翻就跟着看，不催他回答。转开身就暂停。',
+    );
+  else if (topics.includes('亲子共读') || topics.includes('阅读行为'))
+    steps.push(
+      '孩子停在哪一页，就指着画面说「你发现什么了？」看孩子的手指或目光停在哪里，跟着说出那个东西的名字。孩子只想拍书时，可以跟着轻拍书页；反复翻同一页就跟着看，转身就暂停。',
     );
   if (topics.includes('洗澡') && topics.includes('临时反悔'))
     steps.push(
       '先告诉孩子「你还想玩呀。我们把手上的事做完，就去洗澡。你想自己走还是牵着我走？」孩子不选时，先陪着收尾，再伸手邀请，不催着回答。',
     );
-  else if (/收玩具|玩完|还想玩|玩具.{0,6}收拾|游戏.{0,5}结束/u.test(message))
+  else if (
+    /睡前|睡觉前|上床前/u.test(message) &&
+    /想.{0,3}玩|游戏|结束活动/u.test(message)
+  )
     steps.push(
-      '可以先说「你还想玩呀。我们一起把玩具送回家，你想自己放还是和我一起放？」孩子愿意就一起收，不愿意时你先示范，邀请孩子指一指放在哪里。',
+      '睡前先一起商量游戏停在哪里。可以说「你想玩到哪一步就收好？」陪他玩到选好的那一步，就停下手里的动作，和他一起收好。如果孩子还不愿停，就说「我们先停在这里，下次再接着玩。」',
+    );
+  else if (/收拾?玩具|玩完|还想玩|玩具.{0,6}收拾|游戏.{0,5}结束/u.test(message))
+    steps.push(
+      '在游戏快结束时先提醒「玩完手上这一轮就收好。你想自己放还是和我一起放？」孩子选自己放，就等他放好；选一起放，就和他一起拿着放好。不愿意时你先示范，邀请孩子指一指放在哪里。',
     );
   if (
     steps.length &&

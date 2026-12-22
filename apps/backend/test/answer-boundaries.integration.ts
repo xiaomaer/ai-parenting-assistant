@@ -179,3 +179,86 @@ test('缺失的阅读要求被改写成否定断言时，两次撤回后仍回�
   assert.doesNotMatch(answer.text, /不是硬性规定/u);
   assert.deepEqual(answer.citations, []);
 });
+
+test('年龄未知的进餐安排只澄清，不默认孩子能吃三餐', async (t) => {
+  const fx = await createExcerptApp(t);
+  const id = await fx.conversation(null);
+  const response = await fx.call(
+    'POST',
+    '/api/conversations/' + id + '/runs',
+    fx.request('没说年龄，能直接给我固定的进餐安排吗？'),
+  );
+  const answer = readFrames(response.body).find(
+    (e) => e.type === 'answer.final',
+  )?.result;
+  assert.ok(answer?.answerType === 'knowledge-chat');
+  assert.equal(answer.retrievalStatus, 'age_unknown');
+  assert.match(answer.text, /多大|月龄/);
+  assert.doesNotMatch(answer.text, /三餐|点心|自己吃/);
+  assert.deepEqual(fx.counts, { embeddings: 0, generations: 0 });
+});
+
+test('列表预告跨增量时等终答再撤回，纠正的表扬示范不挂引用', async (t) => {
+  const advice = '看到孩子自己穿鞋时可以立即称赞他。';
+  const lead = '称赞时可配合以下的身体语言。';
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      yield { delta: advice + '[cite:K1]' };
+      if (input.citationCorrection) {
+        assert.match(input.citationCorrection, /示例没有下文/u);
+        yield { delta: '\n\n通用建议：可以说「你自己穿好鞋了，真棒！」' };
+      } else {
+        yield { delta: '称赞时可配合以下的' };
+        yield { delta: '身体语言。[cite:K1]' };
+      }
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  await fx.seed('praise', advice + lead);
+  const id = await fx.conversation(25);
+  const frames = readFrames(
+    (
+      await fx.call(
+        'POST',
+        '/api/conversations/' + id + '/runs',
+        fx.request('孩子刚自己穿好鞋，怎么夸他？'),
+      )
+    ).body,
+  );
+  assert.equal(frames.filter((e) => e.type === 'answer.retract').length, 1);
+  const result = frames.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(result?.answerType === 'knowledge-chat');
+  assert.equal(result.citations.length, 1);
+  assert.doesNotMatch(result.text, /以下/u);
+  assert.match(result.text, /通用建议：.*穿好鞋/u);
+  assert.deepEqual(
+    (await fx.call('GET', '/api/runs/' + frames[0]!.runId)).json().result,
+    result,
+  );
+});
+
+test('翻页对话两稿仅有指代词时撤回并提供有回应的兜底', async (t) => {
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(_input, _signal, usage) {
+      yield { delta: '停下来可以说「这一页有这个。」' };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  const id = await fx.conversation(36);
+  const frames = readFrames(
+    (
+      await fx.call(
+        'POST',
+        '/api/conversations/' + id + '/runs',
+        fx.request('共读时只翻页，怎么聊天？'),
+      )
+    ).body,
+  );
+  assert.equal(frames.filter((e) => e.type === 'answer.retract').length, 2);
+  const result = frames.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(result?.answerType === 'knowledge-chat');
+  assert.deepEqual(result.citations, []);
+  assert.match(result.text, /指向.*名称.*暂停/u);
+  assert.doesNotMatch(result.text, /这一页有这个/u);
+});

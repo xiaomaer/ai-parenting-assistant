@@ -235,7 +235,8 @@ for (const status of [502, 503])
   });
 
 test('生成响应开始后中断不重试，取消阻止迟到请求', async (t) => {
-  t.mock.method(console, 'warn', () => {});
+  const logs: string[] = [];
+  t.mock.method(console, 'warn', (line: string) => logs.push(line));
   let calls = 0,
     reservations = 0;
   const model = createModels(config, async () => {
@@ -271,6 +272,14 @@ test('生成响应开始后中断不重试，取消阻止迟到请求', async (t
     ))
       if ('delta' in part) text += part.delta;
   });
+  const failure = logs
+    .map((line) => JSON.parse(line))
+    .find((e) => e.event === 'upstream.failure');
+  assert.equal(failure.statusCode, 200);
+  assert.equal(failure.attempt, 1);
+  assert.equal(failure.retry, false);
+  assert.equal(failure.networkCode, 'ECONNRESET');
+  assert.doesNotMatch(logs.join(''), /private|暂时正文/u);
   assert.ok(text.length);
   assert.equal(calls, 1);
   assert.equal(reservations, 0);

@@ -238,6 +238,12 @@ test('真实 Google 适配器的 B 请求带临时别名，不将旧严格规则
       '本轮知识回答的事实、具体动作、发育定性、效果和量化结论只能来自以下片段',
     ),
   );
+  await request({
+    ...matched,
+    knowledge: [{ ...chunk, missing: ['穿衣自理'] }],
+  });
+  assert.match(payload, /袖口.*不用穿鞋代替穿衣/);
+  assert.match(payload, /每个诉求优先用一至两句/);
   const partial = { ...chunk, missing: ['轮流等待'] };
   await request({ ...matched, knowledge: [partial] });
   assert.match(payload, /共同缺少轮流等待/);

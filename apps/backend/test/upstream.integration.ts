@@ -24,9 +24,10 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
   });
   t.beforeEach(async () => {
     logs.length = 0;
-    await pool.query(
-      'TRUNCATE "user", model_quota_buckets, kb_sources CASCADE',
-    );
+    // 避免清表的排他锁与上一轮仍在结束的状态检查互相等待。
+    await pool.query('DELETE FROM "user"');
+    await pool.query('DELETE FROM model_quota_buckets');
+    await pool.query('DELETE FROM kb_sources');
   });
   const modelConfig = {
     ...readModelConfig({ MODEL_MODE: 'fixture' }),
@@ -171,8 +172,68 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
   );
 
   await t.test(
-    '重试额度不足以limited结束，仅一次出站且保留首次预留',
+    '生成502重试后200流中断，撤回且不保存草稿或第三次出站',
     async () => {
+      const s = await setup();
+      let calls = 0;
+      const runner = createRunner(
+        s.repository,
+        createModels(s.config, async () => {
+          if (++calls === 1) return new Response(null, { status: 502 });
+          const data = JSON.stringify({
+            candidates: [
+              {
+                content: {
+                  role: 'model',
+                  parts: [{ text: '虚构的暂时回答。' }],
+                },
+                index: 0,
+              },
+            ],
+          });
+          return new Response(
+            'data: ' +
+              data +
+              '\n\ndata: ' +
+              JSON.stringify({
+                error: {
+                  code: 500,
+                  message: 'private failure',
+                  status: 'INTERNAL',
+                },
+              }) +
+              '\n\n',
+            { headers: { 'content-type': 'text/event-stream' } },
+          );
+        }),
+      );
+      const events = await collect(runner, s.row);
+      assert.equal(calls, 2);
+      assert.ok(events.some((e) => e.type === 'answer.delta'));
+      assert.equal(events.filter((e) => e.type === 'answer.retract').length, 1);
+      assert.ok(!events.some((e) => e.type === 'answer.final'));
+      const saved = await s.repository.get(s.ownerId, s.row.id);
+      assert.equal(saved.status, 'failed');
+      assert.equal(saved.result, null);
+      assert.equal((await reservations())[0].n, 2);
+      assert.deepEqual(
+        logs
+          .map((line) => JSON.parse(line))
+          .filter((e) => e.event === 'upstream.failure')
+          .map((e) => [e.stage, e.attempt, e.statusCode, e.retry]),
+        [
+          ['generation', 1, 502, true],
+          ['generation', 2, 200, false],
+        ],
+      );
+      assert.doesNotMatch(logs.join(''), /private failure|虚构的暂时回答/u);
+    },
+  );
+
+  await t.test(
+    '重试额度不足以limited结束，仅一次出站且保留首次预留',
+    async (quotaTest) => {
+      quotaTest.mock.timers.enable({ apis: ['Date'], now: Date.now() });
       const s = await setup(1);
       let calls = 0;
       const runner = createRunner(
@@ -267,8 +328,12 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
     minimumScore: 0,
   };
 
-  for (const stage of ['countTokens', 'embedding', 'rerank'] as const) {
-    const status = stage === 'embedding' ? 502 : 503;
+  for (const [stage, status] of [
+    ['countTokens', 502],
+    ['countTokens', 503],
+    ['embedding', 502],
+    ['rerank', 503],
+  ] as const) {
     await t.test(
       `${stage}${status}恢复，逐HTTP预留且只重试失败阶段`,
       async () => {
@@ -429,40 +494,44 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
     },
   );
 
-  await t.test('知识追加额度不足不重发，失败原因区分知识服务', async () => {
-    let calls = 0;
-    const services = createKnowledgeServices(
-      db,
-      { ...knowledgeConfig, embeddingRpm: 1 },
-      async () => {
-        calls++;
-        return new Response(null, { status: 503 });
-      },
-    );
-    await assert.rejects(
-      services.embed('虚构', 'RETRIEVAL_QUERY', AbortSignal.timeout(5000)),
-      (error) =>
-        !!error &&
-        typeof error === 'object' &&
-        'code' in error &&
-        error.code === 'KNOWLEDGE_RATE_LIMITED',
-    );
-    assert.equal(calls, 1);
-    const s = await setup(10, true);
-    const repository = withKnowledge(db, s.repository, {
-      minimumScore: 0,
-      embed: async () => {
-        throw new UpstreamError('embedding', 'busy', 503);
-      },
-      rerank: null,
-    });
-    const context = await repository.context(s.ownerId, s.row.id);
-    assert.ok(typeof context !== 'string');
-    assert.equal(context.knowledgeStatus, 'unavailable');
-    assert.equal(
-      (await s.repository.get(s.ownerId, s.row.id)).status,
-      'running',
-    );
-    await s.repository.stop(s.ownerId, s.row.id);
-  });
+  await t.test(
+    '知识追加额度不足不重发，失败原因区分知识服务',
+    async (quotaTest) => {
+      quotaTest.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+      let calls = 0;
+      const services = createKnowledgeServices(
+        db,
+        { ...knowledgeConfig, embeddingRpm: 1 },
+        async () => {
+          calls++;
+          return new Response(null, { status: 503 });
+        },
+      );
+      await assert.rejects(
+        services.embed('虚构', 'RETRIEVAL_QUERY', AbortSignal.timeout(5000)),
+        (error) =>
+          !!error &&
+          typeof error === 'object' &&
+          'code' in error &&
+          error.code === 'KNOWLEDGE_RATE_LIMITED',
+      );
+      assert.equal(calls, 1);
+      const s = await setup(10, true);
+      const repository = withKnowledge(db, s.repository, {
+        minimumScore: 0,
+        embed: async () => {
+          throw new UpstreamError('embedding', 'busy', 503);
+        },
+        rerank: null,
+      });
+      const context = await repository.context(s.ownerId, s.row.id);
+      assert.ok(typeof context !== 'string');
+      assert.equal(context.knowledgeStatus, 'unavailable');
+      assert.equal(
+        (await s.repository.get(s.ownerId, s.row.id)).status,
+        'running',
+      );
+      await s.repository.stop(s.ownerId, s.row.id);
+    },
+  );
 });

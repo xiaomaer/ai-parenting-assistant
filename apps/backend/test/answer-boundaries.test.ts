@@ -85,6 +85,7 @@ test('日常兜底分别示范穿衣和告别，给拒绝时的替代', () => {
     '出门总等大人帮穿衣，送到门口又不肯分开怎么办？',
   );
   assert.match(reply, /袖口.*「.*」.*不愿/);
+  assert.match(reply, /不愿.*停.*愿意/);
   assert.match(reply, /告别.*「.*」.*不愿/);
   assert.doesNotMatch(reply, /妈妈|爸爸|一定|分钟/);
   assert.doesNotMatch(correctionFallback('孩子只是不肯分开怎么办？'), /袖口/);
@@ -101,4 +102,41 @@ test('练习给出可观察的下一步，不用时间表或预设家长身份',
     assert.match(result, expected);
     assert.doesNotMatch(result, /妈妈|爸爸|分钟|一定|cite:/);
   }
+});
+
+test('睡前活动收尾兜底保留共同约定，普通睡眠问题不触发', () => {
+  const answer = correctionFallback('睡前总想再玩，怎么一起约定结束？');
+  assert.match(answer, /一起商量.*玩.*不愿/);
+  assert.doesNotMatch(answer, /分钟|点钟|妈妈|爸爸/);
+  assert.doesNotMatch(correctionFallback('睡前需要吃药吗？'), /一起商量/);
+});
+
+test('兜底紧扣现有动作，不把未提到的接手人、玩具或情节写成事实', () => {
+  for (const [q, want] of [
+    ['孩子不肯分开怎么办？', /告别.*不愿/],
+    ['我什么时候回来，怎么说他听得懂？', /熟悉.*约.*回来/],
+    ['公园里孩子不肯加入游戏，怎么带他加入？', /旁边.*愿意/],
+    ['刚吼完我该怎么道歉？', /对不起.*不想/],
+    ['睡前还想玩怎么办？', /一起商量.*不愿/],
+    ['共读总翻页怎么引导？', /翻页.*停/],
+    ['孩子跟朋友闹矛盾，不想说发生了什么，怎么回应？', /不想说.*愿意/],
+    ['刚开始照顾新生儿，怎样整理日常照护问题？', /记下.*核对/],
+  ] as const) {
+    const answer = correctionFallback(q);
+    assert.match(answer, want, q);
+    assert.doesNotMatch(answer, /妈妈|爸爸|接手照顾的人|玩具|分钟|一定|cite:/);
+  }
+});
+
+test('书目无依据时问清版本，其他信息仍按原边界核实', () => {
+  const reply = policyGuidance('这本绘本的 ISBN 和出版社是什么？');
+  assert.match(reply!, /书名.*版本/);
+  assert.doesNotMatch(reply!, /\d/);
+  assert.equal(policyGuidance('共读时怎么指图？'), undefined);
+});
+
+test('共读翻页兜底明确怎样接话，转开后暂停', () => {
+  const reply = correctionFallback('共读时只翻页，怎么聊天？');
+  assert.match(reply, /指.*说出.*名称/u);
+  assert.match(reply, /转开.*暂停/u);
 });
