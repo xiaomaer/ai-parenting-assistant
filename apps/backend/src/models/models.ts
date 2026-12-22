@@ -44,6 +44,7 @@ export type ModelAdapter = {
     signal: AbortSignal,
     onUsage: (usage: ModelUsage) => Promise<void>,
     attempts?: {
+      streamRecovery?: 'eligible' | 'retry';
       beforeRetry: () => Promise<void>;
       guard?: () => Promise<unknown>;
       runId?: string;

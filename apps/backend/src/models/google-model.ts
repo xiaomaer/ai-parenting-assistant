@@ -27,6 +27,8 @@ import { MemoryInputLimitError } from '../memories/context.js';
 import type { PlanStep } from '../agent/weather-loop.js';
 import { searchCitiesInput, weatherInput } from '../weather/schemas.js';
 import {
+  canRecoverStream,
+  RetryableStreamError,
   classifyUpstream,
   fetchUpstream,
   logUpstream,
@@ -128,6 +130,16 @@ export function createGoogleModel(
           () => 'unknown',
         );
         logIncompleteModel(error, finishReason);
+        if (
+          responseStatus === 200 &&
+          requestAttempt === 1 &&
+          attempts?.streamRecovery === 'eligible' &&
+          canRecoverStream(error)
+        ) {
+          const failure = new RetryableStreamError();
+          logUpstream(failure, requestAttempt, true, attempts.runId);
+          throw failure;
+        }
         const classified = classifyUpstream(error, 'generation');
         const failure =
           responseStatus && !classified.statusCode
@@ -245,7 +257,7 @@ function createSingleRequestModel(
         reasoningEffort: config.reasoningEffort,
       },
       ...(attempts?.runId ? { runId: attempts.runId } : {}),
-      canRetry: !!attempts,
+      canRetry: !!attempts && attempts.streamRecovery !== 'retry',
       beforeAttempt: async (attempt) => {
         await attempts?.guard?.();
         if (attempt > 1) await attempts!.beforeRetry();

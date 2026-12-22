@@ -33,7 +33,11 @@ import {
 } from '@parenting/contracts';
 import type { ModelAdapter, ModelUsage } from '../models/models.js';
 import { RunError, type RunRepository } from './repository.js';
-import { UpstreamError, upstreamReason } from '../models/upstream.js';
+import {
+  RetryableStreamError,
+  UpstreamError,
+  upstreamReason,
+} from '../models/upstream.js';
 import type { runs } from '../db/schema.js';
 import { needsWeather } from '../agent/weather-loop.js';
 import { isWeatherOnly } from '../weather/request-scope.js';
@@ -389,6 +393,7 @@ export function createRunner(
         let generating: RunActivity | undefined;
         let awaitingWeatherAnswer = false;
         let modelStarted = false;
+        let recoveringStream = false;
         let startGeneration:
           ((correction?: string) => AsyncIterator<unknown>) | undefined;
         if (!localAnswer) {
@@ -429,6 +434,8 @@ export function createRunner(
             typeof input !== 'string' && memoryText
               ? { ...input, memoryText }
               : input;
+          const allowRecovery =
+            !weather && !safety && !subtopics && typeof modelInput !== 'string';
           startGeneration = (correction?: string) =>
             model
               .generate(
@@ -439,6 +446,12 @@ export function createRunner(
                 recordUsage,
                 {
                   runId: id,
+                  ...(allowRecovery &&
+                    !correction && {
+                      streamRecovery: recoveringStream
+                        ? ('retry' as const)
+                        : ('eligible' as const),
+                    }),
                   guard,
                   beforeRetry: async () => {
                     if (correction || (subtopics && modelStarted))
@@ -646,43 +659,49 @@ export function createRunner(
             }
             break;
           } catch (error) {
-            if (!(error instanceof CitationIssue)) throw error;
-            console.warn(
-              JSON.stringify({
-                event: 'knowledge.check_failed',
-                reason: error.message,
-                attempt: correction ? 2 : 1,
-              }),
-            );
-            const fallback =
-              correction && general && error instanceof PublicationIssue;
-            if (
-              (correction && !fallback) ||
-              !startGeneration ||
-              weather ||
-              safety ||
-              subtopics ||
-              typeof context === 'string' ||
-              (!general &&
-                (status !== 'matched' || !context.knowledge?.length)) ||
-              (!fallback && requests >= requestLimit)
-            )
-              throw new RunStopped('CHECK_FAILED', 'rejected');
-            correction = error.message;
-            // 覆盖检查先于终答核对。一次纠正同时保留资料中的履约条件。
-            if (
-              correction === '缺标句没有唯一完整依据' &&
-              needsReturnPromise(
-                initial.inputText ?? '',
-                context.knowledge ?? [],
+            recoveringStream = error instanceof RetryableStreamError;
+            let fallback = false;
+            if (!recoveringStream) {
+              if (!(error instanceof CitationIssue)) throw error;
+              console.warn(
+                JSON.stringify({
+                  event: 'knowledge.check_failed',
+                  reason: error.message,
+                  attempt: correction ? 2 : 1,
+                }),
+              );
+              fallback =
+                !!correction && general && error instanceof PublicationIssue;
+              if (
+                (correction && !fallback) ||
+                !startGeneration ||
+                weather ||
+                safety ||
+                subtopics ||
+                typeof context === 'string' ||
+                (!general &&
+                  (status !== 'matched' || !context.knowledge?.length)) ||
+                (!fallback && requests >= requestLimit)
               )
-            )
-              correction += '。' + returnReminder;
+                throw new RunStopped('CHECK_FAILED', 'rejected');
+              correction = error.message;
+              // 覆盖检查先于终答核对。一次纠正同时保留资料中的履约条件。
+              if (
+                correction === '缺标句没有唯一完整依据' &&
+                needsReturnPromise(
+                  initial.inputText ?? '',
+                  context.knowledge ?? [],
+                )
+              )
+                correction += '。' + returnReminder;
+            }
             yield event({
               type: 'answer.retract',
               answerVersion: 1,
               blockIds: blocks.map((block) => block.blockId),
-              reason: 'CHECK_FAILED',
+              reason: recoveringStream
+                ? 'UPSTREAM_RESPONSE_ERROR'
+                : 'CHECK_FAILED',
             });
             text = claimText = reasoning = '';
             blocks.length = 0;

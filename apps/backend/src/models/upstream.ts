@@ -1,5 +1,5 @@
 import { setTimeout as delay } from 'node:timers/promises';
-import { APICallError } from 'ai';
+import { APICallError, StreamProviderError } from 'ai';
 import type { RunReason } from '@parenting/contracts';
 import type { ReasoningEffort } from './reasoning.js';
 
@@ -51,6 +51,22 @@ export class UpstreamError extends Error {
   ) {
     super('外部服务调用未完成');
   }
+}
+
+export class RetryableStreamError extends UpstreamError {
+  constructor() {
+    super('generation', 'response', 200);
+  }
+}
+
+export function canRecoverStream(error: unknown) {
+  if (!StreamProviderError.isInstance(error)) return false;
+  if (error.statusCode !== undefined)
+    return error.isRetryable && transientStatuses.has(error.statusCode);
+  return (
+    error.code === 'upstream_protocol_error' ||
+    error.type === 'upstream_protocol_error'
+  );
 }
 
 export function classifyUpstream(

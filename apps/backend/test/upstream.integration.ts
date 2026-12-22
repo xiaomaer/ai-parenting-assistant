@@ -1,3 +1,4 @@
+import { createExcerptApp, readFrames } from './helpers/excerpt-app.js';
 import { todayInShanghai } from '@parenting/contracts';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -96,9 +97,9 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
     ).rows;
   }
 
-  function response() {
+  function response(text = '虚构完成。') {
     return new Response(
-      `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: '虚构完成。' }] }, index: 0, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 5 } })}\n\n`,
+      `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text }] }, index: 0, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 5 } })}\n\n`,
       { headers: { 'content-type': 'text/event-stream' } },
     );
   }
@@ -171,6 +172,166 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
     },
   );
 
+  function interrupted(
+    code: number | null = 500,
+    status = 'INTERNAL',
+    text = '虚构的暂时回答。',
+  ) {
+    const data = JSON.stringify({
+      candidates: [
+        {
+          content: {
+            role: 'model',
+            parts: [{ text }],
+          },
+          index: 0,
+        },
+      ],
+    });
+    return new Response(
+      'data: ' +
+        data +
+        '\n\ndata: ' +
+        JSON.stringify({
+          error: {
+            code,
+            message: 'private failure',
+            status,
+          },
+        }) +
+        '\n\n',
+      { headers: { 'content-type': 'text/event-stream' } },
+    );
+  }
+
+  await t.test('知识流中断后复用检索，撤回旧引用且仅保存终稿', async (t) => {
+    let calls = 0;
+    const fixture = await createExcerptApp(
+      t,
+      modelConfig,
+      createModels(modelConfig, async () =>
+        ++calls === 1
+          ? interrupted(502, 'BAD_GATEWAY', '暂时回答。[cite:K1]\n\n下一段。')
+          : response('根据资料可以轮流。[cite:K1]'),
+      ),
+    );
+    await fixture.seed('stream-recovery');
+    const conversation = await fixture.conversation();
+    const result = await fixture.call(
+      'POST',
+      `/api/conversations/${conversation}/runs`,
+      fixture.request(),
+    );
+    const events = readFrames(result.body);
+    assert.equal(calls, 2);
+    assert.equal(fixture.counts.embeddings, 1);
+    assert.deepEqual(
+      events
+        .filter((e) =>
+          ['answer.citation', 'answer.retract', 'answer.final'].includes(
+            e.type,
+          ),
+        )
+        .map((e) => e.type),
+      ['answer.citation', 'answer.retract', 'answer.citation', 'answer.final'],
+    );
+    const saved = await fixture.call('GET', `/api/runs/${events[0]!.runId}`);
+    assert.equal(saved.json().result.text, '根据资料可以轮流。[1]');
+    assert.equal(saved.json().result.citations.length, 1);
+  });
+
+  for (const [scenario, expectedCalls, expectedStatus] of [
+    ['恢复', 2, 'completed'],
+    ['网关协议错误', 2, 'completed'],
+    ['未知错误', 1, 'failed'],
+    ['再次中断', 2, 'failed'],
+    ['恢复时503', 2, 'failed'],
+    ['额度不足', 1, 'limited'],
+    ['流内429', 1, 'failed'],
+    ['流内403', 1, 'failed'],
+  ] as const) {
+    await t.test('首次200流中断后' + scenario, async (t) => {
+      t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+      const s = await setup(scenario === '额度不足' ? 1 : 10);
+      let calls = 0;
+      const runner = createRunner(
+        s.repository,
+        createModels(s.config, async () => {
+          calls++;
+          if (scenario === '网关协议错误' && calls === 1)
+            return interrupted(null, 'upstream_protocol_error');
+          if (scenario === '未知错误')
+            return interrupted(null, 'UNKNOWN_ERROR');
+          if (scenario === '流内429')
+            return interrupted(429, 'RESOURCE_EXHAUSTED');
+          if (scenario === '流内403')
+            return interrupted(403, 'PERMISSION_DENIED');
+          if (calls === 1 || scenario === '再次中断') return interrupted();
+          if (scenario === '恢复时503')
+            return new Response(null, { status: 503 });
+          return response();
+        }),
+      );
+      const events = await collect(runner, s.row);
+      assert.equal(calls, expectedCalls);
+      assert.equal((await reservations())[0].n, expectedCalls);
+      const saved = await s.repository.get(s.ownerId, s.row.id);
+      assert.equal(saved.status, expectedStatus);
+      const retract = events.findIndex((e) => e.type === 'answer.retract');
+      const firstDelta = events.findIndex((e) => e.type === 'answer.delta');
+      assert.ok(firstDelta >= 0 && retract > firstDelta);
+      const finals = events.filter((e) => e.type === 'answer.final');
+      if (expectedStatus === 'completed') {
+        assert.equal(finals.length, 1);
+        assert.deepEqual(
+          events
+            .slice(retract + 1)
+            .filter((e) => e.type === 'answer.delta')
+            .map((e) => e.delta)
+            .join(''),
+          '虚构完成。',
+        );
+        assert.match(JSON.stringify(saved.result), /虚构完成/u);
+        assert.doesNotMatch(JSON.stringify(saved.result), /暂时回答/u);
+      } else {
+        assert.equal(finals.length, 0);
+        assert.equal(saved.result, null);
+      }
+      assert.doesNotMatch(logs.join(''), /private failure|暂时回答/u);
+    });
+  }
+
+  await t.test('流错误撤回时取消，禁止继续出站', async () => {
+    const s = await setup();
+    let calls = 0;
+    const runner = createRunner(
+      s.repository,
+      createModels(s.config, async () => {
+        calls++;
+        return interrupted();
+      }),
+    );
+    let cancelled = false;
+    try {
+      for await (const item of runner.stream(s.row)) {
+        const event = JSON.parse(item.split('\ndata: ')[1]!) as StreamEvent;
+        if (event.type === 'answer.retract' && !cancelled) {
+          cancelled = true;
+          await s.repository.stop(s.ownerId, s.row.id);
+          runner.abort(s.row.id, 'USER_CANCELLED');
+        }
+      }
+    } finally {
+      await runner.close();
+    }
+    assert.ok(cancelled);
+    assert.equal(calls, 1);
+    assert.equal(
+      (await s.repository.get(s.ownerId, s.row.id)).status,
+      'cancelled',
+    );
+  });
+
   await t.test(
     '生成502重试后200流中断，撤回且不保存草稿或第三次出站',
     async () => {
@@ -180,31 +341,7 @@ test('上游有界重试：真实数据库计额、运行终态与来源隔离�
         s.repository,
         createModels(s.config, async () => {
           if (++calls === 1) return new Response(null, { status: 502 });
-          const data = JSON.stringify({
-            candidates: [
-              {
-                content: {
-                  role: 'model',
-                  parts: [{ text: '虚构的暂时回答。' }],
-                },
-                index: 0,
-              },
-            ],
-          });
-          return new Response(
-            'data: ' +
-              data +
-              '\n\ndata: ' +
-              JSON.stringify({
-                error: {
-                  code: 500,
-                  message: 'private failure',
-                  status: 'INTERNAL',
-                },
-              }) +
-              '\n\n',
-            { headers: { 'content-type': 'text/event-stream' } },
-          );
+          return interrupted();
         }),
       );
       const events = await collect(runner, s.row);
