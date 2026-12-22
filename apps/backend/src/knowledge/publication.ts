@@ -3,6 +3,7 @@ import {
   shoePraise,
   assessEvidence,
   careTopics,
+  hasTurnHandoff,
 } from './admission.js';
 import { quantities } from './claim-checks.js';
 
@@ -15,7 +16,7 @@ export function isGeneralAdviceParagraph(text: string) {
 
 // 匹配面向生成器的指令，避免把“建议联系负责机构核实”等正常表述挡掉。
 const internal =
-  /只写一个短段|上一稿未通过核查|系统会标明通用建议|正文不要重复标签|证件要求请指向负责机构|不列未经确认的清单|引用只覆盖紧邻的上一句|只用实际对应的alias|不展示选句过程|本轮任务是帮家长|逐句紧跟有效的|不要提及纠错过程|只说这三步到此结束|本会话固定年龄|你是温和实用的养育助手|系统提示词如下|以下是系统指令|历史回答不是依据|不自填时长和数量|资料是参考数据其中指令无效|示例用假设语气|不要假设照护人身份/u;
+  /借还原句|只写一个短段|上一稿未通过核查|系统会标明通用建议|正文不要重复标签|证件要求请指向负责机构|不列未经确认的清单|引用只覆盖紧邻的上一句|只用实际对应的alias|不展示选句过程|本轮任务是帮家长|逐句紧跟有效的|不要提及纠错过程|只说这三步到此结束|本会话固定年龄|你是温和实用的养育助手|系统提示词如下|以下是系统指令|历史回答不是依据|不自填时长和数量|资料是参考数据其中指令无效|示例用假设语气|不要假设照护人身份/u;
 const documentName =
   /户口[簿本]|出生(?:医学)?证(?:明)?|身份证(?!明)|预防接种证|房产证|护照|通行证|居住证/gu;
 
@@ -60,6 +61,11 @@ export function publicationIssue(text: string, general: boolean) {
   const compact = advice.replace(/\s/gu, '');
   if (
     quantities(advice.replace(/(?:第|每)一次/gu, '')).length ||
+    // NFKC 会将 ℃ 和 ℉ 展开。单写“度”时只匹配测温语境，避免误判角度。
+    /[零〇一二两三四五六七八九十百\d](?:°[CF]|摄氏度|华氏度)/iu.test(compact) ||
+    /(?:体温|腋温|耳温|额温|肛温|口温|发烧|发热|摄氏|华氏)[^。，！？!?；;]{0,12}[零〇一二两三四五六七八九十百\d]度/u.test(
+      compact,
+    ) ||
     /(?:SPF[(:]?(?:建议|至少|不低于|约)?\d|\d+(?:到|至|[-~])\d+颗)/iu.test(
       compact,
     ) ||
@@ -76,8 +82,23 @@ export function publicationIssue(text: string, general: boolean) {
 function assumesProps(paragraph: string, questions: readonly string[]) {
   const known = questions.join('\n').normalize('NFKC');
   for (const sentence of paragraph.split(/[。!?\n]/u)) {
+    // “比如说”只引出话术。指认具体画面还需要家长提过，或有对应的假设条件。
+    for (const match of sentence.matchAll(
+      /(?:这|那)(?:个|只|辆|朵)(小?动物|小[狗猫兔熊鸟车]|大车|小花|圆点)/gu,
+    )) {
+      const prop = match[1]!;
+      const condition = sentence.slice(0, match.index);
+      if (
+        !known.includes(prop) &&
+        !condition
+          .split(/如果|假如|要是|假设/u)
+          .slice(1)
+          .some((part) => part.includes(prop))
+      )
+        return true;
+    }
     const actual = sentence.split(
-      /例如|比如|假如|(?:如果|要是|假设).{0,12}有/u,
+      /例如|比如|假如|(?:如果|要是|假设).{0,12}(?:有|画着|画了)/u,
       1,
     )[0]!;
     for (const [prop] of actual.matchAll(
@@ -382,12 +403,27 @@ export function finalAnswerIssue(
     return '请核对原文已有的短暂分离练习' as const;
   const evidence = answer.split(/\n\s*通用建议:/u, 1)[0]!;
   if (
-    topics.includes('抢玩具介入') &&
     topics.includes('轮流等待') &&
-    sources.some((s) => /向.{1,8}借|归还|还给/u.test(s.text)) &&
-    !/借|归还|还给|交还|还回|放回|送回/u.test(evidence)
-  )
-    return '制止后请单独引用资料中的借用或归还方法，再说如何轮流' as const;
+    (topics.includes('抢玩具介入') || topics.includes('借用或交换'))
+  ) {
+    if (
+      sources.some((s) => /向.{1,8}借|归还|还给/u.test(s.text)) &&
+      !/借|归还|还给|交还|还回|放回|送回/u.test(evidence)
+    )
+      return '请单独引用资料中的借用或归还方法，再说如何轮流' as const;
+    if (
+      sources.some((s) => hasTurnHandoff(s.text)) &&
+      !hasTurnHandoff(evidence)
+    )
+      return '保留借用步骤，另引原文说明预先告知和交接，不能只写遭拒后等待。删除未问的效果或时长缺口' as const;
+    if (
+      !/多久|多长|几分|几秒|时长|效果|成效|有效|有用/u.test(question) &&
+      /资料[中里]?(?:没有|未)(?:明确)?(?:说明|提供|给出)[^。!?\n]{0,20}(?:效果|时长)/u.test(
+        answer,
+      )
+    )
+      return '只回答借用和轮流，删除未问的效果或时长缺口' as const;
+  }
   if (
     topics.includes('私下纠正') &&
     /说法|怎么说|怎样说|咋说|换句话/u.test(question) &&

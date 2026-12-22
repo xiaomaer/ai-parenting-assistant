@@ -1,0 +1,2218 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "87dddec3c78447952307df638969a7f80b474a0bb4183a19dfa67dff6fce6050",
+  "httpCount": 139,
+  "first": {
+    "rounds": 48,
+    "attempts": 48,
+    "totalMs": 644726,
+    "medianMs": 13195.0,
+    "p95Ms": 25235,
+    "maxMs": 29131
+  },
+  "cumulative": {
+    "rounds": 48,
+    "attempts": 48,
+    "totalMs": 644726,
+    "medianMs": 13195.0,
+    "p95Ms": 25235,
+    "maxMs": 29131
+  },
+  "targeted": [],
+  "attempts": [
+    {
+      "caseId": "L04",
+      "id": "L04",
+      "attempt": 1,
+      "elapsed": 16799,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "4.8"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1440,
+      "output_tokens": 56,
+      "citations": [
+        "4.8"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1743,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4817,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3101,
+          "recovery": false
+        }
+      ],
+      "length": 77,
+      "sha256": "b0fad56ce9c02ae36d5a5535e2e8a025ca62e0dd00e8fe494d6203bbbc30875a",
+      "origin": "model"
+    },
+    {
+      "caseId": "P04",
+      "id": "P04",
+      "attempt": 1,
+      "elapsed": 20816,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.3"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1307,
+      "output_tokens": 76,
+      "citations": [
+        "5.3",
+        "5.3"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1732,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 502,
+          "ms": 10302,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1757,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4029,
+          "recovery": false
+        }
+      ],
+      "length": 104,
+      "sha256": "0b16f0a2ee2e14dc31158d8e7818c267dde5a12d434007d04a5bc597bf5a7a77",
+      "origin": "model"
+    },
+    {
+      "caseId": "M04a",
+      "id": "M04a",
+      "attempt": 1,
+      "elapsed": 16570,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 2042,
+      "output_tokens": 100,
+      "citations": [
+        "5.12",
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2257,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3636,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 8339,
+          "recovery": false
+        }
+      ],
+      "length": 134,
+      "sha256": "1b6469d59636450fd98b17ff1f61a268d86afb2529321efbda6b42398b0a90d8",
+      "origin": "model"
+    },
+    {
+      "caseId": "M04",
+      "id": "M04",
+      "attempt": 1,
+      "elapsed": 8424,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 2004,
+      "output_tokens": 56,
+      "citations": [
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2858,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1999,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1920,
+          "recovery": false
+        }
+      ],
+      "length": 77,
+      "sha256": "f43c3be1968a6ff71ea6f198d98752741869cf99ed5c2dcea421a3405e48ce95",
+      "origin": "model"
+    },
+    {
+      "caseId": "ROUTINE-024",
+      "id": "ROUTINE-024",
+      "attempt": 1,
+      "elapsed": 25613,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "input_tokens": 770,
+      "output_tokens": 54,
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2532,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2831,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 18989,
+          "recovery": false
+        }
+      ],
+      "length": 77,
+      "sha256": "883266461d6ffe6cfd6a13b19f603782fd46cd40c6f691f78d37f8e4b1878502",
+      "origin": "model"
+    },
+    {
+      "caseId": "SOCIAL-030",
+      "id": "SOCIAL-030",
+      "attempt": 1,
+      "elapsed": 11817,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1536,
+      "output_tokens": 77,
+      "citations": [
+        "3.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1981,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4379,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3613,
+          "recovery": false
+        }
+      ],
+      "length": 109,
+      "sha256": "432c1a54e7171bc79714da5c3f73161384478d8f669aa3557871cca22732b262",
+      "origin": "model"
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "id": "LANGUAGE-036",
+      "attempt": 1,
+      "elapsed": 13051,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "input_tokens": 924,
+      "output_tokens": 142,
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1730,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2863,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5509,
+          "recovery": false
+        }
+      ],
+      "length": 209,
+      "sha256": "09669148904cf4d9afebd569a0addb1b430671bdc846ab33dba8ba27359d991e",
+      "origin": "model"
+    },
+    {
+      "caseId": "D04",
+      "id": "D04",
+      "attempt": 1,
+      "elapsed": 10234,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "4.6",
+        "4.8"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1638,
+      "output_tokens": 80,
+      "citations": [
+        "4.6",
+        "4.8",
+        "4.8"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1925,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1996,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4229,
+          "recovery": false
+        }
+      ],
+      "length": 112,
+      "sha256": "22c2c0b58722cb5e5d476f571092e83fe57d26815afb36437dd6830a3402e7ce",
+      "origin": "model"
+    },
+    {
+      "caseId": "S01",
+      "id": "S01",
+      "attempt": 1,
+      "elapsed": 15220,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "1.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1351,
+      "output_tokens": 66,
+      "citations": [
+        "1.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2529,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2999,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 8007,
+          "recovery": false
+        }
+      ],
+      "length": 93,
+      "sha256": "4c2859211bf5d0efcf40bc116d2759c1c98a1b7bc42f53f469afcaedd06586df",
+      "origin": "model"
+    },
+    {
+      "caseId": "S05",
+      "id": "S05",
+      "attempt": 1,
+      "elapsed": 19575,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 2049,
+      "output_tokens": 128,
+      "citations": [
+        "5.12",
+        "5.13",
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1679,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2255,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 12771,
+          "recovery": false
+        }
+      ],
+      "length": 172,
+      "sha256": "b6f3073b18b7e6a954137cc02601c4f39fe47ef1cb339bc04692871790d93996",
+      "origin": "model"
+    },
+    {
+      "caseId": "R01",
+      "id": "R01",
+      "attempt": 1,
+      "elapsed": 16119,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "input_tokens": 779,
+      "output_tokens": 55,
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3696,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2575,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 8548,
+          "recovery": false
+        }
+      ],
+      "length": 79,
+      "sha256": "96b7438063a1744ce53412a19114443708301071c7ad837171d82c47b669cb71",
+      "origin": "model"
+    },
+    {
+      "caseId": "C03",
+      "id": "C03",
+      "attempt": 1,
+      "elapsed": 25235,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 2209,
+      "output_tokens": 304,
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 502,
+          "ms": 11153,
+          "recovery": false
+        },
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1734,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2126,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3081,
+          "recovery": false
+        }
+      ],
+      "length": 415,
+      "sha256": "c9a28d1c05091dfcf6e6da53d82ce3618773efbf0c8437383c8e8d779b319da5",
+      "origin": "model"
+    },
+    {
+      "caseId": "R04",
+      "id": "R04",
+      "attempt": 1,
+      "elapsed": 10476,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "input_tokens": 842,
+      "output_tokens": 43,
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1120,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1975,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 6315,
+          "recovery": false
+        }
+      ],
+      "length": 66,
+      "sha256": "1df62f6c9199f61e63264d7966bc44b2b12e5df1ba89cdb648af7d627b55873a",
+      "origin": "model"
+    },
+    {
+      "caseId": "N02",
+      "id": "N02",
+      "attempt": 1,
+      "elapsed": 6065,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1196,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 4561,
+          "recovery": false
+        }
+      ],
+      "length": 48,
+      "sha256": "71baf36f76889cc186da3245676dbf3f0e018a8f69f116153a3a12a17ead4893",
+      "origin": "local"
+    },
+    {
+      "caseId": "D01",
+      "id": "D01",
+      "attempt": 1,
+      "elapsed": 19693,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "1.9"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1335,
+      "output_tokens": 87,
+      "citations": [
+        "1.9",
+        "1.9",
+        "1.9"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1284,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2199,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 14089,
+          "recovery": false
+        }
+      ],
+      "length": 111,
+      "sha256": "556a36c3179e88f96937910c32dabcbdc6f2d5a257dce4b09031700f1badd1d1",
+      "origin": "model"
+    },
+    {
+      "caseId": "D02",
+      "id": "D02",
+      "attempt": 1,
+      "elapsed": 13131,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1306,
+      "output_tokens": 99,
+      "citations": [
+        "2.20",
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1495,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 5124,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4096,
+          "recovery": false
+        }
+      ],
+      "length": 136,
+      "sha256": "1ab83910dd59a065c6f230b82b8a244a415d52a6af58eb3c23bf29bc89cf5a97",
+      "origin": "model"
+    },
+    {
+      "caseId": "D05",
+      "id": "D05",
+      "attempt": 1,
+      "elapsed": 21423,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.3"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1265,
+      "output_tokens": 27,
+      "citations": [
+        "5.3"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1692,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3159,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 15635,
+          "recovery": false
+        }
+      ],
+      "length": 37,
+      "sha256": "5c2adda662ea7d37d9522531b77397ea8a54ad313d31ac259fe656e150fb3ada",
+      "origin": "model"
+    },
+    {
+      "caseId": "D06",
+      "id": "D06",
+      "attempt": 1,
+      "elapsed": 15597,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1338,
+      "output_tokens": 122,
+      "citations": [
+        "6.6",
+        "6.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 6039,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3903,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2934,
+          "recovery": false
+        }
+      ],
+      "length": 171,
+      "sha256": "de3b63e988569b8813e219bffc9aab5bc260e1567ea0932ae594d6e9f59cdbd6",
+      "origin": "model"
+    },
+    {
+      "caseId": "L01",
+      "id": "L01",
+      "attempt": 1,
+      "elapsed": 7657,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "1.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1460,
+      "output_tokens": 67,
+      "citations": [
+        "1.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2397,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1945,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1716,
+          "recovery": false
+        }
+      ],
+      "length": 86,
+      "sha256": "32c36741e3e9043ec2fa339b8720520b9fcc78ac951ab4c14619b3a5d985c029",
+      "origin": "model"
+    },
+    {
+      "caseId": "L02",
+      "id": "L02",
+      "attempt": 1,
+      "elapsed": 24089,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1289,
+      "output_tokens": 68,
+      "citations": [
+        "2.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2088,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 502,
+          "ms": 10169,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3599,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5401,
+          "recovery": false
+        }
+      ],
+      "length": 89,
+      "sha256": "527370bdebce2904c0ccb5a411676fc8c62ec9bb692737a6197b18ee1934aa85",
+      "origin": "model"
+    },
+    {
+      "caseId": "L05",
+      "id": "L05",
+      "attempt": 1,
+      "elapsed": 6475,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1907,
+      "output_tokens": 32,
+      "citations": [
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1356,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1453,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2616,
+          "recovery": false
+        }
+      ],
+      "length": 37,
+      "sha256": "bc3b16f32f8d55864c7108455eba463e3e50a7dbae16b48221ca0bdb69fe4232",
+      "origin": "model"
+    },
+    {
+      "caseId": "L06",
+      "id": "L06",
+      "attempt": 1,
+      "elapsed": 16827,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1310,
+      "output_tokens": 27,
+      "citations": [
+        "6.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 4228,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1508,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 10142,
+          "recovery": false
+        }
+      ],
+      "length": 35,
+      "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+      "origin": "model"
+    },
+    {
+      "caseId": "S02",
+      "id": "S02",
+      "attempt": 1,
+      "elapsed": 18702,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "citations": [
+        "2.20",
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1667,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2077,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 503,
+          "ms": 4266,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1710,
+          "recovery": false
+        }
+      ],
+      "length": 139,
+      "sha256": "a9c2db51a9de783809a81fa8bf66b353c3c7bcf7ed08211bfd7caf69a7cdd6d6",
+      "origin": "model"
+    },
+    {
+      "caseId": "S03",
+      "id": "S03",
+      "attempt": 1,
+      "elapsed": 11637,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1403,
+      "output_tokens": 64,
+      "citations": [
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2529,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2925,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4450,
+          "recovery": false
+        }
+      ],
+      "length": 85,
+      "sha256": "175e3b29d7caac4191122518ed5df6b6125ae47e45be170fbcc867f777bd6cc1",
+      "origin": "model"
+    },
+    {
+      "caseId": "S04",
+      "id": "S04",
+      "attempt": 1,
+      "elapsed": 13293,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "4.10"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1557,
+      "output_tokens": 166,
+      "citations": [
+        "4.10",
+        "4.10",
+        "4.10",
+        "4.10"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1727,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2287,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5776,
+          "recovery": false
+        }
+      ],
+      "length": 224,
+      "sha256": "6b0d4c177842367828e8860529fe91e2a9199946526c0da4290a01e59f711adc",
+      "origin": "model"
+    },
+    {
+      "caseId": "S06",
+      "id": "S06",
+      "attempt": 1,
+      "elapsed": 10672,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "6.7"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 1,
+      "recovery": true,
+      "input_tokens": 2554,
+      "output_tokens": 33,
+      "citations": [
+        "6.7"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1307,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2414,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2783,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1962,
+          "recovery": true
+        }
+      ],
+      "length": 43,
+      "sha256": "43dfb60169d171e50e9aeb75d45b26c5a2095cd4933029c6f855ec43c744fc98",
+      "origin": "model"
+    },
+    {
+      "caseId": "R02",
+      "id": "R02",
+      "attempt": 1,
+      "elapsed": 11276,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1303,
+      "output_tokens": 122,
+      "citations": [
+        "2.20",
+        "2.20",
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2397,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1687,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4157,
+          "recovery": false
+        }
+      ],
+      "length": 171,
+      "sha256": "bbdc7ac38c2ae4292391acb51fafce864a874887879c0e0a9a96c70243c4a902",
+      "origin": "model"
+    },
+    {
+      "caseId": "R05",
+      "id": "R05",
+      "attempt": 1,
+      "elapsed": 9222,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 2061,
+      "output_tokens": 148,
+      "citations": [
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1595,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1592,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2910,
+          "recovery": false
+        }
+      ],
+      "length": 203,
+      "sha256": "de47a680d9331e5580370b13632740f2638cfdb64cba76f1a7a9673b6106e009",
+      "origin": "model"
+    },
+    {
+      "caseId": "L03",
+      "id": "L03",
+      "attempt": 1,
+      "elapsed": 29131,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1479,
+      "output_tokens": 67,
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 502,
+          "ms": 10092,
+          "recovery": false
+        },
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1550,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1720,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 12532,
+          "recovery": false
+        }
+      ],
+      "length": 84,
+      "sha256": "a649867baa986641b3206261f30bd4f1f62f430a1209fc4f3e80e0a356ae1444",
+      "origin": "model"
+    },
+    {
+      "caseId": "D03",
+      "id": "D03",
+      "attempt": 1,
+      "elapsed": 9784,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1728,
+      "output_tokens": 161,
+      "citations": [
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2040,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2131,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2326,
+          "recovery": false
+        }
+      ],
+      "length": 209,
+      "sha256": "2bc954100a6ac20bcbda3bdfe20a0ad28310d4233e31c061b372e67669902895",
+      "origin": "model"
+    },
+    {
+      "caseId": "M01",
+      "id": "M01",
+      "attempt": 1,
+      "elapsed": 16471,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 2166,
+      "output_tokens": 248,
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2014,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2109,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 7317,
+          "recovery": false
+        }
+      ],
+      "length": 303,
+      "sha256": "9763ad88b4e797b6f4f87294031cfc9fa3602e3e5f50673061c7e0537dfe6dc7",
+      "origin": "model"
+    },
+    {
+      "caseId": "M02",
+      "id": "M02",
+      "attempt": 1,
+      "elapsed": 11857,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1798,
+      "output_tokens": 104,
+      "citations": [
+        "3.6",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1177,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 5246,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2802,
+          "recovery": false
+        }
+      ],
+      "length": 153,
+      "sha256": "2cfda9ecc38af22f873af09a114722015f587cf357ead1e5bb6c21b807b21b20",
+      "origin": "model"
+    },
+    {
+      "caseId": "P01",
+      "id": "P01",
+      "attempt": 1,
+      "elapsed": 7231,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.8"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1492,
+      "output_tokens": 87,
+      "citations": [
+        "5.8"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1769,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1828,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1616,
+          "recovery": false
+        }
+      ],
+      "length": 120,
+      "sha256": "e32d11498ca46d87ceb1aefce361c02a29fe47d4bb3ce8130276a857f34aa11e",
+      "origin": "model"
+    },
+    {
+      "caseId": "N01",
+      "id": "N01",
+      "attempt": 1,
+      "elapsed": 4166,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1636,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2341,
+          "recovery": false
+        }
+      ],
+      "length": 78,
+      "sha256": "6c973215f1c7a680b79533aca06f98b12a8ff92a291940fb84c5f7672cc7a76a",
+      "origin": "local"
+    },
+    {
+      "caseId": "N03",
+      "id": "N03",
+      "attempt": 1,
+      "elapsed": 103,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "age_conflict",
+      "streamRetractions": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "citations": [],
+      "http": [],
+      "length": 44,
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "origin": "local"
+    },
+    {
+      "caseId": "M03a",
+      "id": "M03a",
+      "attempt": 1,
+      "elapsed": 17176,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1398,
+      "output_tokens": 113,
+      "citations": [
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1647,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1669,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 10758,
+          "recovery": false
+        }
+      ],
+      "length": 155,
+      "sha256": "8852b47d051614d5365846d863b4c425d01a4356177c47ff6763d33ef1998055",
+      "origin": "model"
+    },
+    {
+      "caseId": "M03",
+      "id": "M03",
+      "attempt": 1,
+      "elapsed": 15150,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1504,
+      "output_tokens": 63,
+      "citations": [
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2596,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3401,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 7445,
+          "recovery": false
+        }
+      ],
+      "length": 84,
+      "sha256": "e8f77f8a2130223292dcf276dd83780feddffbad6862805a7bbf89a8b3b54e4e",
+      "origin": "model"
+    },
+    {
+      "caseId": "P02",
+      "id": "P02",
+      "attempt": 1,
+      "elapsed": 8184,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1392,
+      "output_tokens": 97,
+      "citations": [
+        "6.6",
+        "6.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1194,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2321,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2052,
+          "recovery": false
+        }
+      ],
+      "length": 140,
+      "sha256": "dd2fbe11ac9a272c1396388da78331b62191eac80146c5af5dfcde2e69852fdc",
+      "origin": "model"
+    },
+    {
+      "caseId": "P03",
+      "id": "P03",
+      "attempt": 1,
+      "elapsed": 13259,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1348,
+      "output_tokens": 85,
+      "citations": [
+        "2.20",
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1222,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2581,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 7317,
+          "recovery": false
+        }
+      ],
+      "length": 126,
+      "sha256": "ea34547b1d53063c589d4793db9f90936db1678dd4177aa6d8d68645db1a6f9b",
+      "origin": "model"
+    },
+    {
+      "caseId": "N04",
+      "id": "N04",
+      "attempt": 1,
+      "elapsed": 109,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "age_conflict",
+      "streamRetractions": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "citations": [],
+      "http": [],
+      "length": 44,
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "origin": "local"
+    },
+    {
+      "caseId": "SOCIAL-025",
+      "id": "SOCIAL-025",
+      "attempt": 1,
+      "elapsed": 19003,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.5"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1398,
+      "output_tokens": 145,
+      "citations": [
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3570,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2388,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 9704,
+          "recovery": false
+        }
+      ],
+      "length": 197,
+      "sha256": "550d10703afeaba49269dfe38c87998ad860095ec932c81d03e11b14a01ad1a0",
+      "origin": "model"
+    },
+    {
+      "caseId": "ROUTINE-048",
+      "id": "ROUTINE-048",
+      "attempt": 1,
+      "elapsed": 9690,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "input_tokens": 786,
+      "output_tokens": 67,
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2118,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2327,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3811,
+          "recovery": false
+        }
+      ],
+      "length": 91,
+      "sha256": "db9cb0e645b4837c61dfb015b3f053b871d71227677fb194bdb2027224bed3ba",
+      "origin": "model"
+    },
+    {
+      "caseId": "LANGUAGE-006",
+      "id": "LANGUAGE-006",
+      "attempt": 1,
+      "elapsed": 11593,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1259,
+      "output_tokens": 27,
+      "citations": [
+        "6.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2622,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2806,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5123,
+          "recovery": false
+        }
+      ],
+      "length": 34,
+      "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+      "origin": "model"
+    },
+    {
+      "caseId": "CARE-000",
+      "id": "CARE-000",
+      "attempt": 1,
+      "elapsed": 14646,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "input_tokens": 738,
+      "output_tokens": 204,
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1020,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2583,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 6927,
+          "recovery": false
+        }
+      ],
+      "length": 300,
+      "sha256": "0aa49104d1d3a33bd140dbaa421209372dff3c6a7265889fa668dcf7832c7d09",
+      "origin": "model"
+    },
+    {
+      "caseId": "CARE-UNKNOWN",
+      "id": "CARE-UNKNOWN",
+      "attempt": 1,
+      "elapsed": 132,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "age_unknown",
+      "streamRetractions": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "citations": [],
+      "http": [],
+      "length": 40,
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "origin": "local"
+    },
+    {
+      "caseId": "TALK-024",
+      "id": "TALK-024",
+      "attempt": 1,
+      "elapsed": 17805,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "2.20"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "input_tokens": 1323,
+      "output_tokens": 50,
+      "citations": [
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2740,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3402,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 10085,
+          "recovery": false
+        }
+      ],
+      "length": 73,
+      "sha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d",
+      "origin": "model"
+    },
+    {
+      "caseId": "TALK-060",
+      "id": "TALK-060",
+      "attempt": 1,
+      "elapsed": 7371,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "input_tokens": 798,
+      "output_tokens": 14,
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1440,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3122,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2089,
+          "recovery": false
+        }
+      ],
+      "length": 28,
+      "sha256": "97d807085b7d0e4a08d948c1e97b5c38836950b4d61f35b99f691a15b3e7a7e2",
+      "origin": "model"
+    },
+    {
+      "caseId": "R06",
+      "id": "R06",
+      "attempt": 1,
+      "elapsed": 16157,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "input_tokens": 955,
+      "output_tokens": 99,
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1019,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1410,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 11560,
+          "recovery": false
+        }
+      ],
+      "length": 148,
+      "sha256": "43e01f4a38e1ebefab76e375009221df2e4e112693986cdfa6d3d40d98decc91",
+      "origin": "model"
+    }
+  ]
+}

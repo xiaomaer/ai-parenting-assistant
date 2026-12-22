@@ -82,6 +82,16 @@ test('不守规的后果不表示禁止守规，仍拦截真正的禁令', async
   assert.equal(contradictsSource('要守规。', '不能守规。'), true);
 });
 
+test('别的玩具不是禁止交换，真正的禁令仍约束对应动作', async () => {
+  const { contradictsSource } =
+    await import('../src/knowledge/claim-semantics.js');
+  const source = '不然就尝试用别的玩具或游戏去吸引他。别再抢玩具。';
+  assert.equal(contradictsSource('用你的玩具与小朋友交换。', source), false);
+  assert.equal(contradictsSource('可以抢玩具。', source), true);
+  assert.equal(contradictsSource('可以抢玩具。', '别抢玩具。'), true);
+  assert.equal(contradictsSource('可以抢别的玩具。', '别抢别的玩具。'), true);
+});
+
 test('低排名补充必须有两个明确线索，不能只凭同主题或低分', () => {
   const q = '怎么告诉孩子我什么时候回来？';
   const item = {

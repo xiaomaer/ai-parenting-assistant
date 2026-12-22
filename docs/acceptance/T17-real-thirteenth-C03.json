@@ -1,0 +1,152 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "attempts": [
+    {
+      "caseId": "C03",
+      "elapsed": 15594,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 1,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "fingerprint": "59df742653392e6c501a9b4b37ee683aa917619a35aa39282f5691a7c43c75b6",
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1066,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1233,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1671,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 2183,
+          "recovery": false
+        }
+      ],
+      "citations": [
+        "3.6",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "length": 383,
+      "sha256": "7f5c646dd3bfdc43a1aebf32198d0e21e2d3d1eae8c56efe1697737db71adbbf"
+    },
+    {
+      "caseId": "C03",
+      "elapsed": 14804,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "fingerprint": "99ddd26957810087828a321d39a821e0781a755950b9865513cbd5e6d68b9dc8",
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1160,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1177,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1696,
+          "recovery": false
+        }
+      ],
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "length": 308,
+      "sha256": "dbd252f348e74daeeecad6cc05b32a9d66fa7e6b01bd43e8f088f3d1627afb74"
+    },
+    {
+      "caseId": "C03",
+      "elapsed": 10488,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "fingerprint": "99ddd26957810087828a321d39a821e0781a755950b9865513cbd5e6d68b9dc8",
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1580,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1749,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1718,
+          "recovery": false
+        }
+      ],
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "length": 309,
+      "sha256": "718e69c9b232064f976531fe2ffd98da1439d3c5669abe02f9e9528967e2d9c4"
+    }
+  ]
+}

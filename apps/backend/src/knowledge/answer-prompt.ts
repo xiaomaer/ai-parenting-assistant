@@ -3,6 +3,7 @@ import {
   bedtimeGame,
   shoePraise,
   careTopics,
+  hasTurnHandoff,
   questionGuidance,
 } from './admission.js';
 import type { RetrievalStatus } from '@parenting/contracts';
@@ -103,7 +104,7 @@ function activityGuidance(question: string) {
     return (
       '跟随题中动作，' +
       (/拍书/u.test(question) ? '拍书就回应节奏，' : '') +
-      '继续翻页就跟着看，停页时回应孩子看的地方。只有转开或合书时才暂停。不指定画面里的东西或收书的地方，举例只说眼前的动作。'
+      '继续翻页就跟着看，停页时回应孩子看的地方。只有转开或合书时才暂停。只用动作示范，例如「你又翻到这一页了」。不指认任何具体图案，不加收书步骤。'
     );
   if (
     /对话式阅读|共读|陪读/u.test(question) &&
@@ -151,7 +152,7 @@ export function enhancedKnowledgePrompt(
       coverage +
       activity +
       (/新生儿/u.test(question) && /整理|记录/u.test(question)
-        ? '聚焦如何整理记录、哪些问题请专业人员核实。不要转成安抚或喂养操作示范。'
+        ? '只问整理时，按喂养、睡眠和日常护理分类，每条记下观察、已做的事和疑问。健康判断请儿科医生核实。不主动列体温阈值、症状清单或喂养操作。'
         : topics.length === 1 && topics[0] === '鼓励赞赏'
           ? (applicationExample(question, topics) ??
             '只回应题中的行为，尊重表达方式，不补练习、拒绝场景或后续教学。')
@@ -178,6 +179,23 @@ export function enhancedKnowledgePrompt(
     const gaps = chunks[0]?.missing?.filter((name) =>
       chunks.every((c) => c.missing?.includes(name)),
     );
+    const intervention =
+      topics.includes('抢玩具介入') && topics.includes('轮流等待');
+    const beforeTaking =
+      example && /想(?:去|要)?拿|伸手(?:去)?拿/u.test(question);
+    const borrow =
+      intervention || beforeTaking
+        ? chunks.findIndex(
+            (c) =>
+              /向.{1,8}借/u.test(c.text) ||
+              (intervention && /归还|还给/u.test(c.text)),
+          )
+        : -1;
+    const handoff =
+      topics.includes('轮流等待') &&
+      (intervention || topics.includes('借用或交换'))
+        ? chunks.findIndex((c) => hasTurnHandoff(c.text))
+        : -1;
     const respect = topics.includes('后果适用条件')
       ? chunks.findIndex((c) => /避免.{0,16}羞辱/u.test(c.text))
       : -1;
@@ -199,8 +217,8 @@ export function enhancedKnowledgePrompt(
       topics.includes('穿衣自理') && topics.includes('分离准备')
         ? '分离只保留亲近照护人、投入后告别、说明时间和按约返回。略去延长时长、保管物品和效果。穿衣另段处理。'
         : '',
-      topics.includes('抢玩具介入') && topics.includes('轮流等待')
-        ? '当场介入和以后练习分开回答。制止后若资料有借用或归还的做法，紧接着摘取并单独引用，再讲预告交接、接纳不舍和等候。'
+      intervention
+        ? '当场介入和以后练习分开回答。制止后若资料有借用或归还的做法，紧接着摘取并单独引用，再讲预告交接、接纳不舍和等候。省略倒数和换游戏的旁例，除非家长问到。'
         : /轮流/u.test(question)
           ? '教轮流时保留预告交接、接纳不舍和等候，示范只选一个。省略倒数、换玩具等并列例子，除非家长问到。'
           : '',
@@ -218,8 +236,8 @@ export function enhancedKnowledgePrompt(
       !gaps?.length
         ? '分两段引用：先在抢到时立即介入并引导借用，再为自己发怒向孩子道歉。已有介入步骤时，不再笼统说缺少处理玩具的方法。'
         : '',
-      example && /想(?:去|要)?拿|伸手(?:去)?拿/u.test(question)
-        ? '有据部分优先摘取借用、交换或等候的原句，避免从已经抢到开始。'
+      beforeTaking
+        ? '只想拿还没有抢，先从原文选取借用或等候的做法。没有问效果、时长时不插入相应的缺口句。'
         : '',
       topics.includes('鼓励赞赏')
         ? '若原文有及时称赞和不加批评及责备，分别摘取并逐句引用。跳过与当前行为无关的例子。原文预告以下动作却未列出内容时，整句省略，不能把冒号换成句号。'
@@ -234,7 +252,7 @@ export function enhancedKnowledgePrompt(
       '回答要不要、能不能等问题时，简短结论与适用条件写在同一句，优先用资料中的完整原句，不单独先写一句肯定、否定或祈使短答。',
       '引用只覆盖紧邻的上一句。每写完一句有依据的话，立即标注完整支持该句的来源，再开始下一句。简短结论和示例话术也要各自标注。只用实际对应的 alias，不写链接、来源标题或手写编号。',
       '连续两句来自同一份资料也必须标两次，格式示例：第一句。[cite:K1]第二句。[cite:K1] 不要合并成一个段尾引用。',
-      '只问做法就只给做法。资料有适用动作时请先引用，不要只因原文没写相同地点就否定全部依据。若资料没有说明用户问到的效果、原因或时长，就直说“资料中没有说明…”，不作推断或承诺。资料冲突时说明分歧，不自行折中。缺口说明单独成句，不挂引用。',
+      '只问做法就只给做法。资料有适用动作时请先引用，不要只因原文没写相同地点就否定全部依据。若资料没有说明用户问到的效果、原因或时长，就直说“资料中没有说明…”，不作推断或承诺。资料冲突时说明分歧，不自行折中。缺口说明单独成句，不挂引用。已有做法时，不补充未问的时长、效果或其他方法的缺口。',
       topics.includes('课程选择') && gaps?.length === 1 && gaps[0] === '费用'
         ? '先引用能回答的课程选择依据，费用缺口另段只写资料中没有说明所问园所的收费。不估价、不添加其他比较结论。'
         : topics.includes('亲子共读') &&
@@ -275,6 +293,25 @@ export function enhancedKnowledgePrompt(
       /遵守诺言|守约|按约/u.test(chunks[0]!.text) &&
       !/原话|原文/u.test(question)
         ? '只回答本轮时间追问，不复述上轮告别步骤。严格按这个顺序输出两句：用活动或常规解释返回时间的原句（含原文例子）[cite:K1]守约返回的原句[cite:K1]。把说明替换成资料原文，原文有例句时第一处标记紧跟闭引号，中间不另起一行。'
+        : '',
+      borrow >= 0
+        ? (intervention
+            ? '先引用制止抢夺的做法。'
+            : '从拿之前开始，不假定已经抢到。') +
+          '直接写向同伴借用或归还的做法，句末标注[cite:K' +
+          (borrow + 1) +
+          ']。不加标题或选句说明。'
+        : '',
+      handoff >= 0
+        ? '另起一段讲轮流。先说预先告诉孩子可以玩多久，时间到了轮到下一位，句末标注[cite:K' +
+          (handoff + 1) +
+          ']。再摘取接纳不舍和等候的做法。省略具体倒数、换游戏及其他旁例。有据句逐句引用。' +
+          (gaps?.length ||
+          /多久|多长|几分|几秒|时长|效果|成效|有效|有用/u.test(question)
+            ? ''
+            : example
+              ? '最后一个引用后直接转入通用建议示范，示范后立即结束。'
+              : '最后一个引用后立即结束。')
         : '',
       respect >= 0
         ? '定义和选择条件分别引用。最后单独摘取避免羞辱的原句[cite:K' +

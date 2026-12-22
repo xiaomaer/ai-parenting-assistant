@@ -1,0 +1,161 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "59df742653392e6c501a9b4b37ee683aa917619a35aa39282f5691a7c43c75b6",
+  "cap": 15,
+  "httpCount": 11,
+  "replay": {
+    "count": 48,
+    "newIssues": {
+      "C03": "保留借用步骤，另引原文说明预先告知和交接，不能只写遭拒后等待。删除未问的效果或时长缺口",
+      "M01": "复述内部指令",
+      "R06": "未提到的物品或画面请标明是假设示例"
+    }
+  },
+  "attempts": [
+    {
+      "caseId": "C03",
+      "id": "C03",
+      "attempt": 1,
+      "elapsed": 25180,
+      "reason": "CHECK_FAILED",
+      "status": "rejected",
+      "retractions": 2,
+      "corrections": 1,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2909,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2525,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2850,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 2177,
+          "recovery": false
+        }
+      ],
+      "previousLength": 186,
+      "previousCitations": 2,
+      "citations": []
+    },
+    {
+      "caseId": "M01",
+      "id": "M01",
+      "attempt": 1,
+      "elapsed": 19373,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 502,
+          "ms": 10090,
+          "recovery": false
+        },
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1339,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1629,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2075,
+          "recovery": false
+        }
+      ],
+      "previousLength": 278,
+      "previousCitations": 6,
+      "citations": [
+        "3.6",
+        "3.4",
+        "3.4"
+      ],
+      "length": 207,
+      "sha256": "906f519b7ab6c7bdb2de64dbeacbecd5dabbc844ef3634e869d56e207df27ff8"
+    },
+    {
+      "caseId": "R06",
+      "id": "R06",
+      "attempt": 1,
+      "elapsed": 8597,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1222,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3116,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1975,
+          "recovery": false
+        }
+      ],
+      "previousLength": 266,
+      "previousCitations": 0,
+      "citations": [],
+      "length": 156,
+      "sha256": "0dd82d8dbeb5887e993df00038591c7557e32a8b1d02da4c41b352985b74da9f"
+    }
+  ]
+}

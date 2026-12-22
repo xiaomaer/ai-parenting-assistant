@@ -6,8 +6,9 @@ function actionText(text: string) {
     .replace(/(\p{Script=Han})\1/gu, '$1');
 }
 
+// “别的玩具”中的“别”不是禁令，不能把“的玩”当成受限动作。
 const prohibition =
-  /(?:不要|不能|不应当?|不可|不得|不必|不宜|不需要|不用|不去|不|别|避免|禁止)(?:再|去|急着|直接|继续|随意|过度|一直|试图)*/u;
+  /(?:不要|不能|不应当?|不可|不得|不必|不宜|不需要|不用|不去|不|别(?!的)|避免|禁止)(?:再|去|急着|直接|继续|随意|过度|一直|试图)*/u;
 const denied = new RegExp(prohibition.source + '$', 'u');
 const restricted = new RegExp(
   prohibition.source + '(\\p{Script=Han}{2})',

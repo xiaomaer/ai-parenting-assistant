@@ -629,3 +629,86 @@ test('后果漏掉避免羞辱、分离引用未闭合时只保存合格纠正�
     );
   }
 });
+
+test('新生儿记录中分片温度触发一次纠正，连续违规只保存本地记录建议', async (t) => {
+  for (const repeated of [false, true]) {
+    const seen: string[] = [];
+    const fx = await createExcerptApp(t, undefined, {
+      async *generate(input, _signal, usage) {
+        assert.ok(typeof input !== 'string');
+        seen.push(input.citationCorrection ?? '');
+        try {
+          if (!input.citationCorrection || repeated) {
+            yield { delta: '草稿中写着腋温超过37.' };
+            yield { delta: '5℃。' };
+          } else yield { delta: '按时间记下观察和疑问，请医生核实。' };
+        } finally {
+          await usage({ inputTokens: 10, outputTokens: 10 });
+        }
+      },
+    });
+    const id = await fx.conversation(0);
+    const events = readFrames(
+      (
+        await fx.call(
+          'POST',
+          '/api/conversations/' + id + '/runs',
+          fx.request('刚开始照顾新生儿，怎样整理日常照护问题？'),
+        )
+      ).body,
+    );
+    assert.deepEqual(seen, ['', '无依据的具体量值']);
+    assert.equal(
+      events.filter((e) => e.type === 'answer.retract').length,
+      repeated ? 2 : 1,
+    );
+    assert.ok(
+      !events.some((e) => e.type === 'answer.delta' && e.delta.includes('℃')),
+    );
+    const answer = events.find((e) => e.type === 'answer.final')?.result;
+    assert.ok(answer?.answerType === 'knowledge-chat');
+    assert.match(answer.text, repeated ? /喂养.*睡眠.*核对/u : /观察和疑问/u);
+    assert.doesNotMatch(answer.text, /草稿|37/u);
+    assert.deepEqual(
+      (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result,
+      answer,
+    );
+  }
+});
+
+test('拍书话术撤回未给出的画面，只保存回应拍书动作的纠正稿', async (t) => {
+  const seen: string[] = [];
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      seen.push(input.citationCorrection ?? '');
+      yield {
+        delta: input.citationCorrection
+          ? '跟着轻拍书页，说「你又翻到这一页了。」转开时暂停。'
+          : '比如：“你看到了这个小动物。”',
+      };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  const id = await fx.conversation(25);
+  const events = readFrames(
+    (
+      await fx.call(
+        'POST',
+        '/api/conversations/' + id + '/runs',
+        fx.request('宝宝只拍书，反复翻同一页，怎么陪读？'),
+      )
+    ).body,
+  );
+  assert.equal(seen.length, 2);
+  assert.match(seen[1]!, /画面/u);
+  assert.equal(events.filter((e) => e.type === 'answer.retract').length, 1);
+  const answer = events.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(answer?.answerType === 'knowledge-chat');
+  assert.match(answer.text, /轻拍书页/u);
+  assert.doesNotMatch(answer.text, /小动物/u);
+  assert.deepEqual(
+    (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result,
+    answer,
+  );
+});

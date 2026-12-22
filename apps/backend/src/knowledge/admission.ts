@@ -312,6 +312,13 @@ export function bedtimeGame(question: string) {
   );
 }
 
+export function hasTurnHandoff(text: string) {
+  return (
+    /预先|提前|事先|预告|先说好|先约好|心理准备/u.test(text) &&
+    /轮到|换人|交接|换给|轮换|交给下一|轮流等候|轮流等待/u.test(text)
+  );
+}
+
 export function careTopics(message: string) {
   return needs(message)
     .requested.filter((r) => !r.fact)

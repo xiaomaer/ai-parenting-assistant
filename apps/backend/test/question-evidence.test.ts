@@ -392,3 +392,62 @@ test('合理后果和分离只提示本轮实际支持该步骤的别名', async
   );
   assert.doesNotMatch(prompt(mixed, [definition]), /道别.*\[cite:K1\].*返回/u);
 });
+
+test('整理照护记录与抢玩具介入分别限制未问的延伸', () => {
+  const care = enhancedKnowledgePrompt(
+    [],
+    'empty',
+    true,
+    '怎样记录新生儿每天的照护问题？',
+  );
+  assert.match(care, /观察.*核实.*体温阈值/u);
+  const mixed = enhancedKnowledgePrompt(
+    [],
+    'matched',
+    true,
+    '孩子抢到了别人的车，当场怎么介入？以后怎么教轮流？',
+  );
+  assert.match(mixed, /制止.*借用.*预告交接.*接纳.*等候.*省略倒数/u);
+  assert.match(mixed, /不补充未问的.*缺口/u);
+});
+
+test('制止后借还的提示只绑定本轮有借还动作的片段', async () => {
+  const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
+  const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
+  const chunk = prepareKnowledgeChunks(approvedKnowledge('borrow'))[0]!;
+
+  const prompt = (texts: string[]) =>
+    enhancedKnowledgePrompt(
+      texts.map((text) => ({ ...chunk, text })),
+      'matched',
+      true,
+      '抢到同伴的玩具怎么介入？接着怎么教轮流？',
+    );
+
+  const borrow = '不可抢。你可以去向小朋友借。';
+  const wait = '预先告诉孩子他可以玩多久，时间到了便轮到下一位。';
+  assert.match(
+    prompt([borrow, wait]),
+    /借用或归还的做法，句末标注\[cite:K1\]/u,
+  );
+  assert.match(
+    prompt([wait, borrow]),
+    /借用或归还的做法，句末标注\[cite:K2\]/u,
+  );
+  const before = enhancedKnowledgePrompt(
+    [
+      { ...chunk, text: wait },
+      { ...chunk, text: borrow },
+    ],
+    'matched',
+    true,
+    '想拿别人的玩具，不肯轮流怎么办？',
+  );
+  assert.match(before, /借用或归还的做法，句末标注\[cite:K2\]/u);
+  assert.doesNotMatch(before, /先引用制止抢夺/u);
+  assert.match(before, /最后一个引用后直接转入通用建议示范/u);
+  assert.match(before, /轮到下一位，句末标注\[cite:K1\]/u);
+  assert.match(prompt([borrow, wait]), /轮到下一位，句末标注\[cite:K2\]/u);
+  assert.doesNotMatch(prompt([borrow, wait]), /借还原句/u);
+  assert.doesNotMatch(prompt([wait]), /借用或归还的做法，句末标注\[cite:/u);
+});

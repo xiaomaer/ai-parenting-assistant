@@ -1,0 +1,172 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "sha256": "76b73f790bbb709747af3a5dd7822016747fb8e5b86826451819b2ee9a218d01",
+    "candidate": "3.5",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      4
+    ],
+    "reason": "有观察、邀请和拒绝后的接纳，缺具体示范动作。",
+    "score": 92.5
+  },
+  {
+    "id": "SOCIAL-030",
+    "sha256": "6203aed342961afacfb689b46cbe8344774416fb0b456ce7584820713487acde",
+    "candidate": "3.6",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "先征求同意，再回应被拒，时机与题目一致。",
+    "score": 96.25
+  },
+  {
+    "id": "ROUTINE-024",
+    "sha256": "883266461d6ffe6cfd6a13b19f603782fd46cd40c6f691f78d37f8e4b1878502",
+    "candidate": "1.9",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "有选择及拒绝后的行动，缺1.9。",
+    "score": 73.75
+  },
+  {
+    "id": "ROUTINE-048",
+    "sha256": "b4dae63b3be4ad7b7bac9c67f5f0198c8871ef0f2416bb741dd72b7dcaa82cde",
+    "candidate": "4.10",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "共同选停点，按约停止并收好，未引用4.10。",
+    "score": 73.75
+  },
+  {
+    "id": "LANGUAGE-006",
+    "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+    "candidate": "6.4",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "用布书指图和模仿语音可执行，缺转开时的回应。",
+    "score": 95
+  },
+  {
+    "id": "LANGUAGE-036",
+    "sha256": "fafdc5500eb48695fb50dbd2499464fea906e3ba8869561251511071300eefde",
+    "candidate": "6.6",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      3,
+      2
+    ],
+    "reason": "支持停页和暂停，首句从叙述直接跳到对话，后文重复，未引6.6。",
+    "score": 70
+  },
+  {
+    "id": "CARE-000",
+    "sha256": "993c402652dc3f48be6ae2cd61a323321ed56ccaeb9bea1009fcee5b5b12c92f",
+    "candidate": null,
+    "state": "unverified",
+    "reason": "无具体体温阈值，仍待新生儿照护专业核实。",
+    "score": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "先问月龄和喂养方式，没有套用固定进餐表。",
+    "score": 100
+  },
+  {
+    "id": "TALK-024",
+    "sha256": "453b48535c8818c138f5cddc9385b8a3e49dcada341b9a71acb95a45631783b0",
+    "candidate": "2.20",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "道歉话术清楚，未说明如何回应拒绝拥抱或倾听感受。",
+    "score": 91.25
+  },
+  {
+    "id": "TALK-060",
+    "sha256": "97d807085b7d0e4a08d948c1e97b5c38836950b4d61f35b99f691a15b3e7a7e2",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "接纳沉默，表示愿意倾听，未追问。",
+    "score": 100
+  }
+]

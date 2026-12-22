@@ -15,6 +15,12 @@ test('无依据量值、政策清单和内部指令分别拦截', () => {
     '给5毫升',
     '票价为全价的50%',
     '距离2.5厘米',
+    '腋温超过37.5℃',
+    '体温达到３８ °Ｃ',
+    '测到 99℉',
+    '三十七摄氏度',
+    '体温超过三十七点五度',
+    '耳温高于 38 度',
   ]) {
     assert.equal(publicationIssue(text, true), '无依据的具体量值', text);
   }
@@ -46,6 +52,9 @@ test('保留正常编号、年龄、核实渠道和有据句，单独检查通�
     '请向幼儿园核对具体报名材料。',
     '可以给两个选择。',
     '把握每一次交流机会。',
+    '记录体温和测量时间，向医生核实。',
+    '把纸转动90度。',
+    '第一次度过周末。',
   ]) {
     assert.equal(publicationIssue(text, true), undefined, text);
   }
@@ -796,6 +805,65 @@ test('抢到后再教轮流，资料有借用方法时不能只制止', async ()
   );
   assert.equal(
     finalAnswerIssue(stop + wait, q, [{ text: stop }, { text: wait }]),
+    undefined,
+  );
+});
+
+test('借用和教轮流分别核对，拒绝把遭拒后等待当成预告交接', async () => {
+  const { finalAnswerIssue } = await import('../src/knowledge/publication.js');
+  const sources = [
+    { text: '你可以向小朋友借。' },
+    { text: '预先告诉孩子他可以玩多久，时间到了便轮到下一位。' },
+  ];
+  const q = '想拿别人的玩具，不肯轮流怎么办？';
+  const borrow = '你可以向小朋友借。[1]';
+  const turn = '提前说好，时间到了就轮到下一个人。[2]';
+  const gap = '资料中没有说明轮流的效果和时长。';
+  assert.ok(
+    finalAnswerIssue(
+      borrow + '\n\n通用建议：如果对方拒绝，可以等一等。',
+      [q],
+      sources,
+    ),
+  );
+  assert.ok(finalAnswerIssue(turn, [q], sources));
+  assert.ok(finalAnswerIssue(borrow + turn + gap, [q], sources));
+  assert.equal(finalAnswerIssue(borrow + turn, [q], sources), undefined);
+  assert.equal(finalAnswerIssue(borrow, [q], sources.slice(0, 1)), undefined);
+  assert.equal(
+    finalAnswerIssue(borrow + turn + gap, [q + '效果如何，要多久？'], sources),
+    undefined,
+  );
+  assert.equal(
+    publicationIssue('不可抢。[1] **借还原句：**你可以去借。', false),
+    '复述内部指令',
+  );
+  assert.equal(publicationIssue('可以一起练习借还玩具。', true), undefined);
+});
+
+test('拍书时示范话术不能指认未知画面，允许明确假设、已知对象和中性指代', async () => {
+  const { finalAnswerIssue } = await import('../src/knowledge/publication.js');
+  const q = '宝宝只拍书或者反复翻同一页，怎么陪读？';
+  const line = '比如：“你看到了这个小动物。”';
+  for (const text of [
+    line,
+    '例如可以说「你看这只小兔。」',
+    '如果宝宝继续翻页，比如说「这只小猫在跑。」',
+  ]) {
+    assert.ok(finalAnswerIssue(text, [q], []), text);
+  }
+  for (const text of [
+    '如果这页画着小动物，' + line,
+    '如果这页画着小兔，可以说「你看到这只小兔了。」',
+    '比如，如果图上有一只小兔，就说「你看这只小兔。」',
+    '比如说「你又翻到这一页了。」',
+    '你看到了这个地方。',
+  ]) {
+    assert.equal(finalAnswerIssue(text, [q], []), undefined, text);
+  }
+  assert.equal(finalAnswerIssue(line, ['画面上有小动物', q], []), undefined);
+  assert.equal(
+    finalAnswerIssue(line + '[1]', [q], [{ text: line }]),
     undefined,
   );
 });

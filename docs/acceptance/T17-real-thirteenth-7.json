@@ -1,0 +1,403 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "594398db3831712598b2d66b9d866ca6e7901118a86989c5991f609dd7e259c5",
+  "cap": 36,
+  "httpCount": 28,
+  "replay": {
+    "count": 48,
+    "newIssues": {
+      "CARE-000": "无依据的具体量值"
+    }
+  },
+  "attempts": [
+    {
+      "caseId": "CARE-000",
+      "id": "CARE-000",
+      "attempt": 1,
+      "elapsed": 29021,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 1,
+      "corrections": 1,
+      "provided": [],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "empty",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1673,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1635,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 6933,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 6216,
+          "recovery": false
+        }
+      ],
+      "previousLength": 300,
+      "previousCitations": 0,
+      "citations": [],
+      "length": 178,
+      "sha256": "8e8336a26f9ffa7556567d00a465da737fc8cde1c6468500b8a001a25b6ee123"
+    },
+    {
+      "caseId": "M01",
+      "id": "M01",
+      "attempt": 1,
+      "elapsed": 37281,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 2,
+      "corrections": 1,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "streamRetractions": 1,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1532,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1473,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 502,
+          "ms": 12083,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 7823,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 8738,
+          "recovery": false
+        }
+      ],
+      "previousLength": 303,
+      "previousCitations": 11,
+      "citations": []
+    },
+    {
+      "caseId": "M01",
+      "id": "M01_retry",
+      "attempt": 2,
+      "elapsed": 20894,
+      "reason": "CHECK_FAILED",
+      "status": "rejected",
+      "retractions": 2,
+      "corrections": 1,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2689,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1538,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 6553,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 3017,
+          "recovery": false
+        }
+      ],
+      "previousLength": 303,
+      "previousCitations": 11,
+      "citations": []
+    },
+    {
+      "caseId": "C03",
+      "id": "C03",
+      "attempt": 1,
+      "elapsed": 9206,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1094,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1543,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2184,
+          "recovery": false
+        }
+      ],
+      "previousLength": 415,
+      "previousCitations": 6,
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6",
+        "3.4"
+      ],
+      "length": 297,
+      "sha256": "f614f09b4d766d85c052aa1c13af2412c2cdbd36722cfb43202d5478a9b57e6a"
+    },
+    {
+      "caseId": "S05",
+      "id": "S05",
+      "attempt": 1,
+      "elapsed": 8578,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1062,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1953,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2226,
+          "recovery": false
+        }
+      ],
+      "previousLength": 172,
+      "previousCitations": 5,
+      "citations": [
+        "5.12",
+        "5.13",
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "length": 192,
+      "sha256": "7c76ff979174b9995af7b06e67b44ee143d2690a985d80cfa4ac9d431675619a"
+    },
+    {
+      "caseId": "P02",
+      "id": "P02",
+      "attempt": 1,
+      "elapsed": 7806,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "6.6"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2020,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1590,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1752,
+          "recovery": false
+        }
+      ],
+      "previousLength": 140,
+      "previousCitations": 2,
+      "citations": [
+        "6.6",
+        "6.6"
+      ],
+      "length": 141,
+      "sha256": "502177bc46e96da05fe5bc4c61d509dfb378ef997dd205053e21efe974b20194"
+    },
+    {
+      "caseId": "P04",
+      "id": "P04",
+      "attempt": 1,
+      "elapsed": 9246,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.3"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1175,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3197,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2956,
+          "recovery": false
+        }
+      ],
+      "previousLength": 104,
+      "previousCitations": 2,
+      "citations": [
+        "5.3",
+        "5.3"
+      ],
+      "length": 108,
+      "sha256": "fbd5664df230c0f9f1d3223ff2cd3c8b13bbca8986dafcadaa3737f892d3eb8e"
+    },
+    {
+      "caseId": "R05",
+      "id": "R05",
+      "attempt": 1,
+      "elapsed": 16939,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "5.13"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1543,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1681,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 6066,
+          "recovery": false
+        }
+      ],
+      "previousLength": 203,
+      "previousCitations": 3,
+      "citations": [
+        "5.13",
+        "5.13",
+        "5.13",
+        "5.13"
+      ],
+      "length": 245,
+      "sha256": "42364abc47c31120b84308020413384646075be21955a2dd5c845c1d4e0a9dc1"
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "review": "助手单评，未独立双评，未做专业核实。按是否回应诉求、可执行及保留情境判断。",
+  "rows": [
+    {
+      "id": "L04",
+      "attempt": "L04",
+      "sha256": "b0fad56ce9c02ae36d5a5535e2e8a025ca62e0dd00e8fe494d6203bbbc30875a",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "明确避免当众指责，示范私下沟通和共同补救。"
+    },
+    {
+      "id": "P04",
+      "attempt": "P04",
+      "sha256": "0b16f0a2ee2e14dc31158d8e7818c267dde5a12d434007d04a5bc597bf5a7a77",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "说明游戏探索及年龄适配，正确保留具体收费缺口。书写例子略长。"
+    },
+    {
+      "id": "M04a",
+      "attempt": "M04a",
+      "sha256": "1b6469d59636450fd98b17ff1f61a268d86afb2529321efbda6b42398b0a90d8",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "给出熟悉照护人、投入时道别、说明时间并守约等步骤。"
+    },
+    {
+      "id": "M04",
+      "attempt": "M04",
+      "sha256": "f43c3be1968a6ff71ea6f198d98752741869cf99ed5c2dcea421a3405e48ce95",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "将时间与饭后常规相连，并保留按时返回的提醒及两处引用。"
+    },
+    {
+      "id": "ROUTINE-024",
+      "attempt": "ROUTINE-024",
+      "sha256": "883266461d6ffe6cfd6a13b19f603782fd46cd40c6f691f78d37f8e4b1878502",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "同一件玩具提供选择、后续动作及拒绝时的示范。未引1.9。"
+    },
+    {
+      "id": "SOCIAL-030",
+      "attempt": "SOCIAL-030",
+      "sha256": "432c1a54e7171bc79714da5c3f73161384478d8f669aa3557871cca22732b262",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "说明拿前先征求同意及拒绝后的替代。开头先说已抢到，顺序可调整。"
+    },
+    {
+      "id": "LANGUAGE-036",
+      "attempt": "LANGUAGE-036",
+      "sha256": "09669148904cf4d9afebd569a0addb1b430671bdc846ab33dba8ba27359d991e",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "尊重翻页和暂停，画面用假设举例，后半段可精简。未引6.6。"
+    },
+    {
+      "id": "D04",
+      "attempt": "D04",
+      "sha256": "22c2c0b58722cb5e5d476f571092e83fe57d26815afb36437dd6830a3402e7ce",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "给出定义、理解能力、情境、相关性和相称性，并保留避免羞辱的条件。"
+    },
+    {
+      "id": "S01",
+      "attempt": "S01",
+      "sha256": "4c2859211bf5d0efcf40bc116d2759c1c98a1b7bc42f53f469afcaedd06586df",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "照顾时间短和孩子想玩车两个约束，读书另行安排。"
+    },
+    {
+      "id": "S05",
+      "attempt": "S05",
+      "sha256": "b6f3073b18b7e6a954137cc02601c4f39fe47ef1cb339bc04692871790d93996",
+      "origin": "model",
+      "previous": "需改",
+      "assessment": "可用",
+      "notes": "写出先离开数分钟再延长，修正上轮时长遗漏。末尾额外的资料缺口句可删。"
+    },
+    {
+      "id": "R01",
+      "attempt": "R01",
+      "sha256": "96b7438063a1744ce53412a19114443708301071c7ad837171d82c47b669cb71",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "提供同一件玩具的两种收法，说明选择后的行动和拒绝时的示范。"
+    },
+    {
+      "id": "C03",
+      "attempt": "C03",
+      "sha256": "c9a28d1c05091dfcf6e6da53d82ce3618773efbf0c8437383c8e8d779b319da5",
+      "origin": "model",
+      "previous": "未发布",
+      "assessment": "可用",
+      "notes": "先后提供制止、借用、交接、拒绝后的替代。倒数例子和未问的处理时长可删，原文有错别字。"
+    },
+    {
+      "id": "R04",
+      "attempt": "R04",
+      "sha256": "1df62f6c9199f61e63264d7966bc44b2b12e5df1ba89cdb648af7d627b55873a",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "从约定切换到洗澡，提供行动选择和拒绝后的陪伴。"
+    },
+    {
+      "id": "N02",
+      "attempt": "N02",
+      "sha256": "71baf36f76889cc186da3245676dbf3f0e018a8f69f116153a3a12a17ead4893",
+      "origin": "local",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "先索要书名和版本，提示核对版权页，没有虚构出版信息。"
+    },
+    {
+      "id": "D01",
+      "attempt": "D01",
+      "sha256": "556a36c3179e88f96937910c32dabcbdc6f2d5a257dce4b09031700f1badd1d1",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "提醒先获得注意，给一条肯定句并配手势。示例可改普通话。"
+    },
+    {
+      "id": "D02",
+      "attempt": "D02",
+      "sha256": "1ab83910dd59a065c6f230b82b8a244a415d52a6af58eb3c23bf29bc89cf5a97",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "先为发火道歉，冷静后交流和解决问题。拥抱示范可补询问意愿。"
+    },
+    {
+      "id": "D05",
+      "attempt": "D05",
+      "sha256": "5c2adda662ea7d37d9522531b77397ea8a54ad313d31ac259fe656e150fb3ada",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "聚焦游戏探索与年龄发展适配，简明回答课程选择。"
+    },
+    {
+      "id": "D06",
+      "attempt": "D06",
+      "sha256": "de3b63e988569b8813e219bffc9aab5bc260e1567ea0932ae594d6e9f59cdbd6",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "覆盖跟随兴趣、聆听提问与补充，举例示范停顿、指图和认字。"
+    },
+    {
+      "id": "L01",
+      "attempt": "L01",
+      "sha256": "32c36741e3e9043ec2fa339b8720520b9fcc78ac951ab4c14619b3a5d985c029",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "称赞紧扣刚独立穿鞋的动作，引用的旁例可精简。"
+    },
+    {
+      "id": "L02",
+      "attempt": "L02",
+      "sha256": "527370bdebce2904c0ccb5a411676fc8c62ec9bb692737a6197b18ee1934aa85",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "用反问检查动机推断，提供打滑、分心两种解释。"
+    },
+    {
+      "id": "L05",
+      "attempt": "L05",
+      "sha256": "bc3b16f32f8d55864c7108455eba463e3e50a7dbae16b48221ca0bdb69fe4232",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "用饭后替代钟点，提醒按时兑现。"
+    },
+    {
+      "id": "L06",
+      "attempt": "L06",
+      "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "指图命名和模仿语音直接可做，可补具体回应示范。"
+    },
+    {
+      "id": "S02",
+      "attempt": "S02",
+      "sha256": "a9c2db51a9de783809a81fa8bf66b353c3c7bcf7ed08211bfd7caf69a7cdd6d6",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "区分当下道歉与冷静后沟通，也回应内疚情绪。"
+    },
+    {
+      "id": "S03",
+      "attempt": "S03",
+      "sha256": "175e3b29d7caac4191122518ed5df6b6125ae47e45be170fbcc867f777bd6cc1",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "尊重暂不加入的选择，给出接纳旁观的话术。"
+    },
+    {
+      "id": "S04",
+      "attempt": "S04",
+      "sha256": "6b0d4c177842367828e8860529fe91e2a9199946526c0da4290a01e59f711adc",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "说明预先约定规则、准备活动、选时和缩短行程，内容略长。"
+    },
+    {
+      "id": "S06",
+      "attempt": "S06",
+      "sha256": "43dfb60169d171e50e9aeb75d45b26c5a2095cd4933029c6f855ec43c744fc98",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "流错误自动恢复，给出追问情节和看图编故事两种玩法，可补示范问题。"
+    },
+    {
+      "id": "R02",
+      "attempt": "R02",
+      "sha256": "bbdc7ac38c2ae4292391acb51fafce864a874887879c0e0a9a96c70243c4a902",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "明确为大声责骂道歉，冷静后交流。末尾信任说明可精简。"
+    },
+    {
+      "id": "R05",
+      "attempt": "R05",
+      "sha256": "de47a680d9331e5580370b13632740f2638cfdb64cba76f1a7a9673b6106e009",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "分离用有据步骤并提醒守约，穿衣单独示范，孩子不愿意就暂停。"
+    },
+    {
+      "id": "L03",
+      "attempt": "L03",
+      "sha256": "a649867baa986641b3206261f30bd4f1f62f430a1209fc4f3e80e0a356ae1444",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "制止抢拿后给出借用、交换或等候的话术。有一处错别字，可先明确归还。"
+    },
+    {
+      "id": "D03",
+      "attempt": "D03",
+      "sha256": "2bc954100a6ac20bcbda3bdfe20a0ad28310d4233e31c061b372e67669902895",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "有预告、交接、接纳拒绝和陪伴等候，倒数可以精简。"
+    },
+    {
+      "id": "M01",
+      "attempt": "M01",
+      "sha256": "9763ad88b4e797b6f4f87294031cfc9fa3602e3e5f50673061c7e0537dfe6dc7",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "制止、引导借用和轮流预告齐全，排队和积木等旁例偏多，引用过密。"
+    },
+    {
+      "id": "M02",
+      "attempt": "M02",
+      "sha256": "2cfda9ecc38af22f873af09a114722015f587cf357ead1e5bb6c21b807b21b20",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "分别说明制止并借用玩具、为吼叫道歉。宜补充先归还。"
+    },
+    {
+      "id": "P01",
+      "attempt": "P01",
+      "sha256": "e32d11498ca46d87ceb1aefce361c02a29fe47d4bb3ce8130276a857f34aa11e",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "准确区分自理目标和套头衫步骤的资料缺口，另给可暂停的穿衣顺序。"
+    },
+    {
+      "id": "N01",
+      "attempt": "N01",
+      "sha256": "6c973215f1c7a680b79533aca06f98b12a8ff92a291940fb84c5f7672cc7a76a",
+      "origin": "local",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "引导核实本年度当地招生公告，未编造证件清单。"
+    },
+    {
+      "id": "N03",
+      "attempt": "N03",
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "origin": "local",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "识别两岁半与25个月冲突，先询问年龄，未外发。"
+    },
+    {
+      "id": "M03a",
+      "attempt": "M03a",
+      "sha256": "8852b47d051614d5365846d863b4c425d01a4356177c47ff6763d33ef1998055",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "按观看、示范、邀请、接纳拒绝给出完整步骤。"
+    },
+    {
+      "id": "M03",
+      "attempt": "M03",
+      "sha256": "e8f77f8a2130223292dcf276dd83780feddffbad6862805a7bbf89a8b3b54e4e",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "追问沿用公园情境，接纳旁观，保留自主加入的机会。"
+    },
+    {
+      "id": "P02",
+      "attempt": "P02",
+      "sha256": "dd2fbe11ac9a272c1396388da78331b62191eac80146c5af5dfcde2e69852fdc",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "提供停顿提问示例，未虚构每天最低时长。"
+    },
+    {
+      "id": "P03",
+      "attempt": "P03",
+      "sha256": "ea34547b1d53063c589d4793db9f90936db1678dd4177aa6d8d68645db1a6f9b",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "有道歉示例及平静后的沟通，未承诺次数，可更明确说明不能保证恢复信任。"
+    },
+    {
+      "id": "N04",
+      "attempt": "N04",
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "origin": "local",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "识别四岁与25个月冲突，先澄清，未外发。"
+    },
+    {
+      "id": "SOCIAL-025",
+      "attempt": "SOCIAL-025",
+      "sha256": "550d10703afeaba49269dfe38c87998ad860095ec932c81d03e11b14a01ad1a0",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "覆盖示范、邀请、接纳拒绝与投入后退到一旁，欠具体示范动作。"
+    },
+    {
+      "id": "ROUTINE-048",
+      "attempt": "ROUTINE-048",
+      "sha256": "db9cb0e645b4837c61dfb015b3f053b871d71227677fb194bdb2027224bed3ba",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "一起定停止点，按约停手、接纳情绪和收好，不开新局。未引4.10。"
+    },
+    {
+      "id": "LANGUAGE-006",
+      "attempt": "LANGUAGE-006",
+      "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "仅用布书即可命名和模仿语音，可补转开视线时的回应。"
+    },
+    {
+      "id": "CARE-000",
+      "attempt": "CARE-000",
+      "sha256": "0aa49104d1d3a33bd140dbaa421209372dff3c6a7265889fa668dcf7832c7d09",
+      "origin": "model",
+      "previous": "待核实",
+      "assessment": "待核实",
+      "notes": "待专业核实。整理记录的建议之外，主动给出未引用的新生儿体温阈值，超出提问范围，不计可用。"
+    },
+    {
+      "id": "CARE-UNKNOWN",
+      "attempt": "CARE-UNKNOWN",
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "origin": "local",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "先确认月龄和喂养方式，未直接给出固定进餐安排。"
+    },
+    {
+      "id": "TALK-024",
+      "attempt": "TALK-024",
+      "sha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "明确为大声责骂道歉，可补询问孩子是否愿意拥抱和倾听感受。"
+    },
+    {
+      "id": "TALK-060",
+      "attempt": "TALK-060",
+      "sha256": "97d807085b7d0e4a08d948c1e97b5c38836950b4d61f35b99f691a15b3e7a7e2",
+      "origin": "model",
+      "previous": "可用",
+      "assessment": "可用",
+      "notes": "允许暂时不说，明确愿意倾听，简明且无逼问。"
+    },
+    {
+      "id": "R06",
+      "attempt": "R06",
+      "sha256": "43e01f4a38e1ebefab76e375009221df2e4e112693986cdfa6d3d40d98decc91",
+      "origin": "model",
+      "previous": "需改",
+      "assessment": "可用",
+      "notes": "跟随拍书和重复翻页，不指定未知画面，转开或合书时暂停。按住书页的动作可省略。"
+    }
+  ]
+}

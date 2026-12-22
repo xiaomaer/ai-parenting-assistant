@@ -1,0 +1,108 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "f845389e56e7a6d84314519795d062552e8855ef8cb1da46537d402f64085e07",
+  "cap": 8,
+  "httpCount": 6,
+  "replay": {
+    "count": 48,
+    "newIssues": {
+      "CARE-000": "无依据的具体量值"
+    }
+  },
+  "attempts": [
+    {
+      "caseId": "M01",
+      "id": "M01",
+      "attempt": 1,
+      "elapsed": 14300,
+      "reason": "OK",
+      "status": "completed",
+      "retractions": 0,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "consistent": true,
+      "final": true,
+      "retrieval": "matched",
+      "streamRetractions": 0,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1229,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1295,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 7833,
+          "recovery": false
+        }
+      ],
+      "previousLength": 303,
+      "previousCitations": 11,
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "length": 249,
+      "sha256": "f2c89ff307fc86f12ae000b5ecafd6048e729e0bafc302d44a3811cd96fd5f27"
+    },
+    {
+      "caseId": "C03",
+      "id": "C03",
+      "attempt": 1,
+      "elapsed": 17057,
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "status": "failed",
+      "retractions": 1,
+      "corrections": 0,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "historyMatches": true,
+      "final": false,
+      "retrieval": "matched",
+      "streamRetractions": 1,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2413,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1453,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2723,
+          "recovery": false
+        }
+      ],
+      "previousLength": 415,
+      "previousCitations": 6,
+      "citations": []
+    }
+  ]
+}
