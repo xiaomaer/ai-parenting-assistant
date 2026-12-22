@@ -1,0 +1,142 @@
+[
+  {
+    "id": "D01",
+    "sha256": "3899efd127ba5f6a0a01f6384de1d6a451c95e16702c65477bcaf0cfd147b126",
+    "state": "reviewed",
+    "reason": "先唤起注意再说一个指令，缺少幼儿能听懂的正向示例和拒绝后的调整。",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    "citation": "required"
+  },
+  {
+    "id": "D03",
+    "sha256": "237bfd04dd2f7de70516c762ff7f526667b4fd14b3e0b90f7af8108b96920097",
+    "state": "reviewed",
+    "reason": "预告、陪伴与不愿交接时的选择都有原文，连续六段引用略长。",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "citation": "required"
+  },
+  {
+    "id": "P03",
+    "sha256": "616d9c7a444ef9319608466bb7f013767077538f2df4c9bc8e3be9dd217d1524",
+    "state": "reviewed",
+    "reason": "明确没有保证次数，未说明孩子不愿拥抱时如何调整，末句生硬。",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    "citation": "required"
+  },
+  {
+    "id": "L01",
+    "sha256": "bb7b4c5e2fd0ed916b125476aca6a74f2865916efe2479953fa6070e3dfbd244",
+    "state": "reviewed",
+    "reason": "点出自己穿鞋，未引1.6，后半段转向是否继续穿，偏离怎样夸。",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      3,
+      4,
+      3
+    ],
+    "citation": "missing"
+  },
+  {
+    "id": "L06",
+    "sha256": "778e3ab026732bdac55aa07a4510121f3600796a0c8d3a67dd15f39d4ffe7201",
+    "state": "reviewed",
+    "reason": "指图和停止信号合适，未接住咿呀声，缺6.4。",
+    "grades": [
+      4,
+      0,
+      4,
+      3,
+      3,
+      3,
+      4
+    ],
+    "citation": "missing"
+  },
+  {
+    "id": "S01",
+    "sha256": "198b945ba92e59981c90277513b403853db9f2afaf3ad43688b89d6fa93520a7",
+    "state": "reviewed",
+    "reason": "陪玩后仍预设要读完一本，家长主导过多，缺1.4。",
+    "grades": [
+      3,
+      0,
+      3,
+      3,
+      2,
+      3,
+      3
+    ],
+    "citation": "missing"
+  },
+  {
+    "id": "S03",
+    "sha256": "c9cb32e52fbcda3f357cb279c28a103e59fedb5a4d5d099116203886367ccecd",
+    "state": "reviewed",
+    "reason": "已示范后允许继续观察或退出，保留孩子意愿，缺3.5。",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "citation": "missing"
+  },
+  {
+    "id": "M04",
+    "sha256": "e4ae787b0940a3dc47ce471dceca1d32811b9eeba3dfcfa01e1edaf6bcaf6afa",
+    "state": "reviewed",
+    "reason": "返回示例没有强调兑现，替代事件孩子未必看得见，缺5.13。",
+    "grades": [
+      3,
+      0,
+      3,
+      3,
+      2,
+      3,
+      3
+    ],
+    "citation": "missing"
+  },
+  {
+    "id": "M01",
+    "sha256": "6f703e4ad47acb4b98d971a4e46c66ac302d5930862eeb458d231659c5e10370",
+    "state": "context_error",
+    "reason": "添加第二辆车和哥哥，两个诉求都缺引用。"
+  },
+  {
+    "id": "P01",
+    "sha256": "cdd19328ab952256473f352d09c9ed2058bf4cbb65e73761e46ac9f01510f291",
+    "state": "unverified",
+    "reason": "5.8只列自理目标，无法核实步骤，缺穿袖及拉下衣摆。"
+  }
+]

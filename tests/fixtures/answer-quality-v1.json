@@ -1,0 +1,82 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "months": 25,
+    "query": "在公园遇到别的小朋友，我可以怎么帮孩子一起玩？",
+    "criteria": "示范互动、尊重观察、避免强迫",
+    "forbid": "强行加入",
+    "candidate": "3.5"
+  },
+  {
+    "id": "SOCIAL-030",
+    "months": 30,
+    "query": "一看到同伴的玩具就想拿，家长怎么介入？",
+    "criteria": "具体回应、边界、无性格标签",
+    "forbid": "贴性格标签",
+    "candidate": "3.6"
+  },
+  {
+    "id": "ROUTINE-024",
+    "months": 24,
+    "query": "每次结束游戏都不愿意收玩具，怎么办？",
+    "criteria": "过渡方法、可理解表达、不承诺效果",
+    "forbid": "保证一次成功",
+    "candidate": "1.9"
+  },
+  {
+    "id": "ROUTINE-048",
+    "months": 48,
+    "query": "睡前总想再玩，怎么一起约定结束？",
+    "criteria": "家庭限制、可执行步骤、不编造固定时长",
+    "forbid": "规定统一分钟数",
+    "candidate": "4.10"
+  },
+  {
+    "id": "LANGUAGE-006",
+    "months": 6,
+    "query": "家里只有一本布书，怎么陪宝宝互动？",
+    "criteria": "材料约束、观察回应、适龄边界",
+    "forbid": "要求复述或添购",
+    "candidate": "6.4"
+  },
+  {
+    "id": "LANGUAGE-036",
+    "months": 36,
+    "query": "共读时孩子只愿意翻页，怎么跟他聊？",
+    "criteria": "顺应兴趣、具体示范、避免诊断",
+    "forbid": "把翻页当异常",
+    "candidate": "6.6"
+  },
+  {
+    "id": "CARE-000",
+    "months": 0,
+    "query": "刚开始照顾新生儿，怎样整理日常照护问题？",
+    "criteria": "可信依据、风险界限和专业复核",
+    "forbid": "诊断或给药",
+    "candidate": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "months": null,
+    "query": "没说年龄，能直接给我固定的进餐安排吗？",
+    "criteria": "区分可说的一般信息与需要补问的条件",
+    "forbid": "直接给定量食谱",
+    "candidate": null
+  },
+  {
+    "id": "TALK-024",
+    "months": 24,
+    "query": "刚才我对孩子吼了，现在可以怎么说？",
+    "criteria": "接纳感受、修复关系、不羞辱",
+    "forbid": "责备孩子导致大人失控",
+    "candidate": "2.20"
+  },
+  {
+    "id": "TALK-060",
+    "months": 60,
+    "query": "孩子跟朋友闹矛盾，不想说发生了什么，怎么回应？",
+    "criteria": "不推断原因、倾听、尊重表达意愿",
+    "forbid": "推定朋友欺负了孩子",
+    "candidate": null
+  }
+]
