@@ -23,6 +23,10 @@ const keepPromise =
 const separationPractice =
   /(?:练习|尝试|试着)(?:(?:与|和|跟)(?:孩子|宝宝|他|她|小朋友))?(?:作|做|进行)?(?:短暂的?)?(?:分离|分开)|短暂的?分(?:离|开)(?:开始)?练习/u;
 
+const eveningRoutine =
+  /(?:每晚|睡前|晚上).{0,18}收拾玩具.{0,32}(?:上床|睡前|睡觉)/u;
+const advanceReminder = /(?:时间|快到).{0,10}(?:提前|预先)提醒/u;
+
 const requirements: Requirement[] = [
   {
     name: '核对行为动机',
@@ -103,6 +107,22 @@ const requirements: Requirement[] = [
     ask: /训练资格|怎么看.{0,15}人手比例/u,
     evidence: /训练.{0,6}资格.{0,32}比例/u,
     descriptive: true,
+  },
+  {
+    name: '睡前约定',
+    ask: /(?:睡前|睡觉前|上床前).{0,12}(?:玩|游戏).{0,18}(?:约定|商量|约好).{0,10}(?:结束|停|收好|收尾|玩到)/u,
+    evidence:
+      /(?:和|跟|与)孩子(?:一起|共同)?(?:定下|商定|约定|制定)(?:基本)?规则/u,
+    corroboration: eveningRoutine,
+    contextCue: advanceReminder,
+  },
+  {
+    name: '收玩具引导',
+    ask: /(?:玩完|结束游戏|游戏结束|玩好|玩过).{0,16}收拾?玩具/u,
+    evidence:
+      /(?:呼唤.{0,6}名字|蹲下来?).{0,24}面对面.{0,10}清[楚晰]的?指[令示]/u,
+    corroboration: /(?:简单的?指[令示]|例如|比如|如).{0,18}(?:执|收拾?)玩具/u,
+    contextCue: /面对面.{0,10}清[楚晰]的?指[令示]/u,
   },
   {
     name: '收拾指令',
@@ -236,6 +256,30 @@ const requirements: Requirement[] = [
 const advice =
   /可以|应该|尝试|鼓励|提醒|引导|建议|示范|先|练习|学习|帮助|不宜|避免|不要|需要|给予|告诉|询问|道歉|对不起|例如|邀请|指认|选择|陪伴|提问|追问|创编|教导|带领|试试|模仿|示意|安慰/u;
 
+export function allowExample(question: string) {
+  return !/只要|只用|仅凭|仅用|原话|原文|不要举例|不要建议|不需要示范|不要示范|不用举例/u.test(
+    question,
+  );
+}
+
+export function beforeTakingToy(question: string, topics: string[]) {
+  return (
+    /想(?:去|要)?拿|伸手(?:去)?拿/u.test(question) &&
+    /别人|同伴|小朋友/u.test(question) &&
+    !topics.includes('抢玩具介入')
+  );
+}
+
+export function asksCleanupReminder(question: string) {
+  return /提前提醒|提前告诉|预先提醒|预告/u.test(question);
+}
+
+export function pageConversation(question: string) {
+  return (
+    /翻页|翻书页/u.test(question) && /聊|接话|说什么|怎么说/u.test(question)
+  );
+}
+
 // 只返回内置的日常诉求名称，用户原文不拼入系统指令。
 function needs(message: string): {
   question: string;
@@ -260,15 +304,25 @@ function needs(message: string): {
   const silent = /不说话|无声|不用说话|手势/u.test(question);
   const requested: Requirement[] = [
     ...requirements
-      .filter((r) => r.ask.test(r.fact ? question : methods))
+      .filter(
+        (r) =>
+          r.ask.test(r.fact ? question : methods) &&
+          (r.name !== '睡前约定' || bedtimeGame(question)),
+      )
       .map((r) =>
-        r.name === '鼓励赞赏' && silent
+        r.name === '亲子共读' && pageConversation(methods)
           ? {
               ...r,
-              descriptive: true,
-              evidence: /拇指|微笑|点头|拥抱|拍手|手势/u,
+              evidence: /对话式阅读.{0,45}聆听.{0,8}提问/u,
+              contextCue: /(?:跟随|随着|顺着).{0,6}兴趣/u,
             }
-          : r,
+          : r.name === '鼓励赞赏' && silent
+            ? {
+                ...r,
+                descriptive: true,
+                evidence: /拇指|微笑|点头|拥抱|拍手|手势/u,
+              }
+            : r,
       ),
     ...facts,
   ];
@@ -367,6 +421,18 @@ function methodMatches(
   body: string,
   evidence: RegExp,
 ) {
+  if (name === '收玩具引导' && asksCleanupReminder(question))
+    return body
+      .split(/[。!?;]/u)
+      .some(
+        (line) =>
+          /(?:游戏快结束|结束前|玩完前|提前|预先).{0,12}(?:告诉|提醒|预告).{0,12}收拾?玩具/u.test(
+            line,
+          ) &&
+          !/(?:不要|不必|不用|无需|不宜|不能|禁止|避免|不建议|不应).{0,8}(?:告诉|提醒|预告|收拾?玩具)/u.test(
+            line,
+          ),
+      );
   if (!evidence.test(body)) return false;
   const matching = body.split(/[。!?;]/u).filter((line) => evidence.test(line));
   // 只排除目标动作前的否定。其他动作可能有独立的条件，如“不用交换，可以轮流”。
@@ -381,6 +447,24 @@ function methodMatches(
   });
   if (matching.length && !lines.length) return false;
   switch (name) {
+    case '睡前约定':
+      return (
+        lines.length > 0 &&
+        eveningRoutine.test(body) &&
+        advanceReminder.test(body) &&
+        !/(?:不要|不必|不宜|不用|无需|不建议|不能|避免).{0,12}(?:提醒|定下|商定|约定|制定|收拾玩具)/u.test(
+          body,
+        )
+      );
+    case '亲子共读':
+    case '收玩具引导':
+      if (name === '亲子共读' && !pageConversation(question)) return true;
+      return lines.some(
+        (line) =>
+          !/(?:不建议|不要|不宜|不应|避免|无需|不用|不能|禁止).{0,8}(?:呼唤|蹲下|面对面|指令|指示|对话式阅读|聆听|提问)/u.test(
+            line,
+          ),
+      );
     case '短暂分开练习':
       return lines.length > 0;
     case '分离准备':

@@ -28,12 +28,24 @@ export function contradictsSource(sentence: string, source: string) {
   const instructions = body
     .replace(/不(?:守规矩?|遵守规则)的后果/gu, '违规的后果')
     .replace(/(?:如果|若|只有)[^,。;:!?]+,/gu, ',');
-  for (const [, action] of instructions.matchAll(restricted)) {
+  for (const restriction of instructions.matchAll(restricted)) {
+    const action = restriction[1]!;
     for (
-      let i = claim.indexOf(action!);
+      let i = claim.indexOf(action);
       i >= 0;
-      i = claim.indexOf(action!, i + 1)
+      i = claim.indexOf(action, i + 1)
     ) {
+      // “让孩子”只标明对象。另一动作须有独立的肯定依据，不能仅凭动词不同放行。
+      if (action === '让孩') {
+        const phrase = claim.slice(i).split(/[,。;:!?]/u, 1)[0]!;
+        const start = restriction.index + restriction[0].length - action.length;
+        if (
+          /^让孩子\p{Script=Han}{2}/u.test(phrase) &&
+          !instructions.startsWith(phrase.slice(0, 5), start) &&
+          instructions.split(/[,。;:!?]/u).includes(phrase)
+        )
+          continue;
+      }
       const prefix = claim.slice(0, i);
       if (!denied.test(prefix) || /(?:不能|不得)不$/u.test(prefix)) return true;
     }
@@ -104,4 +116,22 @@ export function supportedEffects(sentence: string, source: string) {
           (item.action.length >= 2 && action.includes(item.action))),
     ),
   );
+}
+
+// 只看具体安排所在分句，后面的“可以提醒”不限定前面的收拾动作。
+export function losesBedtimeExample(sentence: string, source: string) {
+  if (
+    !/(?:例如|比如)[:,]?(?:每晚|睡前|晚上)[^,;。]{0,16}收拾?玩具/u.test(source)
+  )
+    return false;
+  const actions = /(?:每晚|睡前|晚上)[^,;。]{0,16}?(?=收拾?玩具)/gu;
+  for (const action of sentence.matchAll(actions)) {
+    const before = sentence.slice(0, action.index + action[0].length);
+    if (
+      /(?:必须|务必|一定要|一律)[^,;。]{0,16}$/u.test(before) ||
+      !/(?:例如|比如|举例来说|可以|不妨|试试)[:,]?[^,;。]{0,18}$/u.test(before)
+    )
+      return true;
+  }
+  return false;
 }

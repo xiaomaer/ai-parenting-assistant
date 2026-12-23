@@ -295,3 +295,75 @@ test('分开问对话式阅读与时长时，补充只限前两位的方法依�
   const regular = { ...item, index: 0, score: 0.95 };
   assert.deepEqual(supplementMethods(q, [regular, item], [regular]), []);
 });
+
+test('收玩具与翻页交流只补同时具备情境和具体做法的资料', () => {
+  for (const [query, text, distractor, denied] of [
+    [
+      '游戏结束后不肯收拾玩具，怎么引导？',
+      '简单指令如收玩具。先呼唤孩子的名字，再面对面说清楚的指令。',
+      '先呼唤孩子的名字，再面对面说清楚的指令。',
+      '简单指令如收玩具。不要呼唤孩子的名字，再面对面说清楚的指令。',
+    ],
+    [
+      '陪读时孩子不停翻页，怎样接话？',
+      '可以采用对话式阅读，跟随孩子的兴趣，积极聆听和提问。',
+      '可以采用对话式阅读，积极聆听和提问。',
+      '不建议采用对话式阅读，跟随孩子的兴趣，积极聆听和提问。',
+    ],
+  ] as const) {
+    const hit = { index: 12, score: 0.62, chunk: { text } };
+    assert.deepEqual(supplementMethods(query, [hit], []), [hit]);
+    for (const other of [distractor, denied])
+      assert.deepEqual(
+        supplementMethods(query, [{ ...hit, chunk: { text: other } }], []),
+        [],
+      );
+    assert.deepEqual(
+      supplementMethods(query + '保证几次有效？', [hit], []),
+      [],
+    );
+    assert.deepEqual(supplementMethods(query, [hit], [hit]), []);
+  }
+});
+
+test('睡前协商只补有晚间常规、提醒和共同规则的做法', () => {
+  const q = '上床前还想玩，怎么商量什么时候停？';
+  const routine = '每晚收拾玩具，然后上床睡觉，时间快到时可以提前提醒。';
+  const rules = '与孩子定下基本规则。';
+  const hit = { index: 6, score: 0.62, chunk: { text: routine + rules } };
+  assert.deepEqual(supplementMethods(q, [hit], []), [hit]);
+  for (const text of [
+    routine,
+    '去超市前可以提前提醒。' + rules,
+    routine + '不要' + rules,
+    routine.replace('可以', '无需') + rules,
+    routine.replace('提前提醒', '一起唱歌') + rules,
+  ])
+    assert.deepEqual(
+      supplementMethods(q, [{ ...hit, chunk: { text } }], []),
+      [],
+    );
+  for (const question of [
+    q + '规定几分钟？',
+    '睡前玩绘本怎么商量结束？',
+    '外出玩怎么商量结束？',
+  ])
+    assert.deepEqual(supplementMethods(question, [hit], []), []);
+});
+
+test('让孩子做不同的事时只豁免有明确依据的另一动作', async () => {
+  const { contradictsSource } =
+    await import('../src/knowledge/claim-semantics.js');
+  const source = '不宜让孩子取得这些物品。与孩子定下规则,让他明白要求。';
+  assert.equal(contradictsSource('让他明白要求。', source), false);
+  for (const line of [
+    '让他取得这些物品。',
+    '让孩子取得物品,让他明白要求。',
+    '可以让他拿到物品。',
+  ])
+    assert.equal(contradictsSource(line, source), true);
+  assert.equal(
+    contradictsSource('让孩子明白要求。', '不要让他明白要求。'),
+    true,
+  );
+});

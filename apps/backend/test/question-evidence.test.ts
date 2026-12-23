@@ -5,7 +5,10 @@ import {
   assessEvidence,
   selectEvidence,
 } from '../src/knowledge/admission.js';
-import { enhancedKnowledgePrompt } from '../src/knowledge/answer-prompt.js';
+import {
+  enhancedKnowledgePrompt,
+  localCareExample,
+} from '../src/knowledge/answer-prompt.js';
 import { publicationIssue } from '../src/knowledge/publication.js';
 import { supportedDetails } from '../src/knowledge/claim-checks.js';
 
@@ -341,6 +344,16 @@ test('明确示范的听者、完成状态，游戏提示与读书分开', () =>
   }
 });
 
+test('睡前约定优先省略旁例，引用具体作息时要求保留举例限定', () => {
+  const prompt = enhancedKnowledgePrompt(
+    [],
+    'matched',
+    true,
+    '睡前总想再玩，怎么一起约定结束？',
+  );
+  assert.match(prompt, /省略具体作息示例.*保留“例如”/u);
+});
+
 test('返回时间单来源追问明确两处标记，收玩具不重复通用步骤', async () => {
   const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
   const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
@@ -450,4 +463,80 @@ test('制止后借还的提示只绑定本轮有借还动作的片段', async ()
   assert.match(prompt([borrow, wait]), /轮到下一位，句末标注\[cite:K2\]/u);
   assert.doesNotMatch(prompt([borrow, wait]), /借还原句/u);
   assert.doesNotMatch(prompt([wait]), /借用或归还的做法，句末标注\[cite:/u);
+});
+
+test('有据回答给出可直接使用的示范，原文限定不附加自拟话术', () => {
+  for (const [q, sample] of [
+    ['玩完后孩子不肯收玩具怎么办？', '请把它放回去'],
+    ['共读只翻页怎么聊？', '想指给我看吗'],
+    ['睡前还想玩，怎么一起约定结束？', '你想玩到哪一步就停'],
+    ['一看到同伴的玩具就想拿，怎么介入？', '可以借我玩一下吗'],
+  ] as const) {
+    const prompt = (question: string) =>
+      enhancedKnowledgePrompt([], 'matched', true, question);
+
+    assert.ok(prompt(q).includes(sample));
+    assert.ok(!prompt(q + '只看原文。').includes(sample));
+  }
+});
+
+test('收拾和共读把可直接使用的话术放在独立的通用段', async () => {
+  const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
+  const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
+  const chunk = prepareKnowledgeChunks(approvedKnowledge('examples'))[0]!;
+  for (const question of ['结束游戏不愿收玩具怎么办？', '共读只翻页怎么聊？']) {
+    const prompt = enhancedKnowledgePrompt([chunk], 'matched', true, question);
+    assert.match(prompt, /\[cite:K1\].*\n\n通用建议：[^\n]*「[^」]+」/u);
+    assert.doesNotMatch(
+      enhancedKnowledgePrompt(
+        [chunk],
+        'matched',
+        true,
+        question + '只看原文。',
+      ),
+      /\n\n通用建议：/u,
+    );
+  }
+});
+
+test('收玩具明确问提前提醒时核对预告动作与目标', () => {
+  const q = '玩完不肯收拾玩具，怎么提前提醒？';
+  assert.equal(grade(q, '游戏快结束时，先告诉孩子下一步要收玩具。'), 'direct');
+  for (const text of [
+    '游戏结束前，不要提前告诉孩子收玩具。',
+    '游戏快结束时，先提醒孩子洗手。收玩具放在以后。',
+    '先呼唤孩子的名字，再面对面说一个清晰的指令。',
+  ])
+    assert.equal(grade(q, text), 'none');
+});
+
+test('本地示范只适用于单份直接依据，原文、预告、表达限制和缺口沿用原流程', async () => {
+  const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
+  const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
+  const chunk = {
+    ...prepareKnowledgeChunks(approvedKnowledge('local-example'))[0]!,
+    text: '先呼唤孩子的名字，再面对面说一个清晰的指令。游戏快结束时，先告诉孩子下一步要收玩具。',
+  };
+  const q = '结束游戏不愿收玩具怎么办？';
+  assert.match(localCareExample(q, [chunk])!, /请把它放回去/u);
+  for (const extra of [
+    '只看原文。',
+    '不需要示范。',
+    '怎么提前提醒？',
+    '我想用手势。',
+    '我已经试过了。',
+    '还想问睡前怎么约定结束游戏？',
+  ])
+    assert.equal(localCareExample(q + extra, [chunk]), undefined, extra);
+  for (const chunks of [
+    [],
+    [chunk, chunk],
+    [{ ...chunk, missing: ['时长'] }],
+    [{ ...chunk, text: '可以先洗手。' }],
+  ])
+    assert.equal(localCareExample(q, chunks), undefined);
+  const prompt = enhancedKnowledgePrompt([chunk], 'matched', true, q, true);
+  assert.match(prompt, /完整做法原句.*\[cite:K1\]/u);
+  assert.ok(prompt.includes(chunk.text));
+  assert.doesNotMatch(prompt, /请把它放回去|想指给我看吗|通用建议：/u);
 });

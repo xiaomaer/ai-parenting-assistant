@@ -1,3 +1,4 @@
+import { localCareExample } from '../knowledge/answer-prompt.js';
 import {
   finalAnswerIssue,
   needsReturnPromise,
@@ -11,7 +12,7 @@ import {
   correctionFallback,
 } from '../knowledge/answer-boundaries.js';
 import { CitationIssue, PublicationIssue } from './citation-coverage.js';
-import { detailIssue } from '../knowledge/claim-checks.js';
+import { detailFailure } from '../knowledge/claim-checks.js';
 import { ActivityTracker } from './activity-tracker.js';
 import { waitWithAbort } from './abort.js';
 import { CitationParser, SubtopicCitationParser } from './citations.js';
@@ -285,6 +286,18 @@ export function createRunner(
           typeof context !== 'string' &&
           options.weatherEnabled &&
           needsWeather(context);
+        const example =
+          knowledgeMode &&
+          !weather &&
+          !safety &&
+          !subtopics &&
+          status === 'matched' &&
+          typeof context !== 'string'
+            ? localCareExample(
+                context.messages.at(-1)?.content ?? '',
+                context.knowledge ?? [],
+              )
+            : undefined;
         const guidance = general
           ? (professionalGuidance(initial.inputText ?? '') ??
             (!weather && !subtopics
@@ -431,8 +444,12 @@ export function createRunner(
               : undefined;
           if (initial.memoryContext) await guard();
           const modelInput =
-            typeof input !== 'string' && memoryText
-              ? { ...input, memoryText }
+            typeof input !== 'string' && (memoryText || example)
+              ? {
+                  ...input,
+                  ...(memoryText && { memoryText }),
+                  ...(example && { evidenceOnly: true }),
+                }
               : input;
           const allowRecovery =
             !weather && !safety && !subtopics && typeof modelInput !== 'string';
@@ -623,6 +640,40 @@ export function createRunner(
               if (!checkText(text))
                 throw new RunStopped('CHECK_FAILED', 'rejected');
             }
+            if (example && citations && typeof context !== 'string') {
+              const first = citations.citations[0];
+              if (
+                !first ||
+                !/\p{L}/u.test(text.slice(0, first.start)) ||
+                text.includes('通用建议')
+              )
+                throw new CitationIssue('只保留有引用的资料原句，不另写建议');
+              const issue = detailFailure(
+                claimText,
+                citations.citations,
+                context.knowledge!,
+              );
+              if (issue)
+                throw new CitationIssue(issue.reason, issue.diagnostic);
+              // 不能让追加的示范掩盖有据段末尾悬空的冒号或未完的例子。
+              const incomplete = finalAnswerIssue(
+                text,
+                context.messages
+                  .filter((m) => m.role === 'user')
+                  .map((m) => m.content),
+                context.knowledge!,
+              );
+              if (incomplete) throw new PublicationIssue(incomplete);
+              const delta = '\n\n通用建议：' + example;
+              const problem = publicationIssue(text + delta, false);
+              if (problem) throw new PublicationIssue(problem);
+              if (!checkText(text + delta))
+                throw new RunStopped('CHECK_FAILED', 'rejected');
+              await guard({ status: 'streaming' });
+              text += delta;
+              claimText += delta;
+              yield event({ type: 'answer.delta', answerVersion: 1, delta });
+            }
             await guard({ status: 'validating' });
             yield event({ type: 'run.progress', phase: 'validating' });
             if (reasoning && !checkText(reasoning))
@@ -650,12 +701,13 @@ export function createRunner(
               typeof context !== 'string' &&
               context.knowledge?.length
             ) {
-              const issue = detailIssue(
+              const issue = detailFailure(
                 claimText,
                 citations.citations,
                 context.knowledge,
               );
-              if (issue) throw new CitationIssue(issue);
+              if (issue)
+                throw new CitationIssue(issue.reason, issue.diagnostic);
             }
             break;
           } catch (error) {
@@ -666,6 +718,7 @@ export function createRunner(
               console.warn(
                 JSON.stringify({
                   event: 'knowledge.check_failed',
+                  diagnostic: error.diagnostic,
                   reason: error.message,
                   attempt: correction ? 2 : 1,
                 }),

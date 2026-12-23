@@ -307,6 +307,20 @@ test('真实 Google 适配器的 B 请求带临时别名，不将旧严格规则
   await request({ ...matched, citationCorrection: '缺标句没有唯一完整依据' });
   assert.match(payload, /上一稿未通过核查：缺标句没有唯一完整依据/);
   assert.match(payload, /先选出直接回答当前问题的原句/);
+  for (const correction of [false, true]) {
+    await request({
+      ...matched,
+      evidenceOnly: true,
+      messages: [{ role: 'user', content: '结束游戏不肯收玩具怎么办？' }],
+      ...(correction && { citationCorrection: '缺标句没有唯一完整依据' }),
+    });
+    assert.match(payload, /完整做法原句.*\[cite:K1\]/u);
+    assert.doesNotMatch(
+      payload,
+      /请把它放回去|通用建议：|如本轮要求自拟示范|evidenceOnly/u,
+    );
+    if (correction) assert.match(payload, /只重新摘取资料中相关的完整原句/u);
+  }
   const others: Partial<ChatModelInput>[] = [
     {},
     { knowledgeStatus: 'empty' as const },

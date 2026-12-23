@@ -1,0 +1,105 @@
+{
+  "mode": "本机资料只读核验、历史终答引用检查及本地修订副本，未调用外部模型",
+  "caseId": "ROUTINE-048",
+  "months": 48,
+  "candidate": "4.10",
+  "previousRunFingerprint": "4d52652da8ec293d56ff833548ccfd5316644d6372d564efcf2b187905070487",
+  "sources": [
+    {
+      "ref": "4.10",
+      "eligible": true,
+      "support": "none",
+      "missing": [
+        "睡前约定"
+      ],
+      "previousTop20Rank": null
+    },
+    {
+      "ref": "4.3",
+      "eligible": true,
+      "support": "direct",
+      "missing": [],
+      "previousTop20Rank": 7
+    }
+  ],
+  "files": {
+    "knowledge/admission.ts": "eb37f2d446503b3aff08921725b3d0ee99ba22bab81a50987b96c386b0459c37",
+    "knowledge/answer-prompt.ts": "575d264f93b491bb36c7e49a7b3a61c9e9199565b5a5fc4504112cead335667b",
+    "knowledge/claim-checks.ts": "7229cd51522fca1172458afd4ac7e9f23c79e592668b75828096357749341a0f",
+    "knowledge/claim-semantics.ts": "98d00088ab50cdcddfd93654446be9430e6f621e79620c8723c41f49ecd82e94",
+    "knowledge/publication.ts": "9275ef23e276a62910c7347431e77a6ddab1bef8d7a2b57887eb226728c9e9dc",
+    "models/google-model.ts": "9404ad879840934c71ec013a7c5b7d17c66f77974abb9da5fb740d7cac114042",
+    "models/models.ts": "a0e65ce913bf665b99050d284e2222469ce0e09a1155b63b2ba9faa2af184715",
+    "runs/citation-coverage.ts": "1efec8b41439028b06e8319dd4f9d9821fc0f6f5df2f666d433446f1f99a8d0f",
+    "runs/citations.ts": "e7310418ec8a9ba8226e4f800ee4355b902c2bc6fce9d053c0460c8c68b9a811",
+    "runs/runner.ts": "9c0487678b48ca87c9849dcfde93af4e14a9c994eea4aeb987ed327e56fd4e6a"
+  },
+  "replay": {
+    "finals": 77,
+    "citations": 149,
+    "issuesBefore": 0,
+    "issuesAfter": 1,
+    "batches": [
+      {
+        "key": "final13-resumed",
+        "finals": 23,
+        "citations": 45,
+        "issues": []
+      },
+      {
+        "key": "final13-b",
+        "finals": 24,
+        "citations": 43,
+        "issues": []
+      },
+      {
+        "key": "r14-retry",
+        "finals": 7,
+        "citations": 12,
+        "issues": []
+      },
+      {
+        "key": "r14p-retry",
+        "finals": 5,
+        "citations": 11,
+        "issues": []
+      },
+      {
+        "key": "r14s-live",
+        "finals": 2,
+        "citations": 2,
+        "issues": []
+      },
+      {
+        "key": "r14b-live",
+        "finals": 3,
+        "citations": 3,
+        "issues": []
+      },
+      {
+        "key": "r14ex-live",
+        "finals": 6,
+        "citations": 18,
+        "issues": []
+      },
+      {
+        "key": "r14seven-live",
+        "finals": 7,
+        "citations": 15,
+        "issues": [
+          {
+            "id": "ROUTINE-048",
+            "reason": "晚间常规中的具体安排是示例，请保留“例如”或省略该例子",
+            "diagnostic": {
+              "citation": 1,
+              "failures": [
+                "example"
+              ]
+            }
+          }
+        ],
+        "restoredExamplePassed": true
+      }
+    ]
+  }
+}

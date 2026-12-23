@@ -1,0 +1,97 @@
+{
+  "mode": "offline-replay",
+  "httpCount": 0,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "baselineFingerprint": "78122382c874c47d1f4790c0d1f7c04b8eed91b30e2a0bae35a324edbbbb5256",
+  "priorAttemptsWithCandidates": 46,
+  "changes": [
+    {
+      "id": "ROUTINE-048",
+      "before": [],
+      "after": [
+        "4.3"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "SOCIAL-025",
+      "before": [
+        "3.5"
+      ],
+      "after": [
+        "3.5"
+      ],
+      "originalIssue": null
+    },
+    {
+      "id": "SOCIAL-030",
+      "before": [
+        "3.6"
+      ],
+      "after": [
+        "3.6"
+      ],
+      "originalIssue": "请引用向同伴借的具体做法，不能只引用反问句或只在通用建议中提到借用",
+      "syntheticIssue": null,
+      "syntheticCitations": 1
+    },
+    {
+      "id": "ROUTINE-048",
+      "before": [],
+      "after": [
+        "4.3"
+      ],
+      "originalIssue": null,
+      "syntheticIssue": null,
+      "syntheticCitations": 2
+    },
+    {
+      "id": "LANGUAGE-006",
+      "before": [
+        "6.4"
+      ],
+      "after": [
+        "6.4"
+      ],
+      "originalIssue": null
+    },
+    {
+      "id": "LANGUAGE-036",
+      "before": [
+        "6.6"
+      ],
+      "after": [
+        "6.6"
+      ],
+      "originalIssue": "请在通用建议中用引号写出家长能直接说的话，不复述示范要求",
+      "syntheticIssue": null,
+      "syntheticCitations": 1
+    },
+    {
+      "id": "TALK-024",
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "originalIssue": null
+    },
+    {
+      "id": "ROUTINE-024",
+      "before": [
+        "1.9"
+      ],
+      "after": [
+        "1.9"
+      ],
+      "originalIssue": "请在通用建议中用引号写出家长能直接说的话，不复述示范要求",
+      "syntheticIssue": null,
+      "syntheticCitations": 1
+    }
+  ],
+  "replayFingerprint": "3f06d215bc467fba19f6cd02988d83a03f8d523618ed3c24849e437631fb3f00",
+  "priorPublishedAnswersChecked": 47,
+  "priorPublishedAnswerIssues": 0
+}

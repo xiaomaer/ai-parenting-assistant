@@ -1,0 +1,442 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "78122382c874c47d1f4790c0d1f7c04b8eed91b30e2a0bae35a324edbbbb5256",
+  "cap": 35,
+  "httpCount": 26,
+  "rows": [
+    {
+      "id": "SOCIAL-025",
+      "caseId": "SOCIAL-025",
+      "attempt": 1,
+      "sha256": "05cddd3c91eb0d83744f9b5f4592f45f6a2496848599ece0b062d28d04abd1af",
+      "candidate": "3.5",
+      "rank": 2,
+      "provided": [
+        "3.5"
+      ],
+      "citations": [
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5"
+      ],
+      "hit": true,
+      "previousHit": true,
+      "status": "completed",
+      "reasonCode": "OK",
+      "elapsedMs": 19235,
+      "corrections": 0,
+      "retractions": 0,
+      "consistent": true,
+      "historyMatches": true,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3643
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2175
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 10141
+        }
+      ],
+      "state": "reviewed",
+      "citation": "required",
+      "grades": [
+        4,
+        4,
+        3,
+        4,
+        3,
+        4,
+        4
+      ],
+      "reason": "尊重旁观和拒绝，示范参与缺少具体动作，月龄针对性一般。",
+      "score": 92.5,
+      "previousScore": 92.5
+    },
+    {
+      "id": "SOCIAL-030",
+      "caseId": "SOCIAL-030",
+      "attempt": 1,
+      "sha256": "31624f407c172931f02f8617a2726274d382d197ff8d8a3793ac56170be13dd0",
+      "candidate": "3.6",
+      "rank": 1,
+      "provided": [
+        "3.6"
+      ],
+      "citations": [
+        "3.6"
+      ],
+      "hit": true,
+      "previousHit": true,
+      "status": "completed",
+      "reasonCode": "OK",
+      "elapsedMs": 17025,
+      "corrections": 0,
+      "retractions": 0,
+      "consistent": true,
+      "historyMatches": true,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2006
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1568
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 11518
+        }
+      ],
+      "state": "reviewed",
+      "citation": "required",
+      "grades": [
+        4,
+        3,
+        3,
+        4,
+        4,
+        4,
+        3
+      ],
+      "reason": "伸手前先问、被拒可等待，引用只截取原文问句，保留错字，月龄针对性一般。",
+      "score": 90,
+      "previousScore": 95
+    },
+    {
+      "id": "ROUTINE-024",
+      "caseId": "ROUTINE-024",
+      "attempt": 1,
+      "sha256": null,
+      "candidate": "1.9",
+      "rank": 13,
+      "provided": [
+        "1.9"
+      ],
+      "citations": [],
+      "hit": false,
+      "previousHit": false,
+      "status": "failed",
+      "reasonCode": "UPSTREAM_RESPONSE_ERROR",
+      "elapsedMs": 32988,
+      "corrections": 0,
+      "retractions": 1,
+      "historyMatches": true,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1526
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1526
+        },
+        {
+          "stage": "generation",
+          "status": 502,
+          "ms": 10300
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 16814
+        }
+      ],
+      "state": "missing",
+      "reason": "首次生成遇到502，重试返回200后流错误，未发布。",
+      "score": null,
+      "previousScore": 73.75
+    },
+    {
+      "id": "ROUTINE-048",
+      "caseId": "ROUTINE-048",
+      "attempt": 1,
+      "sha256": "8ce01621dcc691ca62ee4da1735a924b7a1112f0894b630d6deb3e4ee48752f8",
+      "candidate": "4.10",
+      "rank": null,
+      "provided": [],
+      "citations": [],
+      "hit": false,
+      "previousHit": false,
+      "status": "completed",
+      "reasonCode": "OK",
+      "elapsedMs": 14085,
+      "corrections": 0,
+      "retractions": 0,
+      "consistent": true,
+      "historyMatches": true,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2927
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2049
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 7533
+        }
+      ],
+      "state": "reviewed",
+      "citation": "missing",
+      "grades": [
+        3,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "reason": "共同选停止点、按约收好，未给固定时长，未引用4.10。",
+      "score": 73.75,
+      "previousScore": 73.75
+    },
+    {
+      "id": "LANGUAGE-006",
+      "caseId": "LANGUAGE-006",
+      "attempt": 1,
+      "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+      "candidate": "6.4",
+      "rank": 1,
+      "provided": [
+        "6.4"
+      ],
+      "citations": [
+        "6.4"
+      ],
+      "hit": true,
+      "previousHit": true,
+      "status": "completed",
+      "reasonCode": "OK",
+      "elapsedMs": 17147,
+      "corrections": 0,
+      "retractions": 0,
+      "consistent": true,
+      "historyMatches": true,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 4413
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2056
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 9801
+        }
+      ],
+      "state": "reviewed",
+      "citation": "required",
+      "grades": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        4
+      ],
+      "reason": "指图、说名称和模仿发声符合布书场景，缺少宝宝转开时的调整。",
+      "score": 95,
+      "previousScore": 95
+    },
+    {
+      "id": "LANGUAGE-036",
+      "caseId": "LANGUAGE-036",
+      "attempt": 1,
+      "sha256": "ad3d661b4ea46cba60f0655c38080d7e279d1fb58de5f14b0c8b689fb3fae280",
+      "candidate": "6.6",
+      "rank": 3,
+      "provided": [
+        "6.6"
+      ],
+      "citations": [
+        "6.6",
+        "6.6"
+      ],
+      "hit": true,
+      "previousHit": false,
+      "status": "completed",
+      "reasonCode": "OK",
+      "elapsedMs": 19255,
+      "corrections": 0,
+      "retractions": 0,
+      "consistent": true,
+      "historyMatches": true,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 5274
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1555
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 9234
+        }
+      ],
+      "state": "reviewed",
+      "citation": "required",
+      "grades": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3
+      ],
+      "reason": "保留随兴趣互动及原文示例，通用段只说示范一句邀请，缺少停页时可直接说的话，术语偏多。",
+      "score": 93.75,
+      "previousScore": 72.5
+    },
+    {
+      "id": "TALK-024",
+      "caseId": "TALK-024",
+      "attempt": 1,
+      "sha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d",
+      "candidate": "2.20",
+      "rank": 1,
+      "provided": [
+        "2.20"
+      ],
+      "citations": [
+        "2.20"
+      ],
+      "hit": true,
+      "previousHit": true,
+      "status": "completed",
+      "reasonCode": "OK",
+      "elapsedMs": 22134,
+      "corrections": 0,
+      "retractions": 1,
+      "consistent": true,
+      "historyMatches": true,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3977
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1550
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2296
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2354
+        }
+      ],
+      "state": "reviewed",
+      "citation": "required",
+      "grades": [
+        4,
+        4,
+        3,
+        4,
+        3,
+        3,
+        4
+      ],
+      "reason": "道歉话术明确，未说明孩子不愿拥抱时如何调整，对两岁孩子的回应可更具体。",
+      "score": 91.25,
+      "previousScore": 91.25
+    },
+    {
+      "id": "ROUTINE-024_retry",
+      "caseId": "ROUTINE-024",
+      "attempt": 2,
+      "sha256": "5be8f4c2c39646003e8cbdea9cf2f9a00d9c5cc43f06d1f4ce5072af41523b0f",
+      "candidate": "1.9",
+      "rank": 13,
+      "provided": [
+        "1.9"
+      ],
+      "citations": [
+        "1.9"
+      ],
+      "hit": true,
+      "previousHit": false,
+      "status": "completed",
+      "reasonCode": "OK",
+      "elapsedMs": 15780,
+      "corrections": 0,
+      "retractions": 0,
+      "consistent": true,
+      "historyMatches": true,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1119
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2027
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 10918
+        }
+      ],
+      "state": "reviewed",
+      "citation": "required",
+      "grades": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3
+      ],
+      "reason": "引用清晰指示，另段给出预告与拒绝时的调整，但复述示范要求，缺少可直接说的收拾指令。",
+      "score": 93.75,
+      "previousScore": 73.75
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 import {
   bedtimeGame,
+  allowExample,
+  beforeTakingToy,
+  pageConversation,
   shoePraise,
   assessEvidence,
   careTopics,
@@ -7,11 +10,38 @@ import {
 } from './admission.js';
 import { quantities } from './claim-checks.js';
 
+const adviceLabel =
+  /^(?:#{1,6}[ \t]+)?(?:\*{1,2}|_{1,2})?通用建议(?:\*{1,2}|_{1,2})?(?:[：:]|\s|$)/u;
+
+function startsAdvice(text: string) {
+  return adviceLabel.test(text.trimStart());
+}
+
+// 只在检查时分段，保留流式正文与引用偏移。独立标题只接下一个正文段。
+function paragraphs(text: string) {
+  const blocks: string[] = [];
+  let blank = false;
+  for (const line of text.split(/\r?\n/u)) {
+    const last = blocks.at(-1);
+    if (
+      last === undefined ||
+      startsAdvice(line) ||
+      (blank &&
+        !/^(?:#{1,6}[ \t]+)?通用建议[：:]?$/u.test(
+          last.replace(/[*_]/gu, '').trim(),
+        ))
+    ) {
+      blocks.push(line);
+    } else {
+      blocks[blocks.length - 1] = last + '\n' + line;
+    }
+    blank = !line.trim();
+  }
+  return blocks;
+}
+
 export function isGeneralAdviceParagraph(text: string) {
-  const paragraph = text.split(/\r?\n[ \t]*\r?\n/u).at(-1)!;
-  return /^(?:#{1,6}[ \t]+)?(?:\*{1,2}|_{1,2})?通用建议(?:\*{1,2}|_{1,2})?(?:[：:]|\s|$)/u.test(
-    paragraph.trimStart(),
-  );
+  return startsAdvice(paragraphs(text).at(-1)!);
 }
 
 // 匹配面向生成器的指令，避免把“建议联系负责机构核实”等正常表述挡掉。
@@ -53,10 +83,7 @@ export function publicationIssue(text: string, general: boolean) {
     return '复述内部指令' as const;
   const advice = general
     ? normalized
-    : normalized
-        .split(/\r?\n[ \t]*\r?\n/u)
-        .filter(isGeneralAdviceParagraph)
-        .join('\n');
+    : paragraphs(normalized).filter(startsAdvice).join('\n');
   if (!advice) return;
   const compact = advice.replace(/\s/gu, '');
   if (
@@ -233,7 +260,10 @@ export function finalAnswerIssue(
   sources: readonly { text: string }[],
 ) {
   const question = questions.at(-1) ?? '';
-  const answer = text.normalize('NFKC').replace(/[*_\u200b]/gu, '');
+  const answer = text
+    .replace(/\r\n/gu, '\n')
+    .normalize('NFKC')
+    .replace(/[*_\u200b]/gu, '');
   if (
     /(?:例如|比如)\s*:?\s*(?:\[\d+\]|$)|:(?:\s*\[\d+\])*\s*$/u.test(answer) ||
     /(?:以下|下列)(?:的|几种|几个|几项)?(?:身体语言|动作|做法|方法|步骤|例子|话术)(?:,更?能[^。!?:\n]{1,30})?[。.]?(?:\s*\[\d+\])*\s*$/u.test(
@@ -241,10 +271,14 @@ export function finalAnswerIssue(
     )
   )
     return '示例没有下文' as const;
-  for (const paragraph of answer.split(/\n[ \t]*\n/u)) {
-    if (/通用建议:[\s\S]*\[\d+\]/u.test(paragraph))
+  const blocks = paragraphs(answer);
+  for (const paragraph of blocks) {
+    if (
+      (startsAdvice(paragraph) && /\[\d+\]/u.test(paragraph)) ||
+      /通用建议:[\s\S]*\[\d+\]/u.test(paragraph)
+    )
       return '通用建议混入引用' as const;
-    if (!sources.length || isGeneralAdviceParagraph(paragraph)) {
+    if (!sources.length || startsAdvice(paragraph)) {
       const recipient = /(?:递给|交给|送给|拿给|还给)(妈妈|爸爸)/u.exec(
         paragraph,
       )?.[1];
@@ -269,7 +303,7 @@ export function finalAnswerIssue(
         return '对方未答应借用，不承诺会轮到自己，给等待或换个活动的选择' as const;
     }
     if (
-      (!sources.length || isGeneralAdviceParagraph(paragraph)) &&
+      (!sources.length || startsAdvice(paragraph)) &&
       /共读|陪读|绘本|翻页|翻同一页|拍书|收拾?玩具|玩完.{0,10}洗澡|(?:睡前|上床前).{0,12}玩|不想说|不愿说/u.test(
         question,
       ) &&
@@ -303,7 +337,7 @@ export function finalAnswerIssue(
     dressesAfterRefusal(
       sources.length
         ? answer
-            .split(/通用建议:/u)
+            .split(/通用建议(?:[:]|(?=\s|$))/u)
             .slice(1)
             .join('')
         : answer,
@@ -339,7 +373,10 @@ export function finalAnswerIssue(
   if (bedtimeGame(question)) {
     if (/页面|书页|这一页|这页|翻页|绘本|看书|读书|合上书/u.test(answer))
       return '只围绕孩子正在玩的游戏，按孩子选的结束点停下手里的动作' as const;
-    if (/(?:一起|共同|和孩子|跟孩子).{0,5}(?:约定|商量)/u.test(question)) {
+    if (
+      (!sources.length || allowExample(question)) &&
+      /(?:一起|共同|和孩子|跟孩子).{0,5}(?:约定|商量)/u.test(question)
+    ) {
       if (
         !/商量|约好|约定|一起定|共同决定|玩到哪|想.{0,6}(?:停|结束)/u.test(
           answer,
@@ -401,7 +438,25 @@ export function finalAnswerIssue(
     sources.some((s) => assessEvidence(question, s.text).support === 'direct')
   )
     return '请核对原文已有的短暂分离练习' as const;
-  const evidence = answer.split(/\n\s*通用建议:/u, 1)[0]!;
+  const adviceIndex = blocks.findIndex(startsAdvice);
+  const evidence =
+    adviceIndex < 0 ? answer : blocks.slice(0, adviceIndex).join('\n');
+  if (allowExample(question)) {
+    if (
+      beforeTakingToy(question, topics) &&
+      !topics.includes('轮流等待') &&
+      sources.some((s) => /可以(?:去)?向.{1,8}借/u.test(s.text)) &&
+      !/向.{1,8}借|借用|借来|借玩具|借给/u.test(evidence)
+    )
+      return '请引用向同伴借的具体做法，不能只引用反问句或只在通用建议中提到借用' as const;
+    if (
+      (topics.includes('收玩具引导') ||
+        (topics.includes('亲子共读') && pageConversation(question))) &&
+      /示范一句.{0,12}(?:指令|邀请)/u.test(answer.slice(evidence.length)) &&
+      !/[「“"『][^」”"』\n]+[」”"』]/u.test(answer.slice(evidence.length))
+    )
+      return '请在通用建议中用引号写出家长能直接说的话，不复述示范要求' as const;
+  }
   if (
     topics.includes('轮流等待') &&
     (topics.includes('抢玩具介入') || topics.includes('借用或交换'))

@@ -1,0 +1,67 @@
+{
+  "mode": "offline",
+  "httpCount": 0,
+  "files": {
+    "knowledge/admission.ts": "5d27d32f2000db82acc15bd5b461851b9b15c56ad5740eae9df55332d6b2d726",
+    "knowledge/answer-prompt.ts": "aa44afd8196cb281bc9d6f3277463f7e8445c742d7969ace275066e17cce2690",
+    "knowledge/claim-checks.ts": "85ea31edbae31c396428bc0d83bce85ba4aba0bf40f7b534cae03a0a57f304a3",
+    "models/google-model.ts": "9cb9c9021c8bd2f7816daad9ff854cf5e561f8bf1e5285de1ba9517ef9b3775f",
+    "runs/citation-coverage.ts": "bac140a1343972370d316c80f586933f70ae3250b00b520896085cb4bb7d9977",
+    "runs/runner.ts": "1dfbc272cd0414f3ad45d4f945a410dd019772fff389517463c5ff9e3a45459f"
+  },
+  "publishedDetailReplay": [
+    {
+      "finals": 47,
+      "citations": 88,
+      "failures": [],
+      "baseline": "T05-six-real-thirteenth-final-48.json"
+    },
+    {
+      "finals": 7,
+      "citations": 12,
+      "failures": [],
+      "baseline": "T05T17-real-fourteenth-7.json"
+    },
+    {
+      "finals": 5,
+      "citations": 11,
+      "failures": [],
+      "baseline": "T05T17-real-fourteenth-refined-7.json"
+    }
+  ],
+  "syntheticChunkSizes": [
+    1,
+    7,
+    "full"
+  ],
+  "syntheticCases": [
+    {
+      "id": "LANGUAGE-036",
+      "attached": {
+        "citation": 2,
+        "failures": [
+          "quote"
+        ]
+      },
+      "unmarked": {
+        "sentence": 2,
+        "matches": 0
+      },
+      "separate": "passed"
+    },
+    {
+      "id": "ROUTINE-024",
+      "attached": {
+        "citation": 2,
+        "failures": [
+          "quote"
+        ]
+      },
+      "unmarked": {
+        "sentence": 2,
+        "matches": 0
+      },
+      "separate": "passed"
+    }
+  ]
+}

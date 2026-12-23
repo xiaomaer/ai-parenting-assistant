@@ -303,9 +303,11 @@ function generationOptions(
       (input.citationCorrection
         ? '\n上一稿未通过核查：' +
           input.citationCorrection +
-          (input.knowledgeStatus === 'matched'
-            ? '。请从原始资料重新作答，优先摘用完整原句，逐句紧跟有效的 [cite:K数字] 标记，删除无依据的细节。'
-            : '。本轮没有可引用资料。每个诉求只给一个简短的下一步，不写数字、时长或引用。涉及证件或票价时只说明应向谁核实，不列材料或政策。') +
+          (input.evidenceOnly
+            ? '。只重新摘取资料中相关的完整原句，每句紧跟[cite:K1]，不加示范或解释。'
+            : input.knowledgeStatus === 'matched'
+              ? '。请从原始资料重新作答，优先摘用完整原句，每个有据句紧跟有效的 [cite:K数字] 标记，删除无依据的细节。如本轮要求自拟示范，空一行用“通用建议：”开头，不给示范挂引用。'
+              : '。本轮没有可引用资料。每个诉求只给一个简短的下一步，不写数字、时长或引用。涉及证件或票价时只说明应向谁核实，不列材料或政策。') +
           '不要提及纠错过程。\n'
         : '') +
       (input.weatherContext
@@ -332,6 +334,7 @@ function generationOptions(
               input.knowledgeStatus,
               evidenceFirst,
               input.weatherContext ? undefined : input.messages.at(-1)?.content,
+              input.evidenceOnly,
             )
           : knowledgePrompt(input.knowledge ?? [])),
     messages: input.contextSummary?.length

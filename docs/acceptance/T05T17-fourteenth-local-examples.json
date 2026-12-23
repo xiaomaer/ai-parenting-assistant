@@ -1,0 +1,81 @@
+{
+  "mode": "本地原文句回放和替身集成测试，未调用外部模型",
+  "files": {
+    "knowledge/admission.ts": "eb37f2d446503b3aff08921725b3d0ee99ba22bab81a50987b96c386b0459c37",
+    "knowledge/answer-prompt.ts": "8ec7b510b543ecdd2f3169901eb63ebb3f7712f0e4d981bbd9e22b3f7bd17c71",
+    "knowledge/claim-checks.ts": "85ea31edbae31c396428bc0d83bce85ba4aba0bf40f7b534cae03a0a57f304a3",
+    "models/google-model.ts": "9404ad879840934c71ec013a7c5b7d17c66f77974abb9da5fb740d7cac114042",
+    "runs/citation-coverage.ts": "1efec8b41439028b06e8319dd4f9d9821fc0f6f5df2f666d433446f1f99a8d0f",
+    "runs/runner.ts": "9c0487678b48ca87c9849dcfde93af4e14a9c994eea4aeb987ed327e56fd4e6a",
+    "runs/citations.ts": "e7310418ec8a9ba8226e4f800ee4355b902c2bc6fce9d053c0460c8c68b9a811",
+    "knowledge/publication.ts": "9275ef23e276a62910c7347431e77a6ddab1bef8d7a2b57887eb226728c9e9dc",
+    "models/models.ts": "a0e65ce913bf665b99050d284e2222469ce0e09a1155b63b2ba9faa2af184715"
+  },
+  "historicalDetailChecksAndLocalReplay": [
+    {
+      "key": "final13-resumed",
+      "finals": 23,
+      "citations": 45,
+      "failures": [],
+      "tests": []
+    },
+    {
+      "key": "final13-b",
+      "finals": 24,
+      "citations": 43,
+      "failures": [],
+      "tests": []
+    },
+    {
+      "key": "r14-retry",
+      "finals": 7,
+      "citations": 12,
+      "failures": [],
+      "tests": [
+        {
+          "id": "LANGUAGE-036",
+          "ref": "6.6",
+          "chunkSizes": [
+            1,
+            7,
+            "whole"
+          ],
+          "citationCount": 1,
+          "localExample": true,
+          "checksPassed": true
+        },
+        {
+          "id": "ROUTINE-024",
+          "ref": "1.9",
+          "chunkSizes": [
+            1,
+            7,
+            "whole"
+          ],
+          "citationCount": 1,
+          "localExample": true,
+          "checksPassed": true
+        }
+      ]
+    },
+    {
+      "key": "r14p-retry",
+      "finals": 5,
+      "citations": 11,
+      "failures": [],
+      "tests": []
+    }
+  ],
+  "integration": {
+    "passed": 47,
+    "failed": 0,
+    "model": "fixture"
+  },
+  "adapter": {
+    "transport": "mock",
+    "evidenceOnlyPromptChecked": [
+      "initial",
+      "correction"
+    ]
+  }
+}

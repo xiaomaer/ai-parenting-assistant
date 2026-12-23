@@ -247,3 +247,171 @@ test('纠错预留超额时撤回首稿，不再调用模型', async (t) => {
   const last = events.at(-1);
   assert.ok(last?.type === 'run.ended' && last.reason === 'UPSTREAM_LIMITED');
 });
+
+test('收玩具和翻页的引用诊断只留在后端，纠正仍须逐句核验', async (t) => {
+  for (const [q, source, example] of [
+    [
+      '结束游戏不肯收玩具怎么办？',
+      '先呼唤孩子的名字，再面对面说一个清晰的指令。',
+      '「请把玩具放回去。」',
+    ],
+    [
+      '共读只翻页怎么聊？',
+      '可以采用对话式阅读，随着孩子的兴趣互动，积极聆听和提问。',
+      '「想指给我看吗？」',
+    ],
+  ] as const) {
+    await t.test(q, async (t) => {
+      const warnings: string[] = [];
+      t.mock.method(console, 'warn', (line: string) => warnings.push(line));
+      let correct = false;
+      const fx = await createExcerptApp(t, undefined, {
+        async *generate(input, _signal, usage) {
+          assert.ok(typeof input !== 'string');
+          if (input.citationCorrection)
+            assert.equal(
+              input.citationCorrection,
+              '所引资料未完整支持效果、量值或话术',
+            );
+          const raw = !input.citationCorrection
+            ? source + '[cite:K1]可以说' + example + '[cite:K1]'
+            : source + '[cite:K1]' + (correct ? '' : '\n\n' + example);
+          for (const delta of raw) yield { delta };
+          await usage({ inputTokens: 10, outputTokens: 10 });
+        },
+      });
+      await fx.seed('care-example', source);
+      for (correct of [false, true]) {
+        const id = await fx.conversation(36);
+        const response = await fx.call(
+          'POST',
+          '/api/conversations/' + id + '/runs',
+          fx.request(q),
+        );
+        assert.doesNotMatch(response.body, /diagnostic|failures|matches/);
+        const events = readFrames(response.body);
+        const view = (
+          await fx.call('GET', '/api/runs/' + events[0]!.runId)
+        ).json();
+        assert.equal(
+          events.filter((e) => e.type === 'answer.retract').length,
+          correct ? 1 : 2,
+        );
+        if (!correct) {
+          assert.equal(view.result ?? null, null);
+          assert.ok(!events.some((e) => e.type === 'answer.final'));
+        } else {
+          assert.ok(view.result.text.startsWith(source + '[1]\n\n通用建议：'));
+          assert.equal(view.result.text.split('通用建议：').length, 2);
+          assert.equal(view.result.citations.length, 1);
+        }
+        assert.doesNotMatch(
+          JSON.stringify(view),
+          /diagnostic|failures|matches/,
+        );
+      }
+      const first = {
+        event: 'knowledge.check_failed',
+        reason: '所引资料未完整支持效果、量值或话术',
+        attempt: 1,
+        diagnostic: { citation: 2, failures: ['quote'] },
+      };
+      assert.deepEqual(
+        warnings.map((line) => JSON.parse(line)),
+        [
+          first,
+          {
+            event: 'knowledge.check_failed',
+            reason: '缺标句没有唯一完整依据',
+            attempt: 2,
+            diagnostic: {
+              sentence: 2,
+              matches: 0,
+              boundary: 'paragraph',
+              label: 'absent',
+              quoted: true,
+            },
+          },
+          first,
+        ],
+      );
+    });
+  }
+});
+
+test('单一直接依据只生成有据句，服务端追加一次示范，原文限定不追加', async (t) => {
+  for (const [question, source, sample] of [
+    [
+      '每次结束游戏都不愿意收玩具，怎么办？',
+      '先呼唤孩子的名字，再面对面说一个清晰的指令。',
+      '请把它放回去',
+    ],
+    [
+      '共读时孩子只愿意翻页，怎么跟他聊？',
+      '可以采用对话式阅读，随着孩子的兴趣互动，积极聆听和提问。',
+      '想指给我看吗',
+    ],
+  ] as const) {
+    await t.test(question, async (t) => {
+      const flags: boolean[] = [];
+      let invalid = false;
+      const fx = await createExcerptApp(t, undefined, {
+        async *generate(input, _signal, usage) {
+          assert.ok(typeof input !== 'string');
+          flags.push(!!input.evidenceOnly);
+          for (const delta of (invalid ? '' : source) + '[cite:K1]')
+            yield { delta };
+          await usage({ inputTokens: 10, outputTokens: 10 });
+        },
+      });
+      await fx.seed('single-example', source);
+      for (const original of [false, true]) {
+        const id = await fx.conversation(36);
+        const response = await fx.call(
+          'POST',
+          '/api/conversations/' + id + '/runs',
+          fx.request(question + (original ? '只看原文。' : '')),
+        );
+        const events = readFrames(response.body);
+        const answer = events.find((e) => e.type === 'answer.final')?.result;
+        assert.ok(answer?.answerType === 'knowledge-chat');
+        assert.equal(answer.text.split('通用建议：').length, original ? 1 : 2);
+        assert.equal(answer.text.includes(sample), !original);
+        assert.equal(answer.citations.length, 1);
+        assert.equal(answer.citations[0]!.start, source.length);
+        assert.equal(
+          events
+            .flatMap((e) => (e.type === 'answer.delta' ? [e.delta] : []))
+            .join(''),
+          answer.text,
+        );
+        assert.deepEqual(
+          events.flatMap((e) =>
+            e.type === 'answer.citation' ? [e.citation] : [],
+          ),
+          answer.citations,
+        );
+        assert.deepEqual(
+          (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result,
+          answer,
+        );
+      }
+      invalid = true;
+      const response = await fx.call(
+        'POST',
+        '/api/conversations/' + (await fx.conversation(36)) + '/runs',
+        fx.request(question),
+      );
+      const events = readFrames(response.body);
+      assert.equal(events.at(-1)?.type, 'run.ended');
+      assert.ok(!events.some((e) => e.type === 'answer.final'));
+      assert.doesNotMatch(response.body, /通用建议：/u);
+      assert.equal(
+        (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result ??
+          null,
+        null,
+      );
+      assert.deepEqual(flags, [true, false, true, true]);
+    });
+  }
+});

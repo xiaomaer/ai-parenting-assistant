@@ -867,3 +867,46 @@ test('拍书时示范话术不能指认未知画面，允许明确假设、已�
     undefined,
   );
 });
+
+test('收拾与翻页的示范要能直接说，只要原文时不追加话术', async () => {
+  const { finalAnswerIssue } = await import('../src/knowledge/publication.js');
+  for (const [q, source, instruction, line] of [
+    [
+      '游戏结束后不愿收玩具怎么办？',
+      '先呼唤孩子的名字，再面对面给出清晰的指令。',
+      '示范一句简短肯定的收拾指令。',
+      '「我们一起把玩具放回去吧。」',
+    ],
+    [
+      '陪读只翻页怎么接话？',
+      '对话式阅读要随孩子兴趣，聆听和提问。',
+      '停页时示范一句邀请。',
+      '「你在这页停下来了，想指给我看吗？」',
+    ],
+  ] as const) {
+    const sources = [{ text: source }];
+    const start = source + '[1]\n\n通用建议：';
+    assert.ok(finalAnswerIssue(start + instruction, [q], sources));
+    assert.equal(finalAnswerIssue(start + line, [q], sources), undefined);
+    assert.equal(
+      finalAnswerIssue(source + '[1]', [q + '只看原文。'], sources),
+      undefined,
+    );
+  }
+});
+
+test('想拿同伴玩具时仅引用反问句不足以支持借用', async () => {
+  const { finalAnswerIssue } = await import('../src/knowledge/publication.js');
+  const q = ['看到同伴的玩具就想拿，怎么提醒？'];
+  const source = [{ text: '你想玩怎么办？可以向小朋友借。' }];
+  const advice = '\n\n通用建议：先问「我能借来玩吗？」';
+  assert.ok(finalAnswerIssue('你想玩怎么办？[1]' + advice, q, source));
+  assert.equal(
+    finalAnswerIssue('可以向小朋友借。[1]' + advice, q, source),
+    undefined,
+  );
+  assert.equal(
+    finalAnswerIssue('先等一等。[1]', q, [{ text: '先等一等。' }]),
+    undefined,
+  );
+});

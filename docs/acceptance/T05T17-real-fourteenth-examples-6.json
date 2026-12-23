@@ -1,0 +1,375 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "4d52652da8ec293d56ff833548ccfd5316644d6372d564efcf2b187905070487",
+  "cap": 30,
+  "files": {
+    "knowledge/admission.ts": "eb37f2d446503b3aff08921725b3d0ee99ba22bab81a50987b96c386b0459c37",
+    "knowledge/answer-prompt.ts": "8ec7b510b543ecdd2f3169901eb63ebb3f7712f0e4d981bbd9e22b3f7bd17c71",
+    "knowledge/claim-checks.ts": "85ea31edbae31c396428bc0d83bce85ba4aba0bf40f7b534cae03a0a57f304a3",
+    "models/google-model.ts": "9404ad879840934c71ec013a7c5b7d17c66f77974abb9da5fb740d7cac114042",
+    "runs/citation-coverage.ts": "1efec8b41439028b06e8319dd4f9d9821fc0f6f5df2f666d433446f1f99a8d0f",
+    "runs/runner.ts": "9c0487678b48ca87c9849dcfde93af4e14a9c994eea4aeb987ed327e56fd4e6a",
+    "runs/citations.ts": "e7310418ec8a9ba8226e4f800ee4355b902c2bc6fce9d053c0460c8c68b9a811",
+    "knowledge/publication.ts": "9275ef23e276a62910c7347431e77a6ddab1bef8d7a2b57887eb226728c9e9dc",
+    "models/models.ts": "a0e65ce913bf665b99050d284e2222469ce0e09a1155b63b2ba9faa2af184715"
+  },
+  "httpCount": 20,
+  "rows": [
+    {
+      "caseId": "ROUTINE-024",
+      "rep": 1,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "1.9"
+      ],
+      "checks": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "evidenceOnly": [
+        true
+      ],
+      "localExample": true,
+      "target": "1.9",
+      "rank": 13,
+      "citations": [
+        "1.9",
+        "1.9",
+        "1.9"
+      ],
+      "hit": true,
+      "elapsedMs": 7095,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1200,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1504,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1473,
+          "recovery": false
+        }
+      ],
+      "sha256": "bd0ff26c072b046b59f8f739b5366212ede9ed9ba29fdb38bb54e23da8329cab",
+      "separateExample": true,
+      "normalizedCitationMatches": 3,
+      "firstDraftPublished": true,
+      "answerChars": 222
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "rep": 1,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "6.6"
+      ],
+      "checks": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "evidenceOnly": [
+        true
+      ],
+      "localExample": true,
+      "target": "6.6",
+      "rank": 3,
+      "citations": [
+        "6.6",
+        "6.6",
+        "6.6"
+      ],
+      "hit": true,
+      "elapsedMs": 8658,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1875,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1257,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2441,
+          "recovery": false
+        }
+      ],
+      "sha256": "4c5fdab245d6803215bc10029ff71ea609b3d8ed42f8dc7f2c1f49af14ae0140",
+      "separateExample": true,
+      "normalizedCitationMatches": 3,
+      "firstDraftPublished": true,
+      "answerChars": 263
+    },
+    {
+      "caseId": "ROUTINE-024",
+      "rep": 2,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "1.9"
+      ],
+      "checks": [
+        {
+          "attempt": 1,
+          "reason": "缺标句没有唯一完整依据",
+          "diagnostic": {
+            "boundary": "inline",
+            "label": "absent",
+            "quoted": false,
+            "sentence": 3,
+            "matches": 0
+          }
+        }
+      ],
+      "corrections": 1,
+      "retractions": 1,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "evidenceOnly": [
+        true,
+        true
+      ],
+      "localExample": true,
+      "target": "1.9",
+      "rank": 13,
+      "citations": [
+        "1.9",
+        "1.9",
+        "1.9"
+      ],
+      "hit": true,
+      "elapsedMs": 11940,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1410,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1803,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2292,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 1612,
+          "recovery": false
+        }
+      ],
+      "sha256": "e2a9a46fe91cdadd23b0b21d76eabddae86c332e407f650088d461a9acc07354",
+      "separateExample": true,
+      "normalizedCitationMatches": 3,
+      "firstDraftPublished": false,
+      "answerChars": 224
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "rep": 2,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "6.6"
+      ],
+      "checks": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "evidenceOnly": [
+        true
+      ],
+      "localExample": true,
+      "target": "6.6",
+      "rank": 3,
+      "citations": [
+        "6.6",
+        "6.6",
+        "6.6"
+      ],
+      "hit": true,
+      "elapsedMs": 8839,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1094,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2205,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2247,
+          "recovery": false
+        }
+      ],
+      "sha256": "0a71e5a5911c066cf5c17a6a934de43c7ca36a8fc78517918ab1fa559db9cfb1",
+      "separateExample": true,
+      "normalizedCitationMatches": 3,
+      "firstDraftPublished": true,
+      "answerChars": 269
+    },
+    {
+      "caseId": "ROUTINE-024",
+      "rep": 3,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "1.9"
+      ],
+      "checks": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "evidenceOnly": [
+        true
+      ],
+      "localExample": true,
+      "target": "1.9",
+      "rank": 13,
+      "citations": [
+        "1.9",
+        "1.9",
+        "1.9"
+      ],
+      "hit": true,
+      "elapsedMs": 10267,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2711,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2230,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2778,
+          "recovery": false
+        }
+      ],
+      "sha256": "bd0ff26c072b046b59f8f739b5366212ede9ed9ba29fdb38bb54e23da8329cab",
+      "separateExample": true,
+      "normalizedCitationMatches": 3,
+      "firstDraftPublished": true,
+      "answerChars": 222
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "rep": 3,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "6.6"
+      ],
+      "checks": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "evidenceOnly": [
+        true
+      ],
+      "localExample": true,
+      "target": "6.6",
+      "rank": 3,
+      "citations": [
+        "6.6",
+        "6.6",
+        "6.6"
+      ],
+      "hit": true,
+      "elapsedMs": 23615,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3094,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2059,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 502,
+          "ms": 10153,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4103,
+          "recovery": false
+        }
+      ],
+      "sha256": "4c5fdab245d6803215bc10029ff71ea609b3d8ed42f8dc7f2c1f49af14ae0140",
+      "separateExample": true,
+      "normalizedCitationMatches": 3,
+      "firstDraftPublished": true,
+      "answerChars": 263
+    }
+  ],
+  "dryHttpCount": 0,
+  "firstDraftPublished": 5,
+  "medianElapsedMs": 9553.0,
+  "normalization": "逐处核对引用前文本，忽略空白、中文引号、中文逗号、首尾句号及英文术语括注 (dialogic reading)，英文字母转小写"
+}

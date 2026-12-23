@@ -161,3 +161,74 @@ test('引用范围不因换行或话术内句号逃过核查，支持同一范�
   assert.equal(check('可以说：“试试另一种方法。我们休息吧。”[cite:K2]'), false);
   assert.equal(check('可以说：“先收积木。”\n[cite:K1]'), false);
 });
+
+test('同句并列来源各自报告首项失败，不拼凑话术与量值', async () => {
+  const { detailFailure } = await import('../src/knowledge/claim-checks.js');
+
+  const inspect = (raw: string) => {
+    const parser = new CitationParser(evidence.map((s) => s.id));
+    parser.push('先停下。[cite:K1]' + raw, true);
+    return detailFailure(parser.text, parser.citations, evidence)?.diagnostic;
+  };
+
+  assert.deepEqual(
+    inspect('等15分钟，说「这辆车开回车库，就一起收积木」。[cite:K1][cite:K2]'),
+    { citation: 2, failures: ['quantity', 'quote'] },
+  );
+  assert.deepEqual(inspect('这样一定能提高专注力。[cite:K1]'), {
+    citation: 2,
+    failures: ['effect'],
+  });
+  assert.deepEqual(inspect('学费为100元。[cite:K1]'), {
+    citation: 2,
+    failures: ['fact'],
+  });
+  assert.equal(inspect('说「我们休息吧」。[cite:K1][cite:K2]'), undefined);
+});
+
+test('晚间常规按实际引用保留示例语气，后文提醒和另段举例不能代替', async () => {
+  const { detailFailure } = await import('../src/knowledge/claim-checks.js');
+  const routine = '每晚收拾玩具，然后上床睡觉';
+  const end = '，时间快到时可以提前提醒。';
+  const sources = [
+    { id: 'a', text: '建立常规，例如' + routine + end },
+    { id: 'b', text: routine + end },
+  ];
+
+  const inspect = (raw: string) => {
+    const p = new CitationParser(['a', 'b']);
+    p.push(raw, true);
+    return detailFailure(p.text, p.citations, sources);
+  };
+
+  for (const line of [
+    routine,
+    '例如每晚必须收拾玩具，然后上床睡觉',
+    '可以先商量，' + routine,
+    '每晚定时收拾玩具，然后上床睡觉',
+    '睡前收玩具，然后上床睡觉',
+    '比如每晚收玩具，也必须每晚收拾玩具',
+  ]) {
+    const result = inspect(
+      '建立常规，' + line + end + '[cite:K1]\n\n通用建议：比如，一起商量。',
+    );
+    assert.deepEqual(result?.diagnostic, {
+      citation: 1,
+      failures: ['example'],
+    });
+  }
+  for (const line of [
+    '例如' + routine,
+    '比如：' + routine,
+    '可以' + routine,
+    '每晚可以收拾玩具，然后上床睡觉',
+    '建立常规',
+  ])
+    assert.equal(inspect(line + end + '[cite:K1]'), undefined);
+  assert.equal(inspect(routine + end + '[cite:K2]'), undefined);
+  assert.equal(
+    inspect('比如，先商量。[cite:K2]' + routine + end + '[cite:K1]')?.diagnostic
+      ?.citation,
+    2,
+  );
+});

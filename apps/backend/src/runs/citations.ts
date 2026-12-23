@@ -85,6 +85,7 @@ export class CitationParser {
     const complete = () =>
       this.coverage?.finish(
         emit,
+        this.text,
         isGeneralAdviceParagraph(this.text) ? undefined : cite,
       );
 
@@ -123,7 +124,7 @@ export class CitationParser {
       const match = /^\[cite:K([1-5])\]$/.exec(this.buffer.slice(0, end + 1));
       if (!match) throw new CitationIssue('引用不属于本轮资料');
       this.buffer = this.buffer.slice(end + 1);
-      const gap = this.coverage?.finish(emit);
+      const gap = this.coverage?.finish(emit, this.text);
       cite(Number(match[1]) - 1, gap);
     }
     // 返回增量前检查累计正文，最终空增量也复核全文。

@@ -1,6 +1,10 @@
 import { supportsFactClaim } from './fact-evidence.js';
 import type { AnswerCitation } from '@parenting/contracts';
-import { contradictsSource, supportedEffects } from './claim-semantics.js';
+import {
+  contradictsSource,
+  supportedEffects,
+  losesBedtimeExample,
+} from './claim-semantics.js';
 
 type Source = { id: string; text: string; missing?: string[] };
 
@@ -70,6 +74,16 @@ export function detailIssue(
   citations: readonly AnswerCitation[],
   chunks: readonly Source[],
 ) {
+  return detailFailure(text, citations, chunks)?.reason;
+}
+
+type FailedCheck = 'fact' | 'effect' | 'quantity' | 'quote' | 'example';
+
+export function detailFailure(
+  text: string,
+  citations: readonly AnswerCitation[],
+  chunks: readonly Source[],
+) {
   if (!chunks.length) return;
   const sources = new Map(
     chunks.map((c) => [
@@ -88,9 +102,10 @@ export function detailIssue(
   );
   // 未附引用的句子和通用建议也不能增加资料没有的具体量值。
   if (quantities(text).some((value) => !all.has(value)))
-    return '回答包含资料没有的量值' as const;
+    return { reason: '回答包含资料没有的量值', diagnostic: undefined } as const;
   let offset = 0;
   for (let i = 0; i < citations.length; i++) {
+    const citation = i + 1;
     const first = citations[i]!;
     const sentence = lastSentence(text.slice(offset, first.start));
     const prose = compact(sentence.replace(quotes, '。'));
@@ -109,25 +124,32 @@ export function detailIssue(
       offset = next.end;
     }
     // 任一实际引用与动作冲突时，无关的并列引用不能抵消冲突。
-    if (
-      ids.some((id) => {
-        const source = sources.get(id);
-        return !source || contradictsSource(prose, source.prose);
-      })
-    )
-      return '回答与所引资料的条件或动作冲突' as const;
-    if (
-      !ids.some((id) => {
-        const source = sources.get(id);
-        return (
-          source &&
-          supportsFactClaim(prose, source.raw, source.missing) &&
-          supportedEffects(prose, source.prose) &&
-          values.every((v) => source.values.has(v)) &&
-          words.every((w) => source.body.includes(w))
-        );
-      })
-    )
-      return '所引资料未完整支持效果、量值或话术' as const;
+    const failures: FailedCheck[] = [];
+    for (const id of ids) {
+      const source = sources.get(id);
+      if (!source || contradictsSource(prose, source.prose))
+        return {
+          reason: '回答与所引资料的条件或动作冲突',
+          diagnostic: undefined,
+        } as const;
+      if (losesBedtimeExample(prose, source.prose))
+        return {
+          reason: '晚间常规中的具体安排是示例，请保留“例如”或省略该例子',
+          diagnostic: { citation, failures: ['example'] },
+        } as const;
+      if (!supportsFactClaim(prose, source.raw, source.missing))
+        failures.push('fact');
+      else if (!supportedEffects(prose, source.prose)) failures.push('effect');
+      else if (!values.every((v) => source.values.has(v)))
+        failures.push('quantity');
+      else if (!words.every((w) => source.body.includes(w)))
+        failures.push('quote');
+    }
+    // 只记标记序号与各来源首项失败类别，不记录问题、引语或来源标识。
+    if (failures.length === ids.length)
+      return {
+        reason: '所引资料未完整支持效果、量值或话术',
+        diagnostic: { citation, failures },
+      } as const;
   }
 }

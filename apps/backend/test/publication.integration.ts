@@ -712,3 +712,82 @@ test('拍书话术撤回未给出的画面，只保存回应拍书动作的纠�
     answer,
   );
 });
+
+test('翻页示范首稿只有要求时撤回，纠正后的邀请不挂资料引用', async (t) => {
+  const source = '可以采用对话式阅读，随着孩子的兴趣互动，积极聆听和提问。';
+  const line =
+    '孩子翻页就跟着看，停下来时说「你在这一页停下来了，想指给我看吗？」孩子指了，就说出他指的东西；没回应就等他继续翻。';
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      assert.equal(input.evidenceOnly, true);
+      yield { delta: source + '[cite:K1]' };
+      if (!input.citationCorrection)
+        yield { delta: '\n\n通用建议：停页时示范一句邀请。' };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  await fx.seed('page-talk', source);
+  const id = await fx.conversation(36);
+  const response = await fx.call(
+    'POST',
+    '/api/conversations/' + id + '/runs',
+    fx.request('共读时只翻页怎么聊？'),
+  );
+  const events = readFrames(response.body);
+  assert.equal(events.filter((e) => e.type === 'answer.retract').length, 1);
+  const answer = events.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(answer?.answerType === 'knowledge-chat');
+  assert.equal(answer.text, source + '[1]\n\n通用建议：' + line);
+  assert.equal(answer.citations.length, 1);
+  assert.deepEqual(
+    (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json().result,
+    answer,
+  );
+});
+
+test('睡前常规丢失示例限定时只保存合格纠正稿，再失败则撤回', async (t) => {
+  const routine = '每晚收拾玩具，然后上床睡觉，时间快到时可以提前提醒。';
+  const source = '建立常规，例如' + routine + '与孩子定下基本规则。';
+  const suggestion = '\n\n通用建议：比如，一起商量玩到哪一步就停下，一起收好。';
+  let repair = false;
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      if (input.citationCorrection)
+        assert.match(input.citationCorrection, /例如/u);
+      const line =
+        '建立常规，' +
+        (repair && input.citationCorrection ? '例如' : '') +
+        routine;
+      yield { delta: line + '[cite:K1]' + suggestion };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  await fx.seed('routine-example', source);
+  for (repair of [false, true]) {
+    const id = await fx.conversation(48);
+    const events = readFrames(
+      (
+        await fx.call(
+          'POST',
+          '/api/conversations/' + id + '/runs',
+          fx.request('睡前总想再玩，怎么一起约定结束？'),
+        )
+      ).body,
+    );
+    assert.equal(
+      events.filter((e) => e.type === 'answer.retract').length,
+      repair ? 1 : 2,
+    );
+    const final = events.find((e) => e.type === 'answer.final')?.result;
+    const view = (await fx.call('GET', '/api/runs/' + events[0]!.runId)).json();
+    assert.deepEqual(view.result ?? null, final ?? null);
+    if (!repair) assert.equal(final, undefined);
+    else {
+      assert.ok(final?.answerType === 'knowledge-chat');
+      assert.equal(final.text, '建立常规，例如' + routine + '[1]' + suggestion);
+      assert.equal(final.citations.length, 1);
+    }
+  }
+});
