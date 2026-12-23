@@ -130,9 +130,17 @@ export function ChatMessageRow({
       : null;
   const excerptPending = !user && !active && extractive && !excerpts;
   const blocked = reviewing || notice?.blocked || excerptPending;
-  const text = failed || blocked || extractive ? '' : messageText(message);
+  const live = current?.runId === message.id ? current : null;
+  const text =
+    failed || blocked || extractive
+      ? ''
+      : live
+        ? live.text || live.blocks.map((block) => block.text).join('\n\n')
+        : messageText(message);
   const reasoning =
-    failed || blocked || extractive ? '' : messageReasoning(message);
+    failed || blocked || extractive
+      ? ''
+      : (live?.reasoning ?? messageReasoning(message));
   const result =
     current?.runId === message.id
       ? current.final

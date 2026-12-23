@@ -19,7 +19,17 @@ import {
   contextRequest,
   createOperation,
 } from '@/lib/context-api';
-import { restoredAnswer, type AnswerState } from '@/lib/answer-stream';
+import {
+  trackAnswer,
+  markAnswerRead,
+  watchAnswer,
+  trackedAnswer,
+} from '@/lib/answer-status';
+import {
+  followAnswer,
+  restoredAnswer,
+  type AnswerState,
+} from '@/lib/answer-stream';
 import {
   createChatTransport,
   messageText,
@@ -50,6 +60,7 @@ export function useChat(conversationId: string, version: number) {
   }, [history.reload]);
   const [info, setInfo] = useState<ModelInfo | null>(null);
   const [current, setCurrent] = useState<AnswerState | null>(null);
+  const [reconnecting, setReconnecting] = useState(false);
   const [stopping, setStopping] = useState(false);
   const [error, setError] = useState('');
   const [safetyNotice, setSafetyNotice] = useState<SafetyNoticeCode | null>(
@@ -72,8 +83,10 @@ export function useChat(conversationId: string, version: number) {
         conversationId,
         currentVersion,
         (value) => {
-          if (admission.current?.operationId === value.operationId)
+          if (admission.current?.operationId === value.operationId) {
             admission.current.resolve(value.runId);
+            if (value.seq <= 1) trackAnswer(conversationId, value.runId);
+          }
           if (
             live.current &&
             !(
@@ -117,7 +130,12 @@ export function useChat(conversationId: string, version: number) {
   const savedActive = history.items.find((turn) =>
     (activeRunStatuses as readonly string[]).includes(turn.status),
   );
-  const generating = pending || stopping || !!savedActive;
+  const generating =
+    pending ||
+    stopping ||
+    !!savedActive ||
+    (!!current &&
+      (activeRunStatuses as readonly string[]).includes(current.status));
   useEffect(() => {
     live.current = true;
     const abort = new AbortController();
@@ -129,7 +147,7 @@ export function useChat(conversationId: string, version: number) {
     return () => {
       live.current = false;
       abort.abort();
-      void sdk.stop();
+      // POST 只负责准入，切页时允许它完成。订阅由下方 effect 独立释放。
     };
   }, [conversationId]);
   useEffect(() => {
@@ -174,36 +192,87 @@ export function useChat(conversationId: string, version: number) {
     reviewing,
     reviewError,
   ]);
+  const latestId = history.items[0]?.id;
   useEffect(() => {
-    if (!savedActive || pending || stopping) return;
-    const abort = new AbortController();
-    let checking = false;
-    const timer = setInterval(() => {
-      if (checking) return;
-      checking = true;
-      void contextRequest<RunView>(`/runs/${savedActive.id}`, {
-        signal: abort.signal,
-      })
-        .then((run) => {
-          if (
-            !abort.signal.aborted &&
-            !(activeRunStatuses as readonly string[]).includes(run.status)
-          )
-            refresh();
-        })
-        .catch(() => {
-          if (!abort.signal.aborted) setError('无法查询运行状态，请稍后重试');
-        })
-        .finally(() => {
-          checking = false;
-        });
-    }, 1000);
-    return () => {
-      clearInterval(timer);
-      abort.abort();
-    };
-  }, [savedActive?.id, pending, stopping, refresh]);
+    // 快速切回时，旧页面的 POST 可能刚刚才确认。
+    return watchAnswer(conversationId, () => {
+      const id = trackedAnswer(conversationId);
+      if (id && id !== latestId && !busy.current) refresh();
+    });
+  }, [conversationId, latestId, refresh]);
+  useEffect(() => {
+    if (
+      !latestId ||
+      savedActive ||
+      reviewing ||
+      history.loading ||
+      history.error ||
+      pending ||
+      stopping
+    )
+      return;
 
+    const read = () => {
+      if (!document.hidden) markAnswerRead(conversationId, latestId);
+    };
+
+    read();
+    document.addEventListener('visibilitychange', read);
+    return () => document.removeEventListener('visibilitychange', read);
+  }, [
+    conversationId,
+    latestId,
+    savedActive?.id,
+    reviewing,
+    history.loading,
+    history.error,
+    pending,
+    stopping,
+  ]);
+  useEffect(() => {
+    if (!savedActive || history.loading || history.error || pending || stopping)
+      return;
+
+    trackAnswer(conversationId, savedActive.id);
+    const abort = new AbortController();
+    setReconnecting(false);
+    void followAnswer(
+      savedActive,
+      abort.signal,
+      (value) => {
+        if (!abort.signal.aborted) {
+          currentRef.current = value;
+          setCurrent(value);
+        }
+      },
+      (value) => {
+        if (!abort.signal.aborted) setReconnecting(value);
+      },
+    ).then(() => {
+      if (!abort.signal.aborted) {
+        setReconnecting(false);
+        refresh();
+      }
+    });
+    return () => abort.abort();
+  }, [
+    conversationId,
+    history.data,
+    history.loading,
+    history.error,
+    savedActive?.id,
+    pending,
+    stopping,
+    refresh,
+  ]);
+
+  useEffect(() => {
+    if (history.loading) return;
+    if (history.error || reviewError) {
+      window.addEventListener('online', refresh);
+      return () => window.removeEventListener('online', refresh);
+    }
+  }, [history.loading, history.error, reviewError, refresh]);
   useEffect(() => {
     if (history.loading || history.error || !history.data) return;
     const controller = new AbortController();
@@ -327,7 +396,7 @@ export function useChat(conversationId: string, version: number) {
     try {
       // 首帧前停止也要等待本次提交确认，避免提前关流被记成断线。
       const id = submission ? await submission.runId : knownRunId;
-      if (!id || !live.current) return;
+      if (!id) return;
       const run = await contextRequest<RunView>(`/runs/${id}/cancel`, {
         method: 'POST',
         body: {},
@@ -364,6 +433,7 @@ export function useChat(conversationId: string, version: number) {
     messages: sdk.messages,
     current,
     generating,
+    reconnecting: reconnecting && !!savedActive,
     stopping,
     error: error || reviewError,
     safetyNotice: localSafetyNotice ? null : safetyNotice,

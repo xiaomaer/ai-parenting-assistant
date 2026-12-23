@@ -114,7 +114,7 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
         return;
       }
       yield block;
-      await delay(100, undefined, { signal });
+      await delay(behavior === 'background' ? 650 : 100, undefined, { signal });
       if (behavior === 'error') throw new Error('private-provider-error');
       yield {
         ...block,
@@ -1388,6 +1388,111 @@ test('T06 PostgreSQL / HTTP：迁移、幂等、额度、真实流路径和迟�
       );
     },
   );
+  await t.test(
+    '后台生成断开后重放并继续，隔离账号且只调用一次模型',
+    async () => {
+      behavior = 'background';
+      const id = await conversation();
+      const before = calls;
+      const request = {
+        method: 'POST' as const,
+        url: `/api/conversations/${id}/runs`,
+        headers: { ...headers, cookie: a.cookie, prefer: 'respond-async' },
+        payload: body(),
+      };
+      const admission = await app.inject(request);
+      assert.equal(admission.statusCode, 202, admission.body);
+      const runId = admission.json().id;
+      const url = `/api/runs/${runId}/events`;
+      const response = await fetch(base + url, {
+        headers: { cookie: a.cookie },
+      });
+      const reader = response.body!.getReader();
+      let received = '';
+      while (!received.includes('event: answer.block')) {
+        const part = await reader.read();
+        assert.equal(part.done, false, received);
+        received += new TextDecoder().decode(part.value);
+      }
+      await reader.cancel();
+      assert.equal(
+        (await call('GET', url, undefined, b.cookie)).statusCode,
+        404,
+      );
+      assert.equal((await app.inject(request)).json().id, runId);
+      const replay = events((await call('GET', url)).body);
+      assert.equal(replay[0]?.type, 'run.started');
+      assert.equal(replay.filter((e) => e.type === 'answer.block').length, 2);
+      assert.equal(replay.at(-1)?.type, 'run.ended');
+      assert.equal((await call('GET', url)).json().status, 'completed');
+      assert.equal(calls, before + 1);
+      const path = `/api/runs/${runId}/status`;
+      assert.deepEqual((await call('GET', path)).json(), {
+        conversationId: id,
+        status: 'completed',
+        reason: 'OK',
+      });
+      assert.equal(
+        (await call('GET', path, undefined, b.cookie)).statusCode,
+        404,
+      );
+    },
+  );
+  await t.test('后台生成无订阅也可主动停止，迟到结果无效', async () => {
+    behavior = 'hold';
+    const id = await conversation();
+    const admission = await app.inject({
+      method: 'POST',
+      url: `/api/conversations/${id}/runs`,
+      headers: { ...headers, cookie: a.cookie, prefer: 'respond-async' },
+      payload: body(),
+    });
+    const path = `/api/runs/${admission.json().id}`;
+    assert.equal(
+      (await call('POST', path + '/cancel', {})).json().reason,
+      'USER_CANCELLED',
+    );
+    await delay(700);
+    const result = (await call('GET', path + '/events')).json();
+    assert.equal(result.status, 'cancelled');
+    assert.equal(result.result, null);
+  });
+  await t.test('无页面订阅时退出登录仍阻止后台发布', async () => {
+    behavior = 'hold';
+    const user = await identity();
+    const created = await call(
+      'POST',
+      '/api/conversations',
+      {
+        operationId: randomUUID(),
+        question: '独立问题',
+        kind: 'temporary',
+        age: null,
+      },
+      user.cookie,
+    );
+    const admission = await app.inject({
+      method: 'POST',
+      url: `/api/conversations/${created.json().id}/runs`,
+      headers: { ...headers, cookie: user.cookie, prefer: 'respond-async' },
+      payload: body(),
+    });
+    assert.equal(admission.statusCode, 202);
+    const runId = admission.json().id;
+    assert.equal(
+      (await call('POST', '/api/auth/sign-out', {}, user.cookie)).statusCode,
+      200,
+    );
+    await delay(750);
+    const [row] = await db.select().from(runs).where(eq(runs.id, runId));
+    assert.equal(row?.reason, 'SESSION_ENDED');
+    assert.equal(row?.result, null);
+    assert.equal(
+      (await call('GET', `/api/runs/${runId}/events`, undefined, user.cookie))
+        .statusCode,
+      401,
+    );
+  });
   await t.test(
     '真实 HTTP 在结束前收到块；断线终止，不继续生成或重新付费',
     async () => {

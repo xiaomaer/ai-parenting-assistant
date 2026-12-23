@@ -9,6 +9,7 @@ import {
 import {
   applyAnswerEvent,
   consumeAnswerStream,
+  followAnswer,
   restoredAnswer,
 } from '../src/lib/answer-stream.js';
 
@@ -382,4 +383,75 @@ test('真实文字增量顺序累积、UTF-8 分片及撤回，最终确认不�
     ),
     state,
   );
+});
+
+const backgroundRun = () =>
+  ({
+    id: runId,
+    conversationId: randomUUID(),
+    operationId,
+    conversationVersion: 1,
+    contextVersion: '1:0',
+    mode: 'fixture',
+    status: 'running',
+    reason: null,
+    deadline: new Date(Date.now() + 5000).toISOString(),
+    result: null,
+  }) as const;
+
+test('短暂断线重订阅不清空正文，重放不再从头渲染', async (t) => {
+  const requests: string[] = [];
+  const states: number[] = [];
+  const network: boolean[] = [];
+  t.mock.method(globalThis, 'fetch', async (url: string, init: RequestInit) => {
+    requests.push(`${init.method ?? 'GET'} ${url}`);
+    const frames: StreamEvent[] = events.slice(0, 2);
+    if (requests.length > 1)
+      frames.push(
+        { ...common, seq: 3, type: 'run.progress', phase: 'validating' },
+        { ...events[2]!, seq: 4 },
+        { ...events[3]!, seq: 5 },
+      );
+    return new Response(frames.map(encodeStreamEvent).join(''), {
+      headers: { 'content-type': 'text/event-stream' },
+    });
+  });
+  await followAnswer(
+    backgroundRun(),
+    AbortSignal.timeout(6000),
+    (state) => states.push(state?.seq ?? -1),
+    (offline) => network.push(offline),
+  );
+  assert.deepEqual(requests, Array(2).fill(`GET /api/runs/${runId}/events`));
+  assert.deepEqual(network, [false, true, false]);
+  assert.deepEqual(states, [1, 2, 3]);
+});
+
+test('断线期间撤回或失去权限时，清除旧草稿并停止使用失效订阅', async (t) => {
+  for (const revoked of [true, false]) {
+    const run = backgroundRun();
+    const states: number[] = [];
+    const abort = new AbortController();
+    let calls = 0;
+    t.mock.method(globalThis, 'fetch', async () => {
+      if (++calls === 1)
+        return new Response(
+          events.slice(0, 2).map(encodeStreamEvent).join(''),
+          { headers: { 'content-type': 'text/event-stream' } },
+        );
+      return revoked ? new Response(null, { status: 403 }) : Response.json(run);
+    });
+    await followAnswer(
+      run,
+      AbortSignal.any([abort.signal, AbortSignal.timeout(5000)]),
+      (state) => {
+        states.push(state?.seq ?? -1);
+        if (!state && !revoked) queueMicrotask(() => abort.abort());
+      },
+      () => {},
+    );
+    assert.equal(calls, 2);
+    assert.deepEqual(states, [1, 2, -1]);
+    t.mock.restoreAll();
+  }
 });

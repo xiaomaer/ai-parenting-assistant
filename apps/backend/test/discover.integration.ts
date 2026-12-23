@@ -223,10 +223,18 @@ test('T14 发现首问核验文章版本、标题、月龄和独立问答授权'
     '父母与孩子一起捧着图书朗读，能促进孩子专注于成人引导的活动、语言发展、增进亲子关系及社交情绪发展，建立终生受用的语言、读写、认知和社交情绪技能，为学习打好基础。';
   let other: { sentence: string; question: string; advice: string } | undefined;
   let calls = 0;
-  let mode: 'check' | 'slow' = 'check';
+  let mode: 'check' | 'normal' | 'slow' | 'cancel' = 'check';
   let releaseLate!: () => void;
   const late = new Promise<void>((resolve) => {
     releaseLate = resolve;
+  });
+  let markStarted!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  let finishAdvice!: () => void;
+  const adviceReady = new Promise<void>((resolve) => {
+    finishAdvice = resolve;
   });
   let modelSignal: AbortSignal | undefined;
   const fx = await createExcerptApp(t, undefined, {
@@ -246,9 +254,21 @@ test('T14 发现首问核验文章版本、标题、月龄和独立问答授权'
         typeof _input !== 'string' &&
           _input.discoverySentence === actionSentence,
       );
-      if (mode === 'slow') {
+      if (mode === 'normal') {
+        yield { delta: '可以让' };
+        await adviceReady;
+        yield { delta: '孩子选书。' };
+        await usage({ inputTokens: 10, outputTokens: 10 });
+        return;
+      }
+      if (mode === 'slow' || mode === 'cancel') {
         yield { delta: '尚未完成的草稿' };
-        await late;
+        if (mode === 'cancel') {
+          markStarted();
+          await new Promise((resolve) =>
+            _signal.addEventListener('abort', resolve, { once: true }),
+          );
+        } else await late;
         yield { delta: '迟到的回答' };
         return;
       }
@@ -398,6 +418,59 @@ test('T14 发现首问核验文章版本、标题、月龄和独立问答授权'
   const runPath = async () =>
     '/api/conversations/' + (await fx.conversation(52)) + '/runs';
 
+  mode = 'normal';
+  // 走页面实际使用的后台订阅。收到完整引用之前，模型始终只给半句建议。
+  const base = await fx.app.listen({ host: '127.0.0.1', port: 0 });
+  const admitted = await fx.app.inject({
+    method: 'POST',
+    url: await runPath(),
+    headers: {
+      ...fx.headers,
+      cookie: fx.owner.cookie,
+      prefer: 'respond-async',
+    },
+    payload: defaultRequest(),
+  });
+  assert.equal(admitted.statusCode, 202);
+  const stream = await fetch(
+    base + '/api/runs/' + admitted.json().id + '/events',
+    {
+      headers: { cookie: fx.owner.cookie },
+      signal: AbortSignal.timeout(12000),
+    },
+  );
+  const reader = stream.body!.pipeThrough(new TextDecoderStream()).getReader();
+  let received = '';
+  for (;;) {
+    const part = await reader.read();
+    if (part.done) break;
+    received += part.value;
+    if (
+      received.includes('event: answer.citation') &&
+      !received.includes('event: answer.final')
+    ) {
+      finishAdvice();
+    }
+  }
+  const normalFrames = readFrames(received);
+  const citationAt = normalFrames.findIndex(
+    (e) => e.type === 'answer.citation',
+  );
+  assert.ok(citationAt > 0);
+  assert.equal(
+    normalFrames
+      .slice(0, citationAt)
+      .flatMap((e) => (e.type === 'answer.delta' ? [e.delta] : []))
+      .join(''),
+    actionSentence + '[1]',
+  );
+  const normal = normalFrames.find((e) => e.type === 'answer.final')?.result;
+  assert.ok(normal?.answerType === 'knowledge-chat');
+  checkStream(normalFrames, normal.text);
+  assert.equal(
+    normal.text,
+    actionSentence + '[1]\n\n通用建议：可以让孩子选书。',
+  );
   mode = 'slow';
   const path = await runPath();
   const start = Date.now();
@@ -415,6 +488,28 @@ test('T14 发现首问核验文章版本、标题、月龄和独立问答授权'
     (await fx.call('GET', '/api/runs/' + slow[0]!.runId)).json().result,
     saved,
   );
+  assert.equal(calls, 6);
+  mode = 'cancel';
+  const pending = await fx.app.inject({
+    method: 'POST',
+    url: await runPath(),
+    headers: {
+      ...fx.headers,
+      cookie: fx.owner.cookie,
+      prefer: 'respond-async',
+    },
+    payload: defaultRequest(),
+  });
+  assert.equal(pending.statusCode, 202);
+  await started;
+  const url = '/api/runs/' + pending.json().id;
+  assert.equal(
+    (await fx.call('POST', url + '/cancel', {})).json().reason,
+    'USER_CANCELLED',
+  );
+  const cancelled = (await fx.call('GET', url)).json();
+  assert.equal(cancelled.status, 'cancelled');
+  assert.equal(cancelled.result, null);
   for (const [category, title, sentence, detail, advice] of [
     [
       'daily-care',
