@@ -1,6 +1,8 @@
 # T20 / T21 Linux 交付
 
-Linux 使用独立 PostgreSQL 卷、固定镜像和同源 HTTPS。应用容器继续提供前端静态文件与 `/api`。仓库包含基础 Compose、已确认复用的 Nginx HTTPS 入口、迁移与兼容回退、定时加密备份和隔离恢复。本轮交付仓库改动和隔离演练。目标域名、访问网段、镜像架构、异机存储及保留期按实际环境确认。 [技术设计](../技术设计.md#14-本地启动与-linux-部署设计) · [OpenSpec 任务](../../openspec/changes/deliver-linux-deployment/tasks.md)
+使用 GitHub Actions 的 API 和 Web 镜像时，见[Linux 双镜像部署清单](./linux-images/README.md)，含已联测的 Compose 和 Nginx 示例。
+
+Linux 使用独立 PostgreSQL 卷、固定镜像和同源 HTTPS。组合镜像由应用容器提供静态文件与 `/api`，双镜像由 Web 容器提供静态文件。仓库包含基础 Compose、已确认复用的 Nginx HTTPS 入口、迁移与兼容回退、定时加密备份和隔离恢复。本轮交付仓库改动和隔离演练。目标域名、访问网段、镜像架构、异机存储及保留期按实际环境确认。 [技术设计](../技术设计.md#14-本地启动与-linux-部署设计) · [OpenSpec 任务](../../openspec/changes/deliver-linux-deployment/tasks.md)
 
 ## GitHub Actions 镜像发布
 
@@ -11,7 +13,7 @@ Linux 使用独立 PostgreSQL 卷、固定镜像和同源 HTTPS。应用容器�
 | `ghcr.io/xiaomaer/ai-parenting-assistant-api` | Fastify 监听 `3000`，镜像包含显式迁移和恢复命令。 |
 | `ghcr.io/xiaomaer/ai-parenting-assistant-web` | 非 root Nginx 监听 `8080`，提供 Vite 静态资源与页面深链接。 |
 
-分开接入时，由现有 HTTPS 站点将 `/api` 和 `/api/*` 原样转发给后端，其余页面及静态请求交给前端，两端对浏览器共用同一个 origin。将两个镜像引用分别填为 `PARENTING_APP_IMAGE` 和 `PARENTING_WEB_IMAGE`。分离部署的 Compose 覆盖文件给 API 服务清空 `FRONTEND_DIST_DIR`，并使用 `PARENTING_WEB_IMAGE` 配置 Web 服务。以下基础 Compose 单镜像流程使用 Dockerfile 的默认 `runtime` 目标，须将 `PARENTING_APP_IMAGE` 换成相应的组合镜像。
+分开接入时，由现有 HTTPS 站点将 `/api` 和 `/api/*` 原样转发给后端，其余页面及静态请求交给前端，两端对浏览器共用同一个 origin。将两个镜像引用分别填为 `PARENTING_APP_IMAGE` 和 `PARENTING_WEB_IMAGE`。分离部署通过 `maintain.sh` 的 `--split` 加载[双镜像覆盖文件](../../compose.linux.split.yaml)，给 API 服务清空 `FRONTEND_DIST_DIR`，并使用 `PARENTING_WEB_IMAGE` 配置 Web 服务。以下基础 Compose 单镜像流程使用 Dockerfile 的默认 `runtime` 目标，须将 `PARENTING_APP_IMAGE` 换成相应的组合镜像。
 
 本机已构建并检查 `api`、`web` 和默认 `runtime` 的 amd64 镜像，实测 API 空库迁移与就绪、前端深链接与静态缓存，以及两个镜像推送到隔离仓库后按 digest 读取清单。实际 GHCR 首次发布由工作流进入 `main` 后执行。
 
