@@ -179,6 +179,9 @@ export function DiscoveryResults({
                 to={askPath}
                 state={{
                   discoveryDraft: {
+                    sourceId: item.sourceId,
+                    title: item.title,
+                    version: item.version,
                     question: `读了《${item.title}》，我想结合孩子的情况了解怎么做。`,
                     months,
                   },

@@ -16,6 +16,7 @@ import {
   type Conversation,
   type Memory,
   type MemoryContext,
+  type DiscoveryRef,
   type ModelInfo,
 } from '@parenting/contracts';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -46,6 +47,17 @@ function readDiscoveryDraft(state: unknown) {
   const months = 'months' in draft ? draft.months : undefined;
   return {
     question: draft.question,
+    title:
+      'title' in draft && typeof draft.title === 'string'
+        ? draft.title
+        : undefined,
+    ref:
+      'sourceId' in draft &&
+      typeof draft.sourceId === 'string' &&
+      'version' in draft &&
+      typeof draft.version === 'string'
+        ? { sourceId: draft.sourceId, version: draft.version }
+        : undefined,
     age:
       typeof months === 'number' &&
       Number.isInteger(months) &&
@@ -69,7 +81,11 @@ export function NewQuestion({
   onSelect: (id: string) => void;
   pending: boolean;
   perform: <T>(action: () => Promise<T>) => Promise<T | null>;
-  onCreated: (row: Conversation, memory?: MemoryContext) => void;
+  onCreated: (
+    row: Conversation,
+    memory?: MemoryContext,
+    discoveryRef?: DiscoveryRef,
+  ) => void;
 }) {
   const location = useLocation();
   const discoveryDraft = readDiscoveryDraft(location.state);
@@ -126,7 +142,12 @@ export function NewQuestion({
     if (created) {
       setQuestion('');
       operation.current = createOperation();
-      onCreated(created, memoryContext(chosen));
+      const ref =
+        discoveryDraft?.title &&
+        question.includes('《' + discoveryDraft.title + '》')
+          ? discoveryDraft.ref
+          : undefined;
+      onCreated(created, memoryContext(chosen), ref);
     }
   }
 

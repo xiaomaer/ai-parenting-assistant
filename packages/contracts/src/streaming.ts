@@ -47,6 +47,10 @@ const demoRunCreateSchema = {
     scenario: { type: 'string', enum: Object.keys(demoScenarios) },
   },
 } as const;
+export type DiscoveryRef = Pick<
+  import('./discover.js').DiscoveryItem,
+  'sourceId' | 'version'
+>;
 export const runCreateSchema = {
   oneOf: [
     demoRunCreateSchema,
@@ -65,6 +69,15 @@ export const runCreateSchema = {
         },
         actionContext: actionContextSchema,
         memoryContext: memoryContextSchema,
+        discoveryRef: {
+          type: 'object',
+          additionalProperties: false,
+          required: ['sourceId', 'version'],
+          properties: {
+            sourceId: { type: 'string', minLength: 1, maxLength: 128 },
+            version: { type: 'string', pattern: '^[1-9][0-9]{0,9}$' },
+          },
+        },
         replacesRunId: { type: 'string', format: 'uuid' },
         expectedHeadId: { type: 'string', format: 'uuid' },
       },
@@ -78,6 +91,7 @@ export type RunCreate = { operationId: string; expectedVersion: number } & (
       scenario?: never;
       actionContext?: ActionContext;
       memoryContext?: MemoryContext;
+      discoveryRef?: DiscoveryRef;
       replacesRunId?: string;
       expectedHeadId?: string;
     }

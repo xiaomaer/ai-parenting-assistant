@@ -9,6 +9,7 @@ import {
   type ActionContext,
   type ConversationDetail,
   type MemoryContext,
+  type DiscoveryRef,
   type ModelInfo,
   type RunView,
   type SafetyNoticeCode,
@@ -208,6 +209,7 @@ export function useChat(conversationId: string, version: number) {
     replacesRunId?: string,
     actionContext?: ActionContext,
     memoryContext?: MemoryContext,
+    discoveryRef?: DiscoveryRef,
   ) {
     if (
       busy.current ||
@@ -251,6 +253,7 @@ export function useChat(conversationId: string, version: number) {
       message: inputText,
       expectedVersion: currentVersion,
       ...(actionContext ? { actionContext } : {}),
+      ...(discoveryRef && { discoveryRef }),
       ...(memoryContext ? { memoryContext } : {}),
       ...(replacesRunId ? { replacesRunId, expectedHeadId } : {}),
     };

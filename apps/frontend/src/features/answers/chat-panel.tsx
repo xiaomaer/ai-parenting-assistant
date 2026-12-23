@@ -125,6 +125,7 @@ export function ChatPanel({
             undefined,
             undefined,
             initial.memory,
+            initial.discoveryRef,
           )
           .then((accepted) => {
             if (!accepted && initial.memory)

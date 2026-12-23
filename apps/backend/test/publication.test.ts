@@ -1009,3 +1009,28 @@ test('睡前时限不能复述给模型的指令', () => {
     undefined,
   );
 });
+
+test('发现提问仅答资料缺口时要求重试，允许独立的共读示范', async () => {
+  const { finalAnswerIssue } = await import('../src/knowledge/publication.js');
+  const question =
+    '读了《亲子共读》，我想结合孩子的情况了解怎么做。喜欢让我讲故事，看绘本';
+  const sources = [
+    { text: '父母与孩子一起捧着图书朗读。', discovery: 'selected' },
+  ];
+  const gap = '资料中没有说明具体怎么做 。';
+  assert.ok(finalAnswerIssue(gap, [question], sources, 52));
+  assert.equal(
+    finalAnswerIssue(gap, [question + '只要原文'], sources, 52),
+    undefined,
+  );
+  assert.equal(
+    finalAnswerIssue(
+      sources[0]!.text +
+        '[1]\n\n通用建议：讲故事时可以问「你猜接下来会发生什么？」孩子不想回答，就继续读。',
+      [question],
+      sources,
+      52,
+    ),
+    undefined,
+  );
+});

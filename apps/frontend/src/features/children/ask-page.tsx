@@ -106,11 +106,12 @@ export function AskPage() {
             }}
             pending={mutation.pending || loading}
             perform={mutation.perform}
-            onCreated={(row, memory) => {
+            onCreated={(row, memory, discoveryRef) => {
               setInitialQuestion({
                 conversationId: row.id,
                 childId: row.childId,
                 ...(memory ? { memory } : {}),
+                ...(discoveryRef && { discoveryRef }),
               });
               window.dispatchEvent(
                 new Event('parenting:conversations-changed'),

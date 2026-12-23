@@ -7,6 +7,7 @@ export type KnowledgeChunk = ReturnType<
   typeof prepareKnowledgeChunks
 >[number] & {
   missing?: string[];
+  discovery?: 'selected' | 'fallback';
 };
 
 export function prepareKnowledgeChunks(input: unknown) {
