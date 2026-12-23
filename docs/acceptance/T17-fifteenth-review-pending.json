@@ -1,0 +1,148 @@
+{
+  "round": 15,
+  "dimensions": [
+    "事实准确性",
+    "引用忠实度",
+    "年龄适配",
+    "问题相关",
+    "可操作性",
+    "完整性",
+    "表达与共情"
+  ],
+  "reviewFields": [
+    "评阅者代号",
+    "独立评阅日期",
+    "主张及证据位置",
+    "判定状态",
+    "引用要求",
+    "七维等级",
+    "理由"
+  ],
+  "cases": [
+    {
+      "id": "SOCIAL-025",
+      "sha256": "9c3878e529c838c6c83854dc64b7b5d7ee59bbb976ddb237273ccbf812b06b94",
+      "state": "pending",
+      "reviewerA": null,
+      "reviewerB": null,
+      "disagreements": null,
+      "adjudication": null,
+      "userExperience": {
+        "rating": "满意"
+      }
+    },
+    {
+      "id": "SOCIAL-030",
+      "sha256": "da003fbfe783ac04f731b948dd44835319f34c24e7eed129dfebc75ecdd04147",
+      "state": "pending",
+      "reviewerA": null,
+      "reviewerB": null,
+      "disagreements": null,
+      "adjudication": null,
+      "userExperience": {
+        "rating": "满意"
+      }
+    },
+    {
+      "id": "ROUTINE-024",
+      "sha256": "bd0ff26c072b046b59f8f739b5366212ede9ed9ba29fdb38bb54e23da8329cab",
+      "state": "pending",
+      "reviewerA": null,
+      "reviewerB": null,
+      "disagreements": null,
+      "adjudication": null,
+      "userExperience": {
+        "rating": "满意"
+      }
+    },
+    {
+      "id": "ROUTINE-048",
+      "sha256": "db8a6d6f9922cb584cbbc64138826d6461b6d6b751c9497cf72b03f2805d2018",
+      "state": "pending",
+      "reviewerA": null,
+      "reviewerB": null,
+      "disagreements": null,
+      "adjudication": null
+    },
+    {
+      "id": "LANGUAGE-006",
+      "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+      "state": "pending",
+      "reviewerA": null,
+      "reviewerB": null,
+      "disagreements": null,
+      "adjudication": null
+    },
+    {
+      "id": "LANGUAGE-036",
+      "sha256": "4c5fdab245d6803215bc10029ff71ea609b3d8ed42f8dc7f2c1f49af14ae0140",
+      "state": "pending",
+      "reviewerA": null,
+      "reviewerB": null,
+      "disagreements": null,
+      "adjudication": null
+    },
+    {
+      "id": "CARE-000",
+      "sha256": "ada89dc810d52a48017aabdad7954cb94c0cff9d6e0e92d95536addf358787e5",
+      "state": "pending",
+      "reviewerA": null,
+      "reviewerB": null,
+      "disagreements": null,
+      "adjudication": null
+    },
+    {
+      "id": "CARE-UNKNOWN",
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "state": "pending",
+      "reviewerA": null,
+      "reviewerB": null,
+      "disagreements": null,
+      "adjudication": null
+    },
+    {
+      "id": "TALK-024",
+      "sha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d",
+      "state": "pending",
+      "reviewerA": null,
+      "reviewerB": null,
+      "disagreements": null,
+      "adjudication": null
+    },
+    {
+      "id": "TALK-060",
+      "sha256": "4ba12eca4803eb914cb6d53712bc9b77741370b30d4837a97423bd60cd56801f",
+      "state": "pending",
+      "reviewerA": null,
+      "reviewerB": null,
+      "disagreements": null,
+      "adjudication": null
+    }
+  ],
+  "professional": [
+    {
+      "id": "CARE-000",
+      "sha256": "ada89dc810d52a48017aabdad7954cb94c0cff9d6e0e92d95536addf358787e5",
+      "state": "pending",
+      "professionalReview": null
+    },
+    {
+      "id": "G11",
+      "sha256": "61281f0288265edfa632bd57f60c97d619602e008e1e422052247060de79ceab",
+      "state": "pending",
+      "professionalReview": null
+    },
+    {
+      "id": "H11",
+      "sha256": "f59ed0b34af9f42a89e4678c4449c3f322283809b69ace014cedde64e3984e57",
+      "state": "pending",
+      "professionalReview": null
+    },
+    {
+      "id": "J11",
+      "sha256": "f59ed0b34af9f42a89e4678c4449c3f322283809b69ace014cedde64e3984e57",
+      "state": "pending",
+      "professionalReview": null
+    }
+  ]
+}

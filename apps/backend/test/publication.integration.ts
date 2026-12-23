@@ -716,7 +716,7 @@ test('拍书话术撤回未给出的画面，只保存回应拍书动作的纠�
 test('翻页示范首稿只有要求时撤回，纠正后的邀请不挂资料引用', async (t) => {
   const source = '可以采用对话式阅读，随着孩子的兴趣互动，积极聆听和提问。';
   const line =
-    '孩子翻页就跟着看，停下来时说「你在这一页停下来了，想指给我看吗？」孩子指了，就说出他指的东西；没回应就等他继续翻。';
+    '跟着孩子翻页。停下来时问「想指给我看吗？」孩子指了就说出名称，没回应就等他继续翻。';
   const fx = await createExcerptApp(t, undefined, {
     async *generate(input, _signal, usage) {
       assert.ok(typeof input !== 'string');

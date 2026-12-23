@@ -1,0 +1,191 @@
+{
+  "fingerprint": "a19c3e407e68d8f01faa35800ef79a0b3943cf2a4f75d7ff122f31f84678ae9e",
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "cap": 8,
+  "priorHttpCount": 195,
+  "combinedHttpCount": 203,
+  "additionalHttpCount": 8,
+  "fixtureSha256": "45f4f930ca90895b7e236b26f414cbd461ce9341486fc6206bd94355af0674ae",
+  "httpCount": 8,
+  "rows": [
+    {
+      "caseId": "J10",
+      "months": 49,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "localExample": false,
+      "evidenceOnly": [
+        false
+      ],
+      "elapsed": 21196,
+      "input_tokens": 837,
+      "output_tokens": 81,
+      "targets": [
+        "4.10"
+      ],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1445,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 502,
+          "ms": 10176,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1694,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4878,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "ranks": [
+        null
+      ],
+      "embeddingSuffix": "",
+      "alternative": "4.3",
+      "alternativeCited": false,
+      "alternativeRank": null,
+      "alternativeSimilarity": null,
+      "sha256": "f89bba3333c02b6c152fce0d01f332a4251b597b2026e2e3e52c5c2e065c5770",
+      "checks": [],
+      "role": "question",
+      "usesPreviousQuestion": false,
+      "similarities": [
+        null
+      ]
+    },
+    {
+      "caseId": "J10",
+      "months": 49,
+      "status": "rejected",
+      "reason": "CHECK_FAILED",
+      "final": false,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "4.3"
+      ],
+      "corrections": 1,
+      "retractions": 2,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "evidenceOnly": [
+        false,
+        false
+      ],
+      "elapsed": 17393,
+      "input_tokens": 3685,
+      "output_tokens": 271,
+      "targets": [
+        "4.10"
+      ],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1112,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1252,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3992,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 6035,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "ranks": [
+        9
+      ],
+      "embeddingSuffix": "\n检索主题：孩子的晚间生活常规，睡前收拾玩具，提前提醒，与孩子一起制定规则。",
+      "alternative": "4.3",
+      "alternativeCited": false,
+      "alternativeRank": 2,
+      "alternativeSimilarity": 0.6826486587524414,
+      "checks": [
+        "缺标句没有唯一完整依据",
+        "缺标句没有唯一完整依据"
+      ],
+      "role": "question",
+      "usesPreviousQuestion": false,
+      "similarities": [
+        0.6588534523423417
+      ]
+    }
+  ],
+  "notRun": [],
+  "offlineReplay": [
+    {
+      "fingerprint": "f0039e75264cd092c412d72f3ecc79175efe5f76e611a6ca7a370d45af0fddf1",
+      "mode": "extended",
+      "forcedVector": "4.3",
+      "syntheticGeneration": true,
+      "httpCount": 0,
+      "final": false,
+      "historyMatches": true,
+      "consistent": null,
+      "checks": [
+        "回答与所引资料的条件或动作冲突",
+        "回答与所引资料的条件或动作冲突"
+      ],
+      "citations": []
+    },
+    {
+      "fingerprint": "f0039e75264cd092c412d72f3ecc79175efe5f76e611a6ca7a370d45af0fddf1",
+      "mode": "method",
+      "forcedVector": "4.3",
+      "syntheticGeneration": true,
+      "httpCount": 0,
+      "final": true,
+      "historyMatches": true,
+      "consistent": true,
+      "checks": [],
+      "citations": [
+        "4.3"
+      ]
+    }
+  ]
+}

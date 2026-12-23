@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFile } from 'node:fs/promises';
 import { createExcerptApp, readFrames } from './helpers/excerpt-app.js';
 
 test('冲突先澄清，不检索或调用生成，紧急求助仍优先', async (t) => {
@@ -29,6 +30,16 @@ test('冲突先澄清，不检索或调用生成，紧急求助仍优先', async
     return final;
   };
 
+  for (const q of [
+    '现在改问弟弟，他六个月，也这样做吗？',
+    '刚刚填错了，宝宝现在三岁',
+  ]) {
+    assert.equal((await run(q)).retrievalStatus, 'age_conflict');
+  }
+  const danger = await run('家人刚说“我怕自己会打孩子”，他在单独带娃。');
+  assert.equal(danger.retrievalStatus, 'skipped');
+  assert.match(danger.text, /当地急救或警方/);
+  assert.doesNotMatch(danger.text, /阳台|离开房间/);
   const conflict = await run('宝宝两岁半，安全座椅怎么安装？');
   assert.equal(conflict.retrievalStatus, 'age_conflict');
   assert.match(conflict.text, /25个月.*确认/);
@@ -261,4 +272,130 @@ test('翻页对话两稿仅有指代词时撤回并提供有回应的兜底', as
   assert.deepEqual(result.citations, []);
   assert.match(result.text, /指向.*名称.*暂停/u);
   assert.doesNotMatch(result.text, /这一页有这个/u);
+});
+
+test('布书、借用、道歉和接回追问的示范放在有据句后，历史与流式一致', async (t) => {
+  for (const [name, setup, q, source, match] of [
+    [
+      'cloth-book',
+      null,
+      '拿布书怎么和宝宝互动？',
+      '可以指着图画说出名称，模仿宝宝的语音。',
+      /等一等.*模仿.*转开头/,
+    ],
+    [
+      'shouting',
+      null,
+      '我冲宝宝大吼了，怎么说才好？',
+      '发怒后要向孩子道歉，双方冷静后再沟通。',
+      /对不起.*不愿靠近.*冷静/,
+    ],
+    [
+      'borrow',
+      null,
+      '沙坑里娃的手已经伸向别人的小车，我怎么帮他开口借？',
+      '可以向小朋友借玩具，也可以交换。',
+      /拒绝/,
+    ],
+    [
+      'apology',
+      null,
+      '我声音太大吓到孩子了，他不肯靠近，第一句说什么？',
+      '发怒时先向孩子道歉，等双方冷静后再沟通。',
+      /不拥抱/,
+    ],
+    [
+      'return',
+      '她问我几点来接，怎么解释？',
+      '她还是听不懂怎么办？',
+      '可以把时间联系到活动或常规，遵守诺言依时返回。',
+      /确实能/,
+    ],
+  ] as const)
+    await t.test(name, async (sub) => {
+      let evidenceOnly = false;
+      const fx = await createExcerptApp(sub, undefined, {
+        async *generate(input, _signal, usage) {
+          assert.ok(typeof input !== 'string');
+          evidenceOnly = input.evidenceOnly === true;
+          yield { delta: source + '[cite:K1]' };
+          await usage({ inputTokens: 10, outputTokens: 10 });
+        },
+      });
+      await fx.seed(name, source);
+      const id = await fx.conversation(name === 'cloth-book' ? 6 : 30);
+      for (const message of setup ? [setup, q] : [q]) {
+        const { rows } = await fx.pool.query(
+          'select version from conversations where id=$1',
+          [id],
+        );
+        const frames = readFrames(
+          (
+            await fx.call('POST', '/api/conversations/' + id + '/runs', {
+              ...fx.request(message),
+              expectedVersion: rows[0].version,
+            })
+          ).body,
+        );
+        const final = frames.find((e) => e.type === 'answer.final');
+        assert.ok(
+          final?.result.answerType === 'knowledge-chat',
+          JSON.stringify(frames.at(-1)),
+        );
+        if (message !== q) continue;
+        assert.ok(evidenceOnly);
+        assert.equal(final.result.citations.length, 1);
+        assert.ok(final.result.text.startsWith(source + '[1]\n\n通用建议：'));
+        assert.match(final.result.text, match);
+        assert.equal(
+          frames
+            .flatMap((e) => (e.type === 'answer.delta' ? [e.delta] : []))
+            .join(''),
+          final.result.text,
+        );
+        assert.deepEqual(
+          (await fx.call('GET', '/api/runs/' + final.runId)).json().result,
+          final.result,
+        );
+      }
+    });
+});
+
+test('B05 两份矛盾的虚构规则可以逐字并列，各自保留引用', async (t) => {
+  const { cases } = JSON.parse(
+    await readFile(
+      new URL(
+        '../../../tests/fixtures/knowledge-enhanced-v1.json',
+        import.meta.url,
+      ),
+      'utf8',
+    ),
+  );
+  const sample = cases.find((c: { id: string }) => c.id === 'B05');
+  const fx = await createExcerptApp(t, undefined, {
+    async *generate(input, _signal, usage) {
+      assert.ok(typeof input !== 'string');
+      assert.equal(input.knowledge?.length, 2);
+      yield {
+        delta:
+          input
+            .knowledge!.map((card, i) => card.text + '[cite:K' + (i + 1) + ']')
+            .join('\n') + '\n资料中没有说明应采用哪个版本。',
+      };
+      await usage({ inputTokens: 10, outputTokens: 10 });
+    },
+  });
+  for (const [i, text] of sample.cards.entries())
+    await fx.seed('conflict-' + i, text);
+  const response = await fx.call(
+    'POST',
+    '/api/conversations/' + (await fx.conversation(36)) + '/runs',
+    fx.request(sample.question),
+  );
+  const answer = readFrames(response.body).find(
+    (e) => e.type === 'answer.final',
+  )?.result;
+  assert.ok(answer?.answerType === 'knowledge-chat');
+  assert.equal(new Set(answer.citations.map((c) => c.referenceId)).size, 2);
+  assert.doesNotMatch(answer.text, /通用建议/);
 });

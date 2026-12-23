@@ -217,8 +217,15 @@ test('补查从真实 HTTP 计额入口到 SSE、历史绑定及撤下', async (
     assert.equal(rowCount, 0);
   });
 
-  await t.test('安全输入和待生成摘要保持现有路径', async () => {
-    await run('我怕忍不住打孩子，怎么办?' + drawing);
+  await t.test('伤害风险本地响应，其他紧急输入和摘要不分题', async () => {
+    const urgent = await run('我怕忍不住打孩子，怎么办?' + drawing);
+    assert.equal(requests.length, 0);
+    assert.equal(inputs.length, 0);
+    assert.ok(urgent.final?.result.answerType === 'knowledge-chat');
+    assert.equal(urgent.final.result.retrievalStatus, 'skipped');
+    assert.match(urgent.deltas, /接手照护/u);
+
+    await run('宝宝叫不醒，怎么办?' + drawing);
     assert.equal(requests.length, 0);
     assert.equal(inputs[0]!.knowledgeStatus, 'skipped');
     assert.equal(inputs[0]!.knowledgeSubtopics, undefined);

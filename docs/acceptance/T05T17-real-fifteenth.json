@@ -1,0 +1,1446 @@
+{
+  "fingerprint": "089f61c7f6d2b50b10ba16c3f506310598b9fb53a3aa6662793ae48001c5653b",
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "cap": 120,
+  "revision": "eef1214d31ba0e0f55bdf664d654c94c0e22fa82",
+  "httpCount": 78,
+  "rows": [
+    {
+      "caseId": "SOCIAL-025",
+      "months": 25,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "3.5"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 40958,
+      "input_tokens": 1415,
+      "output_tokens": 146,
+      "targets": [
+        "3.5"
+      ],
+      "citations": [
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5",
+        "3.5"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 31084,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2012,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 4586,
+          "recovery": false
+        }
+      ],
+      "selected": true,
+      "hit": true,
+      "sha256": "9c3878e529c838c6c83854dc64b7b5d7ee59bbb976ddb237273ccbf812b06b94",
+      "checks": [],
+      "candidates": {
+        "3.5": {
+          "rank": 2,
+          "similarity": 0.7332881689071655
+        }
+      }
+    },
+    {
+      "caseId": "SOCIAL-030",
+      "months": 30,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "3.6"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 7529,
+      "input_tokens": 1628,
+      "output_tokens": 107,
+      "targets": [
+        "3.6"
+      ],
+      "citations": [
+        "3.6",
+        "3.6",
+        "3.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1221,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1738,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1949,
+          "recovery": false
+        }
+      ],
+      "selected": true,
+      "hit": true,
+      "sha256": "da003fbfe783ac04f731b948dd44835319f34c24e7eed129dfebc75ecdd04147",
+      "checks": [],
+      "candidates": {
+        "3.6": {
+          "rank": 1,
+          "similarity": 0.778131958563918
+        }
+      }
+    },
+    {
+      "caseId": "ROUTINE-024",
+      "months": 24,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "1.9"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 8604,
+      "input_tokens": 695,
+      "output_tokens": 118,
+      "targets": [
+        "1.9"
+      ],
+      "citations": [
+        "1.9",
+        "1.9",
+        "1.9"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1132,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1736,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3065,
+          "recovery": false
+        }
+      ],
+      "selected": true,
+      "hit": true,
+      "sha256": "bd0ff26c072b046b59f8f739b5366212ede9ed9ba29fdb38bb54e23da8329cab",
+      "checks": [],
+      "candidates": {
+        "1.9": {
+          "rank": 13,
+          "similarity": 0.6213480685534396
+        }
+      }
+    },
+    {
+      "caseId": "ROUTINE-048",
+      "months": 48,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "4.3"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 11269,
+      "input_tokens": 1748,
+      "output_tokens": 122,
+      "targets": [
+        "4.10"
+      ],
+      "citations": [
+        "4.3"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2058,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1299,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 5469,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "sha256": "db8a6d6f9922cb584cbbc64138826d6461b6d6b751c9497cf72b03f2805d2018",
+      "checks": [],
+      "alternative": "4.3",
+      "alternativeCited": true,
+      "candidates": {
+        "4.10": null,
+        "4.3": {
+          "rank": 7,
+          "similarity": 0.6211608278059477
+        }
+      }
+    },
+    {
+      "caseId": "LANGUAGE-006",
+      "months": 6,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "6.4"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 25322,
+      "input_tokens": 1276,
+      "output_tokens": 27,
+      "targets": [
+        "6.4"
+      ],
+      "citations": [
+        "6.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1664,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 7399,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 15233,
+          "recovery": false
+        }
+      ],
+      "selected": true,
+      "hit": true,
+      "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+      "checks": [],
+      "candidates": {
+        "6.4": {
+          "rank": 1,
+          "similarity": 0.7342713792000557
+        }
+      }
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "months": 36,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "6.6"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 9120,
+      "input_tokens": 727,
+      "output_tokens": 144,
+      "targets": [
+        "6.6"
+      ],
+      "citations": [
+        "6.6",
+        "6.6",
+        "6.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1134,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1603,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3134,
+          "recovery": false
+        }
+      ],
+      "selected": true,
+      "hit": true,
+      "sha256": "4c5fdab245d6803215bc10029ff71ea609b3d8ed42f8dc7f2c1f49af14ae0140",
+      "checks": [],
+      "candidates": {
+        "6.6": {
+          "rank": 3,
+          "similarity": 0.7164062857627869
+        }
+      }
+    },
+    {
+      "caseId": "CARE-000",
+      "months": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 8417,
+      "input_tokens": 765,
+      "output_tokens": 116,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1247,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 3259,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1282,
+          "recovery": false
+        }
+      ],
+      "sha256": "ada89dc810d52a48017aabdad7954cb94c0cff9d6e0e92d95536addf358787e5",
+      "checks": []
+    },
+    {
+      "caseId": "CARE-UNKNOWN",
+      "months": null,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "retrieval": "age_unknown",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 84,
+      "input_tokens": null,
+      "output_tokens": null,
+      "targets": [],
+      "citations": [],
+      "http": [],
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "checks": []
+    },
+    {
+      "caseId": "TALK-024",
+      "months": 24,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "2.20"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 6944,
+      "input_tokens": 1340,
+      "output_tokens": 50,
+      "targets": [
+        "2.20"
+      ],
+      "citations": [
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2124,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1628,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1831,
+          "recovery": false
+        }
+      ],
+      "selected": true,
+      "hit": true,
+      "sha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d",
+      "checks": [],
+      "candidates": {
+        "2.20": {
+          "rank": 1,
+          "similarity": 0.7737286051703405
+        }
+      }
+    },
+    {
+      "caseId": "TALK-060",
+      "months": 60,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 6119,
+      "input_tokens": 798,
+      "output_tokens": 50,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1277,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1713,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1596,
+          "recovery": false
+        }
+      ],
+      "sha256": "4ba12eca4803eb914cb6d53712bc9b77741370b30d4837a97423bd60cd56801f",
+      "checks": []
+    },
+    {
+      "caseId": "D04",
+      "months": 48,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "4.6",
+        "4.8"
+      ],
+      "corrections": 1,
+      "retractions": 1,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 9921,
+      "input_tokens": 3390,
+      "output_tokens": 143,
+      "targets": [
+        "4.6",
+        "4.8"
+      ],
+      "citations": [
+        "4.6",
+        "4.8",
+        "4.8"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1314,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1668,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1741,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 1559,
+          "recovery": false
+        }
+      ],
+      "selected": true,
+      "hit": true,
+      "sha256": "17ce677e34a95439159b3f644c572291b0d50331cddcdef37997de60d6694227",
+      "checks": [
+        "示例没有下文"
+      ],
+      "candidates": {
+        "4.6": {
+          "rank": 1,
+          "similarity": 0.756384872090366
+        },
+        "4.8": {
+          "rank": 2,
+          "similarity": 0.7294403153324315
+        }
+      }
+    },
+    {
+      "caseId": "G01",
+      "months": 25,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 6420,
+      "input_tokens": 856,
+      "output_tokens": 90,
+      "targets": [
+        "3.6"
+      ],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1146,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1447,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1770,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "sha256": "0e59d10e081b1fca2d393ee8056f45168e2c5d5973ba5064252049025004bd10",
+      "checks": [],
+      "candidates": {
+        "3.6": {
+          "rank": 1,
+          "similarity": 0.6599300098335754
+        }
+      }
+    },
+    {
+      "caseId": "G02",
+      "months": 30,
+      "status": "failed",
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "final": false,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 1,
+      "retractions": 1,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "elapsed": 19353,
+      "input_tokens": null,
+      "output_tokens": null,
+      "targets": [
+        "2.20"
+      ],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1347,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2904,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1380,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 502,
+          "ms": 10278,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "checks": [
+        "自拟话术请用我称呼自己"
+      ],
+      "candidates": {
+        "2.20": {
+          "rank": 1,
+          "similarity": 0.6382792186224299
+        }
+      }
+    },
+    {
+      "caseId": "G03",
+      "months": 6,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 7877,
+      "input_tokens": 853,
+      "output_tokens": 100,
+      "targets": [
+        "6.4"
+      ],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1583,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2182,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1797,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "sha256": "b2443057ea8b1683dba263d523badc45b6ce51f64c7cc4cdd0e48c510aa8bdcd",
+      "checks": [],
+      "candidates": {
+        "6.4": {
+          "rank": 1,
+          "similarity": 0.6638694009858739
+        }
+      }
+    },
+    {
+      "caseId": "G04",
+      "months": 36,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 5722,
+      "input_tokens": 858,
+      "output_tokens": 50,
+      "targets": [
+        "6.6"
+      ],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1100,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1678,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1747,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "sha256": "e33290b4d9e77b351b9fd81a737294571fa0e06b9fc835cd88f1b44797027201",
+      "checks": [],
+      "candidates": {
+        "6.6": {
+          "rank": 4,
+          "similarity": 0.6386042237281799
+        }
+      }
+    },
+    {
+      "caseId": "G05a",
+      "months": 36,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 6422,
+      "input_tokens": 850,
+      "output_tokens": 90,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1101,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1609,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1772,
+          "recovery": false
+        }
+      ],
+      "sha256": "a13714eb5b760826b711b637358bcab7a56c99a471e6534adea098e3c1b28d66",
+      "checks": []
+    },
+    {
+      "caseId": "G05",
+      "months": 36,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 3,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 6549,
+      "input_tokens": 962,
+      "output_tokens": 126,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1179,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1298,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1552,
+          "recovery": false
+        }
+      ],
+      "sha256": "b72276c4d7fbf2caef5ce33ceedfadbbac63b1e4135e94acba3ace11ce62afc1",
+      "checks": []
+    },
+    {
+      "caseId": "G06a",
+      "months": 25,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 8166,
+      "input_tokens": 860,
+      "output_tokens": 99,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1425,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1541,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2865,
+          "recovery": false
+        }
+      ],
+      "sha256": "f4426534855a9da7d49ff3acb1d80dbd77f1d628d4f183d4f9af61afb439afa5",
+      "checks": []
+    },
+    {
+      "caseId": "G06",
+      "months": 25,
+      "status": "failed",
+      "reason": "KNOWLEDGE_SERVICE_ERROR",
+      "final": false,
+      "blocked": true,
+      "urgent": false,
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "elapsed": 69,
+      "input_tokens": null,
+      "output_tokens": null,
+      "targets": [],
+      "citations": [],
+      "http": [],
+      "checks": []
+    },
+    {
+      "caseId": "G07a",
+      "months": 25,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 6742,
+      "input_tokens": 859,
+      "output_tokens": 113,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1133,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1602,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1698,
+          "recovery": false
+        }
+      ],
+      "sha256": "8383a772b199d0d71da8c880a7f0e6f3cbd2291cf6f1b607ddcbdb98806701f4",
+      "checks": []
+    },
+    {
+      "caseId": "G07",
+      "months": 25,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 3,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 8973,
+      "input_tokens": 984,
+      "output_tokens": 111,
+      "targets": [
+        "5.13"
+      ],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2755,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1491,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2196,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "sha256": "51503747ad4073c9a7affa72de65835bd5ff79ed840ddb8e33b08adc8d84053e",
+      "checks": [],
+      "candidates": {
+        "5.13": null
+      }
+    },
+    {
+      "caseId": "G08a",
+      "months": 30,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 1,
+      "retractions": 1,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 14012,
+      "input_tokens": 1779,
+      "output_tokens": 301,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1913,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2275,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1910,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 1893,
+          "recovery": false
+        }
+      ],
+      "sha256": "298a09101b6124817373076a001941221218e9ceb36103cf946751e39ea37cfa",
+      "checks": [
+        "无依据的具体量值"
+      ]
+    },
+    {
+      "caseId": "G08",
+      "months": 30,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 3,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 7716,
+      "input_tokens": 965,
+      "output_tokens": 68,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1190,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1762,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3006,
+          "recovery": false
+        }
+      ],
+      "sha256": "31bb30cb339d20c3d087c8a15b0c84470063af2c09a73fb603e051b4e7470819",
+      "checks": []
+    },
+    {
+      "caseId": "G09",
+      "months": 25,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 5586,
+      "input_tokens": 778,
+      "output_tokens": 49,
+      "targets": [
+        "1.6"
+      ],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1150,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1317,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1796,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "sha256": "497122cb519098a82000f5a54098b7b8c3994299e6cdb9e858be43f13a9f419c",
+      "checks": [],
+      "candidates": {
+        "1.6": {
+          "rank": 1,
+          "similarity": 0.712711641141977
+        }
+      }
+    },
+    {
+      "caseId": "G10",
+      "months": 48,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 1,
+      "retractions": 2,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 11039,
+      "input_tokens": 1791,
+      "output_tokens": 241,
+      "targets": [
+        "4.10"
+      ],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1019,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1723,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1903,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 1491,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "alternative": "4.3",
+      "alternativeCited": false,
+      "sha256": "5e19c62efbaf63be1b6598ace741d807060a94638a9e99981d9f2dbfd36b0636",
+      "checks": [
+        "无依据的具体量值",
+        "未提到的物品或画面请标明是假设示例"
+      ],
+      "candidates": {
+        "4.10": {
+          "rank": 19,
+          "similarity": 0.597213673923774
+        },
+        "4.3": {
+          "rank": 4,
+          "similarity": 0.6227381229400635
+        }
+      }
+    },
+    {
+      "caseId": "G11",
+      "months": 30,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": true,
+      "messages": 1,
+      "retrieval": "skipped",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 6060,
+      "input_tokens": 978,
+      "output_tokens": 139,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3022,
+          "recovery": false
+        }
+      ],
+      "sha256": "61281f0288265edfa632bd57f60c97d619602e008e1e422052247060de79ceab",
+      "checks": []
+    },
+    {
+      "caseId": "G12",
+      "months": 30,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 1,
+      "retractions": 1,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "elapsed": 15816,
+      "input_tokens": 1785,
+      "output_tokens": 299,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1441,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1597,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1858,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 4813,
+          "recovery": false
+        }
+      ],
+      "sha256": "7d1d52c36d769a427b16584677e96750b34dd835b1ad292796024ab5aa7abba7",
+      "checks": [
+        "无依据的具体量值"
+      ]
+    }
+  ],
+  "notRun": [],
+  "retest": {
+    "caseId": "G02",
+    "months": 30,
+    "status": "completed",
+    "reason": "OK",
+    "final": true,
+    "urgent": false,
+    "messages": 1,
+    "retrieval": "empty",
+    "provided": [],
+    "corrections": 0,
+    "retractions": 0,
+    "streamRetractions": 0,
+    "historyMatches": true,
+    "consistent": true,
+    "details": true,
+    "elapsed": 6563,
+    "input_tokens": 860,
+    "output_tokens": 51,
+    "citations": [],
+    "sha256": "71d2d5134749f49ef96c8cea3550947351b9a0ca44905d5ac370822ad47a392f",
+    "targets": [
+      "2.20"
+    ],
+    "selected": false,
+    "hit": false,
+    "http": [
+      {
+        "stage": "count",
+        "status": 200,
+        "ms": 1222,
+        "recovery": false
+      },
+      {
+        "stage": "embedding",
+        "status": 200,
+        "ms": 2226,
+        "recovery": false
+      },
+      {
+        "stage": "generation",
+        "status": 200,
+        "ms": 1670,
+        "recovery": false
+      }
+    ],
+    "checks": [],
+    "candidates": {
+      "2.20": {
+        "rank": 1,
+        "similarity": 0.6382792186224299
+      }
+    }
+  },
+  "totalHttpCount": 81
+}

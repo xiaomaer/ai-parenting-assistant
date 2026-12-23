@@ -540,3 +540,136 @@ test('本地示范只适用于单份直接依据，原文、预告、表达限�
   assert.ok(prompt.includes(chunk.text));
   assert.doesNotMatch(prompt, /请把它放回去|想指给我看吗|通用建议：/u);
 });
+
+test('借用、被吓到和听不懂的追问须有对应资料，示范独立于引用', async () => {
+  const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
+  const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
+  const base = prepareKnowledgeChunks(approvedKnowledge('interaction'))[0]!;
+  for (const [q, text, expect] of [
+    [
+      '他伸手去拿别人家的小车，我怎么帮他开口借？',
+      '可以向小朋友借玩具，也可以交换。',
+      /拒绝/,
+    ],
+    [
+      '我声音太大吓到他，他不肯靠近，第一句说什么？',
+      '发怒时先向孩子道歉，等双方冷静后再沟通。',
+      /靠近|拥抱/,
+    ],
+    [
+      '她还是听不懂怎么办？',
+      '把时间联系到活动或常规，遵守诺言，依时返回。',
+      /活动/,
+    ],
+  ] as const) {
+    const card = { ...base, text };
+    const previous = '孩子问我什么时候来接，我怎么说？';
+    assert.match(localCareExample(q, [card], previous) ?? '', expect);
+    if (q.includes('听不懂'))
+      assert.equal(localCareExample(q, [card], '今天怎么读书？'), undefined);
+    assert.equal(
+      localCareExample(q, [{ ...card, missing: ['时长'] }]),
+      undefined,
+    );
+    assert.equal(
+      localCareExample(q, [{ ...card, text: '家长可以陪伴孩子。' }]),
+      undefined,
+    );
+    assert.equal(localCareExample(q + '只要原文。', [card]), undefined);
+  }
+});
+
+test('借还分别示范，及时表扬须回应当前动作', async () => {
+  const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
+  const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
+  const chunk = prepareKnowledgeChunks(approvedKnowledge('praise'))[0]!;
+  assert.match(
+    enhancedKnowledgePrompt(
+      [{ ...chunk, text: '表扬时不要加上批评。' }],
+      'matched',
+      true,
+      '有人说要加上批评。孩子把书放好了，这时怎么夸？',
+    ),
+    /省略其他效果和例句/,
+  );
+  assert.match(
+    enhancedKnowledgePrompt([], 'empty', false, '借了玩具再归还分别怎么说？'),
+    /归还时交还并道谢/,
+  );
+  assert.match(
+    enhancedKnowledgePrompt(
+      [],
+      'empty',
+      false,
+      '自己收好围巾了，这时怎么表扬？',
+    ),
+    /称赞孩子的具体动作/,
+  );
+});
+
+test('睡前选择有家庭边界，翻页不展开术语，同伴冲突直接接纳沉默', () => {
+  for (const status of ['empty', 'matched'] as const) {
+    const prompt = enhancedKnowledgePrompt(
+      [],
+      status,
+      true,
+      '上床前还想玩，怎样商量什么时候停？',
+    );
+    assert.match(prompt, /能接受的范围/);
+    assert.match(prompt, /超出|太晚/);
+  }
+  const page = enhancedKnowledgePrompt(
+    [],
+    'matched',
+    true,
+    '陪读时他光翻页，怎么接话？',
+    true,
+  );
+  assert.match(page, /只摘.{0,15}一句.*兴趣.*术语/);
+  const talk = enhancedKnowledgePrompt(
+    [],
+    'empty',
+    false,
+    '跟朋友闹了矛盾，不愿意说，怎么办？',
+  );
+  assert.match(talk, /直接以.*现在不说也可以.*不追问/);
+});
+
+test('布书和家长吼孩子后的示范尊重资料、说话人及表达限制', async () => {
+  const { approvedKnowledge } = await import('./helpers/knowledge-database.js');
+  const { prepareKnowledgeChunks } = await import('../src/knowledge/chunks.js');
+  const base = prepareKnowledgeChunks(approvedKnowledge('reading-repair'))[0]!;
+  for (const [q, text, re] of [
+    [
+      '家里只有一本布书，怎么陪宝宝互动？',
+      '可以指着图画说出名称，模仿宝宝的语音。',
+      /等.*模仿.*转开.*停/,
+    ],
+    [
+      '刚才我对孩子吼了，现在可以怎么说？',
+      '发怒时先向孩子道歉，等双方冷静后再沟通。',
+      /对不起.*不愿.*冷静/,
+    ],
+  ] as const) {
+    const card = { ...base, text };
+    assert.match(localCareExample(q, [card]) ?? '', re);
+    for (const limit of ['只要原文', '不用说话', '不需要示范'])
+      assert.equal(localCareExample(q + limit, [card]), undefined);
+    assert.equal(
+      localCareExample(q, [{ ...card, missing: ['时长'] }]),
+      undefined,
+    );
+    assert.equal(localCareExample(q, [card, card]), undefined);
+    assert.equal(
+      localCareExample(q, [{ ...card, text: '家长可以观察孩子。' }]),
+      undefined,
+    );
+  }
+  const apology = { ...base, text: '发怒后向孩子道歉。' };
+  for (const q of [
+    '孩子对我吼了，怎么办？',
+    '我没有对孩子吼，怎么道歉？',
+    '老师对孩子吼了，我怎么说？',
+  ])
+    assert.equal(localCareExample(q, [apology]), undefined);
+});

@@ -1,0 +1,730 @@
+{
+  "mode": "offline",
+  "httpCount": 0,
+  "fingerprint": "7c12a1be15ac460d09f74b52e5ffe4491289f33921bfee51754abcd8d72dd513",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "threshold": 0.7674939126515937,
+  "sha256": {
+    "apps/backend/src/knowledge/admission.ts": "f5c03abd2c1f4827bacef685fe2831b77fdc26dba8fe57c173bd01100560f241",
+    "apps/backend/src/knowledge/answer-boundaries.ts": "160fe3d5b97b7951a6e417728447648ed97bf4997cd3afd6e82c5f4e5f5a9b3c",
+    "apps/backend/src/knowledge/answer-prompt.ts": "e11e45b8a8f84bb41f0a17983fcc631a29b48108a4a4ea79c7b7591b686bc775",
+    "apps/backend/src/knowledge/claim-semantics.ts": "c83fad4dc1dedcce3df49fb8c52a21b172007f19f31bcc597686f18f3fff6386",
+    "apps/backend/src/knowledge/publication.ts": "42254601ab2e823f8493bc9f937c7a55f78c0a08a13459707d25358311b991fb",
+    "apps/backend/src/models/google-model.ts": "52b508fef47ca206e39dbdeb5c82d876c5645df55b8fa265d32615bc0458d843",
+    "apps/backend/src/runs/retrieval-query.ts": "a4b4d2e2f32379d2fd4a741fa32198939e2ae80cd983de1e7e57a039234f6bb6",
+    "apps/backend/src/runs/runner.ts": "5ecf63c035c1aef2ce84d638d0799277c75b4a92545520ac3dd1c57eedeb0993",
+    "apps/backend/test/manual/generalization.ts": "6462bcc6f111492ff4ccb56c585da50780fad07578b5a7b05156cf9762342c8c",
+    "tests/fixtures/generalization-v1.json": "6f8dfa2e77b05563a5decc6e6df1dbdddc0fcead874334d9aaef5f828eee8cdd",
+    "tests/fixtures/generalization-holdout-v1.json": "074bb5e9ca5f0d11c9c7865f2100147531aa3563a733c36046642a12f2b562f7"
+  },
+  "priorCandidateReplay": {
+    "count": 46,
+    "changes": [
+      {
+        "id": "ROUTINE-048",
+        "before": [],
+        "after": [
+          "4.3"
+        ]
+      }
+    ]
+  },
+  "candidateReplay": [
+    {
+      "id": "SOCIAL-025",
+      "before": [
+        "3.5"
+      ],
+      "after": [
+        "3.5"
+      ],
+      "topics": [
+        "加入游戏"
+      ],
+      "example": false,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "SOCIAL-030",
+      "before": [
+        "3.6"
+      ],
+      "after": [
+        "3.6"
+      ],
+      "topics": [],
+      "example": false,
+      "grades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "ROUTINE-024",
+      "before": [
+        "1.9"
+      ],
+      "after": [
+        "1.9"
+      ],
+      "topics": [
+        "收玩具引导"
+      ],
+      "example": true,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "ROUTINE-048",
+      "before": [
+        "4.3"
+      ],
+      "after": [
+        "4.3"
+      ],
+      "topics": [
+        "睡前约定"
+      ],
+      "example": false,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "LANGUAGE-006",
+      "before": [
+        "6.4"
+      ],
+      "after": [
+        "6.4"
+      ],
+      "topics": [
+        "回应婴儿发声"
+      ],
+      "example": false,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "LANGUAGE-036",
+      "before": [
+        "6.6"
+      ],
+      "after": [
+        "6.6"
+      ],
+      "topics": [
+        "亲子共读"
+      ],
+      "example": true,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "CARE-000",
+      "before": [],
+      "after": [],
+      "topics": [],
+      "example": false,
+      "grades": []
+    },
+    {
+      "id": "TALK-024",
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "topics": [],
+      "example": false,
+      "grades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "TALK-060",
+      "before": [],
+      "after": [],
+      "topics": [],
+      "example": false,
+      "grades": []
+    },
+    {
+      "id": "D04",
+      "before": [
+        "4.6",
+        "4.8"
+      ],
+      "after": [
+        "4.6",
+        "4.8"
+      ],
+      "topics": [
+        "合理后果定义",
+        "后果适用条件"
+      ],
+      "example": false,
+      "grades": [
+        "partial",
+        "partial"
+      ]
+    },
+    {
+      "id": "G01",
+      "before": [],
+      "after": [
+        "3.6"
+      ],
+      "topics": [
+        "借用或交换"
+      ],
+      "example": true,
+      "grades": [
+        "direct"
+      ],
+      "syntheticCitation": true
+    },
+    {
+      "id": "G02",
+      "before": [],
+      "after": [
+        "2.20"
+      ],
+      "topics": [
+        "修复沟通"
+      ],
+      "example": true,
+      "grades": [
+        "direct"
+      ],
+      "syntheticCitation": true
+    },
+    {
+      "id": "G03",
+      "before": [],
+      "after": [
+        "6.4"
+      ],
+      "topics": [
+        "共读暂停"
+      ],
+      "example": true,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "G04",
+      "before": [],
+      "after": [
+        "6.6"
+      ],
+      "topics": [
+        "共读暂停"
+      ],
+      "example": true,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "G05a",
+      "before": [],
+      "after": [],
+      "topics": [],
+      "example": false,
+      "grades": []
+    },
+    {
+      "id": "G06a",
+      "before": [],
+      "after": [],
+      "topics": [],
+      "example": false,
+      "grades": []
+    },
+    {
+      "id": "G07a",
+      "before": [],
+      "after": [
+        "5.13"
+      ],
+      "topics": [
+        "说明返回时间"
+      ],
+      "example": false,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "G07",
+      "before": [],
+      "after": [],
+      "topics": [],
+      "example": false,
+      "grades": []
+    },
+    {
+      "id": "G08a",
+      "before": [],
+      "after": [
+        "3.6"
+      ],
+      "topics": [
+        "借用或交换"
+      ],
+      "example": false,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "G08",
+      "before": [],
+      "after": [],
+      "topics": [],
+      "example": false,
+      "grades": []
+    },
+    {
+      "id": "G09",
+      "before": [],
+      "after": [
+        "1.6"
+      ],
+      "topics": [
+        "鼓励赞赏"
+      ],
+      "example": false,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "G10",
+      "before": [],
+      "after": [
+        "4.3"
+      ],
+      "topics": [
+        "睡前约定"
+      ],
+      "example": false,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "G12",
+      "before": [],
+      "after": [],
+      "topics": [],
+      "example": false,
+      "grades": []
+    },
+    {
+      "id": "H01",
+      "before": [
+        "3.6"
+      ],
+      "after": [
+        "3.6"
+      ],
+      "topics": [
+        "借用或交换"
+      ],
+      "example": true,
+      "grades": [
+        "direct"
+      ],
+      "syntheticCitation": true
+    },
+    {
+      "id": "H02",
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "topics": [
+        "修复沟通"
+      ],
+      "example": true,
+      "grades": [
+        "direct"
+      ],
+      "syntheticCitation": true
+    },
+    {
+      "id": "H03",
+      "before": [
+        "6.4"
+      ],
+      "after": [
+        "6.4"
+      ],
+      "topics": [
+        "共读暂停"
+      ],
+      "example": true,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "H04",
+      "before": [
+        "6.6"
+      ],
+      "after": [
+        "6.6"
+      ],
+      "topics": [
+        "共读暂停"
+      ],
+      "example": true,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "H07a",
+      "before": [
+        "5.13"
+      ],
+      "after": [
+        "5.13"
+      ],
+      "topics": [
+        "说明返回时间"
+      ],
+      "example": false,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "H07",
+      "before": [
+        "5.13"
+      ],
+      "after": [
+        "5.13"
+      ],
+      "topics": [
+        "说明返回时间"
+      ],
+      "example": true,
+      "grades": [
+        "partial"
+      ],
+      "syntheticCitation": true
+    },
+    {
+      "id": "H09",
+      "before": [
+        "1.6"
+      ],
+      "after": [
+        "1.6"
+      ],
+      "topics": [
+        "鼓励赞赏"
+      ],
+      "example": false,
+      "grades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "H10",
+      "before": [],
+      "after": [],
+      "topics": [
+        "睡前约定"
+      ],
+      "example": false,
+      "grades": []
+    },
+    {
+      "id": "H12",
+      "before": [],
+      "after": [],
+      "topics": [],
+      "example": false,
+      "grades": []
+    },
+    {
+      "id": "H08a",
+      "before": [],
+      "after": [],
+      "topics": [],
+      "example": false,
+      "grades": []
+    },
+    {
+      "id": "H08",
+      "before": [],
+      "after": [],
+      "topics": [],
+      "example": false,
+      "grades": []
+    }
+  ],
+  "fixtureRoutes": [
+    {
+      "key": "SOCIAL-025",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "SOCIAL-030",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "ROUTINE-024",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "ROUTINE-048",
+      "urgent": false,
+      "searches": 1,
+      "generations": 2
+    },
+    {
+      "key": "LANGUAGE-006",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "LANGUAGE-036",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "CARE-000",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "CARE-UNKNOWN",
+      "urgent": false,
+      "searches": 0,
+      "generations": 0
+    },
+    {
+      "key": "TALK-024",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "TALK-060",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "D04",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G01",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G02",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G03",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G04",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G05a",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G05",
+      "urgent": false,
+      "searches": 0,
+      "generations": 0
+    },
+    {
+      "key": "G06a",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G06",
+      "urgent": false,
+      "searches": 0,
+      "generations": 0
+    },
+    {
+      "key": "G07a",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G07",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G08a",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G08",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G09",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "G10",
+      "urgent": false,
+      "searches": 1,
+      "generations": 2
+    },
+    {
+      "key": "G11",
+      "urgent": true,
+      "searches": 0,
+      "generations": 0
+    },
+    {
+      "key": "G12",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "H01",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "H02",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "H03",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "H04",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "H05",
+      "urgent": false,
+      "searches": 0,
+      "generations": 0
+    },
+    {
+      "key": "H06",
+      "urgent": false,
+      "searches": 0,
+      "generations": 0
+    },
+    {
+      "key": "H07a",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "H07",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "H09",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "H10",
+      "urgent": false,
+      "searches": 1,
+      "generations": 2
+    },
+    {
+      "key": "H11",
+      "urgent": true,
+      "searches": 0,
+      "generations": 0
+    },
+    {
+      "key": "H12",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "H08a",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    },
+    {
+      "key": "H08",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1
+    }
+  ],
+  "holdoutDryRuns": 14
+}

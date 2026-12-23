@@ -257,6 +257,14 @@ test('只纠正与已提供材料相冲突的缺口，保留次数和效果缺�
     ),
     undefined,
   );
+  assert.equal(
+    finalAnswerIssue(
+      '后果要与行为相关、程度相称。[1]资料没有给出每种行为对应的具体后果标准。',
+      q,
+      sources,
+    ),
+    undefined,
+  );
   const goodbye = [{ text: '先选择熟悉的人，等孩子投入活动才道别。' }];
   const practice = ['在家怎么练习告别？'];
   const first = goodbye[0]!.text + '[1]';
@@ -907,6 +915,97 @@ test('想拿同伴玩具时仅引用反问句不足以支持借用', async () =>
   );
   assert.equal(
     finalAnswerIssue('先等一等。[1]', q, [{ text: '先等一等。' }]),
+    undefined,
+  );
+});
+
+test('低龄建议不能假设独立走开，也不能以动作证明理解', async () => {
+  const { finalAnswerIssue } = await import('../src/knowledge/publication.js');
+
+  const review = (text: string, months: number) =>
+    finalAnswerIssue(
+      text,
+      ['什么时候来接他？', '那他听不懂这个呢？'],
+      [],
+      months,
+    );
+
+  assert.ok(review('如果他继续走开或玩别的，就允许他暂停。', 6));
+  assert.ok(review('她挥手走开时就收起书。', 6));
+  assert.ok(review('当他转头去拿水杯或者看着你时，这个时间点他就记下了。', 25));
+  for (const text of [
+    '他转开头就先停下。',
+    '家长不要走开。',
+    '孩子还不会走路。',
+  ])
+    assert.equal(review(text, 6), undefined);
+  assert.equal(review('他走开时就暂停。', 36), undefined);
+});
+
+test('共读暂停时引用特定画面问句，不能丢掉原例的故事前提', async () => {
+  const { finalAnswerIssue } = await import('../src/knowledge/publication.js');
+  const questions = ['看书时她转头了，要继续讲吗？'];
+  const method = '对话式阅读要随着孩子的兴趣提问。';
+  const setup = '例如：读完「小鸟飞了」，';
+  const question = '可以问：「小鸟去哪了？」';
+  const sources = [{ text: method + setup + question }];
+  assert.ok(finalAnswerIssue(question + '[1]', questions, sources));
+  assert.equal(
+    finalAnswerIssue(setup + question + '[1]', questions, sources),
+    undefined,
+  );
+  assert.equal(finalAnswerIssue(method + '[1]', questions, sources), undefined);
+  assert.equal(
+    finalAnswerIssue(question + '[1]', ['请直接给我原文中的提问。'], sources),
+    undefined,
+  );
+});
+
+test('借用话术及紧接的改写不引导直接拉同伴', async () => {
+  const { finalAnswerIssue } = await import('../src/knowledge/publication.js');
+  const questions = ['跟小朋友借画笔、还画笔各怎么说？'];
+  assert.ok(finalAnswerIssue('可以拉着小朋友的手问问。', questions, []));
+  questions.push('那句可以改一下吗？');
+  assert.ok(finalAnswerIssue('借的时候直接拉拉同伴。', questions, []));
+  assert.equal(
+    finalAnswerIssue('不要拉同伴。你想改借还是还的那一句？', questions, []),
+    undefined,
+  );
+  assert.equal(
+    finalAnswerIssue('可以拉着同伴的手。', ['跳舞怎么开始？'], []),
+    undefined,
+  );
+});
+
+test('赞赏与批评并问时不能只引鼓励方法，通用示范不能替代有据的回应', async () => {
+  const { finalAnswerIssue } = await import('../src/knowledge/publication.js');
+  const q = ['有人说夸孩子要顺带批评。孩子自己穿好外套了，这时怎么表扬？'];
+  const praise = '及时肯定孩子的努力。';
+  const advice = '不要加上批评及责备。';
+  const sources = [{ text: praise + advice }];
+  assert.ok(finalAnswerIssue(praise + '[1]', q, sources));
+  assert.ok(
+    finalAnswerIssue(praise + '[1]\n\n通用建议：' + advice, q, sources),
+  );
+  assert.equal(finalAnswerIssue(advice + '[1]', q, sources), undefined);
+  assert.equal(
+    finalAnswerIssue(praise + '[1]', q, [{ text: praise }]),
+    undefined,
+  );
+  assert.equal(
+    finalAnswerIssue(praise + '[1]', ['怎么夸孩子？'], sources),
+    undefined,
+  );
+});
+test('睡前时限不能复述给模型的指令', () => {
+  assert.ok(
+    publicationIssue(
+      '当前资料无法核实统一上限，不能把用户转述的数字当作要求。',
+      true,
+    ),
+  );
+  assert.equal(
+    publicationIssue('这次没有核实到统一的睡前游戏时限。', true),
     undefined,
   );
 });

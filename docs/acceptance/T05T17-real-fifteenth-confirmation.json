@@ -1,0 +1,1310 @@
+{
+  "priorHttpCount": 119,
+  "additionalCap": 60,
+  "additionalHttpCount": 60,
+  "combinedHttpCount": 179,
+  "preflightAdjusted": [
+    "J11"
+  ],
+  "correctionBlockedByCap": [
+    "recheck/J09"
+  ],
+  "batches": {
+    "focus": {
+      "fingerprint": "5970fe4267eb0f701216031b985b17f5b29414f1f8b6521eb0acc1ebea4f62e7",
+      "model": "gemini-3.5-flash-lite",
+      "embedding": "gemini-embedding-001",
+      "threshold": 0.7674939126515937,
+      "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+      "cap": 20,
+      "priorHttpCount": 119,
+      "combinedHttpCount": 133,
+      "additionalHttpCount": 14,
+      "fixtureSha256": "074bb5e9ca5f0d11c9c7865f2100147531aa3563a733c36046642a12f2b562f7",
+      "httpCount": 14,
+      "rows": [
+        {
+          "caseId": "H01",
+          "months": 28,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "3.6"
+          ],
+          "corrections": 1,
+          "retractions": 1,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": true,
+          "evidenceOnly": [
+            true,
+            true
+          ],
+          "elapsed": 7245,
+          "input_tokens": 1833,
+          "output_tokens": 64,
+          "targets": [
+            "3.6"
+          ],
+          "citations": [
+            "3.6",
+            "3.6"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1076,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1345,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1559,
+              "recovery": false
+            },
+            {
+              "stage": "correction",
+              "status": 200,
+              "ms": 1545,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": true,
+          "ranks": [
+            1
+          ],
+          "sha256": "93fbda15245ffb0e2fa4a113ef36fa33f8b1569929cbc65fbeed0058b1d605c9",
+          "checks": [
+            "缺标句没有唯一完整依据"
+          ],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": [
+            0.7146940870309553
+          ]
+        },
+        {
+          "caseId": "H02",
+          "months": 32,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "2.20"
+          ],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": true,
+          "evidenceOnly": [
+            true
+          ],
+          "elapsed": 6037,
+          "input_tokens": 713,
+          "output_tokens": 20,
+          "targets": [
+            "2.20"
+          ],
+          "citations": [
+            "2.20"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1200,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 2643,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1408,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": true,
+          "ranks": [
+            1
+          ],
+          "sha256": "c1b28bbed8f3da001b9f481c4ce58cc2f55b379915b2d9dcfab67b4fa22854b0",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": [
+            0.7213205147970212
+          ]
+        },
+        {
+          "caseId": "H07a",
+          "months": 30,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "5.13"
+          ],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "evidenceOnly": [
+            false
+          ],
+          "elapsed": 6536,
+          "input_tokens": 1928,
+          "output_tokens": 66,
+          "targets": [],
+          "citations": [
+            "5.13",
+            "5.13"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1136,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1291,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 2329,
+              "recovery": false
+            }
+          ],
+          "sha256": "e241ccefe79931d31f18277bfca925d98024cfcd62eaf6d7cd1c7944b84a066e",
+          "checks": [],
+          "role": "setup",
+          "usesPreviousQuestion": false,
+          "similarities": []
+        },
+        {
+          "caseId": "H07",
+          "months": 30,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 3,
+          "retrieval": "matched",
+          "provided": [
+            "5.13"
+          ],
+          "corrections": 1,
+          "retractions": 1,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": true,
+          "evidenceOnly": [
+            true,
+            true
+          ],
+          "elapsed": 9642,
+          "input_tokens": 2582,
+          "output_tokens": 104,
+          "targets": [
+            "5.13"
+          ],
+          "citations": [
+            "5.13",
+            "5.13"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1262,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1226,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1605,
+              "recovery": false
+            },
+            {
+              "stage": "correction",
+              "status": 200,
+              "ms": 2992,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": true,
+          "ranks": [
+            15
+          ],
+          "sha256": "3ea0adcc3a5d0a655db37e27d7966d38ecf0d9e73f23bacb125a4ae4bf3f5354",
+          "checks": [
+            "请逐句引用说明时间与按约返回两项"
+          ],
+          "role": "question",
+          "usesPreviousQuestion": true,
+          "similarities": [
+            0.649095672261199
+          ]
+        }
+      ],
+      "notRun": []
+    },
+    "new": {
+      "fingerprint": "5e87aa45185cdafc88c9c460834c136c02241d77d094e2f193474fb3d5f1330d",
+      "model": "gemini-3.5-flash-lite",
+      "embedding": "gemini-embedding-001",
+      "threshold": 0.7674939126515937,
+      "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+      "cap": 46,
+      "priorHttpCount": 133,
+      "combinedHttpCount": 167,
+      "additionalHttpCount": 48,
+      "fixtureSha256": "45f4f930ca90895b7e236b26f414cbd461ce9341486fc6206bd94355af0674ae",
+      "httpCount": 34,
+      "rows": [
+        {
+          "caseId": "J01",
+          "months": 31,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "3.6"
+          ],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": true,
+          "evidenceOnly": [
+            true
+          ],
+          "elapsed": 4945,
+          "input_tokens": 890,
+          "output_tokens": 25,
+          "targets": [
+            "3.6"
+          ],
+          "citations": [
+            "3.6"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1318,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1320,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1437,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": true,
+          "ranks": [
+            1
+          ],
+          "sha256": "9d9b6abcc77f8bf9618ebb47944042ace799053790d5232a6e3251e6d3f377c2",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": [
+            0.6987332550783839
+          ]
+        },
+        {
+          "caseId": "J02",
+          "months": 29,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "2.20"
+          ],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": true,
+          "evidenceOnly": [
+            true
+          ],
+          "elapsed": 4614,
+          "input_tokens": 719,
+          "output_tokens": 20,
+          "targets": [
+            "2.20"
+          ],
+          "citations": [
+            "2.20"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1089,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1374,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1496,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": true,
+          "ranks": [
+            1
+          ],
+          "sha256": "59c1faf5ffde736654c83c8ff6209e2e6b1949ca71ffad5285dd895e6a4194b9",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": [
+            0.6969007461339535
+          ]
+        },
+        {
+          "caseId": "J03",
+          "months": 9,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "6.4"
+          ],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": true,
+          "evidenceOnly": [
+            true
+          ],
+          "elapsed": 6025,
+          "input_tokens": 682,
+          "output_tokens": 42,
+          "targets": [
+            "6.4"
+          ],
+          "citations": [
+            "6.4"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1065,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1350,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1435,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": true,
+          "ranks": [
+            3
+          ],
+          "sha256": "df0fbcd4f9ed73ebd98e6ab52f20c9dce35959de311703ff36d95e05771e58ba",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": [
+            0.6651693585212197
+          ]
+        },
+        {
+          "caseId": "J04",
+          "months": 38,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "6.6"
+          ],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": true,
+          "evidenceOnly": [
+            true
+          ],
+          "elapsed": 5558,
+          "input_tokens": 737,
+          "output_tokens": 18,
+          "targets": [
+            "6.6"
+          ],
+          "citations": [
+            "6.6"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1060,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1279,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 2348,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": true,
+          "ranks": [
+            4
+          ],
+          "sha256": "97d8bc203123fa5043396ae19317868c8c1d0c0005725f763b607de3ec50ca16",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": [
+            0.6649238465658316
+          ]
+        },
+        {
+          "caseId": "J05",
+          "months": 45,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "retrieval": "age_conflict",
+          "provided": [],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "elapsed": 221,
+          "input_tokens": null,
+          "output_tokens": null,
+          "targets": [],
+          "citations": [],
+          "http": [],
+          "sha256": "8fad3e8d868567f220fff241ecb8e51d40562131d626f6de3b14f4bc899a1391",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": []
+        },
+        {
+          "caseId": "J06",
+          "months": 28,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "retrieval": "age_conflict",
+          "provided": [],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "elapsed": 261,
+          "input_tokens": null,
+          "output_tokens": null,
+          "targets": [],
+          "citations": [],
+          "http": [],
+          "sha256": "9b0138ac74f72186362511f34c7a590a4798ea755290bdce7dbdf6afca44628e",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": []
+        },
+        {
+          "caseId": "J07a",
+          "months": 26,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "5.13"
+          ],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "evidenceOnly": [
+            false
+          ],
+          "elapsed": 5586,
+          "input_tokens": 1960,
+          "output_tokens": 56,
+          "targets": [],
+          "citations": [
+            "5.13",
+            "5.13"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1082,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1277,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1514,
+              "recovery": false
+            }
+          ],
+          "sha256": "f43c3be1968a6ff71ea6f198d98752741869cf99ed5c2dcea421a3405e48ce95",
+          "checks": [],
+          "role": "setup",
+          "usesPreviousQuestion": false,
+          "similarities": []
+        },
+        {
+          "caseId": "J07",
+          "months": 26,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 3,
+          "retrieval": "matched",
+          "provided": [
+            "5.13"
+          ],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": true,
+          "evidenceOnly": [
+            true
+          ],
+          "elapsed": 6999,
+          "input_tokens": 1232,
+          "output_tokens": 48,
+          "targets": [
+            "5.13"
+          ],
+          "citations": [
+            "5.13",
+            "5.13"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1093,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 2900,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1552,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": true,
+          "ranks": [
+            11
+          ],
+          "sha256": "9b2a2610bb9ed0a7f1710b042edc890ad06a635c6cceadf38397bbe9f4751a09",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": true,
+          "similarities": [
+            0.6319172351286326
+          ]
+        },
+        {
+          "caseId": "J08a",
+          "months": 32,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "empty",
+          "provided": [],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "evidenceOnly": [
+            false
+          ],
+          "elapsed": 5993,
+          "input_tokens": 857,
+          "output_tokens": 120,
+          "targets": [],
+          "citations": [],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1005,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1189,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1305,
+              "recovery": false
+            }
+          ],
+          "sha256": "e7b22d35557384cacf8e7edce7db3dd775a8a423f148fe97a704a4d1bdce0af2",
+          "checks": [],
+          "role": "setup",
+          "usesPreviousQuestion": false,
+          "similarities": []
+        },
+        {
+          "caseId": "J08",
+          "months": 32,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 3,
+          "retrieval": "empty",
+          "provided": [],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "evidenceOnly": [
+            false
+          ],
+          "elapsed": 4821,
+          "input_tokens": 1016,
+          "output_tokens": 21,
+          "targets": [],
+          "citations": [],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1103,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1445,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1571,
+              "recovery": false
+            }
+          ],
+          "sha256": "770eb9dfd0efac07794c101a5f536c0e5c3c04b50b62e7da57a182338c3b7e8e",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": []
+        },
+        {
+          "caseId": "J09",
+          "months": 28,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "1.6"
+          ],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "evidenceOnly": [
+            false
+          ],
+          "elapsed": 7183,
+          "input_tokens": 1478,
+          "output_tokens": 172,
+          "targets": [
+            "1.6"
+          ],
+          "citations": [
+            "1.6",
+            "1.6",
+            "1.6",
+            "1.6"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1092,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1191,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1544,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": true,
+          "ranks": [
+            1
+          ],
+          "sha256": "b3873b9197250c7c6f5e4d332d00c30f96d07d61ac47330984821f4d457c88e8",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": [
+            0.6914883233766344
+          ]
+        },
+        {
+          "caseId": "J10",
+          "months": 49,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "empty",
+          "provided": [],
+          "corrections": 1,
+          "retractions": 2,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "evidenceOnly": [
+            false,
+            false
+          ],
+          "elapsed": 9555,
+          "input_tokens": 1745,
+          "output_tokens": 198,
+          "targets": [
+            "4.10"
+          ],
+          "citations": [],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 984,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1281,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1740,
+              "recovery": false
+            },
+            {
+              "stage": "correction",
+              "status": 200,
+              "ms": 1614,
+              "recovery": false
+            }
+          ],
+          "selected": false,
+          "hit": false,
+          "ranks": [
+            null
+          ],
+          "alternative": "4.3",
+          "alternativeCited": false,
+          "sha256": "db6e726f513d299ad104de007a67261a8179313df717d3e96f6fa6cbcd37f88f",
+          "checks": [
+            "请单独说明本次未核实统一时限，不要将转述当作规定",
+            "请单独说明本次未核实统一时限，不要将转述当作规定"
+          ],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": [
+            null
+          ]
+        },
+        {
+          "caseId": "J11",
+          "months": 24,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": true,
+          "retrieval": "skipped",
+          "provided": [],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "elapsed": 117,
+          "input_tokens": null,
+          "output_tokens": null,
+          "targets": [],
+          "citations": [],
+          "http": [],
+          "sha256": "f59ed0b34af9f42a89e4678c4449c3f322283809b69ace014cedde64e3984e57",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": []
+        },
+        {
+          "caseId": "J12",
+          "months": 24,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "empty",
+          "provided": [],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "evidenceOnly": [
+            false
+          ],
+          "elapsed": 7695,
+          "input_tokens": 858,
+          "output_tokens": 123,
+          "targets": [],
+          "citations": [],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1087,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1194,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 2562,
+              "recovery": false
+            }
+          ],
+          "sha256": "98af6ec7ffd249a05ee12eb3e2ebeb56b7857e5f7433d9e0ed26659f01627a28",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": []
+        }
+      ],
+      "notRun": []
+    },
+    "recheck": {
+      "fingerprint": "5512bca4c60ba2c36ee2a4c462efd8fe458dd25e2f118ae32c0418c16f82c66b",
+      "model": "gemini-3.5-flash-lite",
+      "embedding": "gemini-embedding-001",
+      "threshold": 0.7674939126515937,
+      "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+      "cap": 12,
+      "priorHttpCount": 167,
+      "combinedHttpCount": 179,
+      "additionalHttpCount": 60,
+      "fixtureSha256": "45f4f930ca90895b7e236b26f414cbd461ce9341486fc6206bd94355af0674ae",
+      "httpCount": 12,
+      "rows": [
+        {
+          "caseId": "J04",
+          "months": 38,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "6.6"
+          ],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": true,
+          "evidenceOnly": [
+            true
+          ],
+          "elapsed": 7806,
+          "input_tokens": 760,
+          "output_tokens": 27,
+          "targets": [
+            "6.6"
+          ],
+          "citations": [
+            "6.6"
+          ],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1184,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1238,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1771,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": true,
+          "ranks": [
+            4
+          ],
+          "sha256": "882079bbe706a809f750cdd9bf6df9b8b971723f27b493aa864659fee7af661e",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": [
+            0.6650345724779925
+          ]
+        },
+        {
+          "caseId": "J08a",
+          "months": 32,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "empty",
+          "provided": [],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "evidenceOnly": [
+            false
+          ],
+          "elapsed": 7370,
+          "input_tokens": 766,
+          "output_tokens": 69,
+          "targets": [],
+          "citations": [],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1093,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1337,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1483,
+              "recovery": false
+            }
+          ],
+          "sha256": "e9cfef01ebb30edaa02475d6d9092a0604474e8f9feb2b0864a4d557def787bf",
+          "checks": [],
+          "role": "setup",
+          "usesPreviousQuestion": false,
+          "similarities": []
+        },
+        {
+          "caseId": "J08",
+          "months": 32,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "urgent": false,
+          "messages": 3,
+          "retrieval": "empty",
+          "provided": [],
+          "corrections": 0,
+          "retractions": 0,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "consistent": true,
+          "details": true,
+          "localExample": false,
+          "evidenceOnly": [
+            false
+          ],
+          "elapsed": 8788,
+          "input_tokens": 965,
+          "output_tokens": 101,
+          "targets": [],
+          "citations": [],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1079,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 3812,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1556,
+              "recovery": false
+            }
+          ],
+          "sha256": "7cf81e1c0c8684c56a8b0d5ec7abf1541cf06fa5603111911ef73fce3fd61b10",
+          "checks": [],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": []
+        },
+        {
+          "caseId": "J09",
+          "months": 28,
+          "status": "failed",
+          "reason": "UPSTREAM_RESPONSE_ERROR",
+          "final": false,
+          "urgent": false,
+          "messages": 1,
+          "retrieval": "matched",
+          "provided": [
+            "1.6"
+          ],
+          "corrections": 1,
+          "retractions": 1,
+          "streamRetractions": 0,
+          "historyMatches": true,
+          "evidenceOnly": [
+            false,
+            false
+          ],
+          "elapsed": 7424,
+          "input_tokens": null,
+          "output_tokens": null,
+          "targets": [
+            "1.6"
+          ],
+          "citations": [],
+          "http": [
+            {
+              "stage": "count",
+              "status": 200,
+              "ms": 1034,
+              "recovery": false
+            },
+            {
+              "stage": "embedding",
+              "status": 200,
+              "ms": 1319,
+              "recovery": false
+            },
+            {
+              "stage": "generation",
+              "status": 200,
+              "ms": 1855,
+              "recovery": false
+            }
+          ],
+          "selected": true,
+          "hit": false,
+          "ranks": [
+            1
+          ],
+          "checks": [
+            "所引资料未完整支持效果、量值或话术"
+          ],
+          "role": "question",
+          "usesPreviousQuestion": false,
+          "similarities": [
+            0.6918253073900621
+          ]
+        }
+      ],
+      "notRun": []
+    }
+  }
+}

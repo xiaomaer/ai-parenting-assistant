@@ -1,13 +1,27 @@
-import { careTopics, factOnly } from './admission.js';
+import {
+  bedtimeGame,
+  bedtimeLimit,
+  careTopics,
+  factOnly,
+  parentShouted,
+} from './admission.js';
 import { numberOf } from './admin/passage-age.js';
 
-// 只认句首当前对象，避免把过去的年龄、其他孩子或持续时间当成档案纠正。
+// 只剥离明确的纠正前缀，避免从叙述中截出过去年龄或其他孩子。
+const correction =
+  /^(?:我)?(?:刚才|刚刚|之前)?(?:把)?(?:年龄|月龄)?(?:(?:填|说|写|记|输)错了?|更正一下|纠正一下)[,。:!]?(?:其实|应该|实际)?是?/u;
+const changedChild =
+  /^(?:现在|接下来|这次|这回|那)?(?:改问|改成问|换成问?|换个孩子[,。]?问|问的是|说的是)(?:我家|我的)?(?:妹妹|弟弟|哥哥|姐姐|老[大二三]|二宝|大宝|另一个孩子)(?!的(?:老师|同学|朋友))/u;
 const currentAge =
-  /^(?:请问[,，]?)?(?:我家|我的|我们家)?(?:宝宝|宝贝|孩子|小孩|娃|儿子|女儿|他|她)?(?:现在|目前|今年)?(?:已经|刚满)?(?:([零一二两三四五六七八九十\d]{1,3})岁(?:(半)|([零一二两三四五六七八九十\d]{1,3})个月)?|([零一二两三四五六七八九十\d]{1,3})(?:个月|月龄)(?=大|了|[，,。！？!?]|$))/u;
+  /^(?:请问[,，]?)?(?:我家|我的|我们家)?(?:宝宝|宝贝|孩子|小孩|娃|儿子|女儿|他|她)?(?:现在|目前|今年)?(?:已经|刚满|才)?(?:([零一二两三四五六七八九十\d]{1,3})岁(?:(半)|([零一二两三四五六七八九十\d]{1,3})个月)?|([零一二两三四五六七八九十\d]{1,3})(?:个月|月龄)(?=大|了|[，,。！？!?]|$))/u;
 
 export function ageConflict(message: string, months: number | null) {
   if (months === null) return false;
-  const text = message.normalize('NFKC').replace(/\s/gu, '');
+  const text = message
+    .normalize('NFKC')
+    .replace(/\s/gu, '')
+    .replace(correction, '');
+  if (changedChild.test(text)) return true;
   const age = currentAge.exec(text);
   if (
     !age ||
@@ -113,6 +127,14 @@ export function policyGuidance(message: string) {
   }
 }
 
+export const bedtimeExample =
+  '在家里能接受的范围内一起商量：「你想玩到哪一步就停？」如果孩子选得太晚，就给两个能做到的选择，比如「现在收好，还是玩完手上这一步再收？」到约好的地方就停下，一起收好。还不愿停时说「你还想玩呀，我们下次接着玩。」';
+
+export function clothBookExample(question: string) {
+  if (/布书/u.test(question) && !/不说话|无声|不用说话|手势/u.test(question))
+    return '比如，宝宝看着哪幅图，就指给宝宝看，说出图里的东西，再等一等。宝宝发出声音，你就模仿一声，停下来听。宝宝转开头就先停下。';
+}
+
 export function correctionFallback(message: string) {
   const topics = careTopics(message);
   const steps: string[] = [];
@@ -134,14 +156,14 @@ export function correctionFallback(message: string) {
     );
   if (
     topics.includes('修复沟通') &&
-    /我.{0,6}吼|刚吼完|对孩子发火/u.test(message)
+    (parentShouted.test(message) || /刚吼完|对孩子发火/u.test(message))
   )
     steps.push(
-      '先让自己平静下来，再说「刚才我声音太大了，对不起。你愿意告诉我你的感受吗？」孩子不想说，就先给他一点空间，不要求马上原谅。',
+      '可以说「刚才我不该吼你，对不起。」孩子不想靠近就留点空间，等彼此冷静后再听孩子说，不要求马上原谅。',
     );
-  if (/不想说|不愿说/u.test(message) && /朋友|矛盾|争执/u.test(message))
+  if (/不想说|不愿意?说/u.test(message) && /朋友|矛盾|争执/u.test(message))
     steps.push(
-      '可以说「现在不想说也可以，我在这里。你愿意说的时候我会听。」如果孩子靠近，就陪着他。孩子想安静一会儿，就先不追问。',
+      '可以说「现在不想说也可以，我在这儿。你愿意说时，我会听。」然后陪着孩子，不追问。',
     );
   if (/新生儿/u.test(message) && /整理|记录/u.test(message))
     steps.push(
@@ -150,6 +172,12 @@ export function correctionFallback(message: string) {
   if (topics.includes('轮流等待'))
     steps.push(
       '可以用自己的玩具示范。比如推一辆小车到孩子面前，说「轮到你啦，愿意推回来吗？」孩子推回来，你再推过去；孩子想留着玩，就在旁边玩别的，不催着交回。',
+    );
+  const book = clothBookExample(message);
+  if (topics.includes('回应婴儿发声') && book) steps.push(book);
+  if (topics.includes('共读暂停'))
+    steps.push(
+      '先停一下，等孩子又看向书页时再指着画面说出名称。如果孩子仍转开，就先不讲了。',
     );
   if (topics.includes('亲子共读') && /翻页/u.test(message))
     steps.push(
@@ -163,13 +191,15 @@ export function correctionFallback(message: string) {
     steps.push(
       '先告诉孩子「你还想玩呀。我们把手上的事做完，就去洗澡。你想自己走还是牵着我走？」孩子不选时，先陪着收尾，再伸手邀请，不催着回答。',
     );
+  else if (bedtimeGame(message) && bedtimeLimit.test(message))
+    steps.push(
+      '这次没有核实到统一的睡前游戏时限。可以在家里能接受的范围内问「玩到哪一步就停？」到了约好的地方就陪孩子一起收好。',
+    );
   else if (
     /睡前|睡觉前|上床前/u.test(message) &&
     /想.{0,3}玩|游戏|结束活动/u.test(message)
   )
-    steps.push(
-      '睡前先一起商量游戏停在哪里。可以说「你想玩到哪一步就收好？」陪他玩到选好的那一步，就停下手里的动作，和他一起收好。如果孩子还不愿停，就说「我们先停在这里，下次再接着玩。」',
-    );
+    steps.push(bedtimeExample);
   else if (/收拾?玩具|玩完|还想玩|玩具.{0,6}收拾|游戏.{0,5}结束/u.test(message))
     steps.push(
       '在游戏快结束时先提醒「玩完手上这一轮就收好。你想自己放还是和我一起放？」孩子选自己放，就等他放好；选一起放，就和他一起拿着放好。不愿意时你先示范，邀请孩子指一指放在哪里。',

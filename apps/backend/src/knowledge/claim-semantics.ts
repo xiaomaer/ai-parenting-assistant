@@ -30,15 +30,32 @@ export function contradictsSource(sentence: string, source: string) {
     .replace(/(?:如果|若|只有)[^,。;:!?]+,/gu, ',');
   for (const restriction of instructions.matchAll(restricted)) {
     const action = restriction[1]!;
+    const start = restriction.index + restriction[0].length - action.length;
+    const prohibited = instructions.slice(start).split(/[,。;:!?]/u, 1)[0]!;
     for (
       let i = claim.indexOf(action);
       i >= 0;
       i = claim.indexOf(action, i + 1)
     ) {
+      // 单句原文“先拿甲,不能先拿乙”共享前两个字，核对完整动作和对象。
+      if (
+        claim === instructions &&
+        i < restriction.index &&
+        !/[。!?]/u.test(claim.slice(0, -1))
+      ) {
+        const positive = claim.slice(i, restriction.index - 1);
+        if (
+          claim[restriction.index - 1] === ',' &&
+          /^\p{Script=Han}{3,}$/u.test(positive) &&
+          prohibited.length > action.length &&
+          !positive.startsWith(prohibited) &&
+          !prohibited.startsWith(positive)
+        )
+          continue;
+      }
       // “让孩子”只标明对象。另一动作须有独立的肯定依据，不能仅凭动词不同放行。
       if (action === '让孩') {
         const phrase = claim.slice(i).split(/[,。;:!?]/u, 1)[0]!;
-        const start = restriction.index + restriction[0].length - action.length;
         if (
           /^让孩子\p{Script=Han}{2}/u.test(phrase) &&
           !instructions.startsWith(phrase.slice(0, 5), start) &&
