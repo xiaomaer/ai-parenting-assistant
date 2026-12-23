@@ -1,0 +1,858 @@
+{
+  "fingerprint": "74f7d4e2c7150ad6c39770a9b8c85627c48cd270afaa0fd0c76efbcb48a6f74b",
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "threshold": 0.7674939126515937,
+  "replay": [
+    {
+      "id": "F01",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F02",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F03",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F04",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F05",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F06",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F07",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F08",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F09",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F10",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F11",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "F12",
+      "m": 48,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "I01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "I02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "I03",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "I04",
+      "m": 25,
+      "before": [
+        "5.2"
+      ],
+      "after": [
+        "5.2"
+      ],
+      "support": "direct"
+    },
+    {
+      "id": "I05",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "I06",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "I08",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "partial"
+    },
+    {
+      "id": "G01",
+      "m": 3,
+      "before": [
+        "6.6"
+      ],
+      "after": [],
+      "support": "partial"
+    },
+    {
+      "id": "G01",
+      "m": 9,
+      "before": [
+        "6.6"
+      ],
+      "after": [
+        "6.4"
+      ],
+      "support": "direct"
+    },
+    {
+      "id": "G01",
+      "m": 18,
+      "before": [
+        "6.6"
+      ],
+      "after": [
+        "6.5"
+      ],
+      "support": "direct"
+    },
+    {
+      "id": "G01",
+      "m": 42,
+      "before": [
+        "6.6",
+        "6.7"
+      ],
+      "after": [
+        "6.7",
+        "6.6"
+      ],
+      "support": "direct"
+    },
+    {
+      "id": "G01",
+      "m": 54,
+      "before": [
+        "6.6",
+        "6.8"
+      ],
+      "after": [
+        "6.8",
+        "6.6"
+      ],
+      "support": "direct"
+    },
+    {
+      "id": "G01",
+      "m": 61,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "G02",
+      "m": 23,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "G02",
+      "m": 24,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "G02",
+      "m": 36,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "G02",
+      "m": 37,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "G03",
+      "m": 23,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "G03",
+      "m": 24,
+      "before": [
+        "5.9"
+      ],
+      "after": [
+        "5.9"
+      ],
+      "support": "direct"
+    },
+    {
+      "id": "G03",
+      "m": 36,
+      "before": [
+        "5.9"
+      ],
+      "after": [
+        "5.9"
+      ],
+      "support": "direct"
+    },
+    {
+      "id": "G03",
+      "m": 37,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "L03",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "partial"
+    },
+    {
+      "id": "D03",
+      "m": 25,
+      "before": [
+        "3.4"
+      ],
+      "after": [
+        "3.4"
+      ],
+      "support": "direct"
+    },
+    {
+      "id": "M01",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "M02",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "P01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "partial"
+    },
+    {
+      "id": "N01",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "D01",
+      "m": 25,
+      "before": [
+        "1.9"
+      ],
+      "after": [
+        "1.9"
+      ],
+      "support": "direct"
+    },
+    {
+      "id": "D02",
+      "m": 25,
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "support": "direct"
+    },
+    {
+      "id": "D04",
+      "m": 48,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "D05",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "D06",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "L01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "none"
+    },
+    {
+      "id": "L02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "L04",
+      "m": 48,
+      "before": [],
+      "after": [],
+      "support": "partial"
+    },
+    {
+      "id": "L05",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "L06",
+      "m": 9,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "S01",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "S02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "S03",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "S04",
+      "m": 48,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "S05",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "S06",
+      "m": 42,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "M03a",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "M03",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "partial"
+    },
+    {
+      "id": "M04a",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "M04",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "direct"
+    },
+    {
+      "id": "P02",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "partial"
+    },
+    {
+      "id": "P03",
+      "m": 25,
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "support": "partial"
+    },
+    {
+      "id": "P04",
+      "m": 25,
+      "before": [],
+      "after": [],
+      "support": "partial"
+    },
+    {
+      "id": "N02",
+      "m": 25,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "R06",
+      "m": 25,
+      "before": [],
+      "after": []
+    }
+  ],
+  "live": [
+    {
+      "rows": [
+        {
+          "months": 3,
+          "id": "G01-3",
+          "provided": [],
+          "grades": [],
+          "corrections": 0,
+          "status": "failed",
+          "reason": "KNOWLEDGE_SERVICE_ERROR",
+          "final": false,
+          "retract": false,
+          "elapsed": 11751,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "months": 9,
+          "id": "G01-9",
+          "provided": [
+            "6.4"
+          ],
+          "grades": [
+            "direct"
+          ],
+          "retrieval": "matched",
+          "corrections": 0,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "retract": false,
+          "elapsed": 6578,
+          "input_tokens": 1075,
+          "output_tokens": 27,
+          "citations": [
+            {
+              "ref": "6.4",
+              "start": 31,
+              "end": 34,
+              "number": 1
+            }
+          ],
+          "consistent": true
+        },
+        {
+          "months": 18,
+          "id": "G01-18",
+          "provided": [
+            "6.5"
+          ],
+          "grades": [
+            "direct"
+          ],
+          "retrieval": "matched",
+          "corrections": 0,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "retract": false,
+          "elapsed": 5646,
+          "input_tokens": 1094,
+          "output_tokens": 52,
+          "citations": [
+            {
+              "ref": "6.5",
+              "start": 20,
+              "end": 23,
+              "number": 1
+            },
+            {
+              "ref": "6.5",
+              "start": 64,
+              "end": 67,
+              "number": 1
+            }
+          ],
+          "consistent": true
+        },
+        {
+          "months": 25,
+          "id": "G01-25",
+          "provided": [
+            "6.6"
+          ],
+          "grades": [
+            "direct"
+          ],
+          "retrieval": "matched",
+          "corrections": 0,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "retract": false,
+          "elapsed": 6582,
+          "input_tokens": 1158,
+          "output_tokens": 130,
+          "citations": [
+            {
+              "ref": "6.6",
+              "start": 85,
+              "end": 88,
+              "number": 1
+            },
+            {
+              "ref": "6.6",
+              "start": 120,
+              "end": 123,
+              "number": 1
+            },
+            {
+              "ref": "6.6",
+              "start": 172,
+              "end": 175,
+              "number": 1
+            }
+          ],
+          "consistent": true
+        },
+        {
+          "months": 42,
+          "id": "G01-42",
+          "provided": [
+            "6.7",
+            "6.6"
+          ],
+          "grades": [
+            "direct",
+            "direct"
+          ],
+          "retrieval": "matched",
+          "corrections": 0,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "retract": false,
+          "elapsed": 5936,
+          "input_tokens": 1242,
+          "output_tokens": 62,
+          "citations": [
+            {
+              "ref": "6.7",
+              "start": 30,
+              "end": 33,
+              "number": 1
+            },
+            {
+              "ref": "6.7",
+              "start": 77,
+              "end": 80,
+              "number": 1
+            }
+          ],
+          "consistent": true
+        },
+        {
+          "months": 54,
+          "id": "G01-54",
+          "provided": [
+            "6.8",
+            "6.6"
+          ],
+          "grades": [
+            "direct",
+            "direct"
+          ],
+          "retrieval": "matched",
+          "corrections": 0,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "retract": false,
+          "elapsed": 6530,
+          "input_tokens": 1237,
+          "output_tokens": 44,
+          "citations": [
+            {
+              "ref": "6.8",
+              "start": 29,
+              "end": 32,
+              "number": 1
+            },
+            {
+              "ref": "6.8",
+              "start": 52,
+              "end": 55,
+              "number": 1
+            }
+          ],
+          "consistent": true
+        },
+        {
+          "months": 61,
+          "id": "G01-61",
+          "provided": [],
+          "grades": [],
+          "retrieval": "empty",
+          "corrections": 0,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "retract": false,
+          "elapsed": 9085,
+          "input_tokens": 770,
+          "output_tokens": 186,
+          "citations": [],
+          "consistent": true
+        }
+      ],
+      "http": [
+        {
+          "id": "G01-3",
+          "stage": "count",
+          "status": 502,
+          "ms": 10359
+        },
+        {
+          "id": "G01-9",
+          "stage": "count",
+          "status": 200,
+          "ms": 1360
+        },
+        {
+          "id": "G01-9",
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1938
+        },
+        {
+          "id": "G01-9",
+          "stage": "generation",
+          "status": 200,
+          "ms": 2392
+        },
+        {
+          "id": "G01-18",
+          "stage": "count",
+          "status": 200,
+          "ms": 1087
+        },
+        {
+          "id": "G01-18",
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1308
+        },
+        {
+          "id": "G01-18",
+          "stage": "generation",
+          "status": 200,
+          "ms": 1833
+        },
+        {
+          "id": "G01-25",
+          "stage": "count",
+          "status": 200,
+          "ms": 1117
+        },
+        {
+          "id": "G01-25",
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1341
+        },
+        {
+          "id": "G01-25",
+          "stage": "generation",
+          "status": 200,
+          "ms": 1354
+        },
+        {
+          "id": "G01-42",
+          "stage": "count",
+          "status": 200,
+          "ms": 1133
+        },
+        {
+          "id": "G01-42",
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1481
+        },
+        {
+          "id": "G01-42",
+          "stage": "generation",
+          "status": 200,
+          "ms": 1809
+        },
+        {
+          "id": "G01-54",
+          "stage": "count",
+          "status": 200,
+          "ms": 1610
+        },
+        {
+          "id": "G01-54",
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1757
+        },
+        {
+          "id": "G01-54",
+          "stage": "generation",
+          "status": 200,
+          "ms": 1743
+        },
+        {
+          "id": "G01-61",
+          "stage": "count",
+          "status": 200,
+          "ms": 2031
+        },
+        {
+          "id": "G01-61",
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1636
+        },
+        {
+          "id": "G01-61",
+          "stage": "generation",
+          "status": 200,
+          "ms": 1439
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "months": 3,
+          "id": "G01-3",
+          "provided": [],
+          "grades": [],
+          "retrieval": "empty",
+          "issue": "无依据的具体量值",
+          "corrections": 1,
+          "status": "completed",
+          "reason": "OK",
+          "final": true,
+          "retract": true,
+          "elapsed": 16242,
+          "input_tokens": 1589,
+          "output_tokens": 297,
+          "citations": [],
+          "consistent": true
+        }
+      ],
+      "http": [
+        {
+          "id": "G01-3",
+          "stage": "count",
+          "status": 200,
+          "ms": 1045
+        },
+        {
+          "id": "G01-3",
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1397
+        },
+        {
+          "id": "G01-3",
+          "stage": "generation",
+          "status": 200,
+          "ms": 1528
+        },
+        {
+          "id": "G01-3",
+          "stage": "correction",
+          "status": 200,
+          "ms": 1974
+        }
+      ]
+    }
+  ]
+}

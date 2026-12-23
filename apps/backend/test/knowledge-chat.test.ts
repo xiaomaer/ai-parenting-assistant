@@ -239,16 +239,88 @@ test('真实 Google 适配器的 B 请求带临时别名，不将旧严格规则
     ),
   );
   await request({
+    ...matched,
+    knowledge: [{ ...chunk, missing: ['穿衣自理'] }],
+  });
+  assert.match(payload, /袖口.*不用穿鞋代替穿衣/);
+  assert.match(payload, /每个诉求优先用一至两句/);
+  const partial = { ...chunk, missing: ['轮流等待'] };
+  await request({ ...matched, knowledge: [partial] });
+  assert.match(payload, /共同缺少轮流等待/);
+  assert.match(payload, /借用或交换/);
+  assert.match(payload, /轮到孩子/);
+  assert.match(payload, /不带引用、可随时停止/);
+  await request({ ...matched, knowledge: [partial, chunk] });
+  assert.doesNotMatch(payload, /共同缺少轮流等待/);
+  await request({
     ageMonths: null,
     knowledgeStatus: 'age_unknown',
     knowledge: [],
   });
   assert.match(payload, /未检索资料。直接给出通用建议，不推测年龄，不生成引用/);
   assert.doesNotMatch(payload, /本轮优先安全支持/);
+  for (const knowledgeStatus of ['empty', 'unavailable'] as const) {
+    await request({ knowledgeStatus, knowledge: [] });
+    assert.match(payload, /活动的自然结束点/);
+    assert.doesNotMatch(payload, /每段另起|cite:K/);
+    assert.match(
+      payload,
+      knowledgeStatus === 'empty' ? /未找到直接相关资料/ : /服务暂不可用/,
+    );
+  }
 
+  await request({
+    knowledgeStatus: 'empty',
+    knowledge: [],
+    citationCorrection: '无依据的具体量值',
+  });
+  assert.match(payload, /本轮没有可引用资料/);
+  assert.doesNotMatch(payload, /请从原始资料重新作答|cite:K/);
+
+  for (const citationCorrection of [undefined, '无依据的具体量值']) {
+    await request({
+      knowledgeStatus: 'empty',
+      knowledge: [],
+      ...(citationCorrection && { citationCorrection }),
+      messages: [
+        {
+          role: 'user',
+          content: '等我帮穿衣，到了门口不肯分开怎么办？虚构特殊文本',
+        },
+      ],
+    });
+    assert.match(payload, /穿衣自理、分离准备/);
+    assert.match(payload, /不用穿鞋代替穿衣/);
+    assert.match(payload, /接手照顾的人/);
+    assert.match(payload, /可以直接说/);
+    assert.match(payload, /孩子拒绝/);
+    assert.equal(payload.split('虚构特殊文本').length, 2);
+  }
+  await request({
+    knowledgeStatus: 'empty',
+    knowledge: [],
+    weatherContext: '虚构天气',
+  });
+  assert.doesNotMatch(payload, /可以直接说|需要兼顾的要点/);
+  await request({ knowledgeStatus: 'skipped', knowledge: [] });
+  assert.doesNotMatch(payload, /可以直接说/);
   await request({ ...matched, citationCorrection: '缺标句没有唯一完整依据' });
   assert.match(payload, /上一稿未通过核查：缺标句没有唯一完整依据/);
   assert.match(payload, /先选出直接回答当前问题的原句/);
+  for (const correction of [false, true]) {
+    await request({
+      ...matched,
+      evidenceOnly: true,
+      messages: [{ role: 'user', content: '结束游戏不肯收玩具怎么办？' }],
+      ...(correction && { citationCorrection: '缺标句没有唯一完整依据' }),
+    });
+    assert.match(payload, /完整做法原句.*\[cite:K1\]/u);
+    assert.doesNotMatch(
+      payload,
+      /请把它放回去|通用建议：|如本轮要求自拟示范|evidenceOnly/u,
+    );
+    if (correction) assert.match(payload, /只重新摘取资料中相关的完整原句/u);
+  }
   const others: Partial<ChatModelInput>[] = [
     {},
     { knowledgeStatus: 'empty' as const },

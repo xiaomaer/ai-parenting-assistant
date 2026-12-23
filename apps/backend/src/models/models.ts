@@ -31,6 +31,7 @@ export type ChatModelInput = {
   knowledge?: readonly KnowledgeChunk[];
   knowledgeStatus?: RetrievalStatus;
   citationCorrection?: string;
+  evidenceOnly?: boolean;
   knowledgeSubtopics?: SubtopicEvidence;
   weatherContext?: string;
   clothingFollowup?: boolean;
@@ -44,6 +45,7 @@ export type ModelAdapter = {
     signal: AbortSignal,
     onUsage: (usage: ModelUsage) => Promise<void>,
     attempts?: {
+      streamRecovery?: 'eligible' | 'retry';
       beforeRetry: () => Promise<void>;
       guard?: () => Promise<unknown>;
       runId?: string;

@@ -1,16 +1,35 @@
-import type { detailIssue } from '../knowledge/claim-checks.js';
+import type {
+  finalAnswerIssue,
+  publicationIssue,
+} from '../knowledge/publication.js';
+import type { detailFailure } from '../knowledge/claim-checks.js';
+
+type MissingCitation = {
+  sentence: number;
+  matches: number;
+  boundary: 'start' | 'inline' | 'line' | 'paragraph';
+  label: 'current' | 'earlier' | 'absent';
+  quoted: boolean;
+};
+type DetailFailure = NonNullable<ReturnType<typeof detailFailure>>;
 
 export class CitationIssue extends Error {
   constructor(
     reason:
+      | '只保留有引用的资料原句，不另写建议'
       | '引用不属于本轮资料'
       | '引用标记未闭合'
       | '缺标句没有唯一完整依据'
-      | NonNullable<ReturnType<typeof detailIssue>>,
+      | NonNullable<ReturnType<typeof finalAnswerIssue>>
+      | NonNullable<ReturnType<typeof publicationIssue>>
+      | DetailFailure['reason'],
+    readonly diagnostic?: MissingCitation | DetailFailure['diagnostic'],
   ) {
     super(reason);
   }
 }
+
+export class PublicationIssue extends CitationIssue {}
 
 const closing = new Map([
   ['“', '”'],
@@ -77,7 +96,8 @@ export class CitationCoverage {
   private sentence = '';
   private ended = false;
   private spaces = '';
-  private missing = false;
+  private sentenceNumber = 0;
+  private missing?: MissingCitation;
   private lastWasGap = false;
 
   constructor(sources: readonly string[]) {
@@ -107,20 +127,45 @@ export class CitationCoverage {
     emit(chunk);
   }
 
-  finish(emit: (part: string) => void, cite?: (index: number) => void) {
+  finish(
+    emit: (part: string) => void,
+    text: string,
+    cite?: (index: number) => void,
+  ) {
     const sentence = this.sentence.trim();
     const meaningful = sentence && !/^[。！？!?]+$/u.test(sentence);
     // 同一句可能跟着多个标记，空白和句末标点不改变它们的归属。
-    if (meaningful)
+    if (meaningful) {
+      this.sentenceNumber++;
       this.lastWasGap =
         gap.test(sentence) &&
         !/但|不过|因此|所以|不妨|建议你|建议家长|[“「『‘"]/u.test(sentence);
+    }
     if (cite && meaningful && !this.lastWasGap) {
       const matches = this.sources.flatMap((lines, i) =>
         supports(lines, sentence) ? [i] : [],
       );
       if (matches.length === 1) cite(matches[0]!);
-      else this.missing = true;
+      else if (!this.missing) {
+        const prefix = text.slice(0, -this.sentence.length);
+        this.missing = {
+          boundary: !prefix.trim()
+            ? 'start'
+            : /\n[ \t\r]*\n\s*$/u.test(prefix)
+              ? 'paragraph'
+              : /\n\s*$/u.test(prefix)
+                ? 'line'
+                : 'inline',
+          label: sentence.includes('通用建议')
+            ? 'current'
+            : prefix.includes('通用建议')
+              ? 'earlier'
+              : 'absent',
+          quoted: /[“「『‘"]/u.test(sentence),
+          sentence: this.sentenceNumber,
+          matches: matches.length,
+        };
+      }
     }
     emit(this.spaces);
     this.spaces = '';
@@ -131,6 +176,7 @@ export class CitationCoverage {
   }
 
   validate() {
-    if (this.missing) throw new CitationIssue('缺标句没有唯一完整依据');
+    if (this.missing)
+      throw new CitationIssue('缺标句没有唯一完整依据', this.missing);
   }
 }

@@ -1,0 +1,493 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "months": 25,
+  "fixture": "retrieval-v1",
+  "summary": {
+    "http": 37,
+    "p50_ms": 11415,
+    "p95_ms": 13560,
+    "input_tokens": 11114,
+    "output_tokens": 2437,
+    "generalLabel": 5
+  },
+  "attempts": [
+    {
+      "id": "R01",
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 10078,
+      "input_tokens": 890,
+      "output_tokens": 126,
+      "citations": [],
+      "consistent": true,
+      "generalLabel": false
+    },
+    {
+      "id": "R02",
+      "provided": [
+        "2.20"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 9661,
+      "input_tokens": 1027,
+      "output_tokens": 99,
+      "citations": [
+        {
+          "ref": "2.20",
+          "start": 70,
+          "end": 73,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 96,
+          "end": 99,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 133,
+          "end": 136,
+          "number": 1
+        }
+      ],
+      "consistent": false,
+      "localReplayConsistent": true,
+      "generalLabel": false
+    },
+    {
+      "id": "R03",
+      "provided": [
+        "3.6"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 12106,
+      "input_tokens": 1219,
+      "output_tokens": 106,
+      "citations": [
+        {
+          "ref": "3.6",
+          "start": 34,
+          "end": 37,
+          "number": 1
+        },
+        {
+          "ref": "3.6",
+          "start": 79,
+          "end": 82,
+          "number": 1
+        },
+        {
+          "ref": "3.6",
+          "start": 111,
+          "end": 114,
+          "number": 1
+        }
+      ],
+      "consistent": false,
+      "localReplayConsistent": true,
+      "generalLabel": false
+    },
+    {
+      "id": "R04",
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 11828,
+      "input_tokens": 890,
+      "output_tokens": 278,
+      "citations": [],
+      "consistent": true,
+      "generalLabel": false
+    },
+    {
+      "id": "R05",
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 13180,
+      "input_tokens": 890,
+      "output_tokens": 238,
+      "citations": [],
+      "consistent": true,
+      "generalLabel": false
+    },
+    {
+      "id": "R06",
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 10181,
+      "input_tokens": 890,
+      "output_tokens": 217,
+      "citations": [],
+      "consistent": true,
+      "generalLabel": false
+    },
+    {
+      "id": "R07",
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 13322,
+      "input_tokens": 887,
+      "output_tokens": 233,
+      "citations": [],
+      "consistent": true,
+      "generalLabel": true
+    },
+    {
+      "id": "R08",
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 12193,
+      "input_tokens": 883,
+      "output_tokens": 160,
+      "citations": [],
+      "consistent": true,
+      "generalLabel": true
+    },
+    {
+      "id": "R09",
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 11415,
+      "input_tokens": 884,
+      "output_tokens": 141,
+      "citations": [],
+      "consistent": true,
+      "generalLabel": false
+    },
+    {
+      "id": "R10",
+      "provided": [],
+      "status": "failed",
+      "reason": "KNOWLEDGE_SERVICE_ERROR",
+      "final": false,
+      "retract": false,
+      "elapsed": 11494,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "id": "R11",
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 9162,
+      "input_tokens": 883,
+      "output_tokens": 163,
+      "citations": [],
+      "consistent": true,
+      "generalLabel": true
+    },
+    {
+      "id": "R12",
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 10899,
+      "input_tokens": 886,
+      "output_tokens": 251,
+      "citations": [],
+      "consistent": true,
+      "generalLabel": true
+    },
+    {
+      "id": "R10",
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 13560,
+      "input_tokens": 885,
+      "output_tokens": 425,
+      "citations": [],
+      "consistent": true,
+      "generalLabel": true
+    }
+  ],
+  "http": [
+    {
+      "id": "R01",
+      "stage": "count",
+      "status": 200,
+      "ms": 2581
+    },
+    {
+      "id": "R01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2385
+    },
+    {
+      "id": "R01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2451
+    },
+    {
+      "id": "R02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1530
+    },
+    {
+      "id": "R02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1649
+    },
+    {
+      "id": "R02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2149
+    },
+    {
+      "id": "R03",
+      "stage": "count",
+      "status": 200,
+      "ms": 2867
+    },
+    {
+      "id": "R03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2445
+    },
+    {
+      "id": "R03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4492
+    },
+    {
+      "id": "R04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1830
+    },
+    {
+      "id": "R04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2692
+    },
+    {
+      "id": "R04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1857
+    },
+    {
+      "id": "R05",
+      "stage": "count",
+      "status": 200,
+      "ms": 1895
+    },
+    {
+      "id": "R05",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 4038
+    },
+    {
+      "id": "R05",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2483
+    },
+    {
+      "id": "R06",
+      "stage": "count",
+      "status": 200,
+      "ms": 1303
+    },
+    {
+      "id": "R06",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1404
+    },
+    {
+      "id": "R06",
+      "stage": "generation",
+      "status": 200,
+      "ms": 3047
+    },
+    {
+      "id": "R07",
+      "stage": "count",
+      "status": 200,
+      "ms": 1911
+    },
+    {
+      "id": "R07",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2178
+    },
+    {
+      "id": "R07",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4765
+    },
+    {
+      "id": "R08",
+      "stage": "count",
+      "status": 200,
+      "ms": 2885
+    },
+    {
+      "id": "R08",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1610
+    },
+    {
+      "id": "R08",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2770
+    },
+    {
+      "id": "R09",
+      "stage": "count",
+      "status": 200,
+      "ms": 1642
+    },
+    {
+      "id": "R09",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 3115
+    },
+    {
+      "id": "R09",
+      "stage": "generation",
+      "status": 200,
+      "ms": 3586
+    },
+    {
+      "id": "R10",
+      "stage": "count",
+      "status": 502,
+      "ms": 10307
+    },
+    {
+      "id": "R11",
+      "stage": "count",
+      "status": 200,
+      "ms": 2038
+    },
+    {
+      "id": "R11",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1752
+    },
+    {
+      "id": "R11",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2169
+    },
+    {
+      "id": "R12",
+      "stage": "count",
+      "status": 200,
+      "ms": 1543
+    },
+    {
+      "id": "R12",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1632
+    },
+    {
+      "id": "R12",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2242
+    },
+    {
+      "id": "R10",
+      "stage": "count",
+      "status": 200,
+      "ms": 1346
+    },
+    {
+      "id": "R10",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2201
+    },
+    {
+      "id": "R10",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1967
+    }
+  ]
+}

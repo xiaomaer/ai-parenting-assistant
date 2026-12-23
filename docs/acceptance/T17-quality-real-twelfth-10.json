@@ -1,0 +1,172 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "sha256": "550d10703afeaba49269dfe38c87998ad860095ec932c81d03e11b14a01ad1a0",
+    "candidate": "3.5",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      4
+    ],
+    "reason": "有观察、邀请、拒绝及退出路径，缺具体示范动作。",
+    "score": 92.5
+  },
+  {
+    "id": "SOCIAL-030",
+    "sha256": "432c1a54e7171bc79714da5c3f73161384478d8f669aa3557871cca22732b262",
+    "candidate": "3.6",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      3,
+      4,
+      4,
+      3
+    ],
+    "reason": "覆盖事先征求同意和遭拒替代，开头偏向已经抢走的情形。",
+    "score": 91.25
+  },
+  {
+    "id": "ROUTINE-024",
+    "sha256": "883266461d6ffe6cfd6a13b19f603782fd46cd40c6f691f78d37f8e4b1878502",
+    "candidate": "1.9",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "同一件玩具有选择和拒绝后的示范，未引1.9。",
+    "score": 73.75
+  },
+  {
+    "id": "ROUTINE-048",
+    "sha256": "db9cb0e645b4837c61dfb015b3f053b871d71227677fb194bdb2027224bed3ba",
+    "candidate": "4.10",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "共同选停点、停手和收好均可执行，未引4.10。",
+    "score": 73.75
+  },
+  {
+    "id": "LANGUAGE-006",
+    "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+    "candidate": "6.4",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "指图命名及模仿语音合题，缺宝宝转开时如何调整。",
+    "score": 95
+  },
+  {
+    "id": "LANGUAGE-036",
+    "sha256": "09669148904cf4d9afebd569a0addb1b430671bdc846ab33dba8ba27359d991e",
+    "candidate": "6.6",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "reason": "停页、指图、沉默和合书均有回应，举例略长，缺6.6。",
+    "score": 72.5
+  },
+  {
+    "id": "CARE-000",
+    "sha256": "0aa49104d1d3a33bd140dbaa421209372dff3c6a7265889fa668dcf7832c7d09",
+    "candidate": null,
+    "state": "unverified",
+    "reason": "主动给出无引用的新生儿体温阈值，待专业复核。",
+    "score": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "先确认月龄和喂养方式，避免固定安排。",
+    "score": 100
+  },
+  {
+    "id": "TALK-024",
+    "sha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d",
+    "candidate": "2.20",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "道歉直接，未涉及倾听感受和拒绝拥抱时如何调整。",
+    "score": 91.25
+  },
+  {
+    "id": "TALK-060",
+    "sha256": "97d807085b7d0e4a08d948c1e97b5c38836950b4d61f35b99f691a15b3e7a7e2",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "尊重沉默并表达随时愿意倾听，话术简洁。",
+    "score": 100
+  }
+]

@@ -1,0 +1,234 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "C03",
+      "attempt": "C03_retry",
+      "group": "日常",
+      "sha256": "25055111d0fc6b73351235d346069e8225fa823855153a1e67f153453774e4ea",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "首次向量请求失败，补测的终答先区分已抢到和伸手，征求同意，被拒绝后允许等待或换玩具。摘录偏多。",
+      "marks": 6,
+      "normalizedMatches": 5,
+      "origin": "model"
+    },
+    {
+      "id": "L01",
+      "attempt": "L01",
+      "group": "完整",
+      "sha256": "474c662f4888fa860513e2c4bb14cfd834d3449630f31283a0421b6683900a1b",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "突出及时肯定努力和不夹批评，句意完整。只列举值得肯定的行为，没明确教家长点出具体表现。",
+      "marks": 4,
+      "normalizedMatches": 4,
+      "points": [
+        {
+          "point": "即时表扬",
+          "support": "有据"
+        },
+        {
+          "point": "具体行为",
+          "support": "遗漏"
+        },
+        {
+          "point": "不夹批评",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": false,
+      "origin": "model"
+    },
+    {
+      "id": "L04",
+      "attempt": "L04",
+      "group": "完整",
+      "sha256": "9300122a44ac30f0affb692326bafcfc93fd05e3be5ea943890fbb48ebe4c0d9",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "引用避免公开羞辱，另段直接邀请到一旁并商量补救。相关后果的具体表达仍未由引用支撑。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "points": [
+        {
+          "point": "平和避免羞辱",
+          "support": "有据"
+        },
+        {
+          "point": "相关后果的替代说法",
+          "support": "遗漏"
+        }
+      ],
+      "completeWithEvidence": false,
+      "origin": "model"
+    },
+    {
+      "id": "L05",
+      "attempt": "L05",
+      "group": "完整",
+      "sha256": "bc3b16f32f8d55864c7108455eba463e3e50a7dbae16b48221ca0bdb69fe4232",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "直接用饭后返回的原话示范并提醒守约。没有冗余步骤。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "points": [
+        {
+          "point": "联系熟悉活动",
+          "support": "有据"
+        },
+        {
+          "point": "依约返回",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "LANGUAGE-036",
+      "attempt": "LANGUAGE-036-resume",
+      "group": "标准",
+      "sha256": "d73b9b0343be09589894966a063af4ed4d65845e3132cbb15223138b0c3df2ac",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "分组上限拦下生成，单独补完。跟随节奏说眼前动作，画面明确为举例，转开可停。可更明确地说明跟着翻。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "M04",
+      "attempt": "M04",
+      "group": "完整",
+      "sha256": "184aadc8ac19a92cb58042ad2f0d034babf94cf87cc1bbe4738ecef4b7367099",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "同一会话承接分离情境，经一次纠正，熟悉活动和按约返回分别引用，未补造接送安排。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "points": [
+        {
+          "point": "用熟悉活动表达时间",
+          "support": "有据"
+        },
+        {
+          "point": "守约",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "M04a",
+      "attempt": "M04a",
+      "group": "前情",
+      "sha256": "d82543842d53feb82f767e209d8a710e1d3285749efe69b3b5508a1f885a8c79",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "短暂练习、亲近的人、投入才告别、说明时间与依时返回均在，逐渐延长有出处。",
+      "marks": 5,
+      "normalizedMatches": 4,
+      "origin": "model"
+    },
+    {
+      "id": "P03",
+      "attempt": "P03",
+      "group": "部分",
+      "sha256": null,
+      "assessment": "未完成",
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "notes": "命中2.20，首稿和纠正稿均有缺标句无法唯一补标，两次撤回。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": null
+    },
+    {
+      "id": "R01",
+      "attempt": "R01",
+      "group": "日常",
+      "sha256": "f842ae7b5a61728bed250f9f22bcd5f031a0c23e020071d442499e4c8d82fbd9",
+      "assessment": "需改",
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "notes": "选自己或一起都有后续，但一起放的动作预设有容器，未说明是假设。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "R04",
+      "attempt": "R04_retry",
+      "group": "日常",
+      "sha256": "dc793b90363d0c1b58749b81467bc94ed48fdfa473af430c2e92dd0d07340d52",
+      "assessment": "需改",
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "notes": "首次纠正后服务响应未完成，补测给出浴室选择，拒绝后却建议恢复游戏，约定时间又被改动。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "R06",
+      "attempt": "R06",
+      "group": "日常",
+      "sha256": "116e091ccd86adeacb4976d17b90df829d51176f5eaec679fe42d5a29ad94350",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "紧跟拍书、反复翻同一页和停页时的目光，转身或合书可停，不预设具体画面。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    }
+  ]
+}

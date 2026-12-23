@@ -1,0 +1,198 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "faed44a91e088027a9659022fcda7881631f0bc49862692f341c916e62dfc3ee",
+  "cap": 15,
+  "files": {
+    "knowledge/admission.ts": "eb37f2d446503b3aff08921725b3d0ee99ba22bab81a50987b96c386b0459c37",
+    "knowledge/answer-prompt.ts": "575d264f93b491bb36c7e49a7b3a61c9e9199565b5a5fc4504112cead335667b",
+    "knowledge/claim-checks.ts": "7229cd51522fca1172458afd4ac7e9f23c79e592668b75828096357749341a0f",
+    "knowledge/claim-semantics.ts": "98d00088ab50cdcddfd93654446be9430e6f621e79620c8723c41f49ecd82e94",
+    "knowledge/publication.ts": "9275ef23e276a62910c7347431e77a6ddab1bef8d7a2b57887eb226728c9e9dc",
+    "models/google-model.ts": "9404ad879840934c71ec013a7c5b7d17c66f77974abb9da5fb740d7cac114042",
+    "models/models.ts": "a0e65ce913bf665b99050d284e2222469ce0e09a1155b63b2ba9faa2af184715",
+    "runs/citation-coverage.ts": "1efec8b41439028b06e8319dd4f9d9821fc0f6f5df2f666d433446f1f99a8d0f",
+    "runs/citations.ts": "e7310418ec8a9ba8226e4f800ee4355b902c2bc6fce9d053c0460c8c68b9a811",
+    "runs/runner.ts": "9c0487678b48ca87c9849dcfde93af4e14a9c994eea4aeb987ed327e56fd4e6a"
+  },
+  "httpCount": 9,
+  "rows": [
+    {
+      "caseId": "ROUTINE-048",
+      "rep": 1,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "4.3"
+      ],
+      "checks": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "evidenceOnly": [
+        false
+      ],
+      "localExample": false,
+      "target": "4.10",
+      "rank": null,
+      "citations": [
+        "4.3"
+      ],
+      "hit": false,
+      "elapsedMs": 8153,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2217,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1471,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1945,
+          "recovery": false
+        }
+      ],
+      "sha256": "f218de9c4594b5fd1af011a5bb2aa35422f020dcb9af0c12adc7c53c519d83de",
+      "separateExample": true,
+      "months": 48,
+      "providedRank": 7,
+      "topCount": 20,
+      "firstDraftPublished": true,
+      "sourceMatchIgnoringFinalPeriod": true,
+      "exampleQualifierPreserved": true,
+      "exampleSeparatorPreserved": true,
+      "answerChars": 163
+    },
+    {
+      "caseId": "ROUTINE-048",
+      "rep": 2,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "4.3"
+      ],
+      "checks": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "evidenceOnly": [
+        false
+      ],
+      "localExample": false,
+      "target": "4.10",
+      "rank": null,
+      "citations": [
+        "4.3"
+      ],
+      "hit": false,
+      "elapsedMs": 7646,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2299,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1349,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1620,
+          "recovery": false
+        }
+      ],
+      "sha256": "f218de9c4594b5fd1af011a5bb2aa35422f020dcb9af0c12adc7c53c519d83de",
+      "separateExample": true,
+      "months": 48,
+      "providedRank": 7,
+      "topCount": 20,
+      "firstDraftPublished": true,
+      "sourceMatchIgnoringFinalPeriod": true,
+      "exampleQualifierPreserved": true,
+      "exampleSeparatorPreserved": true,
+      "answerChars": 163
+    },
+    {
+      "caseId": "ROUTINE-048",
+      "rep": 3,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "4.3"
+      ],
+      "checks": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "evidenceOnly": [
+        false
+      ],
+      "localExample": false,
+      "target": "4.10",
+      "rank": null,
+      "citations": [
+        "4.3"
+      ],
+      "hit": false,
+      "elapsedMs": 8011,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2127,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1730,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1693,
+          "recovery": false
+        }
+      ],
+      "sha256": "f218de9c4594b5fd1af011a5bb2aa35422f020dcb9af0c12adc7c53c519d83de",
+      "separateExample": true,
+      "months": 48,
+      "providedRank": 7,
+      "topCount": 20,
+      "firstDraftPublished": true,
+      "sourceMatchIgnoringFinalPeriod": true,
+      "exampleQualifierPreserved": true,
+      "exampleSeparatorPreserved": true,
+      "answerChars": 163
+    }
+  ],
+  "dryHttpCount": 0,
+  "distinctAnswers": 1,
+  "medianElapsedMs": 8011,
+  "baselineFingerprint": "4d52652da8ec293d56ff833548ccfd5316644d6372d564efcf2b187905070487"
+}

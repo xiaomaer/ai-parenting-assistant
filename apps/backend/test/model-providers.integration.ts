@@ -27,9 +27,9 @@ test('Google 向量独立于聊天端点，检索按生成用途状态筛选', a
     ...knowledgeEnv,
     EMBEDDING_PROTOCOL: 'google',
   };
-  const approved = approvedKnowledge('approved-source');
-  const unknown = approvedKnowledge('unknown-source');
-  const denied = approvedKnowledge('denied-source');
+  const approved = approvedKnowledge('approved-source', '可以轮流玩小车。');
+  const unknown = approvedKnowledge('unknown-source', '可以轮流玩球。');
+  const denied = approvedKnowledge('denied-source', '可以轮流玩积木。');
   unknown.retrievalPolicy.purposes.remoteGeneration.status = 'unknown';
   denied.retrievalPolicy.purposes.remoteGeneration.status = 'denied';
   const config = readKnowledgeConfig(env)!;
@@ -106,7 +106,10 @@ test('配置化向量：新版资料检索、覆盖率和引用均绑定当前 p
       return [1, 0, 0];
     },
   };
-  const manifest = approvedKnowledge('configurable-profile');
+  const manifest = approvedKnowledge(
+    'configurable-profile',
+    '可以轮流玩小车。',
+  );
   await seedLibrary(db, manifest, null, services);
   assert.equal(embeddings, 1);
   const selected = await retrieveKnowledge(

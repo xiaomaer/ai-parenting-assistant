@@ -1,5 +1,18 @@
-import { CitationIssue } from './citation-coverage.js';
-import { detailIssue } from '../knowledge/claim-checks.js';
+import { localCareExample } from '../knowledge/answer-prompt.js';
+import {
+  finalAnswerIssue,
+  needsReturnPromise,
+  publicationIssue,
+  returnReminder,
+} from '../knowledge/publication.js';
+import {
+  professionalGuidance,
+  mealClarification,
+  policyGuidance,
+  correctionFallback,
+} from '../knowledge/answer-boundaries.js';
+import { CitationIssue, PublicationIssue } from './citation-coverage.js';
+import { detailFailure } from '../knowledge/claim-checks.js';
 import { ActivityTracker } from './activity-tracker.js';
 import { waitWithAbort } from './abort.js';
 import { CitationParser, SubtopicCitationParser } from './citations.js';
@@ -21,7 +34,11 @@ import {
 } from '@parenting/contracts';
 import type { ModelAdapter, ModelUsage } from '../models/models.js';
 import { RunError, type RunRepository } from './repository.js';
-import { UpstreamError, upstreamReason } from '../models/upstream.js';
+import {
+  RetryableStreamError,
+  UpstreamError,
+  upstreamReason,
+} from '../models/upstream.js';
 import type { runs } from '../db/schema.js';
 import { needsWeather } from '../agent/weather-loop.js';
 import { isWeatherOnly } from '../weather/request-scope.js';
@@ -259,12 +276,44 @@ export function createRunner(
         );
         const subtopics =
           typeof context === 'string' ? undefined : context.knowledgeSubtopics;
-        const localAnswer =
-          subtopics?.every((topic) => topic === null) ?? false;
+        const status =
+          typeof context === 'string' ? undefined : context.knowledgeStatus;
+        const general =
+          status === 'empty' ||
+          status === 'unavailable' ||
+          status === 'age_unknown';
         const weather =
           typeof context !== 'string' &&
           options.weatherEnabled &&
           needsWeather(context);
+        const example =
+          knowledgeMode &&
+          !weather &&
+          !safety &&
+          !subtopics &&
+          status === 'matched' &&
+          typeof context !== 'string'
+            ? localCareExample(
+                context.messages.at(-1)?.content ?? '',
+                context.knowledge ?? [],
+              )
+            : undefined;
+        const guidance = general
+          ? (professionalGuidance(initial.inputText ?? '') ??
+            (!weather && !subtopics
+              ? ((status === 'age_unknown'
+                  ? mealClarification(initial.inputText ?? '')
+                  : undefined) ?? policyGuidance(initial.inputText ?? ''))
+              : undefined))
+          : undefined;
+        let fixedReply =
+          typeof context !== 'string' && status === 'age_conflict'
+            ? `这次提到的年龄和会话记录的${context.ageMonths}个月不一致。你想问的是哪位孩子？请确认这次要按多大来讨论。`
+            : guidance
+              ? '通用建议：' + guidance
+              : undefined;
+        const localAnswer =
+          !!fixedReply || subtopics?.every((topic) => topic === null);
 
         const createParser = () =>
           knowledgeMode && typeof context !== 'string'
@@ -278,6 +327,7 @@ export function createRunner(
                   !weather && !safety && context.knowledgeStatus === 'matched'
                     ? context.knowledge?.map((chunk) => chunk.text)
                     : undefined,
+                  general && !fixedReply && !weather,
                 )
             : null;
 
@@ -286,6 +336,7 @@ export function createRunner(
         if (weather) requestLimit = 4;
         if (
           options.contextSummaryEnabled &&
+          !fixedReply &&
           !subtopics &&
           initial.inputText !== null &&
           typeof context !== 'string' &&
@@ -355,6 +406,7 @@ export function createRunner(
         let generating: RunActivity | undefined;
         let awaitingWeatherAnswer = false;
         let modelStarted = false;
+        let recoveringStream = false;
         let startGeneration:
           ((correction?: string) => AsyncIterator<unknown>) | undefined;
         if (!localAnswer) {
@@ -392,9 +444,15 @@ export function createRunner(
               : undefined;
           if (initial.memoryContext) await guard();
           const modelInput =
-            typeof input !== 'string' && memoryText
-              ? { ...input, memoryText }
+            typeof input !== 'string' && (memoryText || example)
+              ? {
+                  ...input,
+                  ...(memoryText && { memoryText }),
+                  ...(example && { evidenceOnly: true }),
+                }
               : input;
+          const allowRecovery =
+            !weather && !safety && !subtopics && typeof modelInput !== 'string';
           startGeneration = (correction?: string) =>
             model
               .generate(
@@ -405,6 +463,12 @@ export function createRunner(
                 recordUsage,
                 {
                   runId: id,
+                  ...(allowRecovery &&
+                    !correction && {
+                      streamRecovery: recoveringStream
+                        ? ('retry' as const)
+                        : ('eligible' as const),
+                    }),
                   guard,
                   beforeRetry: async () => {
                     if (correction || (subtopics && modelStarted))
@@ -422,6 +486,18 @@ export function createRunner(
         let citations = createParser();
         let correction: string | undefined;
         for (;;) {
+          if (fixedReply) {
+            if (!checkText(fixedReply) || publicationIssue(fixedReply, true))
+              throw new RunStopped('CHECK_FAILED', 'rejected');
+            await guard({ status: 'streaming' });
+            text = fixedReply;
+            hasDeltas = true;
+            yield event({
+              type: 'answer.delta',
+              answerVersion: 1,
+              delta: text,
+            });
+          }
           iterator = startGeneration?.(correction);
           try {
             while (iterator) {
@@ -564,50 +640,121 @@ export function createRunner(
               if (!checkText(text))
                 throw new RunStopped('CHECK_FAILED', 'rejected');
             }
+            if (example && citations && typeof context !== 'string') {
+              const first = citations.citations[0];
+              if (
+                !first ||
+                !/\p{L}/u.test(text.slice(0, first.start)) ||
+                text.includes('通用建议')
+              )
+                throw new CitationIssue('只保留有引用的资料原句，不另写建议');
+              const issue = detailFailure(
+                claimText,
+                citations.citations,
+                context.knowledge!,
+              );
+              if (issue)
+                throw new CitationIssue(issue.reason, issue.diagnostic);
+              // 不能让追加的示范掩盖有据段末尾悬空的冒号或未完的例子。
+              const incomplete = finalAnswerIssue(
+                text,
+                context.messages
+                  .filter((m) => m.role === 'user')
+                  .map((m) => m.content),
+                context.knowledge!,
+              );
+              if (incomplete) throw new PublicationIssue(incomplete);
+              const delta = '\n\n通用建议：' + example;
+              const problem = publicationIssue(text + delta, false);
+              if (problem) throw new PublicationIssue(problem);
+              if (!checkText(text + delta))
+                throw new RunStopped('CHECK_FAILED', 'rejected');
+              await guard({ status: 'streaming' });
+              text += delta;
+              claimText += delta;
+              yield event({ type: 'answer.delta', answerVersion: 1, delta });
+            }
             await guard({ status: 'validating' });
             yield event({ type: 'run.progress', phase: 'validating' });
             if (reasoning && !checkText(reasoning))
               throw new RunStopped('CHECK_FAILED', 'rejected');
             if (
               citations &&
+              !fixedReply &&
+              !safety &&
+              !weather &&
+              !subtopics &&
+              (general || status === 'matched') &&
+              typeof context !== 'string'
+            ) {
+              const issue = finalAnswerIssue(
+                text,
+                context.messages
+                  .filter((m) => m.role === 'user')
+                  .map((m) => m.content),
+                context.knowledge ?? [],
+              );
+              if (issue) throw new PublicationIssue(issue);
+            }
+            if (
+              citations &&
               typeof context !== 'string' &&
               context.knowledge?.length
             ) {
-              const issue = detailIssue(
+              const issue = detailFailure(
                 claimText,
                 citations.citations,
                 context.knowledge,
               );
-              if (issue) throw new CitationIssue(issue);
+              if (issue)
+                throw new CitationIssue(issue.reason, issue.diagnostic);
             }
             break;
           } catch (error) {
-            if (!(error instanceof CitationIssue)) throw error;
-            console.warn(
-              JSON.stringify({
-                event: 'knowledge.check_failed',
-                reason: error.message,
-                attempt: correction ? 2 : 1,
-              }),
-            );
-            if (
-              correction ||
-              !startGeneration ||
-              weather ||
-              safety ||
-              subtopics ||
-              typeof context === 'string' ||
-              context.knowledgeStatus !== 'matched' ||
-              !context.knowledge?.length ||
-              requests >= requestLimit
-            )
-              throw new RunStopped('CHECK_FAILED', 'rejected');
-            correction = error.message;
+            recoveringStream = error instanceof RetryableStreamError;
+            let fallback = false;
+            if (!recoveringStream) {
+              if (!(error instanceof CitationIssue)) throw error;
+              console.warn(
+                JSON.stringify({
+                  event: 'knowledge.check_failed',
+                  diagnostic: error.diagnostic,
+                  reason: error.message,
+                  attempt: correction ? 2 : 1,
+                }),
+              );
+              fallback =
+                !!correction && general && error instanceof PublicationIssue;
+              if (
+                (correction && !fallback) ||
+                !startGeneration ||
+                weather ||
+                safety ||
+                subtopics ||
+                typeof context === 'string' ||
+                (!general &&
+                  (status !== 'matched' || !context.knowledge?.length)) ||
+                (!fallback && requests >= requestLimit)
+              )
+                throw new RunStopped('CHECK_FAILED', 'rejected');
+              correction = error.message;
+              // 覆盖检查先于终答核对。一次纠正同时保留资料中的履约条件。
+              if (
+                correction === '缺标句没有唯一完整依据' &&
+                needsReturnPromise(
+                  initial.inputText ?? '',
+                  context.knowledge ?? [],
+                )
+              )
+                correction += '。' + returnReminder;
+            }
             yield event({
               type: 'answer.retract',
               answerVersion: 1,
               blockIds: blocks.map((block) => block.blockId),
-              reason: 'CHECK_FAILED',
+              reason: recoveringStream
+                ? 'UPSTREAM_RESPONSE_ERROR'
+                : 'CHECK_FAILED',
             });
             text = claimText = reasoning = '';
             blocks.length = 0;
@@ -616,6 +763,12 @@ export function createRunner(
             const previous = iterator;
             if (previous?.return)
               await waitWithAbort(() => previous.return!(), signal);
+            if (fallback) {
+              fixedReply =
+                '通用建议：' + correctionFallback(initial.inputText ?? '');
+              startGeneration = undefined;
+              continue;
+            }
             await reserveAdditional();
             yield event({ type: 'run.progress', phase: 'correcting' });
             await guard();

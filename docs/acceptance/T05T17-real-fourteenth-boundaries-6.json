@@ -1,0 +1,433 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "79122851dabca1a110304d6cfaa5a2c9529be89755cb0042e62e310c4942bdf7",
+  "cap": 30,
+  "files": {
+    "knowledge/admission.ts": "5d27d32f2000db82acc15bd5b461851b9b15c56ad5740eae9df55332d6b2d726",
+    "knowledge/answer-prompt.ts": "aa44afd8196cb281bc9d6f3277463f7e8445c742d7969ace275066e17cce2690",
+    "knowledge/claim-checks.ts": "85ea31edbae31c396428bc0d83bce85ba4aba0bf40f7b534cae03a0a57f304a3",
+    "models/google-model.ts": "9cb9c9021c8bd2f7816daad9ff854cf5e561f8bf1e5285de1ba9517ef9b3775f",
+    "runs/citation-coverage.ts": "db664360aca774b1dc92a6e97cbc89cb690948473bfbc43c6323e19c3a7bb38c",
+    "runs/runner.ts": "1dfbc272cd0414f3ad45d4f945a410dd019772fff389517463c5ff9e3a45459f",
+    "runs/citations.ts": "e7310418ec8a9ba8226e4f800ee4355b902c2bc6fce9d053c0460c8c68b9a811",
+    "knowledge/publication.ts": "9275ef23e276a62910c7347431e77a6ddab1bef8d7a2b57887eb226728c9e9dc"
+  },
+  "httpCount": 26,
+  "rows": [
+    {
+      "caseId": "ROUTINE-024",
+      "rep": 1,
+      "status": "rejected",
+      "reason": "CHECK_FAILED",
+      "provided": [
+        "1.9"
+      ],
+      "checks": [
+        {
+          "attempt": 1,
+          "reason": "缺标句没有唯一完整依据",
+          "diagnostic": {
+            "boundary": "paragraph",
+            "label": "absent",
+            "quoted": false,
+            "sentence": 4,
+            "matches": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "reason": "所引资料未完整支持效果、量值或话术",
+          "diagnostic": {
+            "citation": 1,
+            "failures": [
+              "quote"
+            ]
+          }
+        }
+      ],
+      "corrections": 1,
+      "retractions": 2,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": null,
+      "details": null,
+      "target": "1.9",
+      "rank": 13,
+      "citations": [],
+      "hit": false,
+      "elapsedMs": 20202,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 3187,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 502,
+          "ms": 5138,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2098,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2036,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 2470,
+          "recovery": false
+        }
+      ]
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "rep": 1,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "6.6"
+      ],
+      "checks": [
+        {
+          "attempt": 1,
+          "reason": "缺标句没有唯一完整依据",
+          "diagnostic": {
+            "boundary": "paragraph",
+            "label": "absent",
+            "quoted": false,
+            "sentence": 2,
+            "matches": 0
+          }
+        }
+      ],
+      "corrections": 1,
+      "retractions": 1,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "target": "6.6",
+      "rank": 3,
+      "citations": [
+        "6.6"
+      ],
+      "hit": true,
+      "elapsedMs": 12836,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 2108,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1591,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1986,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 3696,
+          "recovery": false
+        }
+      ],
+      "sha256": "c5a2b8aadf28d01ebd33bb6786adda67467504bc0a3cdb377828e8809361c512",
+      "separateExample": true,
+      "normalizedSourceMatch": true
+    },
+    {
+      "caseId": "ROUTINE-024",
+      "rep": 2,
+      "status": "rejected",
+      "reason": "CHECK_FAILED",
+      "provided": [
+        "1.9"
+      ],
+      "checks": [
+        {
+          "attempt": 1,
+          "reason": "缺标句没有唯一完整依据",
+          "diagnostic": {
+            "boundary": "paragraph",
+            "label": "absent",
+            "quoted": false,
+            "sentence": 4,
+            "matches": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "reason": "所引资料未完整支持效果、量值或话术",
+          "diagnostic": {
+            "citation": 1,
+            "failures": [
+              "quote"
+            ]
+          }
+        }
+      ],
+      "corrections": 1,
+      "retractions": 2,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": null,
+      "details": null,
+      "target": "1.9",
+      "rank": 13,
+      "citations": [],
+      "hit": false,
+      "elapsedMs": 10168,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1056,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1267,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1863,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 1668,
+          "recovery": false
+        }
+      ]
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "rep": 2,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "6.6"
+      ],
+      "checks": [
+        {
+          "attempt": 1,
+          "reason": "缺标句没有唯一完整依据",
+          "diagnostic": {
+            "boundary": "paragraph",
+            "label": "absent",
+            "quoted": false,
+            "sentence": 2,
+            "matches": 0
+          }
+        }
+      ],
+      "corrections": 1,
+      "retractions": 1,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "target": "6.6",
+      "rank": 3,
+      "citations": [
+        "6.6"
+      ],
+      "hit": true,
+      "elapsedMs": 12681,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1544,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1323,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 3632,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 2130,
+          "recovery": false
+        }
+      ],
+      "sha256": "f65cf3c12c7efb81018598755cb24417304c4fc4fcea7ffc4db86d0726164550",
+      "separateExample": true,
+      "normalizedSourceMatch": true
+    },
+    {
+      "caseId": "ROUTINE-024",
+      "rep": 3,
+      "status": "rejected",
+      "reason": "CHECK_FAILED",
+      "provided": [
+        "1.9"
+      ],
+      "checks": [
+        {
+          "attempt": 1,
+          "reason": "缺标句没有唯一完整依据",
+          "diagnostic": {
+            "boundary": "paragraph",
+            "label": "absent",
+            "quoted": false,
+            "sentence": 4,
+            "matches": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "reason": "所引资料未完整支持效果、量值或话术",
+          "diagnostic": {
+            "citation": 1,
+            "failures": [
+              "quote"
+            ]
+          }
+        }
+      ],
+      "corrections": 1,
+      "retractions": 2,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": null,
+      "details": null,
+      "target": "1.9",
+      "rank": 13,
+      "citations": [],
+      "hit": false,
+      "elapsedMs": 9514,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1112,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1615,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1527,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 1654,
+          "recovery": false
+        }
+      ]
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "rep": 3,
+      "status": "completed",
+      "reason": "OK",
+      "provided": [
+        "6.6"
+      ],
+      "checks": [
+        {
+          "attempt": 1,
+          "reason": "缺标句没有唯一完整依据",
+          "diagnostic": {
+            "boundary": "paragraph",
+            "label": "absent",
+            "quoted": false,
+            "sentence": 3,
+            "matches": 0
+          }
+        }
+      ],
+      "corrections": 1,
+      "retractions": 1,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "target": "6.6",
+      "rank": 3,
+      "citations": [
+        "6.6"
+      ],
+      "hit": true,
+      "elapsedMs": 23701,
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1453,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1697,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 502,
+          "ms": 11522,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1578,
+          "recovery": false
+        },
+        {
+          "stage": "correction",
+          "status": 200,
+          "ms": 2628,
+          "recovery": false
+        }
+      ],
+      "sha256": "f65cf3c12c7efb81018598755cb24417304c4fc4fcea7ffc4db86d0726164550",
+      "separateExample": true,
+      "normalizedSourceMatch": true
+    }
+  ],
+  "dryHttpCount": 0
+}

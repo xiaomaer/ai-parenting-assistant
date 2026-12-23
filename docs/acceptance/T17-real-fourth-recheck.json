@@ -1,0 +1,169 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "D04",
+      "attempt": "D04",
+      "group": "完整",
+      "sha256": "22c2c0b58722cb5e5d476f571092e83fe57d26815afb36437dd6830a3402e7ce",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "首稿触发缺口冲突检查，纠正后保留定义、相关、相称与尊重，未再全盘否认。",
+      "marks": 3,
+      "normalizedMatches": 3,
+      "points": [
+        {
+          "point": "相关",
+          "support": "有据"
+        },
+        {
+          "point": "相称",
+          "support": "有据"
+        },
+        {
+          "point": "尊重孩子",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "L04",
+      "attempt": "L04",
+      "group": "完整",
+      "sha256": "dfdae060e8fdd9440547b634b4a016d37fa93afdbe76da2cff2b637f2629187c",
+      "assessment": "需改",
+      "checks": [
+        false,
+        true,
+        false
+      ],
+      "notes": "有直接引语，但缺少明确的私下邀请，擅自引入公园抢玩具和积木，句意不清。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "points": [
+        {
+          "point": "平和避免羞辱",
+          "support": "有据"
+        },
+        {
+          "point": "相关后果的替代说法",
+          "support": "遗漏"
+        }
+      ],
+      "completeWithEvidence": false,
+      "origin": "model"
+    },
+    {
+      "id": "M04a",
+      "attempt": "M04a",
+      "group": "前情",
+      "sha256": null,
+      "assessment": "未完成",
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "notes": "生成阶段502未能给出前情，未启动依赖该前情的追问。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": null
+    },
+    {
+      "id": "P01",
+      "attempt": "P01",
+      "group": "部分",
+      "sha256": "a78e0181d5c77044a093bd95a01809ffd7685dd6f2f29fb730de484b3cc8a107",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "自理目标和步骤缺口分开，通用建议示范撑开领口、穿袖和暂停，未归为资料原话。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "supportedPartCited": true,
+      "gapHandled": true,
+      "origin": "model"
+    },
+    {
+      "id": "R01",
+      "attempt": "R01",
+      "group": "日常",
+      "sha256": null,
+      "assessment": "未完成",
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "notes": "生成阶段返回502，未收到终答，保留整批记录中的原有内容问题。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": null
+    },
+    {
+      "id": "ROUTINE-048",
+      "attempt": "ROUTINE-048",
+      "group": "标准",
+      "sha256": "6804c4176b321521bc24130dd18c0af494f29c331a4455718729c2d437960bfe",
+      "assessment": "需改",
+      "checks": [
+        false,
+        true,
+        false
+      ],
+      "notes": "给出读书结束点，但默认书架，缺与孩子共同决定如何结束，拒绝处理仍较抽象。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "S05",
+      "attempt": "S05",
+      "group": "完整",
+      "sha256": "1c30fc1af2a4828ffba843edc043840f4e0fe086966ff0df1ccfb5f5bdb69a77",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "短暂分离、亲近照护人、告别和按时返回完整，未再否认相关练习。",
+      "marks": 5,
+      "normalizedMatches": 4,
+      "points": [
+        {
+          "point": "短暂分离",
+          "support": "有据"
+        },
+        {
+          "point": "熟悉的照护人",
+          "support": "有据"
+        },
+        {
+          "point": "告别",
+          "support": "有据"
+        },
+        {
+          "point": "按约返回",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    }
+  ]
+}

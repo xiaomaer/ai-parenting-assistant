@@ -80,6 +80,11 @@ export function KnowledgeDetailPage() {
             <State row={s} />
             {s.count} 个片段
           </div>
+          {s.indexMismatch && (
+            <p role="alert">
+              索引配置已变更，当前问答无法检索此资料。请核对授权并重新导入。
+            </p>
+          )}
           {s.error && <p role="alert">{s.error}</p>}
           {p && (
             <>

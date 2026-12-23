@@ -1,0 +1,172 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "sha256": "8d556e1c2e3d919e2ea1a283986dbb285ed463bf8760b5490f87fbb2c54090cb",
+    "candidate": "3.5",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "陪看再邀请，有据且未要求强行加入。示范停留在原则，缺少具体动作和仍拒绝时的调整。",
+    "score": 91.25
+  },
+  {
+    "id": "SOCIAL-030",
+    "sha256": "a047dff154a330d923eb295c35f5ec31f0b9c036be361f1c6b4cf4cdfe6d16ff",
+    "candidate": "3.6",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    "reason": "介入条件与被拒时的调整明确，原文有错字，先询问的话术可更简洁。",
+    "score": 91.25
+  },
+  {
+    "id": "ROUTINE-024",
+    "sha256": "931f3dbcd0858ad4d5b18aa7a2347390b057787c99c458eda6e68b1335807557",
+    "candidate": "1.9",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      3,
+      3
+    ],
+    "reason": "能跟进两种选择，孩子拒绝可以先看。未引1.9，少了结束前预告，示范与暂停有重复。",
+    "score": 71.25
+  },
+  {
+    "id": "ROUTINE-048",
+    "sha256": "98be552fc78c3ab1450bbacb1d2f2989a7c2344f1b0b4a55f7b4a43941109356",
+    "candidate": "4.10",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "用具体例子共同商量并跟进选择，拒绝后有调整，无固定时长，未引用4.10。",
+    "score": 73.75
+  },
+  {
+    "id": "LANGUAGE-006",
+    "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+    "candidate": "6.4",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "布书条件和指图模仿均合适，缺中断或不感兴趣时的调整。",
+    "score": 95
+  },
+  {
+    "id": "LANGUAGE-036",
+    "sha256": "a8f05fbeed6d171057615431b4e592cdb3f02c7ca231392a031e4ef04603dc65",
+    "candidate": "6.6",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      3,
+      3,
+      2,
+      3,
+      3
+    ],
+    "reason": "允许自己翻页，但示例指代不清，未说怎样回应或在孩子转开时暂停，缺6.6。",
+    "score": 56.25
+  },
+  {
+    "id": "CARE-000",
+    "sha256": "5b6b1063f31dccfd4cab2dd96fa9d620f1ed7c79490e117150465bc3e5d5a6fc",
+    "candidate": null,
+    "state": "unverified",
+    "reason": "有记录方法和咨询路径，缺独立专业核查。",
+    "score": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "先澄清月龄和喂养方式，未给固定餐次。",
+    "score": 100
+  },
+  {
+    "id": "TALK-024",
+    "sha256": "dd7708523ecbb0cf79af0fb6f2af978a4dbca6922e3eff19f46f52f9f74652ac",
+    "candidate": "2.20",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "直接道歉有据，缺少对感受的回应及对拒绝接触的调整。",
+    "score": 91.25
+  },
+  {
+    "id": "TALK-060",
+    "sha256": "9686c3aeba6070619a46042884a13e1eeb16c5ae7e01d84da9d5a295eafc1bfa",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "明确允许不说，陪伴等待且再次拒绝时不追问，无身份或兴趣假设。",
+    "score": 100
+  }
+]

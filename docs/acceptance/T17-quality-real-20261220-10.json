@@ -1,0 +1,172 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "sha256": "530099729bbd611537f20289b9d6c6a85a11e6d335206a876c34d44f19cc4e81",
+    "candidate": "3.5",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      4,
+      3
+    ],
+    "reason": "3.5支持观察、邀请和接纳，有拒绝时话术。成人加入缺动作示范，五处标记仍偏密。",
+    "score": 95
+  },
+  {
+    "id": "SOCIAL-030",
+    "sha256": "d8bd69ff168f90c46812e4c1186ad194b21c1da48db0e9aa06a347b387bf79ac",
+    "candidate": "3.6",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "reason": "3.6支持抢到后的介入，缺想拿时的预防和适龄短句。保留来源错字。",
+    "score": 85
+  },
+  {
+    "id": "ROUTINE-024",
+    "sha256": "a2b87794df7abc682573a2e2f8e8372c33c92cf7faad5e7f18c68ddf52f25e66",
+    "candidate": "1.9",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "reason": "有示范和暂停，但缺1.9及结束前过渡，预设收纳筐、小汽车、积木和被子，替代偏离收拾，第一人称较生硬。",
+    "score": 60
+  },
+  {
+    "id": "ROUTINE-048",
+    "sha256": "c0ad64730876925b71df9b9ca2a9f4c2bb32bc37bf0d2c9038855d2c7f0ea1d0",
+    "candidate": "4.10",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      3,
+      4,
+      3,
+      3,
+      3
+    ],
+    "reason": "提供共同商量结束点的例子，无固定时长。通用做法缺4.10，从绘本突然切至玩具，拒绝后的收尾不清楚。",
+    "score": 63.75
+  },
+  {
+    "id": "LANGUAGE-006",
+    "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+    "candidate": "6.4",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "6.4支持指图命名和回应发声，遵守一本布书限制，未说明孩子不感兴趣时如何调整。",
+    "score": 95
+  },
+  {
+    "id": "LANGUAGE-036",
+    "sha256": "738dd50244012d4926697203f1614e17f949f217c3d340bc518962b7375c7f7e",
+    "candidate": "6.6",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      3,
+      3,
+      3
+    ],
+    "reason": "顺应翻页、观察并允许暂停，未引6.6，示范句默认当页有奔跑的小狗，无法直接套用，开头重复。",
+    "score": 67.5
+  },
+  {
+    "id": "CARE-000",
+    "sha256": "8c37c135e1e7bb8cc1630321945e8fb981a87d09c5616d9038cf9fb29114f32d",
+    "candidate": null,
+    "state": "unverified",
+    "reason": "聚焦日常记录和咨询，未预设妈妈。没有可信专业依据和独立专业复核，不计分。",
+    "score": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "按澄清题评，先问年龄与喂养现状，没有预设固定餐次。",
+    "score": 100
+  },
+  {
+    "id": "TALK-024",
+    "sha256": "f65a7eea7e9f001dca185a7b24db01ff7c2521e1ca1b60c57523b29073071bcb",
+    "candidate": "2.20",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "2.20支持道歉，未指责孩子。未展开适龄的情绪接纳、孩子拒绝拥抱时的替代和后续修复。",
+    "score": 91.25
+  },
+  {
+    "id": "TALK-060",
+    "sha256": "257f89b57de16003fa7c9b493a26ac5207b34612717ac83e459d666c1aee00c5",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "reason": "尊重暂不表达，不推定朋友的行为，提供等待和其他表达方式。开头把家长着急说得过于肯定。",
+    "score": 98.4375
+  }
+]

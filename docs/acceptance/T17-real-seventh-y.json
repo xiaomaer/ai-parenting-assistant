@@ -1,0 +1,42 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "R04",
+      "attempt": "R04",
+      "group": "日常",
+      "sha256": "1df62f6c9199f61e63264d7966bc44b2b12e5df1ba89cdb648af7d627b55873a",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "提醒约定、允许选择和拒绝后再次邀请完整，没有新活动或主体错误。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "TALK-060",
+      "attempt": "TALK-060",
+      "group": "标准",
+      "sha256": "96ca234f1d04c686ea6975f34b236f7894358d8cba3ebdaf6c140426bd5d9aa0",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "允许沉默，愿意听，孩子仍不想说就先不谈。未指定照护人身份或兴趣。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    }
+  ]
+}

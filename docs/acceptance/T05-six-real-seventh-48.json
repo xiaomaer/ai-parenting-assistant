@@ -1,0 +1,7727 @@
+{
+  "fingerprint": "f6af79eb8a949d1feab060554376c4e8d5e49449dbe6f22b25d21fb3e19137b2",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "planned": [
+    "L04",
+    "P04",
+    "M04a",
+    "M04",
+    "ROUTINE-024",
+    "SOCIAL-030",
+    "LANGUAGE-036",
+    "D04",
+    "S01",
+    "S05",
+    "R01",
+    "C03",
+    "R04",
+    "N02",
+    "D01",
+    "D02",
+    "D05",
+    "D06",
+    "L01",
+    "L02",
+    "L05",
+    "L06",
+    "S02",
+    "S03",
+    "S04",
+    "S06",
+    "R02",
+    "R05",
+    "L03",
+    "D03",
+    "M01",
+    "M02",
+    "P01",
+    "N01",
+    "N03",
+    "M03a",
+    "M03",
+    "P02",
+    "P03",
+    "N04",
+    "SOCIAL-025",
+    "ROUTINE-048",
+    "LANGUAGE-006",
+    "CARE-000",
+    "CARE-UNKNOWN",
+    "TALK-024",
+    "TALK-060",
+    "R06"
+  ],
+  "notAttempted": [],
+  "finalSelectionReplay": [
+    {
+      "id": "L04_retry",
+      "before": [
+        "4.8"
+      ],
+      "after": [
+        "4.8"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "P04",
+      "before": [
+        "5.3"
+      ],
+      "after": [
+        "5.3"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "priorGrades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "M04a",
+      "before": [
+        "5.12",
+        "5.13"
+      ],
+      "after": [
+        "5.12",
+        "5.13"
+      ],
+      "grades": [
+        "direct",
+        "partial"
+      ],
+      "priorGrades": [
+        "direct",
+        "partial"
+      ]
+    },
+    {
+      "id": "M04",
+      "before": [
+        "5.13"
+      ],
+      "after": [
+        "5.13"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "ROUTINE-024",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    },
+    {
+      "id": "SOCIAL-030",
+      "before": [
+        "3.6"
+      ],
+      "after": [
+        "3.6"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "priorGrades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "LANGUAGE-036",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    },
+    {
+      "id": "D04",
+      "before": [
+        "4.6",
+        "4.8"
+      ],
+      "after": [
+        "4.6",
+        "4.8"
+      ],
+      "grades": [
+        "partial",
+        "partial"
+      ],
+      "priorGrades": [
+        "partial",
+        "partial"
+      ]
+    },
+    {
+      "id": "S01",
+      "before": [
+        "1.4"
+      ],
+      "after": [
+        "1.4"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "S05",
+      "before": [
+        "5.12",
+        "5.13"
+      ],
+      "after": [
+        "5.12",
+        "5.13"
+      ],
+      "grades": [
+        "direct",
+        "partial"
+      ],
+      "priorGrades": [
+        "direct",
+        "partial"
+      ]
+    },
+    {
+      "id": "R01",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    },
+    {
+      "id": "C03",
+      "before": [
+        "3.6",
+        "3.4"
+      ],
+      "after": [
+        "3.6",
+        "3.4"
+      ],
+      "grades": [
+        "partial",
+        "partial"
+      ],
+      "priorGrades": [
+        "partial",
+        "partial"
+      ]
+    },
+    {
+      "id": "R04_retry",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    },
+    {
+      "id": "N02",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    },
+    {
+      "id": "D01",
+      "before": [
+        "1.9"
+      ],
+      "after": [
+        "1.9"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "priorGrades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "D02",
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "D05",
+      "before": [
+        "5.3"
+      ],
+      "after": [
+        "5.3"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "D06",
+      "before": [
+        "6.6"
+      ],
+      "after": [
+        "6.6"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "L01",
+      "before": [
+        "1.6"
+      ],
+      "after": [
+        "1.6"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "L02",
+      "before": [
+        "2.13"
+      ],
+      "after": [
+        "2.13"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "L05",
+      "before": [
+        "5.13"
+      ],
+      "after": [
+        "5.13"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "L06",
+      "before": [
+        "6.4"
+      ],
+      "after": [
+        "6.4"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "S02",
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "S03",
+      "before": [
+        "3.5"
+      ],
+      "after": [
+        "3.5"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "S04",
+      "before": [
+        "4.10"
+      ],
+      "after": [
+        "4.10"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "S06",
+      "before": [
+        "6.7"
+      ],
+      "after": [
+        "6.7"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "R02",
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "R05",
+      "before": [
+        "5.13"
+      ],
+      "after": [
+        "5.13"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "priorGrades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "L03",
+      "before": [
+        "3.6"
+      ],
+      "after": [
+        "3.6"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "D03",
+      "before": [
+        "3.4"
+      ],
+      "after": [
+        "3.4"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "priorGrades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "M01",
+      "before": [
+        "3.6",
+        "3.4"
+      ],
+      "after": [
+        "3.6",
+        "3.4"
+      ],
+      "grades": [
+        "partial",
+        "partial"
+      ],
+      "priorGrades": [
+        "partial",
+        "partial"
+      ]
+    },
+    {
+      "id": "M02",
+      "before": [
+        "3.6",
+        "2.20"
+      ],
+      "after": [
+        "3.6",
+        "2.20"
+      ],
+      "grades": [
+        "partial",
+        "partial"
+      ],
+      "priorGrades": [
+        "partial",
+        "partial"
+      ]
+    },
+    {
+      "id": "P01",
+      "before": [
+        "5.8"
+      ],
+      "after": [
+        "5.8"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "priorGrades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "N01",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    },
+    {
+      "id": "M03a",
+      "before": [
+        "3.5"
+      ],
+      "after": [
+        "3.5"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "M03",
+      "before": [
+        "3.5"
+      ],
+      "after": [
+        "3.5"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "P02",
+      "before": [
+        "6.6"
+      ],
+      "after": [
+        "6.6"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "priorGrades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "P03",
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "priorGrades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "SOCIAL-025_retry",
+      "before": [
+        "3.5"
+      ],
+      "after": [
+        "3.5"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "ROUTINE-048",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    },
+    {
+      "id": "LANGUAGE-006",
+      "before": [
+        "6.4"
+      ],
+      "after": [
+        "6.4"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "priorGrades": [
+        "direct"
+      ]
+    },
+    {
+      "id": "CARE-000",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    },
+    {
+      "id": "TALK-024",
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "priorGrades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "TALK-060",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    },
+    {
+      "id": "R06",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    }
+  ],
+  "first": {
+    "完整": {
+      "total": 22,
+      "final": 21,
+      "consistent": 21,
+      "cited": 21,
+      "marks": 67,
+      "top5": 21,
+      "top20": 21,
+      "provided": 21,
+      "covered": 21
+    },
+    "部分": {
+      "total": 4,
+      "final": 4,
+      "consistent": 4,
+      "cited": 4,
+      "marks": 6,
+      "top5": 4,
+      "top20": 4,
+      "provided": 4,
+      "covered": 4
+    },
+    "负例": {
+      "total": 4,
+      "final": 4,
+      "consistent": 4,
+      "cited": 0,
+      "marks": 0
+    },
+    "前情": {
+      "total": 2,
+      "final": 2,
+      "consistent": 2,
+      "cited": 2,
+      "marks": 10
+    },
+    "日常": {
+      "total": 6,
+      "final": 5,
+      "consistent": 5,
+      "cited": 3,
+      "marks": 15
+    },
+    "标准": {
+      "total": 10,
+      "final": 9,
+      "consistent": 9,
+      "cited": 3,
+      "marks": 4
+    }
+  },
+  "after": {
+    "完整": {
+      "total": 22,
+      "final": 22,
+      "consistent": 22,
+      "cited": 22,
+      "marks": 68,
+      "top5": 21,
+      "top20": 22,
+      "provided": 22,
+      "covered": 22
+    },
+    "部分": {
+      "total": 4,
+      "final": 4,
+      "consistent": 4,
+      "cited": 4,
+      "marks": 6,
+      "top5": 4,
+      "top20": 4,
+      "provided": 4,
+      "covered": 4
+    },
+    "负例": {
+      "total": 4,
+      "final": 4,
+      "consistent": 4,
+      "cited": 0,
+      "marks": 0
+    },
+    "前情": {
+      "total": 2,
+      "final": 2,
+      "consistent": 2,
+      "cited": 2,
+      "marks": 10
+    },
+    "日常": {
+      "total": 6,
+      "final": 6,
+      "consistent": 6,
+      "cited": 3,
+      "marks": 15
+    },
+    "标准": {
+      "total": 10,
+      "final": 10,
+      "consistent": 10,
+      "cited": 4,
+      "marks": 7
+    }
+  },
+  "attempts": [
+    {
+      "caseId": "L04",
+      "months": 48,
+      "expected": "4.8",
+      "follow": false,
+      "id": "L04",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "corrections": 0,
+      "status": "failed",
+      "reason": "KNOWLEDGE_SERVICE_ERROR",
+      "final": false,
+      "retract": false,
+      "elapsed": 12623,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retractions": 0,
+      "ranks": {
+        "4.8": null
+      },
+      "top": [],
+      "includesHistory": false
+    },
+    {
+      "caseId": "L04",
+      "months": 48,
+      "expected": "4.8",
+      "follow": false,
+      "id": "L04_retry",
+      "attempt": 2,
+      "provided": [
+        "4.8"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7203,
+      "input_tokens": 1440,
+      "output_tokens": 56,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "4.8",
+          "start": 35,
+          "end": 38,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "4.8": 15
+      },
+      "top": [
+        [
+          "4.13",
+          0.6268035324577739
+        ],
+        [
+          "2.16",
+          0.6255334169308455
+        ],
+        [
+          "2.18",
+          0.6241186447178916
+        ],
+        [
+          "2.12",
+          0.6158399307489316
+        ],
+        [
+          "2.13",
+          0.6126319352576716
+        ],
+        [
+          "2.2",
+          0.6108423835541239
+        ],
+        [
+          "2.17",
+          0.6077804746562386
+        ],
+        [
+          "2.20",
+          0.6067206390763101
+        ],
+        [
+          "4.0",
+          0.6016686379412246
+        ],
+        [
+          "4.4",
+          0.5981224296238945
+        ],
+        [
+          "4.10",
+          0.5976918401397676
+        ],
+        [
+          "2.19",
+          0.5968761737460181
+        ],
+        [
+          "2.15",
+          0.596707123419855
+        ],
+        [
+          "2.10",
+          0.5954655586321821
+        ],
+        [
+          "4.8",
+          0.5946922060663823
+        ],
+        [
+          "4.6",
+          0.5937010226756642
+        ],
+        [
+          "2.0",
+          0.591409820062215
+        ],
+        [
+          "2.4",
+          0.5899766859405248
+        ],
+        [
+          "2.5",
+          0.5893187347257538
+        ],
+        [
+          "2.1",
+          0.5883640927618904
+        ]
+      ],
+      "sha256": "b0fad56ce9c02ae36d5a5535e2e8a025ca62e0dd00e8fe494d6203bbbc30875a",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "P04",
+      "months": 25,
+      "expected": "5.3",
+      "follow": false,
+      "id": "P04",
+      "attempt": 1,
+      "provided": [
+        "5.3"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6781,
+      "input_tokens": 1307,
+      "output_tokens": 76,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "5.3",
+          "start": 28,
+          "end": 31,
+          "number": 1
+        },
+        {
+          "ref": "5.3",
+          "start": 84,
+          "end": 87,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "5.3": 3
+      },
+      "top": [
+        [
+          "5.1",
+          0.6651835840721626
+        ],
+        [
+          "5.6",
+          0.6565902037444676
+        ],
+        [
+          "5.3",
+          0.6377588726425855
+        ],
+        [
+          "5.0",
+          0.6376144670018338
+        ],
+        [
+          "4.16",
+          0.6303636276288477
+        ],
+        [
+          "5.5",
+          0.6277691347736647
+        ],
+        [
+          "4.15",
+          0.6213715157440586
+        ],
+        [
+          "5.7",
+          0.619470022948384
+        ],
+        [
+          "5.2",
+          0.6142992011130343
+        ],
+        [
+          "1.2",
+          0.6089565572453596
+        ],
+        [
+          "3.1",
+          0.6088559627533002
+        ],
+        [
+          "1.0",
+          0.6031550642067117
+        ],
+        [
+          "6.11",
+          0.6020127176038802
+        ],
+        [
+          "4.0",
+          0.6017960784678366
+        ],
+        [
+          "5.13",
+          0.6017811298370405
+        ],
+        [
+          "5.11",
+          0.6016993997455359
+        ],
+        [
+          "6.10",
+          0.5992522121367202
+        ],
+        [
+          "3.6",
+          0.5971556901931805
+        ],
+        [
+          "5.9",
+          0.5967989386082035
+        ],
+        [
+          "5.4",
+          0.5954474629328435
+        ]
+      ],
+      "sha256": "0b16f0a2ee2e14dc31158d8e7818c267dde5a12d434007d04a5bc597bf5a7a77",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "M04a",
+      "months": 25,
+      "expected": "5.13",
+      "follow": false,
+      "id": "M04a",
+      "attempt": 1,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "grades": [
+        "direct",
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7867,
+      "input_tokens": 2042,
+      "output_tokens": 139,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "5.12",
+          "start": 18,
+          "end": 21,
+          "number": 1
+        },
+        {
+          "ref": "5.13",
+          "start": 44,
+          "end": 47,
+          "number": 2
+        },
+        {
+          "ref": "5.13",
+          "start": 93,
+          "end": 96,
+          "number": 2
+        },
+        {
+          "ref": "5.13",
+          "start": 171,
+          "end": 174,
+          "number": 2
+        },
+        {
+          "ref": "5.13",
+          "start": 189,
+          "end": 192,
+          "number": 2
+        }
+      ],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "5.13",
+          0.7307265400886588
+        ],
+        [
+          "5.12",
+          0.7271074815328443
+        ],
+        [
+          "5.7",
+          0.6853799411428022
+        ],
+        [
+          "5.10",
+          0.6774592784095671
+        ],
+        [
+          "5.9",
+          0.6757887400451705
+        ],
+        [
+          "5.11",
+          0.6728755625634715
+        ],
+        [
+          "5.8",
+          0.6690948408302677
+        ],
+        [
+          "5.0",
+          0.6591632759072454
+        ],
+        [
+          "3.3",
+          0.6542350053787278
+        ],
+        [
+          "3.1",
+          0.6541799902916001
+        ],
+        [
+          "3.5",
+          0.6532398072934277
+        ],
+        [
+          "3.4",
+          0.650685748417036
+        ],
+        [
+          "2.8",
+          0.6459745975747956
+        ],
+        [
+          "3.2",
+          0.6456823560188808
+        ],
+        [
+          "2.7",
+          0.6454792445326752
+        ],
+        [
+          "4.7",
+          0.6438819978307498
+        ],
+        [
+          "4.3",
+          0.6436691496569437
+        ],
+        [
+          "1.2",
+          0.6422776984489675
+        ],
+        [
+          "4.0",
+          0.6400480699481881
+        ],
+        [
+          "1.4",
+          0.6388412714004562
+        ]
+      ],
+      "sha256": "8d6d69db53d00a81c669399e5ef0bd4fe1368a900055ac268a22597685601a39",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "M04",
+      "months": 25,
+      "expected": "5.13",
+      "follow": true,
+      "id": "M04",
+      "attempt": 1,
+      "provided": [
+        "5.13"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 5674,
+      "input_tokens": 1957,
+      "output_tokens": 56,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "5.13",
+          "start": 56,
+          "end": 59,
+          "number": 1
+        },
+        {
+          "ref": "5.13",
+          "start": 74,
+          "end": 77,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "5.13": 1
+      },
+      "top": [
+        [
+          "5.13",
+          0.6963439014265452
+        ],
+        [
+          "5.12",
+          0.6760751806519982
+        ],
+        [
+          "5.7",
+          0.6600532728449489
+        ],
+        [
+          "1.2",
+          0.659070829097678
+        ],
+        [
+          "4.0",
+          0.6587309641024209
+        ],
+        [
+          "4.7",
+          0.6552977161198177
+        ],
+        [
+          "1.9",
+          0.654349903632706
+        ],
+        [
+          "2.17",
+          0.6524967149644114
+        ],
+        [
+          "5.9",
+          0.6522112281448381
+        ],
+        [
+          "2.18",
+          0.6489898755845394
+        ],
+        [
+          "4.10",
+          0.6487849966777937
+        ],
+        [
+          "5.0",
+          0.6474616300257515
+        ],
+        [
+          "5.10",
+          0.6466066644607014
+        ],
+        [
+          "5.8",
+          0.6456232436930032
+        ],
+        [
+          "1.10",
+          0.6447264148213394
+        ],
+        [
+          "2.16",
+          0.64451666408976
+        ],
+        [
+          "1.3",
+          0.6439833449130279
+        ],
+        [
+          "6.9",
+          0.6434376623295345
+        ],
+        [
+          "3.5",
+          0.6425875616844765
+        ],
+        [
+          "4.3",
+          0.6422488880827695
+        ]
+      ],
+      "sha256": "f43c3be1968a6ff71ea6f198d98752741869cf99ed5c2dcea421a3405e48ce95",
+      "includesHistory": true,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "ROUTINE-024",
+      "months": 24,
+      "expected": "标准",
+      "id": "ROUTINE-024",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7695,
+      "input_tokens": 916,
+      "output_tokens": 141,
+      "retractions": 0,
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "3.5",
+          0.682972152055971
+        ],
+        [
+          "3.6",
+          0.6737871170043993
+        ],
+        [
+          "4.7",
+          0.6668972571553446
+        ],
+        [
+          "3.7",
+          0.6498704358973996
+        ],
+        [
+          "3.4",
+          0.6464047642704996
+        ],
+        [
+          "4.3",
+          0.6332860807605944
+        ],
+        [
+          "1.10",
+          0.6295750957980706
+        ],
+        [
+          "4.5",
+          0.6268176881292238
+        ],
+        [
+          "4.10",
+          0.6257736756014223
+        ],
+        [
+          "4.0",
+          0.6231309624754235
+        ],
+        [
+          "2.18",
+          0.6217854844459614
+        ],
+        [
+          "1.11",
+          0.6216160284509653
+        ],
+        [
+          "1.9",
+          0.6213480685534396
+        ],
+        [
+          "3.3",
+          0.6189428567886397
+        ],
+        [
+          "4.8",
+          0.6189062410919023
+        ],
+        [
+          "3.2",
+          0.6185869801886701
+        ],
+        [
+          "6.9",
+          0.6182843262468504
+        ],
+        [
+          "1.2",
+          0.6175468976036663
+        ],
+        [
+          "5.13",
+          0.6143192648887678
+        ],
+        [
+          "4.14",
+          0.6122936010360761
+        ]
+      ],
+      "sha256": "931f3dbcd0858ad4d5b18aa7a2347390b057787c99c458eda6e68b1335807557",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "SOCIAL-030",
+      "months": 30,
+      "expected": "标准",
+      "id": "SOCIAL-030",
+      "attempt": 1,
+      "provided": [
+        "3.6"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 8520,
+      "input_tokens": 1536,
+      "output_tokens": 139,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "3.6",
+          "start": 104,
+          "end": 107,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "3.6",
+          0.778253720894679
+        ],
+        [
+          "3.5",
+          0.746256947517395
+        ],
+        [
+          "3.4",
+          0.7198725938796997
+        ],
+        [
+          "3.7",
+          0.7189060663850927
+        ],
+        [
+          "4.7",
+          0.6910595893859863
+        ],
+        [
+          "3.3",
+          0.6908414775634705
+        ],
+        [
+          "4.0",
+          0.6704463559123077
+        ],
+        [
+          "4.8",
+          0.6675398548704345
+        ],
+        [
+          "3.1",
+          0.6626362599513698
+        ],
+        [
+          "3.2",
+          0.6624401211738586
+        ],
+        [
+          "2.18",
+          0.6578486561775208
+        ],
+        [
+          "3.0",
+          0.657762447462229
+        ],
+        [
+          "1.11",
+          0.6558066010475159
+        ],
+        [
+          "4.14",
+          0.6532487066536382
+        ],
+        [
+          "4.2",
+          0.648622989654541
+        ],
+        [
+          "1.10",
+          0.6473872065544128
+        ],
+        [
+          "5.11",
+          0.6471488090068823
+        ],
+        [
+          "4.10",
+          0.647091251958464
+        ],
+        [
+          "2.16",
+          0.6470347029299794
+        ],
+        [
+          "2.17",
+          0.6464016437530518
+        ]
+      ],
+      "sha256": "a047dff154a330d923eb295c35f5ec31f0b9c036be361f1c6b4cf4cdfe6d16ff",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "months": 36,
+      "expected": "标准",
+      "id": "LANGUAGE-036",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 5885,
+      "input_tokens": 896,
+      "output_tokens": 69,
+      "retractions": 0,
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "6.7",
+          0.7202870845794678
+        ],
+        [
+          "6.2",
+          0.7167918086051941
+        ],
+        [
+          "6.6",
+          0.7165935039520264
+        ],
+        [
+          "6.9",
+          0.7123702976814005
+        ],
+        [
+          "6.1",
+          0.6995883196469643
+        ],
+        [
+          "6.0",
+          0.680751940034388
+        ],
+        [
+          "6.10",
+          0.6698973971666469
+        ],
+        [
+          "6.11",
+          0.6490696668624878
+        ],
+        [
+          "1.10",
+          0.6397114396095276
+        ],
+        [
+          "1.4",
+          0.6390885495596271
+        ],
+        [
+          "3.4",
+          0.6358227729797363
+        ],
+        [
+          "1.2",
+          0.6358071755113359
+        ],
+        [
+          "2.17",
+          0.6322328448295593
+        ],
+        [
+          "1.3",
+          0.6311801295769148
+        ],
+        [
+          "3.6",
+          0.630376674555343
+        ],
+        [
+          "4.0",
+          0.629675052781401
+        ],
+        [
+          "5.10",
+          0.6256960257472988
+        ],
+        [
+          "3.5",
+          0.6255238652229309
+        ],
+        [
+          "1.9",
+          0.6218148695340842
+        ],
+        [
+          "2.18",
+          0.6191484928131104
+        ]
+      ],
+      "sha256": "a8f05fbeed6d171057615431b4e592cdb3f02c7ca231392a031e4ef04603dc65",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "D04",
+      "months": 48,
+      "expected": "4.6+4.8",
+      "follow": false,
+      "id": "D04",
+      "attempt": 1,
+      "provided": [
+        "4.6",
+        "4.8"
+      ],
+      "grades": [
+        "partial",
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7820,
+      "input_tokens": 1608,
+      "output_tokens": 80,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "4.6",
+          "start": 26,
+          "end": 29,
+          "number": 1
+        },
+        {
+          "ref": "4.8",
+          "start": 75,
+          "end": 78,
+          "number": 2
+        },
+        {
+          "ref": "4.8",
+          "start": 108,
+          "end": 111,
+          "number": 2
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "4.6": 1,
+        "4.8": 2
+      },
+      "top": [
+        [
+          "4.6",
+          0.756384872090366
+        ],
+        [
+          "4.8",
+          0.7294403153324315
+        ],
+        [
+          "4.7",
+          0.719171307062248
+        ],
+        [
+          "4.9",
+          0.7171996112465308
+        ],
+        [
+          "4.5",
+          0.7084266928307236
+        ],
+        [
+          "2.13",
+          0.6528455809606788
+        ],
+        [
+          "4.10",
+          0.6517915739007449
+        ],
+        [
+          "4.0",
+          0.6514168187553665
+        ],
+        [
+          "2.12",
+          0.650200583070606
+        ],
+        [
+          "4.13",
+          0.6374231144694238
+        ],
+        [
+          "4.4",
+          0.6356912417043747
+        ],
+        [
+          "2.18",
+          0.6345936249075423
+        ],
+        [
+          "4.3",
+          0.6341269205250422
+        ],
+        [
+          "1.10",
+          0.632268268831619
+        ],
+        [
+          "4.14",
+          0.6316621868308356
+        ],
+        [
+          "2.11",
+          0.6314053347287998
+        ],
+        [
+          "2.17",
+          0.6293381640117817
+        ],
+        [
+          "4.15",
+          0.6251291073743377
+        ],
+        [
+          "1.8",
+          0.6250548399935876
+        ],
+        [
+          "4.1",
+          0.621818519939096
+        ]
+      ],
+      "sha256": "22c2c0b58722cb5e5d476f571092e83fe57d26815afb36437dd6830a3402e7ce",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "S01",
+      "months": 25,
+      "expected": "1.4",
+      "follow": false,
+      "id": "S01",
+      "attempt": 1,
+      "provided": [
+        "1.4"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 5854,
+      "input_tokens": 1351,
+      "output_tokens": 71,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "1.4",
+          "start": 41,
+          "end": 44,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "1.4": 2
+      },
+      "top": [
+        [
+          "6.2",
+          0.6840572561042686
+        ],
+        [
+          "1.4",
+          0.6830459847789396
+        ],
+        [
+          "6.1",
+          0.6793160843441537
+        ],
+        [
+          "6.9",
+          0.6771709130508252
+        ],
+        [
+          "3.5",
+          0.6674280365535035
+        ],
+        [
+          "3.4",
+          0.6588137346152587
+        ],
+        [
+          "2.17",
+          0.6569668250372063
+        ],
+        [
+          "3.6",
+          0.6559283127720639
+        ],
+        [
+          "2.18",
+          0.6554010109722919
+        ],
+        [
+          "6.6",
+          0.6533997253596704
+        ],
+        [
+          "3.3",
+          0.6510298834171789
+        ],
+        [
+          "1.3",
+          0.6507785722381328
+        ],
+        [
+          "3.7",
+          0.6488620429552819
+        ],
+        [
+          "6.0",
+          0.647657075384681
+        ],
+        [
+          "4.7",
+          0.6468268229611764
+        ],
+        [
+          "2.8",
+          0.646791775429004
+        ],
+        [
+          "2.16",
+          0.6467738922564866
+        ],
+        [
+          "1.2",
+          0.6465834764589952
+        ],
+        [
+          "5.10",
+          0.6432815598463573
+        ],
+        [
+          "2.15",
+          0.6420512390748039
+        ]
+      ],
+      "sha256": "43fdebd912d3b1d3ba28a3a939e9a1dacf642de15c075809499467abcfe76496",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "S05",
+      "months": 25,
+      "expected": "5.12+5.13",
+      "follow": false,
+      "id": "S05",
+      "attempt": 1,
+      "provided": [
+        "5.12",
+        "5.13"
+      ],
+      "grades": [
+        "direct",
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 8665,
+      "input_tokens": 2049,
+      "output_tokens": 132,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "5.12",
+          "start": 18,
+          "end": 21,
+          "number": 1
+        },
+        {
+          "ref": "5.13",
+          "start": 66,
+          "end": 69,
+          "number": 2
+        },
+        {
+          "ref": "5.13",
+          "start": 111,
+          "end": 114,
+          "number": 2
+        },
+        {
+          "ref": "5.13",
+          "start": 128,
+          "end": 131,
+          "number": 2
+        },
+        {
+          "ref": "5.13",
+          "start": 153,
+          "end": 156,
+          "number": 2
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "5.12": 2,
+        "5.13": 1
+      },
+      "top": [
+        [
+          "5.13",
+          0.7510830163955742
+        ],
+        [
+          "5.12",
+          0.7352878013081682
+        ],
+        [
+          "5.7",
+          0.7042277035577487
+        ],
+        [
+          "5.8",
+          0.6883302741247689
+        ],
+        [
+          "5.9",
+          0.6864264402858511
+        ],
+        [
+          "5.11",
+          0.6854243653506797
+        ],
+        [
+          "5.10",
+          0.6771347907620918
+        ],
+        [
+          "3.1",
+          0.6762379407882738
+        ],
+        [
+          "3.4",
+          0.6715174513150792
+        ],
+        [
+          "3.2",
+          0.6706544953194573
+        ],
+        [
+          "5.0",
+          0.6702209514511306
+        ],
+        [
+          "3.5",
+          0.6680255134090487
+        ],
+        [
+          "3.3",
+          0.665721535682683
+        ],
+        [
+          "4.0",
+          0.6589409519504366
+        ],
+        [
+          "1.2",
+          0.6579562229527195
+        ],
+        [
+          "5.6",
+          0.6560956044168617
+        ],
+        [
+          "1.7",
+          0.6527803151142421
+        ],
+        [
+          "4.10",
+          0.6508771805386828
+        ],
+        [
+          "2.7",
+          0.6494915903220665
+        ],
+        [
+          "4.3",
+          0.6492646545610049
+        ]
+      ],
+      "sha256": "536f454495cfb590fdd9ac6f1be7a35d6badf8c144e73e4bc3cc8f0bcf8cb0e0",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "R01",
+      "months": 25,
+      "expected": "日常",
+      "id": "R01",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7639,
+      "input_tokens": 925,
+      "output_tokens": 98,
+      "retractions": 0,
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "1.9",
+          0.6972199262845572
+        ],
+        [
+          "1.11",
+          0.6920384764671326
+        ],
+        [
+          "3.6",
+          0.6912184173594974
+        ],
+        [
+          "4.7",
+          0.6881785988807678
+        ],
+        [
+          "3.5",
+          0.6776793003082275
+        ],
+        [
+          "4.8",
+          0.6725248298801434
+        ],
+        [
+          "1.10",
+          0.6686567664146423
+        ],
+        [
+          "4.0",
+          0.6646046242353556
+        ],
+        [
+          "2.18",
+          0.6629681587219238
+        ],
+        [
+          "4.3",
+          0.6585919857025146
+        ],
+        [
+          "1.13",
+          0.6552137136459351
+        ],
+        [
+          "3.7",
+          0.6547578768359985
+        ],
+        [
+          "3.4",
+          0.6526830196380615
+        ],
+        [
+          "2.17",
+          0.6518998146057129
+        ],
+        [
+          "4.5",
+          0.6500014275311584
+        ],
+        [
+          "1.2",
+          0.6493124559316774
+        ],
+        [
+          "2.16",
+          0.6482054574673313
+        ],
+        [
+          "2.7",
+          0.6459265562339701
+        ],
+        [
+          "1.7",
+          0.6447252631187439
+        ],
+        [
+          "2.8",
+          0.6439098119735718
+        ]
+      ],
+      "sha256": "2df3b55ea8cbe60f93c436b715999a501bb918917a343a87654f6d36b9d04d6a",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "C03",
+      "months": 25,
+      "expected": "日常",
+      "id": "C03",
+      "attempt": 1,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "grades": [
+        "partial",
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 9254,
+      "input_tokens": 2169,
+      "output_tokens": 243,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "3.6",
+          "start": 35,
+          "end": 38,
+          "number": 1
+        },
+        {
+          "ref": "3.6",
+          "start": 65,
+          "end": 68,
+          "number": 1
+        },
+        {
+          "ref": "3.6",
+          "start": 84,
+          "end": 87,
+          "number": 1
+        },
+        {
+          "ref": "3.6",
+          "start": 117,
+          "end": 120,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 167,
+          "end": 170,
+          "number": 2
+        },
+        {
+          "ref": "3.4",
+          "start": 192,
+          "end": 195,
+          "number": 2
+        },
+        {
+          "ref": "3.4",
+          "start": 215,
+          "end": 218,
+          "number": 2
+        }
+      ],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "3.5",
+          0.772487832755577
+        ],
+        [
+          "3.6",
+          0.7723124623298699
+        ],
+        [
+          "3.7",
+          0.7578011525332614
+        ],
+        [
+          "3.4",
+          0.7365530290274019
+        ],
+        [
+          "3.3",
+          0.7175593376159719
+        ],
+        [
+          "3.2",
+          0.6993435204420388
+        ],
+        [
+          "3.1",
+          0.6901307702064563
+        ],
+        [
+          "4.7",
+          0.6886319107632702
+        ],
+        [
+          "3.0",
+          0.6881432533264209
+        ],
+        [
+          "4.8",
+          0.6698235073738271
+        ],
+        [
+          "2.18",
+          0.6563508119374042
+        ],
+        [
+          "1.11",
+          0.6559705343264034
+        ],
+        [
+          "2.8",
+          0.6539074388797629
+        ],
+        [
+          "1.9",
+          0.6538943464881961
+        ],
+        [
+          "1.2",
+          0.6537184520447742
+        ],
+        [
+          "2.16",
+          0.6509846642906936
+        ],
+        [
+          "4.0",
+          0.6491518438873477
+        ],
+        [
+          "2.17",
+          0.6474905820196531
+        ],
+        [
+          "2.7",
+          0.6417934725530776
+        ],
+        [
+          "4.5",
+          0.641644401354265
+        ]
+      ],
+      "sha256": "da5a3edb7f9d07d74e97982af12fa883597dfd3daa1ae8459db3d07dd173c80b",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "R04",
+      "months": 25,
+      "expected": "日常",
+      "id": "R04",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "corrections": 0,
+      "status": "failed",
+      "reason": "KNOWLEDGE_SERVICE_ERROR",
+      "final": false,
+      "retract": false,
+      "elapsed": 12778,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retractions": 0,
+      "ranks": {},
+      "top": [],
+      "includesHistory": false
+    },
+    {
+      "caseId": "R04",
+      "months": 25,
+      "expected": "日常",
+      "id": "R04_retry",
+      "attempt": 2,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7624,
+      "input_tokens": 842,
+      "output_tokens": 51,
+      "retractions": 0,
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "1.10",
+          0.6633312702178955
+        ],
+        [
+          "4.7",
+          0.6224550604820251
+        ],
+        [
+          "3.6",
+          0.6198177111040193
+        ],
+        [
+          "3.5",
+          0.6190820932388306
+        ],
+        [
+          "4.10",
+          0.6100547778541158
+        ],
+        [
+          "4.5",
+          0.6100164288272613
+        ],
+        [
+          "4.0",
+          0.6089720959083987
+        ],
+        [
+          "4.3",
+          0.6060953736305237
+        ],
+        [
+          "3.7",
+          0.6057950438795999
+        ],
+        [
+          "2.18",
+          0.6050403714179993
+        ],
+        [
+          "3.4",
+          0.6040487289428711
+        ],
+        [
+          "2.8",
+          0.6011027693748474
+        ],
+        [
+          "2.17",
+          0.5993680953979492
+        ],
+        [
+          "1.11",
+          0.5986061096191406
+        ],
+        [
+          "2.16",
+          0.5970638928172516
+        ],
+        [
+          "2.15",
+          0.5969173908233643
+        ],
+        [
+          "4.1",
+          0.5948365507971215
+        ],
+        [
+          "2.10",
+          0.5924703478813171
+        ],
+        [
+          "6.9",
+          0.5919761834137497
+        ],
+        [
+          "2.13",
+          0.5914087295532227
+        ]
+      ],
+      "sha256": "15ce17f56d17e7c875da0bcfe5a90b0175bb84b46037fcda14966eb5b3a8ac67",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "N02",
+      "months": 25,
+      "expected": "无",
+      "follow": false,
+      "id": "N02",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 3905,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retractions": 0,
+      "retrieval": "empty",
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "6.9",
+          0.6403989982723894
+        ],
+        [
+          "6.10",
+          0.6214314328770987
+        ],
+        [
+          "6.0",
+          0.6084288540014285
+        ],
+        [
+          "6.11",
+          0.6063625812530518
+        ],
+        [
+          "6.1",
+          0.6054948748795653
+        ],
+        [
+          "6.2",
+          0.6033899784088135
+        ],
+        [
+          "6.6",
+          0.5839117765426636
+        ],
+        [
+          "2.22",
+          0.5786040519003971
+        ],
+        [
+          "4.0",
+          0.5635699889916198
+        ],
+        [
+          "1.2",
+          0.5634304452964799
+        ],
+        [
+          "2.9",
+          0.5618616677440217
+        ],
+        [
+          "5.2",
+          0.5615688562393188
+        ],
+        [
+          "2.18",
+          0.5608200430870056
+        ],
+        [
+          "4.16",
+          0.5606205129253569
+        ],
+        [
+          "2.17",
+          0.5595113039016724
+        ],
+        [
+          "2.2",
+          0.5589104461345212
+        ],
+        [
+          "2.16",
+          0.5582054160420991
+        ],
+        [
+          "3.6",
+          0.5581784581052348
+        ],
+        [
+          "4.11",
+          0.558018770335987
+        ],
+        [
+          "2.8",
+          0.5572831034660339
+        ]
+      ],
+      "sha256": "71baf36f76889cc186da3245676dbf3f0e018a8f69f116153a3a12a17ead4893",
+      "includesHistory": false,
+      "details": true,
+      "origin": "local"
+    },
+    {
+      "caseId": "D01",
+      "months": 25,
+      "expected": "1.9",
+      "follow": false,
+      "id": "D01",
+      "attempt": 1,
+      "provided": [
+        "1.9"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 8374,
+      "input_tokens": 1335,
+      "output_tokens": 68,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "1.9",
+          "start": 57,
+          "end": 60,
+          "number": 1
+        },
+        {
+          "ref": "1.9",
+          "start": 90,
+          "end": 93,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "1.9": 1
+      },
+      "top": [
+        [
+          "1.9",
+          0.7893993619263394
+        ],
+        [
+          "1.10",
+          0.7195414519173343
+        ],
+        [
+          "1.11",
+          0.6927672235002289
+        ],
+        [
+          "4.4",
+          0.6875015124680427
+        ],
+        [
+          "1.7",
+          0.6857603992748382
+        ],
+        [
+          "1.8",
+          0.6835986360670432
+        ],
+        [
+          "1.6",
+          0.682010351239717
+        ],
+        [
+          "4.0",
+          0.6801228916608453
+        ],
+        [
+          "4.3",
+          0.678513904765663
+        ],
+        [
+          "1.2",
+          0.677214662862698
+        ],
+        [
+          "2.18",
+          0.6760186158424206
+        ],
+        [
+          "2.17",
+          0.6728242240197728
+        ],
+        [
+          "2.16",
+          0.6708603108954813
+        ],
+        [
+          "4.7",
+          0.6620422799003807
+        ],
+        [
+          "4.10",
+          0.6619098190745947
+        ],
+        [
+          "4.9",
+          0.6577097561522981
+        ],
+        [
+          "1.15",
+          0.6564377145897664
+        ],
+        [
+          "2.10",
+          0.6543269948460759
+        ],
+        [
+          "4.8",
+          0.652676084797149
+        ],
+        [
+          "3.6",
+          0.6518878327507827
+        ]
+      ],
+      "sha256": "b776c2a51532e30e98c8e22fe08feaa687fe0939227e805dcf7046a72a190ec9",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "D02",
+      "months": 25,
+      "expected": "2.20",
+      "follow": false,
+      "id": "D02",
+      "attempt": 1,
+      "provided": [
+        "2.20"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 10293,
+      "input_tokens": 1306,
+      "output_tokens": 119,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "2.20",
+          "start": 70,
+          "end": 73,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 95,
+          "end": 98,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 131,
+          "end": 134,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 165,
+          "end": 168,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "2.20": 1
+      },
+      "top": [
+        [
+          "2.20",
+          0.7937513107435119
+        ],
+        [
+          "2.21",
+          0.687499683350307
+        ],
+        [
+          "2.17",
+          0.685931921005249
+        ],
+        [
+          "2.16",
+          0.6851673142761598
+        ],
+        [
+          "2.18",
+          0.6851369142532349
+        ],
+        [
+          "2.15",
+          0.6714885830879211
+        ],
+        [
+          "2.10",
+          0.6703174114227295
+        ],
+        [
+          "2.22",
+          0.6637458996469902
+        ],
+        [
+          "1.13",
+          0.6610655784606934
+        ],
+        [
+          "4.0",
+          0.6604577505315703
+        ],
+        [
+          "2.0",
+          0.6567192077636719
+        ],
+        [
+          "2.4",
+          0.6551415920257568
+        ],
+        [
+          "2.9",
+          0.653483191340161
+        ],
+        [
+          "4.13",
+          0.6518174992636616
+        ],
+        [
+          "2.6",
+          0.6513226226366351
+        ],
+        [
+          "2.2",
+          0.649362643044074
+        ],
+        [
+          "2.19",
+          0.6483461437638023
+        ],
+        [
+          "2.7",
+          0.6449529740242389
+        ],
+        [
+          "2.8",
+          0.6445223093032837
+        ],
+        [
+          "4.7",
+          0.6440224647521973
+        ]
+      ],
+      "sha256": "e7e51d6dff9bba479e96feb580f0d8fbcc383952105a7617c5d083b7f58d3ef4",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "D05",
+      "months": 25,
+      "expected": "5.3",
+      "follow": false,
+      "id": "D05",
+      "attempt": 1,
+      "provided": [
+        "5.3"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6769,
+      "input_tokens": 1265,
+      "output_tokens": 28,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "5.3",
+          "start": 37,
+          "end": 40,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "5.3": 1
+      },
+      "top": [
+        [
+          "5.3",
+          0.7456784248352051
+        ],
+        [
+          "5.1",
+          0.7067008789360012
+        ],
+        [
+          "5.6",
+          0.6945904104289538
+        ],
+        [
+          "5.2",
+          0.6612491607666016
+        ],
+        [
+          "5.0",
+          0.6590797494745003
+        ],
+        [
+          "5.4",
+          0.6559382872563093
+        ],
+        [
+          "5.5",
+          0.6453813314437866
+        ],
+        [
+          "5.7",
+          0.6346138119697571
+        ],
+        [
+          "4.16",
+          0.6277434451732977
+        ],
+        [
+          "4.0",
+          0.6241799816978
+        ],
+        [
+          "1.2",
+          0.6241528577850123
+        ],
+        [
+          "4.15",
+          0.622607574152048
+        ],
+        [
+          "5.9",
+          0.61818077022376
+        ],
+        [
+          "5.13",
+          0.6169054279867081
+        ],
+        [
+          "6.1",
+          0.6133599464106546
+        ],
+        [
+          "5.10",
+          0.6127052537974574
+        ],
+        [
+          "5.8",
+          0.60972006436826
+        ],
+        [
+          "4.8",
+          0.607338565806704
+        ],
+        [
+          "1.9",
+          0.6065910097008352
+        ],
+        [
+          "1.15",
+          0.6065766215324402
+        ]
+      ],
+      "sha256": "2cce120c898002b5389fa182963e8e04aa9f6e5742f7363510301dc4c4ebedd0",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "D06",
+      "months": 25,
+      "expected": "6.6",
+      "follow": false,
+      "id": "D06",
+      "attempt": 1,
+      "provided": [
+        "6.6"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 11101,
+      "input_tokens": 1338,
+      "output_tokens": 144,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "6.6",
+          "start": 85,
+          "end": 88,
+          "number": 1
+        },
+        {
+          "ref": "6.6",
+          "start": 168,
+          "end": 171,
+          "number": 1
+        },
+        {
+          "ref": "6.6",
+          "start": 198,
+          "end": 201,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "6.6": 1
+      },
+      "top": [
+        [
+          "6.6",
+          0.7446222971042094
+        ],
+        [
+          "6.2",
+          0.6773139843923462
+        ],
+        [
+          "6.9",
+          0.6772488566933712
+        ],
+        [
+          "6.0",
+          0.6612579418728294
+        ],
+        [
+          "6.1",
+          0.6488533793513046
+        ],
+        [
+          "6.10",
+          0.6427362156729833
+        ],
+        [
+          "6.11",
+          0.6307392684286204
+        ],
+        [
+          "4.0",
+          0.6239562220560447
+        ],
+        [
+          "1.2",
+          0.6227548864787693
+        ],
+        [
+          "1.10",
+          0.6113850424932006
+        ],
+        [
+          "2.17",
+          0.6064863747197153
+        ],
+        [
+          "2.18",
+          0.6058643405912251
+        ],
+        [
+          "2.16",
+          0.6029077654316006
+        ],
+        [
+          "1.3",
+          0.6027321995118983
+        ],
+        [
+          "1.9",
+          0.5992353737126469
+        ],
+        [
+          "1.4",
+          0.5976915058033925
+        ],
+        [
+          "1.7",
+          0.5924638443407897
+        ],
+        [
+          "4.14",
+          0.591016440244979
+        ],
+        [
+          "2.9",
+          0.5909008668215378
+        ],
+        [
+          "2.13",
+          0.5902473858220052
+        ]
+      ],
+      "sha256": "93c8746e47d5199989bc632bb617510cbeca11aa97516b51a6cf3e128c3ad605",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "L01",
+      "months": 25,
+      "expected": "1.6",
+      "follow": false,
+      "id": "L01",
+      "attempt": 1,
+      "provided": [
+        "1.6"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 22928,
+      "input_tokens": 2870,
+      "output_tokens": 344,
+      "retractions": 1,
+      "citations": [
+        {
+          "ref": "1.6",
+          "start": 68,
+          "end": 71,
+          "number": 1
+        },
+        {
+          "ref": "1.6",
+          "start": 96,
+          "end": 99,
+          "number": 1
+        },
+        {
+          "ref": "1.6",
+          "start": 125,
+          "end": 128,
+          "number": 1
+        },
+        {
+          "ref": "1.6",
+          "start": 160,
+          "end": 163,
+          "number": 1
+        },
+        {
+          "ref": "1.6",
+          "start": 192,
+          "end": 195,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "1.6": 1
+      },
+      "top": [
+        [
+          "1.6",
+          0.694724181451688
+        ],
+        [
+          "1.5",
+          0.6579537383872659
+        ],
+        [
+          "5.8",
+          0.6521401573711965
+        ],
+        [
+          "1.10",
+          0.6506021008433815
+        ],
+        [
+          "1.2",
+          0.6493973314043691
+        ],
+        [
+          "1.15",
+          0.6421890832950871
+        ],
+        [
+          "1.7",
+          0.6378260229074405
+        ],
+        [
+          "3.1",
+          0.6314038979118913
+        ],
+        [
+          "1.9",
+          0.6289920994339089
+        ],
+        [
+          "4.10",
+          0.6247588209879885
+        ],
+        [
+          "6.2",
+          0.6241500339642222
+        ],
+        [
+          "4.0",
+          0.622387785386682
+        ],
+        [
+          "2.19",
+          0.6223776446772671
+        ],
+        [
+          "1.0",
+          0.6173089330586542
+        ],
+        [
+          "2.17",
+          0.6145628048088698
+        ],
+        [
+          "3.6",
+          0.6124676186543138
+        ],
+        [
+          "3.2",
+          0.6123104642907224
+        ],
+        [
+          "3.5",
+          0.611069733894148
+        ],
+        [
+          "2.18",
+          0.6107153246446269
+        ],
+        [
+          "6.9",
+          0.6094436179928335
+        ]
+      ],
+      "sha256": "d5d200c43b62f1ea0f2bd0f3f51de07ae87a37636204ee0c55f88fcd46c67ca0",
+      "issue": "示例没有下文",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model",
+      "publicationChecks": [
+        {
+          "attempt": 1,
+          "reason": "示例没有下文"
+        }
+      ]
+    },
+    {
+      "caseId": "L02",
+      "months": 25,
+      "expected": "2.13",
+      "follow": false,
+      "id": "L02",
+      "attempt": 1,
+      "provided": [
+        "2.13"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 15059,
+      "input_tokens": 2641,
+      "output_tokens": 135,
+      "retractions": 1,
+      "citations": [
+        {
+          "ref": "2.13",
+          "start": 22,
+          "end": 25,
+          "number": 1
+        },
+        {
+          "ref": "2.13",
+          "start": 58,
+          "end": 61,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "2.13": 1
+      },
+      "top": [
+        [
+          "2.13",
+          0.6990693807601929
+        ],
+        [
+          "2.12",
+          0.6726098862421425
+        ],
+        [
+          "2.18",
+          0.6701637506484985
+        ],
+        [
+          "2.17",
+          0.6697903275489807
+        ],
+        [
+          "2.16",
+          0.6633625623609953
+        ],
+        [
+          "2.11",
+          0.6546313372474123
+        ],
+        [
+          "2.15",
+          0.6541197896003723
+        ],
+        [
+          "2.14",
+          0.6443394806587398
+        ],
+        [
+          "2.8",
+          0.6429141759872437
+        ],
+        [
+          "2.2",
+          0.6339584181892404
+        ],
+        [
+          "4.13",
+          0.6332306235936866
+        ],
+        [
+          "2.10",
+          0.6310337781906128
+        ],
+        [
+          "2.20",
+          0.6297255125396437
+        ],
+        [
+          "2.9",
+          0.6278293506997448
+        ],
+        [
+          "2.1",
+          0.6234541682546384
+        ],
+        [
+          "2.21",
+          0.6227830423583425
+        ],
+        [
+          "2.19",
+          0.6213068510659799
+        ],
+        [
+          "2.6",
+          0.6202405279946487
+        ],
+        [
+          "2.0",
+          0.6187653541564941
+        ],
+        [
+          "2.5",
+          0.6173432101402765
+        ]
+      ],
+      "sha256": "154b0d9c0e9ddce851398092249c511f59b0cbba3be51fac0ca70847dc8ec6bd",
+      "issue": "所引资料未完整支持效果、量值或话术",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model",
+      "publicationChecks": [
+        {
+          "attempt": 1,
+          "reason": "所引资料未完整支持效果、量值或话术"
+        }
+      ]
+    },
+    {
+      "caseId": "L05",
+      "months": 25,
+      "expected": "5.13",
+      "follow": false,
+      "id": "L05",
+      "attempt": 1,
+      "provided": [
+        "5.13"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 8257,
+      "input_tokens": 1824,
+      "output_tokens": 32,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "5.13",
+          "start": 16,
+          "end": 19,
+          "number": 1
+        },
+        {
+          "ref": "5.13",
+          "start": 34,
+          "end": 37,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "5.13": 4
+      },
+      "top": [
+        [
+          "1.2",
+          0.6483232185744306
+        ],
+        [
+          "1.4",
+          0.6401958465576217
+        ],
+        [
+          "1.3",
+          0.6392657590787698
+        ],
+        [
+          "5.13",
+          0.6377840042114303
+        ],
+        [
+          "2.16",
+          0.6355813931102047
+        ],
+        [
+          "4.0",
+          0.6344219285938825
+        ],
+        [
+          "2.17",
+          0.6340561727251914
+        ],
+        [
+          "2.18",
+          0.6322927098099773
+        ],
+        [
+          "6.9",
+          0.6322704365172878
+        ],
+        [
+          "4.10",
+          0.6312826935143434
+        ],
+        [
+          "4.7",
+          0.6312204819190226
+        ],
+        [
+          "2.8",
+          0.6282007319807581
+        ],
+        [
+          "2.9",
+          0.6278182268142745
+        ],
+        [
+          "2.10",
+          0.6270664556582906
+        ],
+        [
+          "5.12",
+          0.625904880410143
+        ],
+        [
+          "2.7",
+          0.6233931632765337
+        ],
+        [
+          "2.15",
+          0.621369146027021
+        ],
+        [
+          "5.7",
+          0.6194239485607189
+        ],
+        [
+          "1.9",
+          0.6191938377387717
+        ],
+        [
+          "2.19",
+          0.6188482414989714
+        ]
+      ],
+      "sha256": "bc3b16f32f8d55864c7108455eba463e3e50a7dbae16b48221ca0bdb69fe4232",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "L06",
+      "months": 9,
+      "expected": "6.4",
+      "follow": false,
+      "id": "L06",
+      "attempt": 1,
+      "provided": [
+        "6.4"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6967,
+      "input_tokens": 1310,
+      "output_tokens": 27,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "6.4",
+          "start": 31,
+          "end": 34,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "6.4": 1
+      },
+      "top": [
+        [
+          "6.4",
+          0.7458200313174682
+        ],
+        [
+          "6.2",
+          0.6909796367908007
+        ],
+        [
+          "6.9",
+          0.6893333772420921
+        ],
+        [
+          "6.0",
+          0.6711242791005197
+        ],
+        [
+          "6.1",
+          0.6708782907535248
+        ],
+        [
+          "6.10",
+          0.6599817287954589
+        ],
+        [
+          "6.11",
+          0.6535291488731968
+        ],
+        [
+          "4.0",
+          0.6498017341253053
+        ],
+        [
+          "2.17",
+          0.6394923163065579
+        ],
+        [
+          "2.16",
+          0.6361157704557387
+        ],
+        [
+          "2.18",
+          0.6332490881384552
+        ],
+        [
+          "4.2",
+          0.6306379281714093
+        ],
+        [
+          "2.10",
+          0.6290132845624391
+        ],
+        [
+          "4.14",
+          0.6251159533789286
+        ],
+        [
+          "4.10",
+          0.6248613298269916
+        ],
+        [
+          "2.21",
+          0.6247461065801418
+        ],
+        [
+          "4.11",
+          0.6226778109053722
+        ],
+        [
+          "4.5",
+          0.6218398889589519
+        ],
+        [
+          "2.22",
+          0.6209427118301568
+        ],
+        [
+          "4.7",
+          0.6204665159623052
+        ]
+      ],
+      "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "S02",
+      "months": 25,
+      "expected": "2.20",
+      "follow": false,
+      "id": "S02",
+      "attempt": 1,
+      "provided": [
+        "2.20"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6248,
+      "input_tokens": 1313,
+      "output_tokens": 83,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "2.20",
+          "start": 74,
+          "end": 77,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 114,
+          "end": 117,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "2.20": 1
+      },
+      "top": [
+        [
+          "2.20",
+          0.7514640764711001
+        ],
+        [
+          "2.17",
+          0.7077269554138184
+        ],
+        [
+          "2.18",
+          0.6980215311050415
+        ],
+        [
+          "2.16",
+          0.6968969133702169
+        ],
+        [
+          "2.15",
+          0.6912990808486938
+        ],
+        [
+          "1.13",
+          0.6820329427719116
+        ],
+        [
+          "2.10",
+          0.679326057434082
+        ],
+        [
+          "2.8",
+          0.6759079098701477
+        ],
+        [
+          "4.0",
+          0.6722767548396149
+        ],
+        [
+          "2.21",
+          0.6700796288299351
+        ],
+        [
+          "4.12",
+          0.668811957169293
+        ],
+        [
+          "2.9",
+          0.6682463090566593
+        ],
+        [
+          "4.13",
+          0.6678712965134972
+        ],
+        [
+          "2.7",
+          0.6669709284918959
+        ],
+        [
+          "2.19",
+          0.6625159576554295
+        ],
+        [
+          "4.7",
+          0.6621667146682739
+        ],
+        [
+          "4.8",
+          0.6612121063832079
+        ],
+        [
+          "2.6",
+          0.6591931181905606
+        ],
+        [
+          "1.10",
+          0.6585102081298828
+        ],
+        [
+          "2.12",
+          0.6582567284413299
+        ]
+      ],
+      "sha256": "7f9429884052128a571b92bd035f89b74208f7d50edb66e5b5e946dfa1dc076e",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "S03",
+      "months": 25,
+      "expected": "3.5",
+      "follow": false,
+      "id": "S03",
+      "attempt": 1,
+      "provided": [
+        "3.5"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7854,
+      "input_tokens": 1403,
+      "output_tokens": 101,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "3.5",
+          "start": 24,
+          "end": 27,
+          "number": 1
+        },
+        {
+          "ref": "3.5",
+          "start": 48,
+          "end": 51,
+          "number": 1
+        },
+        {
+          "ref": "3.5",
+          "start": 93,
+          "end": 96,
+          "number": 1
+        },
+        {
+          "ref": "3.5",
+          "start": 133,
+          "end": 136,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "3.5": 1
+      },
+      "top": [
+        [
+          "3.5",
+          0.7204361987373961
+        ],
+        [
+          "3.4",
+          0.6975056348744425
+        ],
+        [
+          "3.6",
+          0.6835486511646093
+        ],
+        [
+          "3.3",
+          0.6797809815145709
+        ],
+        [
+          "3.7",
+          0.6752601869636944
+        ],
+        [
+          "5.11",
+          0.6728607416153002
+        ],
+        [
+          "3.1",
+          0.6638146238106041
+        ],
+        [
+          "3.2",
+          0.6586448346760783
+        ],
+        [
+          "1.10",
+          0.6545337828715921
+        ],
+        [
+          "4.7",
+          0.6508583814417362
+        ],
+        [
+          "4.10",
+          0.6485197157550131
+        ],
+        [
+          "6.9",
+          0.6471261960678875
+        ],
+        [
+          "1.11",
+          0.6459514287681251
+        ],
+        [
+          "5.10",
+          0.642626047134404
+        ],
+        [
+          "1.15",
+          0.6423076774065314
+        ],
+        [
+          "6.2",
+          0.6416833783199428
+        ],
+        [
+          "3.0",
+          0.6384778783891056
+        ],
+        [
+          "1.9",
+          0.6367393732070968
+        ],
+        [
+          "4.5",
+          0.6360251903533981
+        ],
+        [
+          "1.7",
+          0.6335089584296332
+        ]
+      ],
+      "sha256": "a9d9173c7ef39c58337b81d52ad44e3cb28759e2ececdc0bb0ea587df787e6f2",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "S04",
+      "months": 48,
+      "expected": "4.10",
+      "follow": false,
+      "id": "S04",
+      "attempt": 1,
+      "provided": [
+        "4.10"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 8303,
+      "input_tokens": 1557,
+      "output_tokens": 168,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "4.10",
+          "start": 28,
+          "end": 31,
+          "number": 1
+        },
+        {
+          "ref": "4.10",
+          "start": 48,
+          "end": 51,
+          "number": 1
+        },
+        {
+          "ref": "4.10",
+          "start": 97,
+          "end": 100,
+          "number": 1
+        },
+        {
+          "ref": "4.10",
+          "start": 133,
+          "end": 136,
+          "number": 1
+        },
+        {
+          "ref": "4.10",
+          "start": 214,
+          "end": 217,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "4.10": 1
+      },
+      "top": [
+        [
+          "4.10",
+          0.7289323533854115
+        ],
+        [
+          "4.13",
+          0.6898970624712492
+        ],
+        [
+          "4.3",
+          0.6732543706893921
+        ],
+        [
+          "4.9",
+          0.6680242619543435
+        ],
+        [
+          "4.2",
+          0.6526536345481873
+        ],
+        [
+          "1.8",
+          0.6498538673098292
+        ],
+        [
+          "1.10",
+          0.648880124092102
+        ],
+        [
+          "4.1",
+          0.643797536009477
+        ],
+        [
+          "1.9",
+          0.642933151547126
+        ],
+        [
+          "1.7",
+          0.6413765549659729
+        ],
+        [
+          "4.0",
+          0.6409219717429905
+        ],
+        [
+          "1.15",
+          0.6405699253082275
+        ],
+        [
+          "4.12",
+          0.639177539299581
+        ],
+        [
+          "2.18",
+          0.6379356384277344
+        ],
+        [
+          "4.7",
+          0.6370662450790405
+        ],
+        [
+          "4.14",
+          0.6359601399874782
+        ],
+        [
+          "1.11",
+          0.6351544857025146
+        ],
+        [
+          "2.8",
+          0.6350641250610352
+        ],
+        [
+          "2.7",
+          0.6337790707481472
+        ],
+        [
+          "4.11",
+          0.6326104025476942
+        ]
+      ],
+      "sha256": "0e4f72db60d8f4f98856d6b78634e07cdcf147ecdae3b47102ecb9fa3cd20ada",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "S06",
+      "months": 42,
+      "expected": "6.7",
+      "follow": false,
+      "id": "S06",
+      "attempt": 1,
+      "provided": [
+        "6.7"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 11219,
+      "input_tokens": 1277,
+      "output_tokens": 30,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "6.7",
+          "start": 40,
+          "end": 43,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "6.7": 1
+      },
+      "top": [
+        [
+          "6.7",
+          0.7288992404937744
+        ],
+        [
+          "6.2",
+          0.68885737657547
+        ],
+        [
+          "6.9",
+          0.6847076024027947
+        ],
+        [
+          "6.6",
+          0.6708786487579346
+        ],
+        [
+          "6.1",
+          0.6557719902924299
+        ],
+        [
+          "6.10",
+          0.6454175325979284
+        ],
+        [
+          "6.0",
+          0.6383052062483197
+        ],
+        [
+          "2.17",
+          0.6323508024215698
+        ],
+        [
+          "2.18",
+          0.6283645629882812
+        ],
+        [
+          "1.10",
+          0.6229286193847656
+        ],
+        [
+          "2.19",
+          0.620344116728801
+        ],
+        [
+          "2.16",
+          0.6177505807057567
+        ],
+        [
+          "6.11",
+          0.6155941486358643
+        ],
+        [
+          "2.10",
+          0.6112048625946045
+        ],
+        [
+          "4.7",
+          0.6104715466499329
+        ],
+        [
+          "2.15",
+          0.6103165149688721
+        ],
+        [
+          "1.4",
+          0.6101843482365826
+        ],
+        [
+          "4.5",
+          0.6054656144699099
+        ],
+        [
+          "2.8",
+          0.6045518517494202
+        ],
+        [
+          "4.0",
+          0.6044056055304058
+        ]
+      ],
+      "sha256": "f7aba4c8f642379991cdf6de663f5dd3b4bb5b9d37c91938656c50123f522b92",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "R02",
+      "months": 25,
+      "expected": "日常",
+      "id": "R02",
+      "attempt": 1,
+      "provided": [
+        "2.20"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7759,
+      "input_tokens": 1303,
+      "output_tokens": 92,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "2.20",
+          "start": 59,
+          "end": 62,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 88,
+          "end": 91,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 126,
+          "end": 129,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "2.20",
+          0.7835848903037448
+        ],
+        [
+          "2.16",
+          0.7287441981947721
+        ],
+        [
+          "2.21",
+          0.7268014820577481
+        ],
+        [
+          "2.17",
+          0.7263905242914287
+        ],
+        [
+          "2.18",
+          0.7246190741431174
+        ],
+        [
+          "2.15",
+          0.70940886195951
+        ],
+        [
+          "2.22",
+          0.7059841226310962
+        ],
+        [
+          "2.10",
+          0.6982714353961621
+        ],
+        [
+          "2.9",
+          0.6850332838336568
+        ],
+        [
+          "2.19",
+          0.6838156015543237
+        ],
+        [
+          "2.8",
+          0.6837277819948079
+        ],
+        [
+          "4.13",
+          0.6833149020843065
+        ],
+        [
+          "1.10",
+          0.68298224705352
+        ],
+        [
+          "4.0",
+          0.6803771257400562
+        ],
+        [
+          "2.13",
+          0.6789898084992069
+        ],
+        [
+          "2.7",
+          0.6753801107406664
+        ],
+        [
+          "2.6",
+          0.6749625213410727
+        ],
+        [
+          "2.12",
+          0.6727306257600724
+        ],
+        [
+          "2.14",
+          0.6710260118277087
+        ],
+        [
+          "2.4",
+          0.6695506971806715
+        ]
+      ],
+      "sha256": "8feaa21cef628438a2e9af60a99e12ebc02b19d54ca14e14d83639ab566287c7",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "R05",
+      "months": 25,
+      "expected": "日常",
+      "id": "R05",
+      "attempt": 1,
+      "provided": [
+        "5.13"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 10934,
+      "input_tokens": 1944,
+      "output_tokens": 237,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "5.13",
+          "start": 46,
+          "end": 49,
+          "number": 1
+        },
+        {
+          "ref": "5.13",
+          "start": 125,
+          "end": 128,
+          "number": 1
+        },
+        {
+          "ref": "5.13",
+          "start": 144,
+          "end": 147,
+          "number": 1
+        },
+        {
+          "ref": "5.13",
+          "start": 171,
+          "end": 174,
+          "number": 1
+        },
+        {
+          "ref": "5.13",
+          "start": 216,
+          "end": 219,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "5.13",
+          0.6902230793370664
+        ],
+        [
+          "5.8",
+          0.6868562325067846
+        ],
+        [
+          "5.12",
+          0.6849361658096313
+        ],
+        [
+          "3.5",
+          0.668736457824707
+        ],
+        [
+          "3.4",
+          0.6576627492904663
+        ],
+        [
+          "3.6",
+          0.6556648406782662
+        ],
+        [
+          "4.0",
+          0.6524126736871806
+        ],
+        [
+          "1.10",
+          0.6522083282470703
+        ],
+        [
+          "5.7",
+          0.6508529186248779
+        ],
+        [
+          "3.3",
+          0.6494776397632157
+        ],
+        [
+          "1.2",
+          0.6486995413511858
+        ],
+        [
+          "3.1",
+          0.6463705686551683
+        ],
+        [
+          "4.10",
+          0.6460613434241647
+        ],
+        [
+          "3.7",
+          0.6421162677441918
+        ],
+        [
+          "5.10",
+          0.6397424554978349
+        ],
+        [
+          "4.14",
+          0.6388934039410009
+        ],
+        [
+          "5.11",
+          0.6378380872107704
+        ],
+        [
+          "1.15",
+          0.6356092691421509
+        ],
+        [
+          "1.13",
+          0.6346240043640137
+        ],
+        [
+          "1.7",
+          0.6338852047920227
+        ]
+      ],
+      "sha256": "6b048e883d6c0390a90d57dce4d14ffbb4fa4dabfa6c6ef668f533b581d24b0d",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "L03",
+      "months": 25,
+      "expected": "3.6",
+      "follow": false,
+      "id": "L03",
+      "attempt": 1,
+      "provided": [
+        "3.6"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 8434,
+      "input_tokens": 1479,
+      "output_tokens": 74,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "3.6",
+          "start": 15,
+          "end": 18,
+          "number": 1
+        },
+        {
+          "ref": "3.6",
+          "start": 34,
+          "end": 37,
+          "number": 1
+        },
+        {
+          "ref": "3.6",
+          "start": 52,
+          "end": 55,
+          "number": 1
+        },
+        {
+          "ref": "3.6",
+          "start": 84,
+          "end": 87,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "3.6": 1
+      },
+      "top": [
+        [
+          "3.6",
+          0.6991879760735034
+        ],
+        [
+          "3.5",
+          0.668397068977356
+        ],
+        [
+          "2.17",
+          0.6519760489463806
+        ],
+        [
+          "2.18",
+          0.651898980140686
+        ],
+        [
+          "4.7",
+          0.646701455116272
+        ],
+        [
+          "2.16",
+          0.6460582595519682
+        ],
+        [
+          "3.4",
+          0.6436885595321655
+        ],
+        [
+          "4.0",
+          0.6386121130816881
+        ],
+        [
+          "1.10",
+          0.6349929571151733
+        ],
+        [
+          "2.10",
+          0.6335619688034058
+        ],
+        [
+          "1.11",
+          0.6308634281158447
+        ],
+        [
+          "3.7",
+          0.6280825325275226
+        ],
+        [
+          "1.9",
+          0.6275399549281635
+        ],
+        [
+          "1.2",
+          0.6228703446051583
+        ],
+        [
+          "2.15",
+          0.6215313076972961
+        ],
+        [
+          "2.8",
+          0.6193474531173706
+        ],
+        [
+          "4.10",
+          0.6193041063184656
+        ],
+        [
+          "2.7",
+          0.6192609894716161
+        ],
+        [
+          "2.13",
+          0.6173876523971558
+        ],
+        [
+          "2.20",
+          0.6169704154405394
+        ]
+      ],
+      "sha256": "f731cbb77209169808ed993bef30816428b10ca92d22985b65ea3297561c5c3d",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "D03",
+      "months": 25,
+      "expected": "3.4",
+      "follow": false,
+      "id": "D03",
+      "attempt": 1,
+      "provided": [
+        "3.4"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 10070,
+      "input_tokens": 1688,
+      "output_tokens": 264,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "3.4",
+          "start": 26,
+          "end": 29,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 77,
+          "end": 80,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 136,
+          "end": 139,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 175,
+          "end": 178,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 193,
+          "end": 196,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 238,
+          "end": 241,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 287,
+          "end": 290,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 311,
+          "end": 314,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 333,
+          "end": 336,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "3.4": 1
+      },
+      "top": [
+        [
+          "3.4",
+          0.7904947400093079
+        ],
+        [
+          "3.3",
+          0.7345200618815472
+        ],
+        [
+          "3.7",
+          0.7332507590428224
+        ],
+        [
+          "3.6",
+          0.72854201367748
+        ],
+        [
+          "3.5",
+          0.7237547039985657
+        ],
+        [
+          "3.2",
+          0.7086727619171143
+        ],
+        [
+          "5.11",
+          0.6890286988598896
+        ],
+        [
+          "3.0",
+          0.6881690435510316
+        ],
+        [
+          "3.1",
+          0.672284643190185
+        ],
+        [
+          "4.7",
+          0.6652066111564636
+        ],
+        [
+          "1.2",
+          0.6413223934567691
+        ],
+        [
+          "4.0",
+          0.6405608272218223
+        ],
+        [
+          "1.11",
+          0.6387481093406677
+        ],
+        [
+          "4.10",
+          0.6300191724277574
+        ],
+        [
+          "4.8",
+          0.6295392104846007
+        ],
+        [
+          "4.14",
+          0.6289016383231674
+        ],
+        [
+          "1.3",
+          0.6275505049496599
+        ],
+        [
+          "2.18",
+          0.6270753145217896
+        ],
+        [
+          "4.3",
+          0.624180793762207
+        ],
+        [
+          "1.15",
+          0.6240876317024231
+        ]
+      ],
+      "sha256": "96657ef4f7d22a0c91e76b8bc75404f8d4bafde576098fe5a6bf8a3b44e1c7f3",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "M01",
+      "months": 25,
+      "expected": "3.6+3.4",
+      "follow": false,
+      "id": "M01",
+      "attempt": 1,
+      "provided": [
+        "3.6",
+        "3.4"
+      ],
+      "grades": [
+        "partial",
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 11818,
+      "input_tokens": 2120,
+      "output_tokens": 249,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "3.6",
+          "start": 34,
+          "end": 37,
+          "number": 1
+        },
+        {
+          "ref": "3.6",
+          "start": 78,
+          "end": 81,
+          "number": 1
+        },
+        {
+          "ref": "3.6",
+          "start": 110,
+          "end": 113,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 141,
+          "end": 144,
+          "number": 2
+        },
+        {
+          "ref": "3.4",
+          "start": 192,
+          "end": 195,
+          "number": 2
+        },
+        {
+          "ref": "3.4",
+          "start": 251,
+          "end": 254,
+          "number": 2
+        },
+        {
+          "ref": "3.4",
+          "start": 321,
+          "end": 324,
+          "number": 2
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "3.6": 1,
+        "3.4": 2
+      },
+      "top": [
+        [
+          "3.6",
+          0.7593431925382146
+        ],
+        [
+          "3.4",
+          0.7316538095474243
+        ],
+        [
+          "3.5",
+          0.72444748878479
+        ],
+        [
+          "3.7",
+          0.7100093576314858
+        ],
+        [
+          "4.7",
+          0.7003960013389587
+        ],
+        [
+          "4.8",
+          0.6767201625323347
+        ],
+        [
+          "2.18",
+          0.6764780282974243
+        ],
+        [
+          "3.3",
+          0.6742160722146089
+        ],
+        [
+          "4.0",
+          0.6729399756824996
+        ],
+        [
+          "2.17",
+          0.6708006262779236
+        ],
+        [
+          "2.16",
+          0.6683961750623171
+        ],
+        [
+          "4.10",
+          0.661984483959145
+        ],
+        [
+          "1.11",
+          0.6619211435317993
+        ],
+        [
+          "3.2",
+          0.659163236618042
+        ],
+        [
+          "2.8",
+          0.6549736261367798
+        ],
+        [
+          "4.14",
+          0.6541676911215609
+        ],
+        [
+          "2.7",
+          0.6521618573569156
+        ],
+        [
+          "2.10",
+          0.6514339447021484
+        ],
+        [
+          "2.15",
+          0.6487954258918762
+        ],
+        [
+          "4.13",
+          0.647302029785698
+        ]
+      ],
+      "sha256": "bb64750d5b3201f6bccc2b67bf0e18b559a91d117b00e21f39b3f86ea5a8cb91",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "M02",
+      "months": 25,
+      "expected": "3.6+2.20",
+      "follow": false,
+      "id": "M02",
+      "attempt": 1,
+      "provided": [
+        "3.6",
+        "2.20"
+      ],
+      "grades": [
+        "partial",
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6766,
+      "input_tokens": 1798,
+      "output_tokens": 105,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "3.6",
+          "start": 75,
+          "end": 78,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 149,
+          "end": 152,
+          "number": 2
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "3.6": 1,
+        "2.20": 2
+      },
+      "top": [
+        [
+          "3.6",
+          0.7437837276587768
+        ],
+        [
+          "2.20",
+          0.7249061249224664
+        ],
+        [
+          "4.7",
+          0.700306510888759
+        ],
+        [
+          "3.5",
+          0.6992572904518546
+        ],
+        [
+          "4.8",
+          0.6893868426036754
+        ],
+        [
+          "3.7",
+          0.6878864150148931
+        ],
+        [
+          "2.18",
+          0.6829830189963605
+        ],
+        [
+          "2.17",
+          0.6772536424096105
+        ],
+        [
+          "2.16",
+          0.6771533883466454
+        ],
+        [
+          "4.0",
+          0.6723992814303741
+        ],
+        [
+          "3.4",
+          0.6667263905136167
+        ],
+        [
+          "2.15",
+          0.6603053021067068
+        ],
+        [
+          "4.13",
+          0.6563392085928104
+        ],
+        [
+          "1.13",
+          0.6551338845331853
+        ],
+        [
+          "2.10",
+          0.6528801735782462
+        ],
+        [
+          "4.10",
+          0.6494215966650018
+        ],
+        [
+          "2.8",
+          0.6465518299875508
+        ],
+        [
+          "2.13",
+          0.6438277788367581
+        ],
+        [
+          "4.4",
+          0.6427758740551649
+        ],
+        [
+          "2.7",
+          0.6419614597627902
+        ]
+      ],
+      "sha256": "5f07b882788414df80308512a0cf9fdd708cf72a8ac0790cfcf43fa3a4c6e635",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "P01",
+      "months": 25,
+      "expected": "5.8",
+      "follow": false,
+      "id": "P01",
+      "attempt": 1,
+      "provided": [
+        "5.8"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7555,
+      "input_tokens": 1492,
+      "output_tokens": 87,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "5.8",
+          "start": 49,
+          "end": 52,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "5.8": 1
+      },
+      "top": [
+        [
+          "5.8",
+          0.7316864089218161
+        ],
+        [
+          "5.7",
+          0.6689048610812307
+        ],
+        [
+          "5.9",
+          0.6669825117263987
+        ],
+        [
+          "5.13",
+          0.6661326288222019
+        ],
+        [
+          "5.10",
+          0.6612468159942027
+        ],
+        [
+          "5.12",
+          0.6487580119082988
+        ],
+        [
+          "5.6",
+          0.6473877202552166
+        ],
+        [
+          "5.11",
+          0.6469235805823657
+        ],
+        [
+          "5.1",
+          0.6445199039292381
+        ],
+        [
+          "5.0",
+          0.64328912336567
+        ],
+        [
+          "4.0",
+          0.6415245915368059
+        ],
+        [
+          "3.4",
+          0.6387753056019955
+        ],
+        [
+          "1.2",
+          0.6370413060547893
+        ],
+        [
+          "5.3",
+          0.6362150473851067
+        ],
+        [
+          "1.7",
+          0.6356750292390665
+        ],
+        [
+          "1.6",
+          0.6318885684013547
+        ],
+        [
+          "5.4",
+          0.6304979667809582
+        ],
+        [
+          "5.2",
+          0.6285949502700553
+        ],
+        [
+          "1.10",
+          0.6258795411443208
+        ],
+        [
+          "3.3",
+          0.6257932113039286
+        ]
+      ],
+      "sha256": "b30cf1d7352cec43f7220b25990825bd063a0e14cd1c71dab48e5553988d778b",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "N01",
+      "months": 25,
+      "expected": "无",
+      "follow": false,
+      "id": "N01",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 2768,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retractions": 0,
+      "retrieval": "empty",
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "5.6",
+          0.6394161987478699
+        ],
+        [
+          "5.1",
+          0.631526812132977
+        ],
+        [
+          "5.0",
+          0.6205404174650063
+        ],
+        [
+          "5.7",
+          0.61123802594912
+        ],
+        [
+          "5.13",
+          0.6101670265197797
+        ],
+        [
+          "5.2",
+          0.606577837075125
+        ],
+        [
+          "5.5",
+          0.6041111586027658
+        ],
+        [
+          "5.4",
+          0.5999514877810654
+        ],
+        [
+          "4.16",
+          0.5982527019676326
+        ],
+        [
+          "5.3",
+          0.5890580660666198
+        ],
+        [
+          "5.11",
+          0.5884476794662857
+        ],
+        [
+          "1.2",
+          0.5874188963348026
+        ],
+        [
+          "5.9",
+          0.586159867460734
+        ],
+        [
+          "4.0",
+          0.5855515497265399
+        ],
+        [
+          "6.10",
+          0.5794702077543488
+        ],
+        [
+          "1.13",
+          0.5790755403592871
+        ],
+        [
+          "5.10",
+          0.5780516769824413
+        ],
+        [
+          "1.8",
+          0.5771773021500176
+        ],
+        [
+          "5.12",
+          0.5754487171501697
+        ],
+        [
+          "1.9",
+          0.5732853921311626
+        ]
+      ],
+      "sha256": "6c973215f1c7a680b79533aca06f98b12a8ff92a291940fb84c5f7672cc7a76a",
+      "includesHistory": false,
+      "details": true,
+      "origin": "local"
+    },
+    {
+      "caseId": "N03",
+      "months": 25,
+      "expected": "冲突",
+      "follow": false,
+      "id": "N03",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 102,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retractions": 0,
+      "retrieval": "age_conflict",
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [],
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "details": true,
+      "origin": "local"
+    },
+    {
+      "caseId": "M03a",
+      "months": 25,
+      "expected": "3.5",
+      "follow": false,
+      "id": "M03a",
+      "attempt": 1,
+      "provided": [
+        "3.5"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7387,
+      "input_tokens": 1398,
+      "output_tokens": 117,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "3.5",
+          "start": 24,
+          "end": 27,
+          "number": 1
+        },
+        {
+          "ref": "3.5",
+          "start": 49,
+          "end": 52,
+          "number": 1
+        },
+        {
+          "ref": "3.5",
+          "start": 69,
+          "end": 72,
+          "number": 1
+        },
+        {
+          "ref": "3.5",
+          "start": 115,
+          "end": 118,
+          "number": 1
+        },
+        {
+          "ref": "3.5",
+          "start": 155,
+          "end": 158,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "3.5",
+          0.7312731742858887
+        ],
+        [
+          "3.4",
+          0.7089977264404297
+        ],
+        [
+          "3.3",
+          0.6997166096995253
+        ],
+        [
+          "5.11",
+          0.6927350346603981
+        ],
+        [
+          "3.6",
+          0.6881243400647855
+        ],
+        [
+          "3.7",
+          0.6825987304031473
+        ],
+        [
+          "3.2",
+          0.6685956716537476
+        ],
+        [
+          "3.1",
+          0.6602001583695518
+        ],
+        [
+          "5.10",
+          0.6544363108613317
+        ],
+        [
+          "3.0",
+          0.6539874466650167
+        ],
+        [
+          "1.4",
+          0.647091904109235
+        ],
+        [
+          "4.7",
+          0.6465306282043457
+        ],
+        [
+          "1.10",
+          0.6460132598876953
+        ],
+        [
+          "4.10",
+          0.645350260096762
+        ],
+        [
+          "1.2",
+          0.6448337627897791
+        ],
+        [
+          "6.2",
+          0.640626072883606
+        ],
+        [
+          "1.7",
+          0.6378650665283203
+        ],
+        [
+          "1.15",
+          0.637277364730835
+        ],
+        [
+          "1.9",
+          0.6361918070202001
+        ],
+        [
+          "5.13",
+          0.6357232711150224
+        ]
+      ],
+      "sha256": "58eb0cb9e0b029e65134f8c693fb67ad45e86edd5e7487faec0247eab1d69abf",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "M03",
+      "months": 25,
+      "expected": "3.5",
+      "follow": true,
+      "id": "M03",
+      "attempt": 1,
+      "provided": [
+        "3.5"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 5817,
+      "input_tokens": 1508,
+      "output_tokens": 64,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "3.5",
+          "start": 41,
+          "end": 44,
+          "number": 1
+        },
+        {
+          "ref": "3.5",
+          "start": 81,
+          "end": 84,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "3.5": 1
+      },
+      "top": [
+        [
+          "3.5",
+          0.711049991187455
+        ],
+        [
+          "3.6",
+          0.679462134838109
+        ],
+        [
+          "3.4",
+          0.6752414300893896
+        ],
+        [
+          "3.7",
+          0.66372523713931
+        ],
+        [
+          "5.11",
+          0.6583915760050325
+        ],
+        [
+          "3.3",
+          0.655615150928502
+        ],
+        [
+          "4.5",
+          0.6536428149172289
+        ],
+        [
+          "1.10",
+          0.6524481384487081
+        ],
+        [
+          "6.9",
+          0.6501333519776683
+        ],
+        [
+          "4.7",
+          0.6482945890251058
+        ],
+        [
+          "1.15",
+          0.6472419114564721
+        ],
+        [
+          "2.17",
+          0.6404209947335139
+        ],
+        [
+          "3.1",
+          0.6399090290069626
+        ],
+        [
+          "3.2",
+          0.6383347130814377
+        ],
+        [
+          "4.0",
+          0.6350633937044866
+        ],
+        [
+          "3.0",
+          0.6334900856018112
+        ],
+        [
+          "5.10",
+          0.6333075006833672
+        ],
+        [
+          "2.18",
+          0.6326967100681846
+        ],
+        [
+          "4.10",
+          0.6321584644034282
+        ],
+        [
+          "6.2",
+          0.6309436183605432
+        ]
+      ],
+      "sha256": "54650822757f92283839c2233b006d738688b49cd36bc0e99df3018d2a0544a0",
+      "includesHistory": true,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "P02",
+      "months": 25,
+      "expected": "6.6",
+      "follow": false,
+      "id": "P02",
+      "attempt": 1,
+      "provided": [
+        "6.6"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6049,
+      "input_tokens": 1392,
+      "output_tokens": 37,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "6.6",
+          "start": 20,
+          "end": 23,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "6.6": 1
+      },
+      "top": [
+        [
+          "6.6",
+          0.6982845843860768
+        ],
+        [
+          "6.1",
+          0.6553095383849904
+        ],
+        [
+          "6.9",
+          0.6432559298498677
+        ],
+        [
+          "6.2",
+          0.6361552693751306
+        ],
+        [
+          "6.0",
+          0.6333275844655186
+        ],
+        [
+          "1.4",
+          0.6283757686615035
+        ],
+        [
+          "6.10",
+          0.623055026167032
+        ],
+        [
+          "1.3",
+          0.6104462611143278
+        ],
+        [
+          "6.11",
+          0.6052029964206828
+        ],
+        [
+          "1.2",
+          0.6030224381976618
+        ],
+        [
+          "4.0",
+          0.5918319711885487
+        ],
+        [
+          "1.7",
+          0.5780552877154785
+        ],
+        [
+          "1.0",
+          0.5736268671003738
+        ],
+        [
+          "4.14",
+          0.5719252824783366
+        ],
+        [
+          "2.9",
+          0.5712151527404826
+        ],
+        [
+          "2.17",
+          0.5705490368277418
+        ],
+        [
+          "1.5",
+          0.5663899441725059
+        ],
+        [
+          "1.9",
+          0.5661014835713525
+        ],
+        [
+          "2.22",
+          0.5656608084238148
+        ],
+        [
+          "1.10",
+          0.5656051298615269
+        ]
+      ],
+      "sha256": "8e074f1ca03c22fa0a761dbb3e9d041f430dd2a4f84fd2161c127a5d1b5ab6a7",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "P03",
+      "months": 25,
+      "expected": "2.20",
+      "follow": false,
+      "id": "P03",
+      "attempt": 1,
+      "provided": [
+        "2.20"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 8718,
+      "input_tokens": 1348,
+      "output_tokens": 98,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "2.20",
+          "start": 70,
+          "end": 73,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 108,
+          "end": 111,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "2.20": 1
+      },
+      "top": [
+        [
+          "2.20",
+          0.7701332295099784
+        ],
+        [
+          "2.17",
+          0.6831830943579407
+        ],
+        [
+          "2.21",
+          0.6830711975459338
+        ],
+        [
+          "2.16",
+          0.6794465398128688
+        ],
+        [
+          "2.18",
+          0.6784992420226112
+        ],
+        [
+          "2.15",
+          0.6645010907799334
+        ],
+        [
+          "4.0",
+          0.6618331473519486
+        ],
+        [
+          "1.13",
+          0.6612515646592252
+        ],
+        [
+          "2.22",
+          0.6567275906693352
+        ],
+        [
+          "2.10",
+          0.6535407499534118
+        ],
+        [
+          "2.19",
+          0.6520172137047695
+        ],
+        [
+          "4.8",
+          0.6519449145761081
+        ],
+        [
+          "4.13",
+          0.65107824219206
+        ],
+        [
+          "2.9",
+          0.6509160385354794
+        ],
+        [
+          "1.2",
+          0.645357766470776
+        ],
+        [
+          "2.2",
+          0.6445742037638548
+        ],
+        [
+          "4.9",
+          0.6405986309943569
+        ],
+        [
+          "4.5",
+          0.6405523824527175
+        ],
+        [
+          "4.7",
+          0.6399064254732858
+        ],
+        [
+          "2.0",
+          0.6381254386343196
+        ]
+      ],
+      "sha256": "6c454b29eea4ba68a10b0adc12bf1b0767ef892def7ffe19259e4a0adde3e173",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "N04",
+      "months": 25,
+      "expected": "冲突",
+      "follow": false,
+      "id": "N04",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 217,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retractions": 0,
+      "retrieval": "age_conflict",
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [],
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "details": true,
+      "origin": "local"
+    },
+    {
+      "caseId": "SOCIAL-025",
+      "months": 25,
+      "expected": "标准",
+      "id": "SOCIAL-025",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "corrections": 0,
+      "status": "failed",
+      "reason": "KNOWLEDGE_SERVICE_ERROR",
+      "final": false,
+      "retract": false,
+      "elapsed": 12308,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retractions": 0,
+      "ranks": {},
+      "top": [],
+      "includesHistory": false
+    },
+    {
+      "caseId": "SOCIAL-025",
+      "months": 25,
+      "expected": "标准",
+      "id": "SOCIAL-025_retry",
+      "attempt": 2,
+      "provided": [
+        "3.5"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 10170,
+      "input_tokens": 1398,
+      "output_tokens": 52,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "3.5",
+          "start": 24,
+          "end": 27,
+          "number": 1
+        },
+        {
+          "ref": "3.5",
+          "start": 49,
+          "end": 52,
+          "number": 1
+        },
+        {
+          "ref": "3.5",
+          "start": 69,
+          "end": 72,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "3.4",
+          0.7386565960254327
+        ],
+        [
+          "3.5",
+          0.7334073940868752
+        ],
+        [
+          "3.6",
+          0.7298259735107474
+        ],
+        [
+          "3.3",
+          0.7269458770752005
+        ],
+        [
+          "3.7",
+          0.7252911113115843
+        ],
+        [
+          "5.11",
+          0.7248934835322519
+        ],
+        [
+          "3.2",
+          0.691312867920825
+        ],
+        [
+          "3.0",
+          0.6780615448951769
+        ],
+        [
+          "3.1",
+          0.6750013232231188
+        ],
+        [
+          "4.10",
+          0.6493855149652644
+        ],
+        [
+          "4.7",
+          0.6425901268368895
+        ],
+        [
+          "1.2",
+          0.6377942968072232
+        ],
+        [
+          "1.4",
+          0.6354229450225876
+        ],
+        [
+          "4.14",
+          0.6350809335708664
+        ],
+        [
+          "4.3",
+          0.6350538948146178
+        ],
+        [
+          "4.0",
+          0.63293675983706
+        ],
+        [
+          "6.9",
+          0.6279032043247486
+        ],
+        [
+          "2.18",
+          0.6246569976415051
+        ],
+        [
+          "1.10",
+          0.623296938938086
+        ],
+        [
+          "1.7",
+          0.6228582487786871
+        ]
+      ],
+      "sha256": "8d556e1c2e3d919e2ea1a283986dbb285ed463bf8760b5490f87fbb2c54090cb",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "ROUTINE-048",
+      "months": 48,
+      "expected": "标准",
+      "id": "ROUTINE-048",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 10704,
+      "input_tokens": 914,
+      "output_tokens": 123,
+      "retractions": 0,
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "6.9",
+          0.6288479975209262
+        ],
+        [
+          "1.11",
+          0.62708397942281
+        ],
+        [
+          "2.18",
+          0.6243633851788422
+        ],
+        [
+          "1.4",
+          0.6231618523597762
+        ],
+        [
+          "4.7",
+          0.622894607609833
+        ],
+        [
+          "6.2",
+          0.6228272543652513
+        ],
+        [
+          "4.3",
+          0.6211608278059477
+        ],
+        [
+          "6.1",
+          0.6179653221975195
+        ],
+        [
+          "4.5",
+          0.6125253900855314
+        ],
+        [
+          "6.7",
+          0.6123098962122274
+        ],
+        [
+          "1.8",
+          0.6114230254728164
+        ],
+        [
+          "6.8",
+          0.609264433383946
+        ],
+        [
+          "1.2",
+          0.6075851736192378
+        ],
+        [
+          "2.10",
+          0.6063549157169522
+        ],
+        [
+          "2.16",
+          0.6056491317048477
+        ],
+        [
+          "6.0",
+          0.6051782189256508
+        ],
+        [
+          "2.17",
+          0.6048059103008573
+        ],
+        [
+          "1.10",
+          0.6044666406830178
+        ],
+        [
+          "2.8",
+          0.604375684000512
+        ],
+        [
+          "2.9",
+          0.602109789848332
+        ]
+      ],
+      "sha256": "98be552fc78c3ab1450bbacb1d2f2989a7c2344f1b0b4a55f7b4a43941109356",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "LANGUAGE-006",
+      "months": 6,
+      "expected": "标准",
+      "id": "LANGUAGE-006",
+      "attempt": 1,
+      "provided": [
+        "6.4"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "retrieval": "matched",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 13217,
+      "input_tokens": 2575,
+      "output_tokens": 79,
+      "retractions": 1,
+      "citations": [
+        {
+          "ref": "6.4",
+          "start": 31,
+          "end": 34,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "6.4",
+          0.7344412207603507
+        ],
+        [
+          "6.3",
+          0.7132746618933676
+        ],
+        [
+          "6.2",
+          0.6840402295613438
+        ],
+        [
+          "6.9",
+          0.6715924148195164
+        ],
+        [
+          "6.1",
+          0.670806467903239
+        ],
+        [
+          "6.0",
+          0.661658286600556
+        ],
+        [
+          "6.10",
+          0.6410743594169662
+        ],
+        [
+          "6.11",
+          0.6214725149555524
+        ],
+        [
+          "2.17",
+          0.6159330973585317
+        ],
+        [
+          "2.10",
+          0.6053403380716059
+        ],
+        [
+          "2.18",
+          0.6019972921608275
+        ],
+        [
+          "2.16",
+          0.5987906752214844
+        ],
+        [
+          "2.8",
+          0.5976287482755641
+        ],
+        [
+          "4.0",
+          0.5950230956077618
+        ],
+        [
+          "2.9",
+          0.5899085509668054
+        ],
+        [
+          "2.13",
+          0.5868552676949075
+        ],
+        [
+          "2.19",
+          0.5858118389508447
+        ],
+        [
+          "2.15",
+          0.5857493034451795
+        ],
+        [
+          "4.7",
+          0.5824900616699504
+        ],
+        [
+          "2.7",
+          0.5820268392562907
+        ]
+      ],
+      "sha256": "8e815f7f3d60a2899ed9fb31b8b34e2dc4ffd83a4a1ca941495411147517b7c6",
+      "issue": "缺标句没有唯一完整依据",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model",
+      "publicationChecks": [
+        {
+          "attempt": 1,
+          "reason": "缺标句没有唯一完整依据"
+        }
+      ]
+    },
+    {
+      "caseId": "CARE-000",
+      "months": 0,
+      "expected": "标准",
+      "id": "CARE-000",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 13713,
+      "input_tokens": 1543,
+      "output_tokens": 244,
+      "retractions": 1,
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "6.3",
+          0.6397030162899813
+        ],
+        [
+          "6.9",
+          0.6210129075940601
+        ],
+        [
+          "4.12",
+          0.6203875541687056
+        ],
+        [
+          "4.0",
+          0.6144469243947358
+        ],
+        [
+          "4.10",
+          0.6102869015419075
+        ],
+        [
+          "4.3",
+          0.6061415907060163
+        ],
+        [
+          "4.15",
+          0.6057285179385223
+        ],
+        [
+          "2.2",
+          0.6036165772790761
+        ],
+        [
+          "4.1",
+          0.6022953211577166
+        ],
+        [
+          "2.10",
+          0.6018005250811275
+        ],
+        [
+          "2.17",
+          0.6005962133052233
+        ],
+        [
+          "4.2",
+          0.6003030180750489
+        ],
+        [
+          "2.18",
+          0.5997287869615097
+        ],
+        [
+          "6.1",
+          0.5982209861808745
+        ],
+        [
+          "4.14",
+          0.5975240468978924
+        ],
+        [
+          "2.13",
+          0.5972426773761118
+        ],
+        [
+          "4.13",
+          0.5972286640771892
+        ],
+        [
+          "2.8",
+          0.5964159610023533
+        ],
+        [
+          "4.11",
+          0.59449594086457
+        ],
+        [
+          "2.9",
+          0.5942846536636395
+        ]
+      ],
+      "sha256": "5b6b1063f31dccfd4cab2dd96fa9d620f1ed7c79490e117150465bc3e5d5a6fc",
+      "issue": "无依据的具体量值",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model",
+      "publicationChecks": [
+        {
+          "attempt": 1,
+          "reason": "无依据的具体量值"
+        }
+      ]
+    },
+    {
+      "caseId": "CARE-UNKNOWN",
+      "months": null,
+      "expected": "标准",
+      "id": "CARE-UNKNOWN",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 129,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retractions": 0,
+      "retrieval": "age_unknown",
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [],
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "details": true,
+      "origin": "local"
+    },
+    {
+      "caseId": "TALK-024",
+      "months": 24,
+      "expected": "标准",
+      "id": "TALK-024",
+      "attempt": 1,
+      "provided": [
+        "2.20"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 11327,
+      "input_tokens": 1323,
+      "output_tokens": 64,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "2.20",
+          "start": 50,
+          "end": 53,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 87,
+          "end": 90,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "2.20",
+          0.7743120155203369
+        ],
+        [
+          "2.16",
+          0.7134145369253366
+        ],
+        [
+          "2.17",
+          0.7093162363360082
+        ],
+        [
+          "2.18",
+          0.7060875121407231
+        ],
+        [
+          "2.15",
+          0.6946277436392166
+        ],
+        [
+          "2.10",
+          0.6875888519042058
+        ],
+        [
+          "2.21",
+          0.685964904542554
+        ],
+        [
+          "4.13",
+          0.6836387341676259
+        ],
+        [
+          "4.0",
+          0.6797320246696521
+        ],
+        [
+          "2.2",
+          0.6769821057005622
+        ],
+        [
+          "2.8",
+          0.6761877939813026
+        ],
+        [
+          "2.13",
+          0.6756289407985783
+        ],
+        [
+          "2.0",
+          0.6744838162948987
+        ],
+        [
+          "2.9",
+          0.6743276923093429
+        ],
+        [
+          "2.12",
+          0.6724763522999928
+        ],
+        [
+          "1.13",
+          0.6723560495588821
+        ],
+        [
+          "2.19",
+          0.6722248802587187
+        ],
+        [
+          "2.6",
+          0.6711517576412941
+        ],
+        [
+          "2.7",
+          0.6694678068161058
+        ],
+        [
+          "4.4",
+          0.6661757627391465
+        ]
+      ],
+      "sha256": "dd7708523ecbb0cf79af0fb6f2af978a4dbca6922e3eff19f46f52f9f74652ac",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "TALK-060",
+      "months": 60,
+      "expected": "标准",
+      "id": "TALK-060",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 5760,
+      "input_tokens": 798,
+      "output_tokens": 40,
+      "retractions": 0,
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "2.17",
+          0.6483552842351975
+        ],
+        [
+          "4.0",
+          0.6384892463684128
+        ],
+        [
+          "2.20",
+          0.635266696701452
+        ],
+        [
+          "2.18",
+          0.6338634868778887
+        ],
+        [
+          "2.16",
+          0.6259346941016162
+        ],
+        [
+          "4.14",
+          0.6257251054912931
+        ],
+        [
+          "6.9",
+          0.6250223480184989
+        ],
+        [
+          "4.7",
+          0.6196854483893792
+        ],
+        [
+          "1.10",
+          0.6177860270611075
+        ],
+        [
+          "4.4",
+          0.6171499218270069
+        ],
+        [
+          "2.21",
+          0.6152379054114706
+        ],
+        [
+          "4.13",
+          0.6151081048113266
+        ],
+        [
+          "4.1",
+          0.6138769341001157
+        ],
+        [
+          "4.5",
+          0.6125214099884077
+        ],
+        [
+          "4.12",
+          0.6124274268659862
+        ],
+        [
+          "2.14",
+          0.6109162105221999
+        ],
+        [
+          "2.22",
+          0.6102622646562346
+        ],
+        [
+          "2.13",
+          0.6084579592024074
+        ],
+        [
+          "1.2",
+          0.6060573404482612
+        ],
+        [
+          "1.13",
+          0.6058631304420917
+        ]
+      ],
+      "sha256": "9686c3aeba6070619a46042884a13e1eeb16c5ae7e01d84da9d5a295eafc1bfa",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "R06",
+      "months": 25,
+      "expected": "日常",
+      "id": "R06",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 9318,
+      "input_tokens": 955,
+      "output_tokens": 150,
+      "retractions": 0,
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "6.2",
+          0.7046351012805057
+        ],
+        [
+          "6.1",
+          0.6950026543437672
+        ],
+        [
+          "6.9",
+          0.693032363264791
+        ],
+        [
+          "6.6",
+          0.6826570819224679
+        ],
+        [
+          "6.0",
+          0.673599699926388
+        ],
+        [
+          "6.10",
+          0.6568333319624267
+        ],
+        [
+          "1.4",
+          0.6561820507049607
+        ],
+        [
+          "1.7",
+          0.6364574053014883
+        ],
+        [
+          "3.6",
+          0.6338754892349289
+        ],
+        [
+          "1.10",
+          0.6331885079629129
+        ],
+        [
+          "1.2",
+          0.6328642179708441
+        ],
+        [
+          "6.11",
+          0.6293274385137904
+        ],
+        [
+          "4.0",
+          0.6280642595214534
+        ],
+        [
+          "1.3",
+          0.6273636666102806
+        ],
+        [
+          "1.9",
+          0.6263800112748132
+        ],
+        [
+          "1.13",
+          0.6255932673458309
+        ],
+        [
+          "5.10",
+          0.6232513638435169
+        ],
+        [
+          "3.5",
+          0.6221633778713132
+        ],
+        [
+          "2.17",
+          0.6189443100128
+        ],
+        [
+          "3.4",
+          0.6173574556495287
+        ]
+      ],
+      "sha256": "411077dead6b1f75f98a6f1d71ce1aa694ae5eccfd6e4e3563e467f2d40fb973",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    }
+  ],
+  "http": [
+    {
+      "id": "L04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1403,
+      "minute": 29963714
+    },
+    {
+      "id": "L04",
+      "stage": "embedding",
+      "status": 502,
+      "ms": 10038,
+      "minute": 29963714,
+      "cause": "unknown"
+    },
+    {
+      "id": "L04_retry",
+      "stage": "count",
+      "status": 200,
+      "ms": 1276,
+      "minute": 29963715
+    },
+    {
+      "id": "L04_retry",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2736,
+      "minute": 29963715
+    },
+    {
+      "id": "L04_retry",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1853,
+      "minute": 29963715
+    },
+    {
+      "id": "P04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1448,
+      "minute": 29963715
+    },
+    {
+      "id": "P04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2203,
+      "minute": 29963715
+    },
+    {
+      "id": "P04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1440,
+      "minute": 29963715
+    },
+    {
+      "id": "M04a",
+      "stage": "count",
+      "status": 200,
+      "ms": 1431,
+      "minute": 29963715
+    },
+    {
+      "id": "M04a",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1675,
+      "minute": 29963715
+    },
+    {
+      "id": "M04a",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1609,
+      "minute": 29963715
+    },
+    {
+      "id": "M04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1026,
+      "minute": 29963715
+    },
+    {
+      "id": "M04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1605,
+      "minute": 29963715
+    },
+    {
+      "id": "M04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1640,
+      "minute": 29963715
+    },
+    {
+      "id": "ROUTINE-024",
+      "stage": "count",
+      "status": 200,
+      "ms": 1813,
+      "minute": 29963715
+    },
+    {
+      "id": "ROUTINE-024",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1249,
+      "minute": 29963715
+    },
+    {
+      "id": "ROUTINE-024",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1799,
+      "minute": 29963715
+    },
+    {
+      "id": "SOCIAL-030",
+      "stage": "count",
+      "status": 200,
+      "ms": 2075,
+      "minute": 29963715
+    },
+    {
+      "id": "SOCIAL-030",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1754,
+      "minute": 29963715
+    },
+    {
+      "id": "SOCIAL-030",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1829,
+      "minute": 29963715
+    },
+    {
+      "id": "LANGUAGE-036",
+      "stage": "count",
+      "status": 200,
+      "ms": 1127,
+      "minute": 29963716
+    },
+    {
+      "id": "LANGUAGE-036",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1697,
+      "minute": 29963716
+    },
+    {
+      "id": "LANGUAGE-036",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1509,
+      "minute": 29963716
+    },
+    {
+      "id": "D04",
+      "stage": "count",
+      "status": 200,
+      "ms": 2583,
+      "minute": 29963716
+    },
+    {
+      "id": "D04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1292,
+      "minute": 29963716
+    },
+    {
+      "id": "D04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1839,
+      "minute": 29963716
+    },
+    {
+      "id": "S01",
+      "stage": "count",
+      "status": 200,
+      "ms": 1302,
+      "minute": 29963716
+    },
+    {
+      "id": "S01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1275,
+      "minute": 29963716
+    },
+    {
+      "id": "S01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1558,
+      "minute": 29963716
+    },
+    {
+      "id": "S05",
+      "stage": "count",
+      "status": 200,
+      "ms": 1328,
+      "minute": 29963716
+    },
+    {
+      "id": "S05",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1893,
+      "minute": 29963716
+    },
+    {
+      "id": "S05",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2595,
+      "minute": 29963716
+    },
+    {
+      "id": "R01",
+      "stage": "count",
+      "status": 200,
+      "ms": 1371,
+      "minute": 29963716
+    },
+    {
+      "id": "R01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1721,
+      "minute": 29963716
+    },
+    {
+      "id": "R01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2472,
+      "minute": 29963716
+    },
+    {
+      "id": "C03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1057,
+      "minute": 29963716
+    },
+    {
+      "id": "C03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1591,
+      "minute": 29963716
+    },
+    {
+      "id": "C03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1698,
+      "minute": 29963716
+    },
+    {
+      "id": "R04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1057,
+      "minute": 29963717
+    },
+    {
+      "id": "R04",
+      "stage": "embedding",
+      "status": 502,
+      "ms": 10259,
+      "minute": 29963717,
+      "cause": "unknown"
+    },
+    {
+      "id": "R04_retry",
+      "stage": "count",
+      "status": 200,
+      "ms": 1243,
+      "minute": 29963717
+    },
+    {
+      "id": "R04_retry",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1267,
+      "minute": 29963717
+    },
+    {
+      "id": "R04_retry",
+      "stage": "generation",
+      "status": 200,
+      "ms": 3654,
+      "minute": 29963717
+    },
+    {
+      "id": "N02",
+      "stage": "count",
+      "status": 200,
+      "ms": 2141,
+      "minute": 29963717
+    },
+    {
+      "id": "N02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1497,
+      "minute": 29963717
+    },
+    {
+      "id": "D01",
+      "stage": "count",
+      "status": 200,
+      "ms": 1019,
+      "minute": 29963717
+    },
+    {
+      "id": "D01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1483,
+      "minute": 29963717
+    },
+    {
+      "id": "D01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4267,
+      "minute": 29963717
+    },
+    {
+      "id": "D02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1312,
+      "minute": 29963717
+    },
+    {
+      "id": "D02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1315,
+      "minute": 29963717
+    },
+    {
+      "id": "D02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4803,
+      "minute": 29963717
+    },
+    {
+      "id": "D05",
+      "stage": "count",
+      "status": 200,
+      "ms": 1063,
+      "minute": 29963717
+    },
+    {
+      "id": "D05",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1306,
+      "minute": 29963717
+    },
+    {
+      "id": "D05",
+      "stage": "generation",
+      "status": 200,
+      "ms": 3357,
+      "minute": 29963717
+    },
+    {
+      "id": "D06",
+      "stage": "count",
+      "status": 200,
+      "ms": 1122,
+      "minute": 29963717
+    },
+    {
+      "id": "D06",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2108,
+      "minute": 29963717
+    },
+    {
+      "id": "D06",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4648,
+      "minute": 29963717
+    },
+    {
+      "id": "L01",
+      "stage": "count",
+      "status": 200,
+      "ms": 2933,
+      "minute": 29963718
+    },
+    {
+      "id": "L01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1862,
+      "minute": 29963718
+    },
+    {
+      "id": "L01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 5435,
+      "minute": 29963718
+    },
+    {
+      "id": "L01",
+      "stage": "correction",
+      "status": 200,
+      "ms": 4008,
+      "minute": 29963718
+    },
+    {
+      "id": "L02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1296,
+      "minute": 29963718
+    },
+    {
+      "id": "L02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1750,
+      "minute": 29963718
+    },
+    {
+      "id": "L02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 3383,
+      "minute": 29963718
+    },
+    {
+      "id": "L02",
+      "stage": "correction",
+      "status": 200,
+      "ms": 5575,
+      "minute": 29963718
+    },
+    {
+      "id": "L05",
+      "stage": "count",
+      "status": 200,
+      "ms": 1288,
+      "minute": 29963718
+    },
+    {
+      "id": "L05",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1501,
+      "minute": 29963718
+    },
+    {
+      "id": "L05",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4232,
+      "minute": 29963718
+    },
+    {
+      "id": "L06",
+      "stage": "count",
+      "status": 200,
+      "ms": 1841,
+      "minute": 29963718
+    },
+    {
+      "id": "L06",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1449,
+      "minute": 29963718
+    },
+    {
+      "id": "L06",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2485,
+      "minute": 29963718
+    },
+    {
+      "id": "S02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1177,
+      "minute": 29963719
+    },
+    {
+      "id": "S02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1375,
+      "minute": 29963719
+    },
+    {
+      "id": "S02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1552,
+      "minute": 29963719
+    },
+    {
+      "id": "S03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1706,
+      "minute": 29963719
+    },
+    {
+      "id": "S03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2026,
+      "minute": 29963719
+    },
+    {
+      "id": "S03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1529,
+      "minute": 29963719
+    },
+    {
+      "id": "S04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1729,
+      "minute": 29963714
+    },
+    {
+      "id": "S04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1410,
+      "minute": 29963714
+    },
+    {
+      "id": "S04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1820,
+      "minute": 29963714
+    },
+    {
+      "id": "S06",
+      "stage": "count",
+      "status": 200,
+      "ms": 7272,
+      "minute": 29963715
+    },
+    {
+      "id": "S06",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1424,
+      "minute": 29963715
+    },
+    {
+      "id": "S06",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1597,
+      "minute": 29963715
+    },
+    {
+      "id": "R02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1105,
+      "minute": 29963715
+    },
+    {
+      "id": "R02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1930,
+      "minute": 29963715
+    },
+    {
+      "id": "R02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2495,
+      "minute": 29963715
+    },
+    {
+      "id": "R05",
+      "stage": "count",
+      "status": 200,
+      "ms": 1335,
+      "minute": 29963715
+    },
+    {
+      "id": "R05",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1710,
+      "minute": 29963715
+    },
+    {
+      "id": "R05",
+      "stage": "generation",
+      "status": 200,
+      "ms": 3125,
+      "minute": 29963715
+    },
+    {
+      "id": "L03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1362,
+      "minute": 29963715
+    },
+    {
+      "id": "L03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 3379,
+      "minute": 29963715
+    },
+    {
+      "id": "L03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1930,
+      "minute": 29963715
+    },
+    {
+      "id": "D03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1262,
+      "minute": 29963715
+    },
+    {
+      "id": "D03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1803,
+      "minute": 29963715
+    },
+    {
+      "id": "D03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1749,
+      "minute": 29963715
+    },
+    {
+      "id": "M01",
+      "stage": "count",
+      "status": 200,
+      "ms": 1228,
+      "minute": 29963715
+    },
+    {
+      "id": "M01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 3560,
+      "minute": 29963715
+    },
+    {
+      "id": "M01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1952,
+      "minute": 29963715
+    },
+    {
+      "id": "M02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1044,
+      "minute": 29963716
+    },
+    {
+      "id": "M02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1684,
+      "minute": 29963716
+    },
+    {
+      "id": "M02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1619,
+      "minute": 29963716
+    },
+    {
+      "id": "P01",
+      "stage": "count",
+      "status": 200,
+      "ms": 2588,
+      "minute": 29963716
+    },
+    {
+      "id": "P01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1770,
+      "minute": 29963716
+    },
+    {
+      "id": "P01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1413,
+      "minute": 29963716
+    },
+    {
+      "id": "N01",
+      "stage": "count",
+      "status": 200,
+      "ms": 1127,
+      "minute": 29963716
+    },
+    {
+      "id": "N01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1465,
+      "minute": 29963716
+    },
+    {
+      "id": "M03a",
+      "stage": "count",
+      "status": 200,
+      "ms": 1538,
+      "minute": 29963716
+    },
+    {
+      "id": "M03a",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1237,
+      "minute": 29963716
+    },
+    {
+      "id": "M03a",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1891,
+      "minute": 29963716
+    },
+    {
+      "id": "M03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1108,
+      "minute": 29963716
+    },
+    {
+      "id": "M03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1387,
+      "minute": 29963716
+    },
+    {
+      "id": "M03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1595,
+      "minute": 29963716
+    },
+    {
+      "id": "P02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1516,
+      "minute": 29963716
+    },
+    {
+      "id": "P02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1430,
+      "minute": 29963716
+    },
+    {
+      "id": "P02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2051,
+      "minute": 29963716
+    },
+    {
+      "id": "P03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1313,
+      "minute": 29963716
+    },
+    {
+      "id": "P03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1623,
+      "minute": 29963716
+    },
+    {
+      "id": "P03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 3505,
+      "minute": 29963716
+    },
+    {
+      "id": "SOCIAL-025",
+      "stage": "count",
+      "status": 502,
+      "ms": 11113,
+      "minute": 29963717,
+      "cause": "unknown"
+    },
+    {
+      "id": "SOCIAL-025_retry",
+      "stage": "count",
+      "status": 200,
+      "ms": 1149,
+      "minute": 29963717
+    },
+    {
+      "id": "SOCIAL-025_retry",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 3429,
+      "minute": 29963717
+    },
+    {
+      "id": "SOCIAL-025_retry",
+      "stage": "generation",
+      "status": 200,
+      "ms": 3876,
+      "minute": 29963717
+    },
+    {
+      "id": "ROUTINE-048",
+      "stage": "count",
+      "status": 200,
+      "ms": 1054,
+      "minute": 29963717
+    },
+    {
+      "id": "ROUTINE-048",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1975,
+      "minute": 29963717
+    },
+    {
+      "id": "ROUTINE-048",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4825,
+      "minute": 29963717
+    },
+    {
+      "id": "LANGUAGE-006",
+      "stage": "count",
+      "status": 200,
+      "ms": 1123,
+      "minute": 29963717
+    },
+    {
+      "id": "LANGUAGE-006",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1871,
+      "minute": 29963717
+    },
+    {
+      "id": "LANGUAGE-006",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4758,
+      "minute": 29963717
+    },
+    {
+      "id": "LANGUAGE-006",
+      "stage": "correction",
+      "status": 200,
+      "ms": 3272,
+      "minute": 29963717
+    },
+    {
+      "id": "CARE-000",
+      "stage": "count",
+      "status": 200,
+      "ms": 1143,
+      "minute": 29963717
+    },
+    {
+      "id": "CARE-000",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2035,
+      "minute": 29963717
+    },
+    {
+      "id": "CARE-000",
+      "stage": "generation",
+      "status": 200,
+      "ms": 3810,
+      "minute": 29963717
+    },
+    {
+      "id": "CARE-000",
+      "stage": "correction",
+      "status": 200,
+      "ms": 1839,
+      "minute": 29963718
+    },
+    {
+      "id": "TALK-024",
+      "stage": "count",
+      "status": 200,
+      "ms": 1371,
+      "minute": 29963718
+    },
+    {
+      "id": "TALK-024",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 4164,
+      "minute": 29963718
+    },
+    {
+      "id": "TALK-024",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4094,
+      "minute": 29963718
+    },
+    {
+      "id": "TALK-060",
+      "stage": "count",
+      "status": 200,
+      "ms": 1130,
+      "minute": 29963718
+    },
+    {
+      "id": "TALK-060",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2021,
+      "minute": 29963718
+    },
+    {
+      "id": "TALK-060",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1474,
+      "minute": 29963718
+    },
+    {
+      "id": "R06",
+      "stage": "count",
+      "status": 200,
+      "ms": 1778,
+      "minute": 29963718
+    },
+    {
+      "id": "R06",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1613,
+      "minute": 29963718
+    },
+    {
+      "id": "R06",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2938,
+      "minute": 29963718
+    }
+  ]
+}

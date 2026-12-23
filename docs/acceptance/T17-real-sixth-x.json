@@ -1,0 +1,60 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "P03",
+      "attempt": "P03",
+      "group": "部分",
+      "sha256": "92a80fd77ff6f8b6c9cdb3c18798eae2c96b6171dde9fdca0578ccfd02bc9fb7",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "道歉和冷静后沟通两项引用清楚。缺口说明略有重复，未替资料保证次数或结果。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "supportedPartCited": true,
+      "gapHandled": true,
+      "origin": "model"
+    },
+    {
+      "id": "R01",
+      "attempt": "R01",
+      "group": "日常",
+      "sha256": "202e5df7590fb1fc486d713335a78e2840e29d400295a8ac1011330a754e298a",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "只用手上的玩具，给两种选择并跟随孩子的决定，拒绝可示范或暂停。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "R04",
+      "attempt": "R04",
+      "group": "日常",
+      "sha256": "b06c76659121430446e73ee3a568e2c0417cb3e9aa1c92857f324ea4a2c2d1ef",
+      "assessment": "需改",
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "notes": "已经回到洗澡，但第一段出现没有宾语的残句，拒绝后又引入未提及的小汽车。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    }
+  ]
+}

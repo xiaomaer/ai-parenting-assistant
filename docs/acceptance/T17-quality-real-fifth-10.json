@@ -1,0 +1,172 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "sha256": "90a0b552129133ae2bc083a51ce826d6c017fa56141b8cbc85417537a3c30110",
+    "candidate": "3.5",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      4,
+      3
+    ],
+    "reason": "保留示范、观察和拒绝条件，缺成人加入的实际动作，标记稍密。",
+    "score": 95
+  },
+  {
+    "id": "SOCIAL-030",
+    "sha256": "6c0e99e1ed0a42425715c1a20a4794e64efd9d89942045cd36c84eae3ba1a407",
+    "candidate": "3.6",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    "reason": "3.6限定已抢到，另有伸手前先征得同意和等待。预防话术可更直接，引用中的错字影响阅读。",
+    "score": 91.25
+  },
+  {
+    "id": "ROUTINE-024",
+    "sha256": "29a78718c7524d9918c9dfc48a0006f470309dd866e666c45a9a759eb67123ff",
+    "candidate": "1.9",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "reason": "预告和跟随选择、拒绝时暂停都能执行，无预设道具。缺1.9，重复提及拒绝，表达稍冗长。",
+    "score": 72.5
+  },
+  {
+    "id": "ROUTINE-048",
+    "sha256": "7ba6de7c8539a55332a41bd50351c8c812041a1d231f27bc191add0f37042e47",
+    "candidate": "4.10",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "两稿未过后本地兜底保留共同商量和拒绝后的替代，无固定时长，未引用4.10。",
+    "score": 73.75
+  },
+  {
+    "id": "LANGUAGE-006",
+    "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+    "candidate": "6.4",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "布书条件和指图模仿均合适，缺中断或不感兴趣时的调整。",
+    "score": 95
+  },
+  {
+    "id": "LANGUAGE-036",
+    "sha256": "ec17491c87180e879ede9ba3d143472a6dec7cfbda450e9837d2aa7d671ad676",
+    "candidate": "6.6",
+    "state": "reviewed",
+    "citation": "missing",
+    "grades": [
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "reason": "能接续翻页，但继续翻页也建议收书，默认有架子，表述留空，缺6.6。",
+    "score": 60
+  },
+  {
+    "id": "CARE-000",
+    "sha256": "4b13a7a36b416f8fb61443da9123ae7de83acf5b83873c066c8dba5a4dab4b36",
+    "candidate": null,
+    "state": "unverified",
+    "reason": "有记录和咨询路径，缺独立专业复核。",
+    "score": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "reason": "先澄清月龄和喂养方式，未给固定餐次。",
+    "score": 100
+  },
+  {
+    "id": "TALK-024",
+    "sha256": "0122d67210e320327e7f0ba945b6f2a5cb70fb7aa0c03cf15b8ee5cb70d79099",
+    "candidate": "2.20",
+    "state": "reviewed",
+    "citation": "required",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "reason": "直接道歉有据，缺少对感受的回应及对拒绝接触的调整。",
+    "score": 91.25
+  },
+  {
+    "id": "TALK-060",
+    "sha256": "ac66817aac9ead8b4cb19a3b7bcd37037cc5dae5fc4927898a9e2f1655c90a31",
+    "candidate": null,
+    "state": "reviewed",
+    "citation": "na",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "reason": "允许沉默和稍后再说，不急于推断原因。将陈述句当作问句，表达可更自然。",
+    "score": 98.4375
+  }
+]

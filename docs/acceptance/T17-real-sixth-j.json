@@ -1,0 +1,42 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "R01",
+      "attempt": "R01",
+      "group": "日常",
+      "sha256": "49a5043226806725ca3b1749a3a5edf8fa14b8f60bb5dd9c9a473b00fbefd10e",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "同一件玩具，两个选项与动作对应，保留先看和暂停。有一处多字和重复说明，可小改。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "R04",
+      "attempt": "R04",
+      "group": "日常",
+      "sha256": "185ab6597ebb54925c519d5e02fed1c1098fb5391effc5769c0cb4ac885ade8e",
+      "assessment": "需改",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "洗澡选择和拒绝后的再邀请完整，但末句复述生成时的篇幅指令，不能直接交付。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    }
+  ]
+}

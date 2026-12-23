@@ -1,5 +1,5 @@
 import { setTimeout as delay } from 'node:timers/promises';
-import { APICallError } from 'ai';
+import { APICallError, StreamProviderError } from 'ai';
 import type { RunReason } from '@parenting/contracts';
 import type { ReasoningEffort } from './reasoning.js';
 
@@ -53,27 +53,46 @@ export class UpstreamError extends Error {
   }
 }
 
+export class RetryableStreamError extends UpstreamError {
+  constructor() {
+    super('generation', 'response', 200);
+  }
+}
+
+export function canRecoverStream(error: unknown) {
+  if (!StreamProviderError.isInstance(error)) return false;
+  if (error.statusCode !== undefined)
+    return error.isRetryable && transientStatuses.has(error.statusCode);
+  return (
+    error.code === 'upstream_protocol_error' ||
+    error.type === 'upstream_protocol_error'
+  );
+}
+
 export function classifyUpstream(
   error: unknown,
   stage: UpstreamStage,
 ): UpstreamError {
   let current = error;
+  let responseStatus: number | undefined;
   for (let depth = 0; depth < 5 && current; depth++) {
     if (current instanceof UpstreamError) return current;
-    if (APICallError.isInstance(current) && current.statusCode)
-      return current.statusCode >= 200 && current.statusCode < 300
-        ? new UpstreamError(stage, 'response', current.statusCode)
-        : httpError(stage, current.statusCode);
+    if (APICallError.isInstance(current) && current.statusCode) {
+      if (current.statusCode < 200 || current.statusCode >= 300)
+        return httpError(stage, current.statusCode);
+      // 成功响应后的读取错误还可能带有底层网络原因。
+      responseStatus = current.statusCode;
+    }
     if (typeof current !== 'object') break;
     if (
       'code' in current &&
       typeof current.code === 'string' &&
       networkCodes.has(current.code)
     )
-      return new UpstreamError(stage, 'network', undefined, current.code);
+      return new UpstreamError(stage, 'network', responseStatus, current.code);
     current = 'cause' in current ? current.cause : undefined;
   }
-  return new UpstreamError(stage, 'response');
+  return new UpstreamError(stage, 'response', responseStatus);
 }
 
 function httpError(stage: UpstreamStage, status: number) {
@@ -103,11 +122,28 @@ export function upstreamReason(error: UpstreamError): RunReason {
   }[error.category] as RunReason;
 }
 
+function responseKind(response: Response) {
+  const type = response.headers
+    .get('content-type')
+    ?.split(';')[0]
+    ?.trim()
+    .toLowerCase();
+  if (!type) return 'none';
+  if (type === 'application/json' || type.endsWith('+json')) return 'json';
+  if (type === 'text/html') return 'html';
+  return type.startsWith('text/') ? 'text' : 'other';
+}
+
 export function logUpstream(
   error: UpstreamError,
   attempt: number,
   retry: boolean,
   runId?: string,
+  transport?: {
+    elapsedMs: number;
+    response: Response | undefined;
+    retryDelayMs: number | undefined;
+  },
 ) {
   console.warn(
     JSON.stringify({
@@ -116,6 +152,9 @@ export function logUpstream(
       category: error.category,
       attempt,
       retry,
+      elapsedMs: transport?.elapsedMs,
+      retryDelayMs: transport?.retryDelayMs,
+      responseKind: transport?.response && responseKind(transport.response),
       ...(error.statusCode ? { statusCode: error.statusCode } : {}),
       ...(error.networkCode && networkCodes.has(error.networkCode)
         ? { networkCode: error.networkCode }
@@ -147,33 +186,50 @@ export async function fetchUpstream(
   },
 ) {
   const signal = init?.signal ?? undefined;
+  const runId =
+    options.runId && /^[\da-f-]{36}$/i.test(options.runId)
+      ? options.runId
+      : undefined;
   for (let attempt = 1; ; attempt++) {
     signal?.throwIfAborted();
     await options.beforeAttempt?.(attempt);
     signal?.throwIfAborted();
     let response: Response | undefined;
+    if (options.model)
+      console.info(
+        JSON.stringify({
+          event: 'model.request',
+          stage: options.stage,
+          purpose: options.model.purpose,
+          protocol: options.model.protocol,
+          model: options.model.model,
+          project: options.model.project,
+          ...(options.model.reasoningEffort
+            ? { reasoningEffort: options.model.reasoningEffort }
+            : {}),
+          attempt,
+          runId,
+        }),
+      );
+    const started = performance.now();
+
+    const elapsedMs = () => Math.round(performance.now() - started);
+
     try {
-      if (options.model)
-        console.info(
-          JSON.stringify({
-            event: 'model.request',
-            stage: options.stage,
-            purpose: options.model.purpose,
-            protocol: options.model.protocol,
-            model: options.model.model,
-            project: options.model.project,
-            ...(options.model.reasoningEffort
-              ? { reasoningEffort: options.model.reasoningEffort }
-              : {}),
-            attempt,
-            ...(options.runId && /^[\da-f-]{36}$/i.test(options.runId)
-              ? { runId: options.runId }
-              : {}),
-          }),
-        );
       response = await transport(input, { ...init, redirect: 'error' });
       signal?.throwIfAborted();
       if (!response.ok) throw httpError(options.stage, response.status);
+      if (attempt > 1)
+        console.info(
+          JSON.stringify({
+            event: 'upstream.retry_response',
+            stage: options.stage,
+            attempt,
+            statusCode: response.status,
+            elapsedMs: elapsedMs(),
+            runId,
+          }),
+        );
       return response;
     } catch (error) {
       signal?.throwIfAborted();
@@ -187,9 +243,14 @@ export async function fetchUpstream(
         attempt < 3 &&
         wait <= 10000 &&
         (transientStatuses.has(failure.statusCode ?? 0) ||
-          (!!failure.networkCode &&
+          (!failure.statusCode &&
+            !!failure.networkCode &&
             transientNetworkCodes.has(failure.networkCode)));
-      logUpstream(failure, attempt, retry, options.runId);
+      logUpstream(failure, attempt, retry, runId, {
+        elapsedMs: elapsedMs(),
+        response,
+        retryDelayMs: retry ? wait : undefined,
+      });
       // 错误响应不读取或记录正文，释放连接后再等待。
       await response?.body?.cancel().catch(() => {});
       if (!retry) throw failure;

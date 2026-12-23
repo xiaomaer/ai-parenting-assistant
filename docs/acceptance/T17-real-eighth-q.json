@@ -1,0 +1,57 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "L01",
+      "attempt": "L01",
+      "group": "完整",
+      "sha256": "ff24c0f03b6684963229687c6ade838043938e4fb10c6eabf23db15344aba619",
+      "assessment": "需改",
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "notes": "引用完整且没有列表残句。通用段只肯定家长提问用心，未示范家长怎样称赞孩子。",
+      "marks": 4,
+      "normalizedMatches": 4,
+      "points": [
+        {
+          "point": "即时表扬",
+          "support": "有据"
+        },
+        {
+          "point": "具体行为",
+          "support": "有据"
+        },
+        {
+          "point": "不夹批评",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": false,
+      "origin": "model"
+    },
+    {
+      "id": "LANGUAGE-036",
+      "attempt": "LANGUAGE-036",
+      "group": "标准",
+      "sha256": "17b43785d656cb09d789950534e7e3d630c7913034f755330b456fb447886f93",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "先跟随翻页，停下后邀请指向，按孩子的反应命名、描述或停下。图画仅作示例，未引6.6。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    }
+  ]
+}

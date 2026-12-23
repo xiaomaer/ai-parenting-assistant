@@ -194,3 +194,75 @@ test('UF02 原五题逐字回放，保留条件句的边界', () => {
     );
   }
 });
+
+test('缺标只报告首个未解决句的位置与完整匹配数，分片不改变定位', async () => {
+  const { CitationIssue } = await import('../src/runs/citation-coverage.js');
+  for (const matches of [0, 2]) {
+    const sentence = '停页时问「指给我看吗？」。';
+    const texts = matches ? [sentence, sentence] : ['倾听孩子。'];
+    const raw = '开头。[cite:K1]\n\n' + sentence + '末句也没有依据。';
+    for (const size of [1, 7, raw.length])
+      assert.throws(
+        () => parse(raw, texts, size),
+        (e: unknown) => {
+          assert.ok(e instanceof CitationIssue);
+          assert.equal(e.message, '缺标句没有唯一完整依据');
+          assert.deepEqual(e.diagnostic, {
+            sentence: 2,
+            matches,
+            boundary: 'paragraph',
+            label: 'absent',
+            quoted: true,
+          });
+          return true;
+        },
+      );
+  }
+});
+
+test('三句引用后单换行标签和独立标题只覆盖一个建议段', () => {
+  const first = '🙂先听听孩子的想法。[cite:K2]'.repeat(3);
+  for (const [label, nextSentence] of [
+    ['\n通用建议：', 5],
+    ['\r\n**通用建议：**', 5],
+    ['\n\n### 通用建议\n\n', 6],
+    ['\n通用建议:\r\n \r\n', 6],
+  ] as const) {
+    const raw = first + label + '可以说「一起收好吧。」';
+    for (const size of [1, 7, raw.length]) {
+      const result = parse(raw, sources, size);
+      assert.equal(result.citations.length, 3);
+      assert.equal(result.text, raw.replaceAll('[cite:K2]', '[1]'));
+      assert.throws(() => parse(raw + '\n\n没有来源。', sources, size), {
+        diagnostic: {
+          sentence: nextSentence,
+          matches: 0,
+          boundary: 'paragraph',
+          label: 'earlier',
+          quoted: false,
+        },
+      });
+      assert.throws(
+        () => parse(first + label + '等五分钟。', sources, size),
+        /无依据的具体量值/,
+      );
+      assert.throws(
+        () => parse(first + label + '必须购买儿童票。', sources, size),
+        /未经核实的政策要求/,
+      );
+      assert.throws(
+        () => parse(raw + '[cite:K5]', sources, size),
+        /引用不属于本轮资料/,
+      );
+    }
+  }
+  assert.throws(() => parse(first + '通用建议：说「一起收。」'), {
+    diagnostic: {
+      sentence: 4,
+      matches: 0,
+      boundary: 'inline',
+      label: 'current',
+      quoted: true,
+    },
+  });
+});

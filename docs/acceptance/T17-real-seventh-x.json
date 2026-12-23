@@ -1,0 +1,42 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "R04",
+      "attempt": "R04",
+      "group": "日常",
+      "sha256": "ef5e0d23a890a36031940a1e1bd908d8393cdbbf23082de7ba07491372ae72f2",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "先接纳还想玩，给自走或牵手的选择，不愿时陪着停一下再邀请。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "TALK-060",
+      "attempt": "TALK-060",
+      "group": "标准",
+      "sha256": null,
+      "assessment": "未完成",
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "notes": "首稿生成时网关返回502，没有终答。保留此次故障，不以另一组结果代替。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": null
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "digest": "5e10f9624a706d8dff04034bd2309674924f89412d0f45f3bfbf017008e9115f",
+  "fingerprint": "283b5b29d60a10175acde333bbe2dfd15823892a9b721f87907443f80ad3aa57",
+  "model": "gemini-3.5-flash-lite",
+  "effort": "default",
+  "requests": 12,
+  "rows": [
+    {
+      "id": "X01",
+      "positive": "A",
+      "status": 200,
+      "outcome": "invalid",
+      "failure": "字段或条目数量",
+      "ms": 2362,
+      "usage": {
+        "input": 297,
+        "output": 64
+      },
+      "diagnosticOnly": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 19
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        }
+      ],
+      "priorOutcome": "valid"
+    },
+    {
+      "id": "X02",
+      "positive": "B",
+      "status": 200,
+      "outcome": "invalid",
+      "failure": "字段或条目数量",
+      "ms": 1750,
+      "usage": {
+        "input": 285,
+        "output": 88
+      },
+      "diagnosticOnly": [
+        {
+          "alias": "A",
+          "decision": "未涵盖",
+          "reason": "主体",
+          "quoteState": "empty"
+        },
+        {
+          "alias": "B",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 15
+        }
+      ],
+      "priorOutcome": "invalid"
+    },
+    {
+      "id": "X03",
+      "positive": "B",
+      "status": 200,
+      "outcome": "invalid",
+      "failure": "字段或条目数量",
+      "ms": 5137,
+      "usage": {
+        "input": 281,
+        "output": 45
+      },
+      "diagnosticOnly": [
+        {
+          "alias": "A",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        },
+        {
+          "alias": "B",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 17
+        }
+      ],
+      "priorOutcome": "invalid"
+    },
+    {
+      "id": "X04",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 1687,
+      "usage": {
+        "input": 273,
+        "output": 92
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 7
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "start": 0,
+          "end": 13
+        }
+      ],
+      "priorOutcome": "valid"
+    },
+    {
+      "id": "X05",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 5114,
+      "usage": {
+        "input": 294,
+        "output": 98
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 14
+        },
+        {
+          "alias": "B",
+          "decision": "冲突",
+          "reason": "否定",
+          "start": 13,
+          "end": 28
+        }
+      ],
+      "priorOutcome": "valid"
+    },
+    {
+      "id": "X06",
+      "positive": "B",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 3878,
+      "usage": {
+        "input": 283,
+        "output": 73
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "冲突",
+          "reason": "对象",
+          "start": 0,
+          "end": 13
+        },
+        {
+          "alias": "B",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 17
+        }
+      ],
+      "priorOutcome": "invalid"
+    },
+    {
+      "id": "X07",
+      "positive": "A",
+      "status": 200,
+      "outcome": "invalid",
+      "failure": "字段或条目数量",
+      "ms": 3365,
+      "usage": {
+        "input": 290,
+        "output": 56
+      },
+      "diagnosticOnly": [
+        {
+          "alias": "A",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        }
+      ],
+      "priorOutcome": "invalid"
+    },
+    {
+      "id": "X08",
+      "positive": "B",
+      "status": 200,
+      "outcome": "invalid",
+      "failure": "字段或条目数量",
+      "ms": 8987,
+      "usage": {
+        "input": 283,
+        "output": 58
+      },
+      "diagnosticOnly": [
+        {
+          "alias": "A",
+          "decision": "未涵盖",
+          "reason": "情境",
+          "quoteState": "absent"
+        },
+        {
+          "alias": "B",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "priorOutcome": "invalid"
+    },
+    {
+      "id": "X09",
+      "positive": "B",
+      "status": 200,
+      "outcome": "invalid",
+      "failure": "字段或条目数量",
+      "ms": 2200,
+      "usage": {
+        "input": 284,
+        "output": 89
+      },
+      "diagnosticOnly": [
+        {
+          "alias": "A",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "quoteState": "empty"
+        },
+        {
+          "alias": "B",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 16
+        }
+      ],
+      "priorOutcome": "invalid"
+    },
+    {
+      "id": "X10",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 2545,
+      "usage": {
+        "input": 286,
+        "output": 78
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 20
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "对象",
+          "start": 0,
+          "end": 13
+        }
+      ],
+      "priorOutcome": "valid"
+    },
+    {
+      "id": "X11",
+      "positive": "B",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 5208,
+      "usage": {
+        "input": 282,
+        "output": 56
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "未涵盖",
+          "reason": "情境",
+          "start": 0,
+          "end": 13
+        },
+        {
+          "alias": "B",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 14
+        }
+      ],
+      "priorOutcome": "invalid"
+    },
+    {
+      "id": "X12",
+      "positive": "A",
+      "status": 200,
+      "outcome": "valid",
+      "ms": 2268,
+      "usage": {
+        "input": 282,
+        "output": 98
+      },
+      "items": [
+        {
+          "alias": "A",
+          "decision": "支持",
+          "reason": "匹配",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "alias": "B",
+          "decision": "未涵盖",
+          "reason": "信息不足",
+          "start": 0,
+          "end": 19
+        }
+      ],
+      "priorOutcome": "invalid"
+    }
+  ],
+  "offlineOnly": {
+    "accepted": 12,
+    "hits": 11,
+    "falsePositive": 0,
+    "rule": "仅允许未涵盖且原因非匹配时省略 quote 或使用空字符串。其余校验不变。诊断不改变原评分。"
+  }
+}

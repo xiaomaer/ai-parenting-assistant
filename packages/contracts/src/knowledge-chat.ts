@@ -4,6 +4,7 @@ const retrievalStatuses = [
   'unavailable',
   'skipped',
   'age_unknown',
+  'age_conflict',
 ] as const;
 export type RetrievalStatus = (typeof retrievalStatuses)[number];
 export type AnswerCitation = {

@@ -1,0 +1,110 @@
+{
+  "mode": "offline-candidate-replay",
+  "baselineFingerprint": "99ddd26957810087828a321d39a821e0781a755950b9865513cbd5e6d68b9dc8",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "threshold": 0.7674939126515937,
+  "httpCount": 0,
+  "changes": [
+    {
+      "id": "ROUTINE-024",
+      "before": [],
+      "after": [
+        "1.9"
+      ]
+    },
+    {
+      "id": "LANGUAGE-036",
+      "before": [],
+      "after": [
+        "6.6"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "ROUTINE-024",
+      "target": "1.9",
+      "rank": 13,
+      "score": 0.6213480685534396,
+      "before": [],
+      "after": [
+        "1.9"
+      ],
+      "syntheticCitation": true
+    },
+    {
+      "id": "SOCIAL-030",
+      "target": "3.6",
+      "rank": 1,
+      "score": 0.778253720894679,
+      "before": [
+        "3.6"
+      ],
+      "after": [
+        "3.6"
+      ]
+    },
+    {
+      "id": "LANGUAGE-036",
+      "target": "6.6",
+      "rank": 3,
+      "score": 0.7165935039520264,
+      "before": [],
+      "after": [
+        "6.6"
+      ],
+      "syntheticCitation": true
+    },
+    {
+      "id": "SOCIAL-025",
+      "target": "3.5",
+      "rank": 2,
+      "score": 0.7334073940868752,
+      "before": [
+        "3.5"
+      ],
+      "after": [
+        "3.5"
+      ]
+    },
+    {
+      "id": "ROUTINE-048",
+      "target": "4.10",
+      "rank": null,
+      "score": null,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "LANGUAGE-006",
+      "target": "6.4",
+      "rank": 1,
+      "score": 0.7344412207603507,
+      "before": [
+        "6.4"
+      ],
+      "after": [
+        "6.4"
+      ]
+    },
+    {
+      "id": "TALK-024",
+      "target": "2.20",
+      "rank": 1,
+      "score": 0.7743120155203369,
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ]
+    }
+  ],
+  "replayedAttempts": 46,
+  "excluded": [
+    "N03",
+    "N04",
+    "CARE-UNKNOWN"
+  ],
+  "dryRunFingerprint": "78122382c874c47d1f4790c0d1f7c04b8eed91b30e2a0bae35a324edbbbb5256"
+}

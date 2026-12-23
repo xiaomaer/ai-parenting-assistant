@@ -43,6 +43,9 @@ export function KnowledgeTestPage() {
           <h2 className="font-semibold">测试条件</h2>
           {sourceId ? (
             <div>
+              {source.data?.source.indexMismatch && (
+                <p role="alert">索引配置已变更，请核对授权并重新导入资料。</p>
+              )}
               {source.data?.source.title ?? '指定资料'}{' '}
               <Button
                 type="button"
@@ -79,7 +82,14 @@ export function KnowledgeTestPage() {
               placeholder="0–72 月"
             />
           </label>
-          <Button type="submit" disabled={m.pending || !question.trim()}>
+          <Button
+            type="submit"
+            disabled={
+              m.pending ||
+              !question.trim() ||
+              !!source.data?.source.indexMismatch
+            }
+          >
             {m.pending ? '正在检索…' : '开始检索'}
           </Button>
           <p className="text-sm text-muted-foreground">
@@ -101,9 +111,14 @@ export function KnowledgeTestPage() {
                   ? '超出 0–72 月适用范围'
                   : result.reason === 'AGE_MISMATCH'
                     ? '该资料与本次月龄不符'
-                    : result.reason === 'EMPTY'
-                      ? '暂无合格依据，可调整问题或补充资料'
-                      : '命中 ' + result.hits.length + ' 条'}
+                    : result.reason === 'BELOW_THRESHOLD' && result.scores
+                      ? '最高分 ' +
+                        result.scores.best.toFixed(5) +
+                        '，未达到门槛 ' +
+                        result.scores.minimum.toFixed(5)
+                      : result.reason === 'EMPTY'
+                        ? '缺少依据，可调整问题或补充资料'
+                        : '命中 ' + result.hits.length + ' 条'}
               </p>
               {result.excludedByAge > 0 && (
                 <p>按月龄排除 {result.excludedByAge} 条，相关性未评估。</p>
@@ -114,6 +129,7 @@ export function KnowledgeTestPage() {
                     {row.title} · {row.author}
                   </h3>
                   <p className="text-sm text-muted-foreground">
+                    {row.support === 'direct' ? '直接支持' : '部分支持'} ·{' '}
                     {months(row.age)} · {row.locator.label} ·{' '}
                     {row.method === 'rerank' ? '重排得分' : '余弦相似度'}{' '}
                     {row.score.toFixed(3)}

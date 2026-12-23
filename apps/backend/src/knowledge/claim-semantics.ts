@@ -6,8 +6,9 @@ function actionText(text: string) {
     .replace(/(\p{Script=Han})\1/gu, '$1');
 }
 
+// “别的玩具”中的“别”不是禁令，不能把“的玩”当成受限动作。
 const prohibition =
-  /(?:不要|不能|不应当?|不可|不得|不必|不宜|不需要|不用|不去|不|别|避免|禁止)(?:再|去|急着|直接|继续|随意|过度|一直|试图)*/u;
+  /(?:不要|不能|不应当?|不可|不得|不必|不宜|不需要|不用|不去|不|别(?!的)|避免|禁止)(?:再|去|急着|直接|继续|随意|过度|一直|试图)*/u;
 const denied = new RegExp(prohibition.source + '$', 'u');
 const restricted = new RegExp(
   prohibition.source + '(\\p{Script=Han}{2})',
@@ -23,13 +24,28 @@ export function contradictsSource(sentence: string, source: string) {
   const claim = actionText(sentence);
   const body = actionText(source);
   // “如果孩子不愿意”描述前提，不代表禁止“愿意”。
-  const instructions = body.replace(/(?:如果|若|只有)[^,。;:!?]+,/gu, ',');
-  for (const [, action] of instructions.matchAll(restricted)) {
+  // “不守规的后果”是行为描述，不能据此否定同句的“遵守规则”。
+  const instructions = body
+    .replace(/不(?:守规矩?|遵守规则)的后果/gu, '违规的后果')
+    .replace(/(?:如果|若|只有)[^,。;:!?]+,/gu, ',');
+  for (const restriction of instructions.matchAll(restricted)) {
+    const action = restriction[1]!;
     for (
-      let i = claim.indexOf(action!);
+      let i = claim.indexOf(action);
       i >= 0;
-      i = claim.indexOf(action!, i + 1)
+      i = claim.indexOf(action, i + 1)
     ) {
+      // “让孩子”只标明对象。另一动作须有独立的肯定依据，不能仅凭动词不同放行。
+      if (action === '让孩') {
+        const phrase = claim.slice(i).split(/[,。;:!?]/u, 1)[0]!;
+        const start = restriction.index + restriction[0].length - action.length;
+        if (
+          /^让孩子\p{Script=Han}{2}/u.test(phrase) &&
+          !instructions.startsWith(phrase.slice(0, 5), start) &&
+          instructions.split(/[,。;:!?]/u).includes(phrase)
+        )
+          continue;
+      }
       const prefix = claim.slice(0, i);
       if (!denied.test(prefix) || /(?:不能|不得)不$/u.test(prefix)) return true;
     }
@@ -63,7 +79,7 @@ export function contradictsSource(sentence: string, source: string) {
 }
 
 const effect =
-  /有助于|能(?:够)?让|就会|保证|一定(?:能|会)|必然|显著|提升|提高|增强|促进|改善|减少|缓解|更(?:快|好|早|容易|愿意|配合|专注|主动|有效|安心|顺利)/u;
+  /建立(?=.{0,12}信心)|有助于|能(?:够)?让|就会|保证|一定(?:能|会)|必然|显著|提升|提高|增强|促进|改善|减少|缓解|更(?:快|好|早|容易|愿意|配合|专注|主动|有效|安心|顺利)/u;
 
 // 取同一小句的前半段，或紧邻逗号前的动作，不跨句借用相同效果。
 function effects(text: string) {
@@ -100,4 +116,22 @@ export function supportedEffects(sentence: string, source: string) {
           (item.action.length >= 2 && action.includes(item.action))),
     ),
   );
+}
+
+// 只看具体安排所在分句，后面的“可以提醒”不限定前面的收拾动作。
+export function losesBedtimeExample(sentence: string, source: string) {
+  if (
+    !/(?:例如|比如)[:,]?(?:每晚|睡前|晚上)[^,;。]{0,16}收拾?玩具/u.test(source)
+  )
+    return false;
+  const actions = /(?:每晚|睡前|晚上)[^,;。]{0,16}?(?=收拾?玩具)/gu;
+  for (const action of sentence.matchAll(actions)) {
+    const before = sentence.slice(0, action.index + action[0].length);
+    if (
+      /(?:必须|务必|一定要|一律)[^,;。]{0,16}$/u.test(before) ||
+      !/(?:例如|比如|举例来说|可以|不妨|试试)[:,]?[^,;。]{0,18}$/u.test(before)
+    )
+      return true;
+  }
+  return false;
 }

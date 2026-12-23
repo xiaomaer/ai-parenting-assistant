@@ -1,4 +1,5 @@
 import { recordedRecoveryMutation } from '../../data-deletions/account-recovery.js';
+import { narrowAge } from './passage-age.js';
 import { unpublish } from './withdrawal.js';
 import type { AccountRecoveryJournal } from '../../data-deletions/recovery-journal.js';
 import { randomUUID } from 'node:crypto';
@@ -115,7 +116,12 @@ async function origin(store: Store, id: string) {
     .innerJoin(s, eq(c.sourceId, s.id))
     .where(and(eq(c.id, id), eq(s.status, 'ready'), eq(s.parser, c.parser)));
   if (!row?.passage.creative || !row.passage.age) conflict();
-  return row;
+  const range = narrowAge(row.passage.age, [
+    ...row.passage.path,
+    row.passage.text,
+  ]);
+  if (!range) conflict();
+  return { ...row, passage: { ...row.passage, age: range } };
 }
 
 async function save(tx: Tx, id: string, number: number, fields: FeatureFields) {
@@ -144,6 +150,13 @@ async function check(
       400,
       '请核对标题、署名、出处、月龄、用途、展示依据及正文长度',
     );
+  const applicable = narrowAge(a.age, [a.text]);
+  if (
+    !applicable ||
+    applicable.minMonths !== a.age.minMonths ||
+    applicable.maxMonths !== a.age.maxMonths
+  )
+    throw new LibraryError(400, '超出正文适龄范围');
   if (sensitive.test(a.title + a.text) && !a.reviewBasis)
     throw new LibraryError(400, '请提供专业复核依据');
   if (row.chunkId) {

@@ -1,0 +1,101 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "L04",
+      "attempt": "L04",
+      "group": "完整",
+      "sha256": "bac5930f24c7beaad7175368bf6fdafd3015ab2f685afdaf78ed1bc8738885d6",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "已给私下邀请，说明问清经过、一起补救。资料和自拟示范分段，直接话术只说去一旁，缺如何表达相关后果。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "points": [
+        {
+          "point": "平和避免羞辱",
+          "support": "有据"
+        },
+        {
+          "point": "相关后果的替代说法",
+          "support": "遗漏"
+        }
+      ],
+      "completeWithEvidence": false,
+      "origin": "model"
+    },
+    {
+      "id": "M04",
+      "attempt": "M04",
+      "group": "完整",
+      "sha256": null,
+      "assessment": "未完成",
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "notes": "已承接前情并送入5.13。首稿缺标且无唯一完整依据，第二稿未通过按约返回核对，撤回两次，未发布。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": null
+    },
+    {
+      "id": "M04a",
+      "attempt": "M04a",
+      "group": "前情",
+      "sha256": "bdc4066353e4cfce34d525ddb27ebd8a9f2d1350cd5e44ca67702387a4746eb1",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "短暂分离、亲近照顾者、投入活动再道别和依时返回齐全。末句宜区分原文有约略时长和没有固定分钟数。",
+      "marks": 4,
+      "normalizedMatches": 3,
+      "origin": "model"
+    },
+    {
+      "id": "R01",
+      "attempt": "R01",
+      "group": "日常",
+      "sha256": "ebcfd27a63d0c66fbf9616683d71457044fb79bb9c606d24703539c804cf7181",
+      "assessment": "需改",
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "notes": "接收人已用第一人称，也有暂停办法。但两次直接把盒子当成现有条件，孩子做出选择后只说可以继续。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "ROUTINE-048",
+      "attempt": "ROUTINE-048",
+      "group": "标准",
+      "sha256": "581c0b40e64fd97e775cce9e7fadf475e9a10cd6add146d7e1d5332ca8261e5b",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "共同商量并由孩子选结束点，两个具体场景都以举例方式给出。拒绝时可以暂停，收尾动作还可更直接。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    }
+  ]
+}

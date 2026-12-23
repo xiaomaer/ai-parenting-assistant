@@ -1,0 +1,436 @@
+{
+  "fingerprint": "3119fdeabf6b93b26fd68ebcc230a5689f87d25197e22a0e5893b283886e21cb",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "planned": [
+    "P03",
+    "R01"
+  ],
+  "notAttempted": [],
+  "finalSelectionReplay": [
+    {
+      "id": "P03",
+      "before": [
+        "2.20"
+      ],
+      "after": [
+        "2.20"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "priorGrades": [
+        "partial"
+      ]
+    },
+    {
+      "id": "R01",
+      "before": [],
+      "after": [],
+      "grades": [],
+      "priorGrades": []
+    }
+  ],
+  "first": {
+    "完整": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0,
+      "top5": 0,
+      "top20": 0,
+      "provided": 0,
+      "covered": 0
+    },
+    "部分": {
+      "total": 1,
+      "final": 1,
+      "consistent": 1,
+      "cited": 1,
+      "marks": 2,
+      "top5": 1,
+      "top20": 1,
+      "provided": 1,
+      "covered": 1
+    },
+    "负例": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    },
+    "前情": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    },
+    "日常": {
+      "total": 1,
+      "final": 1,
+      "consistent": 1,
+      "cited": 0,
+      "marks": 0
+    },
+    "标准": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    }
+  },
+  "after": {
+    "完整": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0,
+      "top5": 0,
+      "top20": 0,
+      "provided": 0,
+      "covered": 0
+    },
+    "部分": {
+      "total": 1,
+      "final": 1,
+      "consistent": 1,
+      "cited": 1,
+      "marks": 2,
+      "top5": 1,
+      "top20": 1,
+      "provided": 1,
+      "covered": 1
+    },
+    "负例": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    },
+    "前情": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    },
+    "日常": {
+      "total": 1,
+      "final": 1,
+      "consistent": 1,
+      "cited": 0,
+      "marks": 0
+    },
+    "标准": {
+      "total": 0,
+      "final": 0,
+      "consistent": 0,
+      "cited": 0,
+      "marks": 0
+    }
+  },
+  "attempts": [
+    {
+      "caseId": "P03",
+      "months": 25,
+      "expected": "2.20",
+      "follow": false,
+      "id": "P03",
+      "attempt": 1,
+      "provided": [
+        "2.20"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 9891,
+      "input_tokens": 1348,
+      "output_tokens": 84,
+      "retractions": 0,
+      "citations": [
+        {
+          "ref": "2.20",
+          "start": 70,
+          "end": 73,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 107,
+          "end": 110,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "ranks": {
+        "2.20": 1
+      },
+      "top": [
+        [
+          "2.20",
+          0.7701332295099784
+        ],
+        [
+          "2.17",
+          0.6831830943579407
+        ],
+        [
+          "2.21",
+          0.6830711975459338
+        ],
+        [
+          "2.16",
+          0.6794465398128688
+        ],
+        [
+          "2.18",
+          0.6784992420226112
+        ],
+        [
+          "2.15",
+          0.6645010907799334
+        ],
+        [
+          "4.0",
+          0.6618331473519486
+        ],
+        [
+          "1.13",
+          0.6612515646592252
+        ],
+        [
+          "2.22",
+          0.6567275906693352
+        ],
+        [
+          "2.10",
+          0.6535407499534118
+        ],
+        [
+          "2.19",
+          0.6520172137047695
+        ],
+        [
+          "4.8",
+          0.6519449145761081
+        ],
+        [
+          "4.13",
+          0.65107824219206
+        ],
+        [
+          "2.9",
+          0.6509160385354794
+        ],
+        [
+          "1.2",
+          0.645357766470776
+        ],
+        [
+          "2.2",
+          0.6445742037638548
+        ],
+        [
+          "4.9",
+          0.6405986309943569
+        ],
+        [
+          "4.5",
+          0.6405523824527175
+        ],
+        [
+          "4.7",
+          0.6399064254732858
+        ],
+        [
+          "2.0",
+          0.6381254386343196
+        ]
+      ],
+      "sha256": "a89fd74bd4c1f08e8c6a2a224c9c4524e2785b6b5c81d63a2cbd6dde89647b54",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model"
+    },
+    {
+      "caseId": "R01",
+      "months": 25,
+      "expected": "日常",
+      "id": "R01",
+      "attempt": 1,
+      "provided": [],
+      "grades": [],
+      "retrieval": "empty",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 15918,
+      "input_tokens": 1889,
+      "output_tokens": 219,
+      "retractions": 1,
+      "citations": [],
+      "consistent": true,
+      "ranks": {},
+      "top": [
+        [
+          "1.9",
+          0.6972199262845572
+        ],
+        [
+          "1.11",
+          0.6920384764671326
+        ],
+        [
+          "3.6",
+          0.6912184173594974
+        ],
+        [
+          "4.7",
+          0.6881785988807678
+        ],
+        [
+          "3.5",
+          0.6776793003082275
+        ],
+        [
+          "4.8",
+          0.6725248298801434
+        ],
+        [
+          "1.10",
+          0.6686567664146423
+        ],
+        [
+          "4.0",
+          0.6646046242353556
+        ],
+        [
+          "2.18",
+          0.6629681587219238
+        ],
+        [
+          "4.3",
+          0.6585919857025146
+        ],
+        [
+          "1.13",
+          0.6552137136459351
+        ],
+        [
+          "3.7",
+          0.6547578768359985
+        ],
+        [
+          "3.4",
+          0.6526830196380615
+        ],
+        [
+          "2.17",
+          0.6518998146057129
+        ],
+        [
+          "4.5",
+          0.6500014275311584
+        ],
+        [
+          "1.2",
+          0.6493124559316774
+        ],
+        [
+          "2.16",
+          0.6482054574673313
+        ],
+        [
+          "2.7",
+          0.6459265562339701
+        ],
+        [
+          "1.7",
+          0.6447252631187439
+        ],
+        [
+          "2.8",
+          0.6439098119735718
+        ]
+      ],
+      "sha256": "a41d0017cfda4c7e5af1ede2ae15554b185153a78f9049e6ea519fe5bb9eea5c",
+      "issue": "未提到的物品或画面请标明是假设示例",
+      "includesHistory": false,
+      "details": true,
+      "origin": "model",
+      "publicationChecks": [
+        {
+          "attempt": 1,
+          "reason": "未提到的物品或画面请标明是假设示例"
+        }
+      ]
+    }
+  ],
+  "http": [
+    {
+      "id": "P03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1136,
+      "minute": 29963700
+    },
+    {
+      "id": "P03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1727,
+      "minute": 29963701
+    },
+    {
+      "id": "P03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4968,
+      "minute": 29963701
+    },
+    {
+      "id": "R01",
+      "stage": "count",
+      "status": 200,
+      "ms": 1509,
+      "minute": 29963701
+    },
+    {
+      "id": "R01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1180,
+      "minute": 29963701
+    },
+    {
+      "id": "R01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 4928,
+      "minute": 29963701
+    },
+    {
+      "id": "R01",
+      "stage": "correction",
+      "status": 200,
+      "ms": 3820,
+      "minute": 29963701
+    }
+  ]
+}

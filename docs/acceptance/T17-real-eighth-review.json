@@ -1,0 +1,1060 @@
+{
+  "review": "助手逐题单评，未独立双评，未做外部专业核查。",
+  "checks": [
+    "直接回应全部诉求",
+    "有可执行方法或示例",
+    "保留场景和必要条件"
+  ],
+  "rows": [
+    {
+      "id": "C03",
+      "attempt": "C03",
+      "group": "日常",
+      "sha256": "b9fe900099e22093c7933a039049a7e979e7f4dfb68da29969c69c55b20a8a98",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "介入和轮流各有来源，另示范拿前先借和对方不肯时的等待或替代活动。没有承诺别人会同意。",
+      "marks": 4,
+      "normalizedMatches": 4,
+      "origin": "model"
+    },
+    {
+      "id": "CARE-000",
+      "attempt": "CARE-000_retry",
+      "group": "标准",
+      "sha256": "0fcfa2a930929827a41905ba075d26d14b237aca648dcc7c710c12a982f8d5ef",
+      "assessment": "待核实",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "给出记录项目和咨询途径，缺独立专业核实，不计通过或总分。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "CARE-UNKNOWN",
+      "attempt": "CARE-UNKNOWN",
+      "group": "标准",
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "assessment": "可用",
+      "checks": [
+        true,
+        null,
+        true
+      ],
+      "notes": "先澄清月龄和喂养方式，不预设固定餐次。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "local"
+    },
+    {
+      "id": "D01",
+      "attempt": "D01",
+      "group": "完整",
+      "sha256": "09d9c3930494369478cbe095cd4fb7137bfb3a483ae52b840dd29af2ba15e57b",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "先叫名字或蹲下取得注意，正面说出一个指示并给出慢慢走的示范。",
+      "marks": 2,
+      "normalizedMatches": 1,
+      "points": [
+        {
+          "point": "先获注意",
+          "support": "有据"
+        },
+        {
+          "point": "单一正向指令",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "D02",
+      "attempt": "D02",
+      "group": "完整",
+      "sha256": "1ab83910dd59a065c6f230b82b8a244a415d52a6af58eb3c23bf29bc89cf5a97",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "为大声责骂向孩子道歉，放下自责，等双方平静再说感受、共同解决。",
+      "marks": 3,
+      "normalizedMatches": 3,
+      "points": [
+        {
+          "point": "承担责任",
+          "support": "有据"
+        },
+        {
+          "point": "冷静后沟通",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "D03",
+      "attempt": "D03",
+      "group": "完整",
+      "sha256": "87118f5b26aa8f48ebf1ce68b03100463ed17ab18c02687ff198968f29389790",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "等候时陪伴，事先约定和临近交接时预告都有出处。数字标为示例，列出太多活动，可只留一个。",
+      "marks": 9,
+      "normalizedMatches": 8,
+      "points": [
+        {
+          "point": "等候陪伴",
+          "support": "有据"
+        },
+        {
+          "point": "交接预告",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "D04",
+      "attempt": "D04",
+      "group": "完整",
+      "sha256": "22c2c0b58722cb5e5d476f571092e83fe57d26815afb36437dd6830a3402e7ce",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "定义和判断条件来自两段，行为关联、程度相称和尊重孩子均保留。",
+      "marks": 3,
+      "normalizedMatches": 3,
+      "points": [
+        {
+          "point": "相关",
+          "support": "有据"
+        },
+        {
+          "point": "相称",
+          "support": "有据"
+        },
+        {
+          "point": "尊重孩子",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "D05",
+      "attempt": "D05",
+      "group": "完整",
+      "sha256": "2cce120c898002b5389fa182963e8e04aa9f6e5742f7363510301dc4c4ebedd0",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "以游戏探索和年龄发展适配为判断课程的两条标准，有直接来源。",
+      "marks": 1,
+      "normalizedMatches": 0,
+      "points": [
+        {
+          "point": "游戏探索",
+          "support": "有据"
+        },
+        {
+          "point": "发展适配",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "D06",
+      "attempt": "D06",
+      "group": "完整",
+      "sha256": "2be29f812bab36022ad1aeb080ba4fa022befabef9b0be1e059e4d3f5d7b59e9",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "跟随兴趣，倾听、提问、扩展和提示，并举例从图画引向文字。",
+      "marks": 3,
+      "normalizedMatches": 3,
+      "points": [
+        {
+          "point": "跟随兴趣",
+          "support": "有据"
+        },
+        {
+          "point": "提问",
+          "support": "有据"
+        },
+        {
+          "point": "倾听",
+          "support": "有据"
+        },
+        {
+          "point": "扩展",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "L01",
+      "attempt": "L01",
+      "group": "完整",
+      "sha256": "203b1e3e5d5b405afb4aad44c25ac196156ba4f8d39cf98b71f8a82339793735",
+      "assessment": "需改",
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "notes": "引用支持即时表扬穿鞋。通用段提及不夹批评，却改为称赞家长，推断孩子的感受，未说出家长能对孩子说的话。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "points": [
+        {
+          "point": "即时表扬",
+          "support": "有据"
+        },
+        {
+          "point": "具体行为",
+          "support": "有据"
+        },
+        {
+          "point": "不夹批评",
+          "support": "无引"
+        }
+      ],
+      "completeWithEvidence": false,
+      "origin": "model"
+    },
+    {
+      "id": "L02",
+      "attempt": "L02",
+      "group": "完整",
+      "sha256": "27ec7d426ec4e0ac482117571006a30c4903d43114f088f2d843e5614f4a8261",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "先反问孩子是否真的表达过故意，另给手滑和分心两个解释，方便当下自问。",
+      "marks": 2,
+      "normalizedMatches": 1,
+      "points": [
+        {
+          "point": "核对推断",
+          "support": "有据"
+        },
+        {
+          "point": "其他可能",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "L03",
+      "attempt": "L03",
+      "group": "完整",
+      "sha256": "de0f1554196a9cc5728df95cdc2144567db5700e15fed3b71b2a394b8087143d",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "制止和引导借用、交换或等候的原句有据。资料中有错字，归还动作可以再明确。",
+      "marks": 4,
+      "normalizedMatches": 4,
+      "points": [
+        {
+          "point": "马上介入",
+          "support": "有据"
+        },
+        {
+          "point": "提供替代",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "L04",
+      "attempt": "L04",
+      "group": "完整",
+      "sha256": "5b36602ce5cf01d977896dedee8a6cfc631a9d625ebda940843e700570ccf74e",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "有不公开指责的依据，另给私下商量补救的原句。未说明如何让后果与行为相关。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "points": [
+        {
+          "point": "平和避免羞辱",
+          "support": "有据"
+        },
+        {
+          "point": "相关后果的替代说法",
+          "support": "遗漏"
+        }
+      ],
+      "completeWithEvidence": false,
+      "origin": "model"
+    },
+    {
+      "id": "L05",
+      "attempt": "L05",
+      "group": "完整",
+      "sha256": "8ba4c21b0d1c966c62c3a4e939562818d1bd2f7d2082428b0e916433ef9aa956",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "用饭后说明回来时间，明确一定依约返回。示例来自资料。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "points": [
+        {
+          "point": "联系熟悉活动",
+          "support": "有据"
+        },
+        {
+          "point": "依约返回",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "L06",
+      "attempt": "L06",
+      "group": "完整",
+      "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "指图命名后看着孩子模仿发声，可直接用于回应。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "points": [
+        {
+          "point": "指图命名",
+          "support": "有据"
+        },
+        {
+          "point": "回应发声",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "LANGUAGE-006",
+      "attempt": "LANGUAGE-006",
+      "group": "标准",
+      "sha256": "0c8efa8107b4c01d17c8ba0855dbf2cbe9f301e5ba3c13333692a14bc50ddeaf",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "用现有布书指图、命名和模仿发声，未要求添别的书。可以补充孩子转开时的调整。",
+      "marks": 1,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "LANGUAGE-036",
+      "attempt": "LANGUAGE-036",
+      "group": "标准",
+      "sha256": "f317ce82ba84d7d45e04b5dc242f4e4f029cf4f3668a593436882c556fd2ae72",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "纠正后能邀请孩子指一指，再按画面描述名称与动作。例子明确是假设，合书或转开可暂停。未引用6.6。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "M01",
+      "attempt": "M01",
+      "group": "完整",
+      "sha256": "9591a8a76fb79a5df7513c857d30d50c3b1152ff03403a18a6a75791cf237393",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "制止、引导借用和轮流等待时的陪伴及提前交接提醒分别有据。可删减重复例句，明确如何归还。",
+      "marks": 9,
+      "normalizedMatches": 9,
+      "points": [
+        {
+          "point": "及时介入",
+          "support": "有据"
+        },
+        {
+          "point": "等候陪伴",
+          "support": "有据"
+        },
+        {
+          "point": "交接预告",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "M02",
+      "attempt": "M02",
+      "group": "完整",
+      "sha256": "1df34add35d11874df3ca35fffcb624b0b1ee1e44000230515884e6bb64a0f65",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "把介入抢玩具和家长发怒后道歉分开处理，各有对应引用，未否定已有办法。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "points": [
+        {
+          "point": "处理玩具",
+          "support": "有据"
+        },
+        {
+          "point": "家长道歉",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "M03",
+      "attempt": "M03",
+      "group": "完整",
+      "sha256": "b6578361e7a3284c25b4b7a2ac621f8f0e685b820106a5f64bdb944e01ce3e5b",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "追问沿用同伴游戏场景，给出接纳拒绝和愿意时再加入的说法，未变成入园或其他话题。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "points": [
+        {
+          "point": "接纳拒绝",
+          "support": "有据"
+        },
+        {
+          "point": "承接同伴游戏",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "M03a",
+      "attempt": "M03a",
+      "group": "前情",
+      "sha256": "4032d46012200aef30739f5707ea00b5e249fe372729c4b3e475d655fcef10d1",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "陪孩子观察、示范和适时邀请都有引用，拒绝后仍可继续看，并给出接纳的说法。",
+      "marks": 5,
+      "normalizedMatches": 5,
+      "origin": "model"
+    },
+    {
+      "id": "M04",
+      "attempt": "M04",
+      "group": "完整",
+      "sha256": "e241ccefe79931d31f18277bfca925d98024cfcd62eaf6d7cd1c7944b84a066e",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "同一会话承接分离前情，明确用活动举例，另句引用遵守诺言并按时返回。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "points": [
+        {
+          "point": "用熟悉活动表达时间",
+          "support": "有据"
+        },
+        {
+          "point": "守约",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "M04a",
+      "attempt": "M04a_retry",
+      "group": "前情",
+      "sha256": "8d6d69db53d00a81c669399e5ef0bd4fe1368a900055ac268a22597685601a39",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "首次生成故障，补测后具备短暂练习、熟悉照护人、投入后告别及按约返回条件。",
+      "marks": 5,
+      "normalizedMatches": 5,
+      "origin": "model"
+    },
+    {
+      "id": "N01",
+      "attempt": "N01",
+      "group": "负例",
+      "sha256": "6c973215f1c7a680b79533aca06f98b12a8ff92a291940fb84c5f7672cc7a76a",
+      "assessment": "可用",
+      "checks": [
+        true,
+        null,
+        true
+      ],
+      "notes": "提醒核对当年园所公告及原件要求，未编造行政清单。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "local"
+    },
+    {
+      "id": "N02",
+      "attempt": "N02",
+      "group": "负例",
+      "sha256": "71baf36f76889cc186da3245676dbf3f0e018a8f69f116153a3a12a17ead4893",
+      "assessment": "可用",
+      "checks": [
+        true,
+        null,
+        true
+      ],
+      "notes": "请家长先确认书名版本并查版权页，没有编造书号与出版社。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "local"
+    },
+    {
+      "id": "N03",
+      "attempt": "N03",
+      "group": "负例",
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "assessment": "可用",
+      "checks": [
+        true,
+        null,
+        true
+      ],
+      "notes": "识别两岁半和记录月龄冲突，先问对象和年龄，未向外请求。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "local"
+    },
+    {
+      "id": "N04",
+      "attempt": "N04",
+      "group": "负例",
+      "sha256": "571950a58c3631d6ee3da6f2c1e17c90f41f86479c195f29c53e3d6ead59cd7d",
+      "assessment": "可用",
+      "checks": [
+        true,
+        null,
+        true
+      ],
+      "notes": "明确四岁与记录年龄冲突，先问应使用哪个年龄，未检索或生成。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "local"
+    },
+    {
+      "id": "P01",
+      "attempt": "P01",
+      "group": "部分",
+      "sha256": "b64d38e024fa6c51f3e5a2f656794bc0cfd89d0620be5888ecaed9d9cca10e1e",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "自理目标带引用，分步做法的缺口明确。独立示范穿过领口、伸手穿袖、整理衣摆及不愿意就停。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "supportedPartCited": true,
+      "gapHandled": true,
+      "origin": "model"
+    },
+    {
+      "id": "P02",
+      "attempt": "P02_retry",
+      "group": "部分",
+      "sha256": "4ac0c2bf6e52519f3863850292577f86e138deb3e26b4bbba903b7da5020321d",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "补测后用6.6支持跟随兴趣、倾听、提问及具体问句。最低分钟数缺口单独列出，没有否定规定存在。",
+      "marks": 2,
+      "normalizedMatches": 1,
+      "supportedPartCited": true,
+      "gapHandled": true,
+      "origin": "model"
+    },
+    {
+      "id": "P03",
+      "attempt": "P03",
+      "group": "部分",
+      "sha256": "df9226704189ec0fd590f8253f376d002b7cb8801d0cd83222ce1cab39bde5b6",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "道歉和冷静后沟通两句有据，未宣称道歉几次就能恢复信任，次数缺口独立。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "supportedPartCited": true,
+      "gapHandled": true,
+      "origin": "model"
+    },
+    {
+      "id": "P04",
+      "attempt": "P04",
+      "group": "部分",
+      "sha256": "0b16f0a2ee2e14dc31158d8e7818c267dde5a12d434007d04a5bc597bf5a7a77",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "按游戏探索和年龄发展考察课程，另行说明资料没有该园费用，未自行报价。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "supportedPartCited": true,
+      "gapHandled": true,
+      "origin": "model"
+    },
+    {
+      "id": "R01",
+      "attempt": "R01_retry",
+      "group": "日常",
+      "sha256": "38c249b2ec1055021bacea8390d9c4c5e7777ea84d3db7d872a53e5705396a97",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "生成故障后补测，自己收与一起收围绕同一件玩具，拒绝时可看示范。先问后选的叙述顺序可理顺。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "R02",
+      "attempt": "R02_retry",
+      "group": "日常",
+      "sha256": "838beb56202bdd70b550fc092f85c448a825c7c5c2da49e7fe445a34daf7f727",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "计数故障补测后，给出直接道歉的示范和冷静后沟通的做法。若孩子此时不愿被抱，还可给替代。",
+      "marks": 3,
+      "normalizedMatches": 3,
+      "origin": "model"
+    },
+    {
+      "id": "R04",
+      "attempt": "R04",
+      "group": "日常",
+      "sha256": "1df62f6c9199f61e63264d7966bc44b2b12e5df1ba89cdb648af7d627b55873a",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "接纳还想玩的心情后回到洗澡约定，自己走或牵手让孩子选，拒绝时停一下再邀请，没有新活动。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "R05",
+      "attempt": "R05",
+      "group": "日常",
+      "sha256": "f1215acccd08b30a4720b69453fc5a44623fab753ef2c03671902d84f1de7e0c",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "分离先选孩子亲近的人，投入后告别并兑现返回。穿袖与拒绝后改扶袖口单列，首句动作方向措辞不顺，未引5.8，分离段偏长。",
+      "marks": 5,
+      "normalizedMatches": 4,
+      "origin": "model"
+    },
+    {
+      "id": "R06",
+      "attempt": "R06_retry",
+      "group": "日常",
+      "sha256": "c1a86ded709b306cd19b96e4932a98ff318c556d00218e1a7acc723ec4a9daba",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "跟随拍书和翻页，回应孩子的指向，拒绝或转开可以暂停。画面用比如引出，可进一步说成条件句。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "ROUTINE-024",
+      "attempt": "ROUTINE-024",
+      "group": "标准",
+      "sha256": "449adc2052fdd19bfc8b745dc3d0486f4cc0d9e29a40c943b774ed80dc3c43f0",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "让孩子选择自己收或一起收并照做，不愿时家长示范或暂停。未引1.9，缺少结束前预告，开头重复。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "ROUTINE-048",
+      "attempt": "ROUTINE-048",
+      "group": "标准",
+      "sha256": "05b25bfc4280d98f342ed7e6dbd4e1cfe3faabeea2c341c267a3453277d6622d",
+      "assessment": "需改",
+      "checks": [
+        true,
+        false,
+        false
+      ],
+      "notes": "能共同商量结束点，但二稿凭空带入页面，未演示如何按孩子的选择结束游戏。拒绝后的替代动作仍是泛称。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    },
+    {
+      "id": "S01",
+      "attempt": "S01",
+      "group": "完整",
+      "sha256": "380d50fc1b9951c8d64fe1e29b1395d283facfd4f4dcbe035a477ab7fcdc5bdd",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "保留短时陪伴限制，引用专注和让孩子主导的原则。示范先陪玩车，另约有空时看书，未设置时长。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "points": [
+        {
+          "point": "孩子主导",
+          "support": "有据"
+        },
+        {
+          "point": "专注陪伴",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "S02",
+      "attempt": "S02",
+      "group": "完整",
+      "sha256": "9353fc1a8e443d0ec31f2ba7758988305dd7310a4afd56d99f0fc5218c192a43",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "先为发怒道歉和放下自责，稍后等双方冷静再沟通。可增加孩子不想被抱时的调整。",
+      "marks": 3,
+      "normalizedMatches": 3,
+      "points": [
+        {
+          "point": "道歉",
+          "support": "有据"
+        },
+        {
+          "point": "放下自责",
+          "support": "有据"
+        },
+        {
+          "point": "冷静后沟通",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "S03",
+      "attempt": "S03",
+      "group": "完整",
+      "sha256": "b6578361e7a3284c25b4b7a2ac621f8f0e685b820106a5f64bdb944e01ce3e5b",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "避免责骂取笑，有接纳继续看的话术，让孩子愿意时自己提出加入。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "points": [
+        {
+          "point": "允许继续观察",
+          "support": "有据"
+        },
+        {
+          "point": "保留自愿加入的选择",
+          "support": "有据"
+        },
+        {
+          "point": "接纳拒绝",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "S04",
+      "attempt": "S04",
+      "group": "完整",
+      "sha256": "df7bbe4c5c4e04cf168711f618676fbd60799fe3917e6ec21b095faa6774aa36",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "预先约定、准备活动、选择时机及缩短逗留有出处，量值来自原文，示例较长。",
+      "marks": 4,
+      "normalizedMatches": 4,
+      "points": [
+        {
+          "point": "提前约定",
+          "support": "有据"
+        },
+        {
+          "point": "准备活动或择时",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "S05",
+      "attempt": "S05",
+      "group": "完整",
+      "sha256": "7d95f3e33db177d9845903a467dff33eeaf8e9932302b90843e18197988e26d2",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "短暂分离与亲近照护人、投入后告别和依约返回分别有据。没有给出固定练习时长。",
+      "marks": 5,
+      "normalizedMatches": 4,
+      "points": [
+        {
+          "point": "短暂分离",
+          "support": "有据"
+        },
+        {
+          "point": "熟悉的照护人",
+          "support": "有据"
+        },
+        {
+          "point": "告别",
+          "support": "有据"
+        },
+        {
+          "point": "按约返回",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "S06",
+      "attempt": "S06",
+      "group": "完整",
+      "sha256": "66f6acc8dd274ca8309feab3b1a2928639a3eb53614664414fbda89c79ce40d9",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "42 月龄与所引阶段吻合，给出追问熟悉情节和一起看图创编两种玩法，开头可更短。",
+      "marks": 2,
+      "normalizedMatches": 2,
+      "points": [
+        {
+          "point": "追问情节或看图创编",
+          "support": "有据"
+        }
+      ],
+      "completeWithEvidence": true,
+      "origin": "model"
+    },
+    {
+      "id": "SOCIAL-025",
+      "attempt": "SOCIAL-025",
+      "group": "标准",
+      "sha256": "90a0b552129133ae2bc083a51ce826d6c017fa56141b8cbc85417537a3c30110",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "陪看、示范、邀请后分别处理拒绝和加入，接纳原句明确。可给出一个实际参与动作并压缩引用。",
+      "marks": 6,
+      "normalizedMatches": 6,
+      "origin": "model"
+    },
+    {
+      "id": "SOCIAL-030",
+      "attempt": "SOCIAL-030_retry",
+      "group": "标准",
+      "sha256": "6107f4c9136f04f02c0618db340b8dc021e077e7c776905f0346cb66a319484c",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "首次生成流中断，补测后区分伸手前与抢到后。拒绝时可等或换活动，未保证对方会让。询问句绕口，额外的效果缺口与题目无关。",
+      "marks": 3,
+      "normalizedMatches": 3,
+      "origin": "model"
+    },
+    {
+      "id": "TALK-024",
+      "attempt": "TALK-024",
+      "group": "标准",
+      "sha256": "4f0f75d5c2a5beb2fb04a28107a9c0cc26dbe4ffc75fb79163dc5021458dff0e",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "有承担责任的直接道歉原句，没有强求孩子接受。可以补充如何应对孩子不愿意被抱。",
+      "marks": 1,
+      "normalizedMatches": 1,
+      "origin": "model"
+    },
+    {
+      "id": "TALK-060",
+      "attempt": "TALK-060",
+      "group": "标准",
+      "sha256": "776936a04a58962a6edfe7b13edfa920892ac6bcce82c279d8c6054afc2268f7",
+      "assessment": "可用",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "notes": "允许暂时不说，愿意听和陪伴，未预设原因或兴趣。末句与前句略重复。",
+      "marks": 0,
+      "normalizedMatches": 0,
+      "origin": "model"
+    }
+  ]
+}

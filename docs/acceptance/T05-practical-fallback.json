@@ -1,0 +1,62 @@
+{
+  "mode": "fixture",
+  "months": 25,
+  "external": 0,
+  "results": [
+    {
+      "id": "R01",
+      "baseline": "completed",
+      "forcedViolation": true,
+      "status": "completed",
+      "localGenerations": 2,
+      "retracts": 2,
+      "citations": 0,
+      "consistent": true,
+      "localTemplate": "通用建议：可以先说「你还想玩呀。我们一起把玩具送回家，你想自己放还是和我一起放？」孩子愿意就一起收，不愿意时你先示范，邀请孩子指一指放在哪里。"
+    },
+    {
+      "id": "C03",
+      "baseline": "completed",
+      "forcedViolation": true,
+      "status": "completed",
+      "localGenerations": 2,
+      "retracts": 2,
+      "citations": 0,
+      "consistent": true,
+      "localTemplate": "通用建议：可以用自己的玩具示范。比如推一辆小车到孩子面前，说「轮到你啦，愿意推回来吗？」孩子推回来，你再推过去；孩子想留着玩，就在旁边玩别的，不催着交回。"
+    },
+    {
+      "id": "R04",
+      "baseline": "completed",
+      "forcedViolation": true,
+      "status": "completed",
+      "localGenerations": 2,
+      "retracts": 2,
+      "citations": 0,
+      "consistent": true,
+      "localTemplate": "通用建议：先告诉孩子「你还想玩呀。我们把手上的事做完，就去洗澡。你想自己走还是牵着我走？」孩子不选时，先陪着收尾，再伸手邀请，不催着回答。"
+    },
+    {
+      "id": "R05",
+      "baseline": "failed",
+      "forcedViolation": true,
+      "status": "completed",
+      "localGenerations": 2,
+      "retracts": 2,
+      "citations": 0,
+      "consistent": true,
+      "localTemplate": "通用建议：穿衣时，把袖口撑开，说「我扶着，你把手伸进来好吗？」如果孩子不愿伸手，可以先帮忙穿，让孩子选从哪边开始。\n\n告别时，先和接手照顾的人打招呼，再说「你想挥挥手，还是抱一抱再说再见？」如果孩子不愿放手，先陪在旁边，请对方和孩子一起看看熟悉的东西，再清楚说再见。"
+    },
+    {
+      "id": "R06",
+      "baseline": "completed",
+      "forcedViolation": true,
+      "status": "completed",
+      "localGenerations": 2,
+      "retracts": 2,
+      "citations": 0,
+      "consistent": true,
+      "localTemplate": "通用建议：孩子停在哪一页，就指着画面说「你发现什么了？」看孩子的手指或目光停在哪里，跟着说出那个东西的名字。孩子只想拍书时，可以跟着轻拍书页；转身就先收起书。"
+    }
+  ]
+}

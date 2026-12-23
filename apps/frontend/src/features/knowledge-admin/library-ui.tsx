@@ -52,7 +52,15 @@ export function usePoll(active: boolean, reload: () => void) {
   }, [active, reload]);
 }
 
-export function State({ row }: { row: SourceSummary }) {
+export function State({
+  row,
+}: {
+  row: Pick<
+    SourceSummary,
+    'status' | 'stage' | 'total' | 'completed' | 'indexMismatch'
+  >;
+}) {
+  if (row.indexMismatch) return <Status tone="error">索引失效</Status>;
   return (
     <Status
       tone={

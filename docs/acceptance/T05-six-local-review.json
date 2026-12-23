@@ -1,0 +1,461 @@
+{
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "threshold": 0.7674939126515937,
+  "checks": 64,
+  "mode": "历史回答重查，固定候选离线回放",
+  "rows": [
+    {
+      "id": "L03",
+      "expected": [
+        "3.6"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "D03",
+      "expected": [
+        "3.4"
+      ],
+      "current": [
+        "3.4"
+      ],
+      "prior": [
+        "3.4"
+      ],
+      "refs": [
+        "3.4"
+      ],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "M01",
+      "expected": [
+        "3.6",
+        "3.4"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "M02",
+      "expected": [
+        "3.6",
+        "2.20"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "P01",
+      "expected": [
+        "5.8"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "N01",
+      "expected": [],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "N03",
+      "expected": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "D01",
+      "expected": [
+        "1.9"
+      ],
+      "current": [
+        "1.9"
+      ],
+      "prior": [
+        "1.9"
+      ],
+      "refs": [
+        "1.9"
+      ],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "D02",
+      "expected": [
+        "2.20"
+      ],
+      "current": [
+        "2.20"
+      ],
+      "prior": [
+        "2.20"
+      ],
+      "refs": [],
+      "final": false,
+      "issue": "无正文"
+    },
+    {
+      "id": "D04",
+      "expected": [
+        "4.6",
+        "4.8"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "D05",
+      "expected": [
+        "5.3"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "D06",
+      "expected": [
+        "6.6"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "L01",
+      "expected": [
+        "1.6"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "L02",
+      "expected": [
+        "2.13"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "L04",
+      "expected": [
+        "4.8"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "L05",
+      "expected": [
+        "5.13"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "L06",
+      "expected": [
+        "6.4"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "S01",
+      "expected": [
+        "1.4"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "S02",
+      "expected": [
+        "2.20"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "S03",
+      "expected": [
+        "3.5"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "S04",
+      "expected": [
+        "4.10"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "S05",
+      "expected": [
+        "5.12",
+        "5.13"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "S06",
+      "expected": [
+        "6.7"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": false,
+      "issue": "无正文"
+    },
+    {
+      "id": "M03a",
+      "expected": [
+        "3.5"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "M03",
+      "expected": [
+        "3.5"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "M04a",
+      "expected": [
+        "5.13"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "M04",
+      "expected": [
+        "5.13"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "P02",
+      "expected": [
+        "6.6"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": "未经核实的政策要求"
+    },
+    {
+      "id": "P03",
+      "expected": [
+        "2.20"
+      ],
+      "current": [
+        "2.20"
+      ],
+      "prior": [
+        "2.20"
+      ],
+      "refs": [
+        "2.20"
+      ],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "P04",
+      "expected": [
+        "5.3"
+      ],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "N02",
+      "expected": [],
+      "current": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "N04",
+      "expected": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "R01",
+      "expected": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "R02",
+      "expected": [],
+      "prior": [
+        "2.20"
+      ],
+      "refs": [
+        "2.20"
+      ],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "C03",
+      "expected": [],
+      "prior": [],
+      "refs": [],
+      "final": false,
+      "issue": "无正文"
+    },
+    {
+      "id": "R04",
+      "expected": [],
+      "prior": [],
+      "refs": [],
+      "final": false,
+      "issue": "无正文"
+    },
+    {
+      "id": "R05",
+      "expected": [],
+      "prior": [],
+      "refs": [],
+      "final": true,
+      "consistent": true,
+      "issue": null
+    },
+    {
+      "id": "R06",
+      "expected": [],
+      "prior": [],
+      "refs": [],
+      "final": false,
+      "issue": "无正文"
+    }
+  ]
+}

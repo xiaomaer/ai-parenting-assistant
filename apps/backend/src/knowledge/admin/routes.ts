@@ -21,6 +21,8 @@ import {
   offset,
   short,
   summary,
+  provider,
+  type Source,
   missing,
   pageSize,
   requireService,
@@ -43,6 +45,17 @@ export function registerKnowledgeAdmin(
   journal?: AccountRecoveryJournal,
 ) {
   const { accounts, knowledge: k } = services;
+
+  function describe(source: Source) {
+    // 服务指纹已包含完整向量配置。只对已建立问答索引的资料给出提示。
+    const mismatch =
+      k &&
+      source.status === 'ready' &&
+      source.total > 0 &&
+      source.provider !== provider(k);
+    return { ...summary(source), ...(mismatch && { indexMismatch: true }) };
+  }
+
   app.get(base + '/access', async (r) => ({
     allowed: accounts.has(r.accountId),
     knowledgeEnabled: accounts.has(r.accountId) && !!k,
@@ -153,7 +166,7 @@ export function registerKnowledgeAdmin(
         .offset(q.offset)
         .limit(pageSize);
       const [total] = await db.select({ value: count() }).from(s).where(where);
-      return { items: rows.map(summary), total: total!.value };
+      return { items: rows.map(describe), total: total!.value };
     });
     scope.get(base + '/sources/:id', async (r): Promise<SourceDetail> => {
       const { id } = idParam.parse(r.params);
@@ -179,7 +192,7 @@ export function registerKnowledgeAdmin(
         .offset(Math.max(0, q.offset - 1))
         .limit(q.offset ? 3 : 2);
       return {
-        source: summary(source),
+        source: describe(source),
         offset: q.offset,
         items: rows.map((row) => row.p),
         context: rows.map((row) => row.p.text).join('\n\n'),
@@ -189,7 +202,7 @@ export function registerKnowledgeAdmin(
       const { id } = idParam.parse(r.params);
       const [source] = await db.select().from(s).where(eq(s.id, id));
       if (!source || source.stage === 'deleted') missing();
-      return { source: summary(source), text: await editableText(source) };
+      return { source: describe(source), text: await editableText(source) };
     });
     scope.post(
       base + '/sources/:id/actions',
@@ -208,7 +221,12 @@ export function registerKnowledgeAdmin(
         return { hits: [], reason: 'AGE_OUT_OF_SCOPE', excludedByAge: 0 };
       const service = requireService(k);
       const scores = new Map<string, number>();
-      const scope = {
+      const scope: {
+        sourceId?: string;
+        excluded: number;
+        allowed: number;
+        best?: number;
+      } = {
         excluded: 0,
         allowed: 0,
         ...(input.sourceId ? { sourceId: input.sourceId } : {}),
@@ -242,6 +260,7 @@ export function registerKnowledgeAdmin(
             },
             age: row.age,
             reason: row.limitations,
+            support: row.support,
             qa: true,
             creative: !row.feature && !!row.passage?.creative,
             feature: row.feature,
@@ -254,6 +273,13 @@ export function registerKnowledgeAdmin(
       } catch (error) {
         if (!(error instanceof KnowledgeError) || error.code !== 'NO_KNOWLEDGE')
           throw error;
+        if (scope.best !== undefined)
+          return {
+            hits: [],
+            reason: 'BELOW_THRESHOLD',
+            scores: { best: scope.best, minimum: service.minimumScore },
+            excludedByAge: scope.excluded,
+          };
         return {
           hits: [],
           reason:

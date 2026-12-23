@@ -27,6 +27,8 @@ import { MemoryInputLimitError } from '../memories/context.js';
 import type { PlanStep } from '../agent/weather-loop.js';
 import { searchCitiesInput, weatherInput } from '../weather/schemas.js';
 import {
+  canRecoverStream,
+  RetryableStreamError,
   classifyUpstream,
   fetchUpstream,
   logUpstream,
@@ -64,6 +66,7 @@ export function createGoogleModel(
         throw new MemoryInputLimitError();
       let streamError: unknown;
       let requestAttempt = 0;
+      let responseStatus: number | undefined;
       const result = streamText({
         model: createSingleRequestModel(
           config,
@@ -79,6 +82,9 @@ export function createGoogleModel(
               : input.knowledgeStatus || input.knowledge?.length
                 ? 'knowledge-answer'
                 : 'chat',
+          (status) => {
+            responseStatus = status;
+          },
         ),
         ...options,
         maxOutputTokens: config.maxOutputTokens,
@@ -124,7 +130,26 @@ export function createGoogleModel(
           () => 'unknown',
         );
         logIncompleteModel(error, finishReason);
-        const failure = classifyUpstream(error, 'generation');
+        if (
+          responseStatus === 200 &&
+          requestAttempt === 1 &&
+          attempts?.streamRecovery === 'eligible' &&
+          canRecoverStream(error)
+        ) {
+          const failure = new RetryableStreamError();
+          logUpstream(failure, requestAttempt, true, attempts.runId);
+          throw failure;
+        }
+        const classified = classifyUpstream(error, 'generation');
+        const failure =
+          responseStatus && !classified.statusCode
+            ? new UpstreamError(
+                'generation',
+                classified.category,
+                responseStatus,
+                classified.networkCode,
+              )
+            : classified;
         if (!(error instanceof UpstreamError))
           logUpstream(failure, requestAttempt, false, attempts?.runId);
         throw failure;
@@ -215,13 +240,14 @@ function createSingleRequestModel(
     | 'weather-answer'
     | 'weather-planning'
     | 'demo' = 'chat',
+  onResponse?: (status: number) => void,
 ) {
   let requests = 0;
   const transport = providerFetch ?? globalThis.fetch;
   // provider 的 CONTINUATION 仍禁止；仅包装器可在首响应前重试并逐次预留。
   return createChatLanguageModel(config, async (input, init) => {
     if (++requests > 1) throw new Error('本轮模型请求上限已到达');
-    return fetchUpstream(transport, input, init, {
+    const response = await fetchUpstream(transport, input, init, {
       stage: 'generation',
       model: {
         protocol: config.protocol,
@@ -231,13 +257,15 @@ function createSingleRequestModel(
         reasoningEffort: config.reasoningEffort,
       },
       ...(attempts?.runId ? { runId: attempts.runId } : {}),
-      canRetry: !!attempts,
+      canRetry: !!attempts && attempts.streamRecovery !== 'retry',
       beforeAttempt: async (attempt) => {
         await attempts?.guard?.();
         if (attempt > 1) await attempts!.beforeRetry();
         onAttempt?.(attempt);
       },
     });
+    onResponse?.(response.status);
+    return response;
   });
 }
 
@@ -275,7 +303,12 @@ function generationOptions(
       (input.citationCorrection
         ? '\n上一稿未通过核查：' +
           input.citationCorrection +
-          '。请从原始资料重新作答，优先摘用完整原句，逐句紧跟有效的 [cite:K数字] 标记，删除无依据的细节。不要提及纠错过程。\n'
+          (input.evidenceOnly
+            ? '。只重新摘取资料中相关的完整原句，每句紧跟[cite:K1]，不加示范或解释。'
+            : input.knowledgeStatus === 'matched'
+              ? '。请从原始资料重新作答，优先摘用完整原句，每个有据句紧跟有效的 [cite:K数字] 标记，删除无依据的细节。如本轮要求自拟示范，空一行用“通用建议：”开头，不给示范挂引用。'
+              : '。本轮没有可引用资料。每个诉求只给一个简短的下一步，不写数字、时长或引用。涉及证件或票价时只说明应向谁核实，不列材料或政策。') +
+          '不要提及纠错过程。\n'
         : '') +
       (input.weatherContext
         ? '\n' +
@@ -300,6 +333,8 @@ function generationOptions(
               input.knowledge ?? [],
               input.knowledgeStatus,
               evidenceFirst,
+              input.weatherContext ? undefined : input.messages.at(-1)?.content,
+              input.evidenceOnly,
             )
           : knowledgePrompt(input.knowledge ?? [])),
     messages: input.contextSummary?.length

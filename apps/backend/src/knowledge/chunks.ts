@@ -3,7 +3,11 @@ import { chunkingVersion } from './embedding-profile.js';
 import { manifestHash, parseManifest } from './manifest.js';
 import { splitKnowledgeSections } from './text-segments.js';
 
-export type KnowledgeChunk = ReturnType<typeof prepareKnowledgeChunks>[number];
+export type KnowledgeChunk = ReturnType<
+  typeof prepareKnowledgeChunks
+>[number] & {
+  missing?: string[];
+};
 
 export function prepareKnowledgeChunks(input: unknown) {
   const manifest = parseManifest(input);

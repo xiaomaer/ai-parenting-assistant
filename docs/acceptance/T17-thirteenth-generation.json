@@ -1,0 +1,37 @@
+{
+  "caseId": "C03",
+  "stage": "generation",
+  "provided": [
+    "3.6",
+    "3.4"
+  ],
+  "httpCount": 2,
+  "attempts": [
+    {
+      "http": [
+        {
+          "status": 200
+        }
+      ],
+      "sha256": "3d65a6dd5ae150ff78b37b0e5823139ca0528c6c4dac3a47d655b2a947bc4872",
+      "length": 388,
+      "citations": [
+        "3.4",
+        "3.4",
+        "3.4",
+        "3.4"
+      ],
+      "fingerprint": "f845389e56e7a6d84314519795d062552e8855ef8cb1da46537d402f64085e07",
+      "gapMention": true
+    },
+    {
+      "fingerprint": "7f5c2113c44e22a50b87d72661ef221f6b2d54a6c84dbb03374208b595acdfba",
+      "http": [
+        {
+          "status": 502
+        }
+      ],
+      "final": false
+    }
+  ]
+}

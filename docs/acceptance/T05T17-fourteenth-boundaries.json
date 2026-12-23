@@ -1,0 +1,99 @@
+{
+  "mode": "本地合成对照，未调用外部模型，未保留失败草稿",
+  "cases": [
+    "LANGUAGE-036",
+    "ROUTINE-024"
+  ],
+  "chunkSizes": [
+    1,
+    7,
+    "whole"
+  ],
+  "sameAcrossCasesAndChunks": true,
+  "before": {
+    "blank": "passed",
+    "single": {
+      "sentence": 4,
+      "matches": 0
+    },
+    "bold": {
+      "sentence": 4,
+      "matches": 0
+    },
+    "heading": {
+      "sentence": 5,
+      "matches": 0
+    },
+    "inline": {
+      "sentence": 4,
+      "matches": 0
+    },
+    "absent": {
+      "sentence": 4,
+      "matches": 0
+    },
+    "extra": {
+      "sentence": 5,
+      "matches": 0
+    }
+  },
+  "after": {
+    "attached": {
+      "citation": 1,
+      "failures": [
+        "quote"
+      ]
+    },
+    "blank": "passed",
+    "single": "passed",
+    "bold": "passed",
+    "heading": "passed",
+    "inline": {
+      "boundary": "inline",
+      "label": "current",
+      "quoted": true,
+      "sentence": 4,
+      "matches": 0
+    },
+    "absent": {
+      "boundary": "paragraph",
+      "label": "absent",
+      "quoted": true,
+      "sentence": 4,
+      "matches": 0
+    },
+    "extra": {
+      "boundary": "paragraph",
+      "label": "earlier",
+      "quoted": true,
+      "sentence": 5,
+      "matches": 0
+    }
+  },
+  "historicalDetailChecks": [
+    {
+      "key": "final13-resumed",
+      "finals": 23,
+      "citations": 45,
+      "failures": []
+    },
+    {
+      "key": "final13-b",
+      "finals": 24,
+      "citations": 43,
+      "failures": []
+    },
+    {
+      "key": "r14-retry",
+      "finals": 7,
+      "citations": 12,
+      "failures": []
+    },
+    {
+      "key": "r14p-retry",
+      "finals": 5,
+      "citations": 11,
+      "failures": []
+    }
+  ]
+}

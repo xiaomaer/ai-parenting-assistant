@@ -1,3 +1,4 @@
+import { narrowAge } from './passage-age.js';
 import { sql } from 'drizzle-orm';
 import type { Database } from '../../db/client.js';
 import type { KnowledgeServices } from '../clients.js';
@@ -16,7 +17,7 @@ export const liveFrom = sql`
  join kb_feature_versions v on v.id=f.live_id and v.feature_id=f.id
  left join kb_chunks c on c.id=f.chunk_id left join kb_sources s on s.id=c.source_id`;
 
-function eligible(k?: KnowledgeServices, sourceId?: string) {
+export function eligible(k?: KnowledgeServices, sourceId?: string) {
   const config = k
     ? sql`and profile=${profile(k)} and provider=${provider(k)}`
     : sql``;
@@ -45,7 +46,7 @@ function eligible(k?: KnowledgeServices, sourceId?: string) {
   ) candidates where embedding is not null ${config}) evidence`;
 }
 
-const matches = (months: number) =>
+export const matches = (months: number) =>
   sql`${months} between (age->>'minMonths')::int and (age->>'maxMonths')::int`;
 
 type Store = Pick<Database, 'select'>;
@@ -56,13 +57,28 @@ export async function coverage(
   months: number,
   sourceId?: string,
 ) {
-  const [row] = await db
+  const rows = await db
     .select({
-      allowed: sql<number>`count(*) filter(where ${matches(months)})::int`,
-      excluded: sql<number>`count(*) filter(where not (${matches(months)}))::int`,
+      age: sql<RangeMonths>`age`,
+      path: sql<string[] | null>`passage->'path'`,
+      first: sql<string>`split_part(body,chr(10),1)`,
+      origin: sql<
+        string | null
+      >`case when feature then split_part(passage->>'text',chr(10),1) end`,
     })
     .from(eligible(k, sourceId));
-  return row!;
+  const allowed = rows.filter((r) =>
+    applicable(r.age, months, [...(r.path ?? []), r.first, r.origin ?? '']),
+  ).length;
+  return { allowed, excluded: rows.length - allowed };
+}
+
+function applicable(age: RangeMonths, months: number, parts: string[]) {
+  if (!age || months < age.minMonths || months > age.maxMonths) return null;
+  const range = narrowAge(age, parts);
+  return range && months >= range.minMonths && months <= range.maxMonths
+    ? range
+    : null;
 }
 
 const columns = {
@@ -78,21 +94,31 @@ const columns = {
   feature: sql<boolean>`feature`,
 };
 
-function asChunk(row: {
-  id: string;
-  sourceId: string;
-  sourceHash: string;
-  version: string;
-  title: string;
-  author: string;
-  text: string;
-  age: RangeMonths;
-  passage: Passage | null;
-  feature: boolean;
-}) {
+function asChunk(
+  row: {
+    id: string;
+    sourceId: string;
+    sourceHash: string;
+    version: string;
+    title: string;
+    author: string;
+    text: string;
+    age: RangeMonths;
+    passage: Passage | null;
+    feature: boolean;
+  },
+  months: number,
+) {
   const { passage, feature, author, ...base } = row;
+  const age = applicable(row.age, months, [
+    ...(passage?.path ?? []),
+    row.text,
+    feature ? (passage?.text ?? '') : '',
+  ]);
+  if (!age) return null;
   const chunk: KnowledgeChunk = {
     ...base,
+    age,
     chunkingVersion,
     textField: 'originalText',
     ordinal: passage?.ordinal ?? 0,
@@ -113,16 +139,30 @@ export async function candidates(
   sourceId?: string,
 ) {
   const distance = sql<number>`embedding <=> ${JSON.stringify(vector)}::vector`;
-  const rows = await db
-    .select({ ...columns, distance })
-    .from(eligible(k, sourceId))
-    .where(matches(months))
-    .orderBy(distance, sql`id`)
-    .limit(20);
-  return rows.map(({ distance, ...row }) => ({
-    distance,
-    chunk: asChunk(row),
-  }));
+  const hits: {
+    chunk: NonNullable<ReturnType<typeof asChunk>>;
+    distance: number;
+  }[] = [];
+  // 旧索引可能把章节的年龄标宽。按原顺序补取，排除项不占重排名额。
+  let after = sql``;
+  while (hits.length < 20) {
+    const rows = await db
+      .select({ ...columns, distance })
+      .from(eligible(k, sourceId))
+      .where(sql`${matches(months)} ${after}`)
+      .orderBy(distance, sql`id`)
+      .limit(20);
+    for (const row of rows) {
+      const { distance, ...data } = row;
+      const chunk = asChunk(data, months);
+      if (chunk) hits.push({ distance, chunk });
+      if (hits.length === 20) break;
+    }
+    if (rows.length < 20) break;
+    const last = rows[rows.length - 1]!;
+    after = sql`and (${distance},id) > (${last.distance}::float8,${last.id})`;
+  }
+  return hits;
 }
 
 export async function verify(
@@ -144,8 +184,10 @@ export async function verify(
     );
   return ids.map((id) => {
     const row = rows.find((r) => r.id === id);
-    if (!row) throw new KnowledgeError('CITATION_UNAVAILABLE', '依据已失效');
-    return asChunk(row);
+    const chunk = row && asChunk(row, age);
+    if (!chunk)
+      throw new KnowledgeError('CITATION_UNAVAILABLE', '依据已失效或月龄不符');
+    return chunk;
   });
 }
 

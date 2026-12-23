@@ -1,0 +1,2672 @@
+{
+  "latencyMs": {
+    "lexical": {
+      "p50": 0.5627090000000408,
+      "p95": 6.102959000000055
+    },
+    "vectorWithChecks": null,
+    "fusion": null
+  },
+  "version": "retrieval-v1",
+  "fixture": "7240a1cf0512b487d6cc8e957ecac16a456be9d7a6cf9bd9b587146eb7975a6d",
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "months": 25,
+  "profile": "649141d56f8720c022d62158a39916babf68cf8aca87a1155cdea57a54b89495",
+  "provider": "fcc7048b9b2778e6a532db0a55f3c3c0e3c0d19c6c9c682a5cd1f5d058671da5",
+  "threshold": 0.7674939126515937,
+  "remote": false,
+  "http": 0,
+  "failure": null,
+  "scanMs": 29.820124999999962,
+  "allowed": 87,
+  "identity": {
+    "2.1": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "012970d067ecda2b0b2916cd0c9145d62cefad51479235295877b85053771b4e"
+    ],
+    "5.9": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "0554c659d9ed736c87f2179803046ebd1bf3a7db2be4639b5a1c869fe916c3bc"
+    ],
+    "3.1": [
+      "815a94e1-bcc5-453d-a1bc-a5e3ef9dbe10",
+      "3",
+      "0724a508b8e536648ab8604c5e89ab3a13294c4a8a45da4c150f698ee886e25f"
+    ],
+    "6.6": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "09beb23039bf636ef3eebe71e5d1e0497a44c02de81ac9874782874146320b25"
+    ],
+    "4.9": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "0d6c4078337373ec59f44f55595474c4bd3e303f7f8841b3686682e2ceac9888"
+    ],
+    "1.13": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "12b5add5d970fb5471e199b494848266a6e5b4073a637c1ee0dc8eeaada9005c"
+    ],
+    "6.0": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "12e01ef60b3936db0410fa37092c11885deb38143aa88daa4424911074da6464"
+    ],
+    "1.15": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "1419b465ab6e730a9e5ba31debe32f3ec69aeeee2d25e5d51c915fcc3c586b7f"
+    ],
+    "3.2": [
+      "815a94e1-bcc5-453d-a1bc-a5e3ef9dbe10",
+      "3",
+      "16f3370672a2a8509d20096019946ade65f0b17ec58d0ee2a9a4a824a16c55d1"
+    ],
+    "1.4": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "1b8641992237b0655ddcc8b73f195aa1adee6d2d453ed290a5577e561d724f18"
+    ],
+    "4.10": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "25868c836d2fbff2603785d91d9949c379427c9d0b5316941206aee509ad4913"
+    ],
+    "2.8": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "2655ebee3303e043c4a28660c9aec25fe948d3ee8deb2fdd81fa04509b372a94"
+    ],
+    "4.16": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "2c62075a65d4ff322feacf4261c5c02454069c0c4f0073aaa0f4873c7ffe057e"
+    ],
+    "4.13": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "2fd3fc8f0aff155865287e172af8155e0be47fc0937dc1e8621ae813b46fdb7f"
+    ],
+    "1.11": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "38a8d344095f0432f61caa91fc1d693e55aeaf4c50e90a5bb9ef0c6bab18f7f2"
+    ],
+    "4.12": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "3b9dc48beb97bd5dea296ad80c64d9675d2a7f975ea268551684be6d59e74100"
+    ],
+    "2.10": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "3ca89d54b3b0ec6a6c78ac04a566805ca6ef34608edbd62861a30146d9ead719"
+    ],
+    "2.22": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "3cbd4ee13338a9cd4a9b245e452b7c918fdc1641d1cab4cfd0c28ab786bf6d59"
+    ],
+    "2.11": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "3f3c99815d68cf42064bf30c9c88f3098eb4ff92fd4ee79ed40d7c7794426061"
+    ],
+    "2.4": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "4f7882982350beba1a61bda8816a7c56318e65d5611313d8ca2e94652c85ec83"
+    ],
+    "4.11": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "4fb366a83a8061f016127f4333b3b250c4cb7b6b298d3aa74b6a070c248cc2fc"
+    ],
+    "2.17": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "51896811da8b63e4a9707d46fc5c6bb9f941f39fbf8581c5d5bf9c30c89ab49b"
+    ],
+    "3.0": [
+      "815a94e1-bcc5-453d-a1bc-a5e3ef9dbe10",
+      "3",
+      "56407cde6b1eecc1bb46c60fb075596806352f8d92ec6072c1ae038084a5e1b3"
+    ],
+    "2.21": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "5b691b4d996878fc82c61fd2385e57e508ba5d0eee80391e4398516089ea4508"
+    ],
+    "4.5": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "5c6219923536e29de12361555b7711f60e0551ef3bb57dc661e8563959734943"
+    ],
+    "2.16": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "5c72f7d04ddb95bab30e2bfbc282a713e39db6a188ec47bad95e9f2be043ee5a"
+    ],
+    "4.0": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "5ccf287880191b3c5ca4377cc881d8c913febddf939f1a2b698dff241f3194b7"
+    ],
+    "6.8": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "6087681100a7f08ba70c5ccfb7c3cfc45b639532bac9b3a751b9d3f0b759593f"
+    ],
+    "3.6": [
+      "815a94e1-bcc5-453d-a1bc-a5e3ef9dbe10",
+      "3",
+      "6d703150a77c585fc6dac081828fbfeaf946bdc0681d6af36fb7ed6782d9c234"
+    ],
+    "1.6": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "6e969b71808419ec239364adc461e33cfd3adcd9e52bd8c6e7676324433d22c7"
+    ],
+    "2.5": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "70d81b9f8a627d3a8a85f7a6a17b50de5eb395cec531cf208dc870992a670b0a"
+    ],
+    "4.7": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "75ef24fcb8c59f01b512abdb138341dc2acf855002bae9c6ab6542e3893b222c"
+    ],
+    "2.7": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "7a1936bbde709aa00c7a867eb870348ef9aff427c9eb2bd38b2fdc47f2513ed4"
+    ],
+    "4.8": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "7eb0e49cf3c01dcd76b19dd939d010614b7beb1000c89c6c77e8eeb454ca7937"
+    ],
+    "1.8": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "7f065e9b613530915e0fd0e634bcc5ec0189216e9a64b126fe27ffd718324dc4"
+    ],
+    "5.11": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "8387b7e3ccdd867daa03e9d34aa7844366254a31b9ec6a194aebd3e212bd7744"
+    ],
+    "5.6": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "841012055baa6c54fa6d2752b25c251b88a7fce62f803bb0f3aa9928c5279317"
+    ],
+    "1.7": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "898c10a50facb83347ae322d0e1016ec5a4ca5a912eaad39b4d6510ab39eb197"
+    ],
+    "2.14": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "8f56189d72e3f945c2d9df5bf719e36686898fd45b0259cb60bf1f136b225206"
+    ],
+    "2.13": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "967f571e61a98197abad701fa1c8ba79c751515060f274bc99f955963e7caccb"
+    ],
+    "6.9": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "9a0fe38dce20e144deb30d33643257db395fedf279559a598aca03a4d5b743ee"
+    ],
+    "6.4": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "9af5597b58949f3ee470b19af4605a93b97eba819e0c53b94b5384867c105487"
+    ],
+    "6.5": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "9c8d68d5553e1d330e8da4d5149808613bc941081970d8a0ec01aa12d7b9375d"
+    ],
+    "3.7": [
+      "815a94e1-bcc5-453d-a1bc-a5e3ef9dbe10",
+      "3",
+      "9e5e3d000ec6ef4dfc60cd81289cf09c68bc7683427ca00663c2f0a51c099bf3"
+    ],
+    "2.18": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "9edd672fb21d757e1ea651288585df964c516d47614e066236b61e23a1daab2b"
+    ],
+    "1.5": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "a08d1b038cba3e68dcb6cfb7b38d089396d991a5e7804917629500da3cf0a3ac"
+    ],
+    "4.6": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "a7890a20ce70e1a1dc442d76ece95f397b0c3fda90c30eb4b034bc32e4934677"
+    ],
+    "6.2": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "a7cb071ec73578df480c762789cdcc544c9498118cbc4bf3d40f9aec0b465436"
+    ],
+    "5.10": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "aa147f6eaa2cdfb9d195fcceea3d3e45482556be7a9d3b612569338cad5ea2be"
+    ],
+    "6.11": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "ab1fc06d75653d39f7026f6339d6aae1c1a3a54fd34c7d4bfa676986f5b1bfe9"
+    ],
+    "5.1": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "ad894ba80ba434e4d6b9ac42713def97486f05c673843ff34b364f433b323b56"
+    ],
+    "4.4": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "b05981d9f1375a44011d94f514c1ad8ee5d2706f11f6ff2f0ad485f20adce6ef"
+    ],
+    "2.20": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "b2e814e387ec51f8316421d1aeb142505215b6da84aa11c850b2507dbe955bdb"
+    ],
+    "6.7": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "b310d6b1bc00fd962bbfd09b6e5d7196fac5204300cd44f97fafa9e95059a8de"
+    ],
+    "1.9": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "b7f2f973578200d011005bf7a1b6616533f1291969b2992047ce883a2c9e2ce4"
+    ],
+    "3.4": [
+      "815a94e1-bcc5-453d-a1bc-a5e3ef9dbe10",
+      "3",
+      "b91eb7942a622846054b185a8265ce7a9cb7e4dce59bace405c8de295022e7ba"
+    ],
+    "5.4": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "c3974fe8f1aff278e1755c6bb4d4bdac07369bdafed80a5229966cf90903bc82"
+    ],
+    "1.3": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "c4ca75a84d6d583ebf047fd6dc0d55499585e33b9e928d0c29843d9b4f5ba7d0"
+    ],
+    "5.2": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "c71f07bd7c49ca400e0aac26ffab70d1607963d1a6658c5cd9d10ca38e7e935e"
+    ],
+    "5.0": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "c82787a3e7f1d46beff496a79b1d3c82e6008b24369e4236372127ea593e7d50"
+    ],
+    "5.3": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "c902f8fe3dd86aa57c95bcdc914b614aa74c20fa84f32c81dc8bb534d837ae78"
+    ],
+    "4.1": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "cc3a4c0570b4625962b2848d1b67ec1c5d739a5a1d1803544cd20e0195c40795"
+    ],
+    "4.14": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "cd3717a52b636ffa8a239f03f0a4bea729bef22e1764b3abd6748f97b4e884c0"
+    ],
+    "2.0": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "ce07e4126958a44ed7cd0dfa8f03838ea1315b1d9cf5f871adef1e3d13f57b20"
+    ],
+    "6.3": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "ceae6d4f7c7b317e6d40d792ba27f01b1750c064408d9df55eb5e329d085af41"
+    ],
+    "2.15": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "d1969f179c81dd916d1fce0d3f52c54f92fc2f0636d53207c44652128842db19"
+    ],
+    "2.9": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "d1fe65ebecf1e0debb5f72453378e0c1103380c5abbd6c2fbdbc484021ab2785"
+    ],
+    "1.10": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "d33fa1dcadd2307091e131e87601cbaba0c12c0b0c0c618cdef69c6ed534c9a7"
+    ],
+    "2.19": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "d8fe68b53482984584bf756c06af346eba951773f100e152b6064fd670dc7c3b"
+    ],
+    "2.2": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "daeb8d86b4d83ce30e71c1fe29e33c63ed8f5edd0ccab27148b1a49930f436c9"
+    ],
+    "5.12": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "dc07998e58cd781f8f856c9e8a197ade0ff85c82c2c419a35a50f004530e1550"
+    ],
+    "1.14": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "e06e6e0127484d932ed67944acc0d8cb26b3a9b839c62f96490cf5eb5929ac35"
+    ],
+    "2.12": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "e07cdbaa277e1c3c3a9dda248cb3e95ec1018a23faccaa4605cc271ac5cad17d"
+    ],
+    "3.5": [
+      "815a94e1-bcc5-453d-a1bc-a5e3ef9dbe10",
+      "3",
+      "e1235c4c775ec80b395d904c59624c714006e49e25d76f427b4a3d1b9ce11eba"
+    ],
+    "4.15": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "e1478e3ad74d3549298df19e29542aecf6c5769c616bb7c088f1a64a2b0bc7ca"
+    ],
+    "2.6": [
+      "ed695777-8d6e-4478-9437-fcfd8237c12d",
+      "7",
+      "e237c8f467b3f66411b520825ce931ce9f7173fabdf741c322d176a94a007164"
+    ],
+    "5.5": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "e2b358df01c3c9576bf03f9382b5b60449730281f2496ca6a8596ca23fcd0ccf"
+    ],
+    "5.13": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "e2e4cf50c49d6c2d2fc2086863fd0576b3ab841c81f74c31d0d057f0e1d93a76"
+    ],
+    "1.0": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "e36d6a411c6dd70fb452f3b1c008dfc8203c57cb2697bfbaed04fbbfc381fd30"
+    ],
+    "5.8": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "e380727d7770ee2145b3102268db2b7abb74d8d959bdcfe9521d3538cca4eff3"
+    ],
+    "4.2": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "e7c82855adf7a06b3606408b9a3d244e18dacbe543e10610128d65f7ce6ffe7e"
+    ],
+    "5.7": [
+      "bd7d1855-154f-4f4b-8b1f-000a5f30fa9e",
+      "3",
+      "eb01897a7751e449346be42fc6ac3c5a6497783a7f616ecd997528847c875db8"
+    ],
+    "6.10": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "ed6e1ce6ceab1862645ddc13a8686ff616ffaf7f41a2b6f0420dc4b3a134018e"
+    ],
+    "4.3": [
+      "d2bb41c3-d9d4-442d-bc2d-74d925112c76",
+      "5",
+      "f68d09e1bfbed811af6003ee008acdcbbc7d523c7679aa59f5f2d7fb10d82285"
+    ],
+    "1.2": [
+      "a2361010-d7a6-40ba-a516-9302da6e25e1",
+      "3",
+      "f91a173d64d8def744b704e65e76821ca0bd8f1109032a32085bc085c0e9bf55"
+    ],
+    "3.3": [
+      "815a94e1-bcc5-453d-a1bc-a5e3ef9dbe10",
+      "3",
+      "fd46b6d0d8633408bd33b02338207e7ff1e893ddb70a3429a2d349504ca4871a"
+    ],
+    "6.1": [
+      "59e87c02-9691-42b7-a03b-93c92705a0ab",
+      "6",
+      "ffbe01845d2e0ee8667ede0ccbc521634f858e4900802fcf91182ed5ed926611"
+    ]
+  },
+  "historical": {
+    "articlePassed": 2,
+    "negativePassed": 0
+  },
+  "summary": {
+    "A": {
+      "recall20": [
+        0,
+        0
+      ],
+      "hit1": [
+        0,
+        0
+      ],
+      "hit5": [
+        0,
+        0
+      ],
+      "admitted": [
+        0,
+        0
+      ],
+      "complete": [
+        0,
+        0
+      ],
+      "falseAccept": [
+        0,
+        0
+      ],
+      "wrong": 0,
+      "excluded": 0
+    },
+    "B": {
+      "recall20": [
+        4,
+        6
+      ],
+      "hit1": [
+        0,
+        6
+      ],
+      "hit5": [
+        4,
+        6
+      ],
+      "admitted": [
+        0,
+        0
+      ],
+      "complete": [
+        0,
+        0
+      ],
+      "falseAccept": [
+        0,
+        0
+      ],
+      "wrong": 0,
+      "excluded": 0
+    },
+    "C": {
+      "recall20": [
+        0,
+        0
+      ],
+      "hit1": [
+        0,
+        0
+      ],
+      "hit5": [
+        0,
+        0
+      ],
+      "admitted": [
+        0,
+        0
+      ],
+      "complete": [
+        0,
+        0
+      ],
+      "falseAccept": [
+        0,
+        0
+      ],
+      "wrong": 0,
+      "excluded": 0
+    }
+  },
+  "cases": [
+    {
+      "caseId": "R01",
+      "labels": {
+        "groups": [
+          [
+            "1.9"
+          ]
+        ],
+        "excluded": [],
+        "multi": false
+      },
+      "lexicalMs": 6.102959000000055,
+      "lexicalTop": [
+        {
+          "id": "3.4",
+          "weight": 4
+        },
+        {
+          "id": "5.13",
+          "weight": 4
+        },
+        {
+          "id": "1.9",
+          "weight": 3
+        },
+        {
+          "id": "3.5",
+          "weight": 3
+        },
+        {
+          "id": "4.3",
+          "weight": 3
+        },
+        {
+          "id": "3.2",
+          "weight": 2
+        },
+        {
+          "id": "4.10",
+          "weight": 2
+        },
+        {
+          "id": "3.0",
+          "weight": 2
+        },
+        {
+          "id": "3.6",
+          "weight": 2
+        },
+        {
+          "id": "1.6",
+          "weight": 2
+        },
+        {
+          "id": "4.8",
+          "weight": 2
+        },
+        {
+          "id": "3.7",
+          "weight": 2
+        },
+        {
+          "id": "5.1",
+          "weight": 2
+        },
+        {
+          "id": "3.3",
+          "weight": 2
+        },
+        {
+          "id": "5.9",
+          "weight": 1
+        },
+        {
+          "id": "1.13",
+          "weight": 1
+        },
+        {
+          "id": "1.15",
+          "weight": 1
+        },
+        {
+          "id": "1.11",
+          "weight": 1
+        },
+        {
+          "id": "2.4",
+          "weight": 1
+        },
+        {
+          "id": "4.5",
+          "weight": 1
+        }
+      ],
+      "history5": {
+        "vector": [
+          true
+        ],
+        "scores": {
+          "1.9": 0.69722,
+          "1.11": 0.69204,
+          "3.6": 0.69122,
+          "4.7": 0.68818,
+          "3.5": 0.67768
+        },
+        "fusionSelected": [],
+        "fusion5": [
+          true
+        ],
+        "replay": [
+          "1.9",
+          "3.5",
+          "3.4",
+          "1.11",
+          "5.13"
+        ],
+        "selected": []
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.9",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.5",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.10",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.0",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.8",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.1",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.9",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.15",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.11",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.5",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [
+          true
+        ],
+        "top1": [
+          false
+        ],
+        "top5": [
+          true
+        ],
+        "final": null,
+        "selected": [],
+        "lost": [
+          false
+        ],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R02",
+      "labels": {
+        "groups": [
+          [
+            "2.20"
+          ]
+        ],
+        "excluded": [],
+        "multi": false
+      },
+      "lexicalMs": 0.849790999999982,
+      "lexicalTop": [
+        {
+          "id": "2.4",
+          "weight": 2
+        },
+        {
+          "id": "2.16",
+          "weight": 2
+        },
+        {
+          "id": "3.6",
+          "weight": 1.1
+        },
+        {
+          "id": "3.4",
+          "weight": 1.1
+        },
+        {
+          "id": "3.5",
+          "weight": 1.1
+        },
+        {
+          "id": "5.9",
+          "weight": 1
+        },
+        {
+          "id": "3.1",
+          "weight": 1
+        },
+        {
+          "id": "6.6",
+          "weight": 1
+        },
+        {
+          "id": "4.9",
+          "weight": 1
+        },
+        {
+          "id": "1.13",
+          "weight": 1
+        },
+        {
+          "id": "6.0",
+          "weight": 1
+        },
+        {
+          "id": "3.2",
+          "weight": 1
+        },
+        {
+          "id": "1.4",
+          "weight": 1
+        },
+        {
+          "id": "4.10",
+          "weight": 1
+        },
+        {
+          "id": "4.13",
+          "weight": 1
+        },
+        {
+          "id": "4.12",
+          "weight": 1
+        },
+        {
+          "id": "2.10",
+          "weight": 1
+        },
+        {
+          "id": "4.11",
+          "weight": 1
+        },
+        {
+          "id": "2.17",
+          "weight": 1
+        },
+        {
+          "id": "4.5",
+          "weight": 1
+        }
+      ],
+      "history5": {
+        "vector": [
+          true
+        ],
+        "scores": {
+          "2.20": 0.78358,
+          "2.16": 0.72874,
+          "2.21": 0.7268,
+          "2.17": 0.72639,
+          "2.18": 0.72462
+        },
+        "fusionSelected": [
+          "2.20"
+        ],
+        "fusion5": [
+          true
+        ],
+        "replay": [
+          "2.16",
+          "2.4",
+          "2.20",
+          "2.21",
+          "3.6"
+        ],
+        "selected": [
+          "2.20"
+        ]
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "2.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.16",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.5",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.9",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.1",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.9",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.0",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.10",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.12",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.10",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.11",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.17",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.5",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [
+          false
+        ],
+        "top1": [
+          false
+        ],
+        "top5": [
+          false
+        ],
+        "final": null,
+        "selected": [],
+        "lost": [
+          false
+        ],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R03",
+      "labels": {
+        "groups": [
+          [
+            "3.4"
+          ],
+          [
+            "3.6"
+          ]
+        ],
+        "excluded": [],
+        "multi": false
+      },
+      "lexicalMs": 0.8285000000000764,
+      "lexicalTop": [
+        {
+          "id": "3.5",
+          "weight": 5.199999999999999
+        },
+        {
+          "id": "3.7",
+          "weight": 5
+        },
+        {
+          "id": "3.3",
+          "weight": 5
+        },
+        {
+          "id": "3.4",
+          "weight": 4.199999999999999
+        },
+        {
+          "id": "3.2",
+          "weight": 4
+        },
+        {
+          "id": "4.7",
+          "weight": 3
+        },
+        {
+          "id": "3.6",
+          "weight": 2.2
+        },
+        {
+          "id": "3.1",
+          "weight": 2
+        },
+        {
+          "id": "4.10",
+          "weight": 2
+        },
+        {
+          "id": "3.0",
+          "weight": 2
+        },
+        {
+          "id": "5.13",
+          "weight": 2
+        },
+        {
+          "id": "4.3",
+          "weight": 2
+        },
+        {
+          "id": "6.6",
+          "weight": 1
+        },
+        {
+          "id": "4.13",
+          "weight": 1
+        },
+        {
+          "id": "1.11",
+          "weight": 1
+        },
+        {
+          "id": "1.6",
+          "weight": 1
+        },
+        {
+          "id": "4.8",
+          "weight": 1
+        },
+        {
+          "id": "1.8",
+          "weight": 1
+        },
+        {
+          "id": "6.5",
+          "weight": 1
+        },
+        {
+          "id": "1.5",
+          "weight": 1
+        }
+      ],
+      "history5": {
+        "vector": [
+          true,
+          true
+        ],
+        "scores": {
+          "3.6": 0.76901,
+          "3.5": 0.76404,
+          "3.7": 0.7536,
+          "3.4": 0.74085,
+          "3.3": 0.7209
+        },
+        "fusionSelected": [
+          "3.6"
+        ],
+        "fusion5": [
+          true,
+          true
+        ],
+        "replay": [
+          "3.5",
+          "3.7",
+          "3.3",
+          "3.4",
+          "3.6"
+        ],
+        "selected": [
+          "3.6"
+        ]
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "3.5",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.1",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.10",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.0",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.11",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.8",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.8",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.5",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.5",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [
+          true,
+          true
+        ],
+        "top1": [
+          false,
+          false
+        ],
+        "top5": [
+          true,
+          false
+        ],
+        "final": null,
+        "selected": [],
+        "lost": [
+          false,
+          false
+        ],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R04",
+      "labels": {
+        "groups": [
+          [
+            "4.3"
+          ],
+          [
+            "4.3",
+            "1.10"
+          ]
+        ],
+        "excluded": [],
+        "multi": false
+      },
+      "lexicalMs": 0.6971250000000282,
+      "lexicalTop": [
+        {
+          "id": "3.6",
+          "weight": 2.2
+        },
+        {
+          "id": "3.4",
+          "weight": 2.2
+        },
+        {
+          "id": "4.3",
+          "weight": 2
+        },
+        {
+          "id": "3.3",
+          "weight": 2
+        },
+        {
+          "id": "1.15",
+          "weight": 1
+        },
+        {
+          "id": "1.4",
+          "weight": 1
+        },
+        {
+          "id": "4.10",
+          "weight": 1
+        },
+        {
+          "id": "4.16",
+          "weight": 1
+        },
+        {
+          "id": "4.7",
+          "weight": 1
+        },
+        {
+          "id": "1.3",
+          "weight": 1
+        },
+        {
+          "id": "1.10",
+          "weight": 1
+        },
+        {
+          "id": "5.13",
+          "weight": 1
+        },
+        {
+          "id": "6.1",
+          "weight": 1
+        },
+        {
+          "id": "3.5",
+          "weight": 0.2
+        }
+      ],
+      "history5": {
+        "vector": [
+          false,
+          true
+        ],
+        "scores": {
+          "1.10": 0.66333,
+          "4.7": 0.62246,
+          "3.6": 0.61982,
+          "3.5": 0.61908,
+          "4.10": 0.61005
+        },
+        "fusionSelected": [],
+        "fusion5": [
+          true,
+          true
+        ],
+        "replay": [
+          "3.6",
+          "1.10",
+          "4.7",
+          "3.4",
+          "4.3"
+        ],
+        "selected": []
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.15",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.10",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.16",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.10",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.1",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.5",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [
+          true,
+          true
+        ],
+        "top1": [
+          false,
+          false
+        ],
+        "top5": [
+          true,
+          true
+        ],
+        "final": null,
+        "selected": [],
+        "lost": [
+          false,
+          false
+        ],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R05",
+      "labels": {
+        "groups": [
+          [
+            "5.8"
+          ],
+          [
+            "5.12",
+            "5.13"
+          ]
+        ],
+        "excluded": [],
+        "multi": true
+      },
+      "lexicalMs": 0.7105839999999262,
+      "lexicalTop": [
+        {
+          "id": "4.7",
+          "weight": 1
+        },
+        {
+          "id": "5.12",
+          "weight": 1
+        },
+        {
+          "id": "5.8",
+          "weight": 1
+        },
+        {
+          "id": "3.6",
+          "weight": 0.2
+        },
+        {
+          "id": "3.4",
+          "weight": 0.2
+        },
+        {
+          "id": "3.5",
+          "weight": 0.2
+        }
+      ],
+      "history5": {
+        "vector": [
+          true,
+          true
+        ],
+        "scores": {
+          "5.13": 0.69022,
+          "5.8": 0.68686,
+          "5.12": 0.68494,
+          "3.5": 0.66874,
+          "3.4": 0.65766
+        },
+        "fusionSelected": [],
+        "fusion5": [
+          true,
+          true
+        ],
+        "replay": [
+          "5.12",
+          "5.8",
+          "3.4",
+          "4.7",
+          "5.13"
+        ],
+        "selected": []
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "4.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.12",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.8",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.5",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [
+          true,
+          true
+        ],
+        "top1": [
+          false,
+          false
+        ],
+        "top5": [
+          true,
+          true
+        ],
+        "final": null,
+        "selected": [],
+        "lost": [
+          false,
+          false
+        ],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R06",
+      "labels": {
+        "groups": [
+          [
+            "6.6"
+          ]
+        ],
+        "excluded": [
+          "6.4"
+        ],
+        "multi": false
+      },
+      "lexicalMs": 0.7008749999999964,
+      "lexicalTop": [
+        {
+          "id": "3.6",
+          "weight": 1.1
+        },
+        {
+          "id": "3.4",
+          "weight": 1.1
+        },
+        {
+          "id": "3.2",
+          "weight": 1
+        },
+        {
+          "id": "2.13",
+          "weight": 1
+        },
+        {
+          "id": "6.4",
+          "weight": 1
+        },
+        {
+          "id": "1.2",
+          "weight": 1
+        },
+        {
+          "id": "3.5",
+          "weight": 0.1
+        }
+      ],
+      "history5": {
+        "vector": [
+          false
+        ],
+        "scores": {
+          "6.4": 0.74667,
+          "6.5": 0.7254,
+          "6.2": 0.70464,
+          "6.3": 0.69762,
+          "6.7": 0.69595
+        },
+        "fusionSelected": [],
+        "fusion5": [
+          false
+        ],
+        "replay": [
+          "6.4",
+          "3.6",
+          "6.5",
+          "3.4",
+          "3.2"
+        ],
+        "selected": []
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.5",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [
+          false
+        ],
+        "top1": [
+          false
+        ],
+        "top5": [
+          false
+        ],
+        "final": null,
+        "selected": [],
+        "lost": [
+          false
+        ],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R07",
+      "labels": {
+        "groups": [],
+        "excluded": [],
+        "multi": false
+      },
+      "lexicalMs": 0.5627090000000408,
+      "lexicalTop": [
+        {
+          "id": "3.2",
+          "weight": 1
+        },
+        {
+          "id": "3.6",
+          "weight": 1
+        },
+        {
+          "id": "1.6",
+          "weight": 1
+        },
+        {
+          "id": "3.7",
+          "weight": 1
+        },
+        {
+          "id": "3.4",
+          "weight": 1
+        }
+      ],
+      "history5": {
+        "vector": [],
+        "scores": {
+          "1.2": 0.58486,
+          "6.3": 0.58316,
+          "6.4": 0.58085,
+          "1.8": 0.57301,
+          "6.5": 0.57208
+        },
+        "fusionSelected": [],
+        "fusion5": [],
+        "replay": [
+          "3.2",
+          "1.2",
+          "3.6",
+          "6.3",
+          "1.6"
+        ],
+        "selected": []
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "3.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [],
+        "top1": [],
+        "top5": [],
+        "final": null,
+        "selected": [],
+        "lost": [],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R08",
+      "labels": {
+        "groups": [],
+        "excluded": [],
+        "multi": false
+      },
+      "lexicalMs": 0.5273750000000064,
+      "lexicalTop": [
+        {
+          "id": "5.1",
+          "weight": 2
+        },
+        {
+          "id": "5.0",
+          "weight": 2
+        },
+        {
+          "id": "1.2",
+          "weight": 2
+        },
+        {
+          "id": "3.1",
+          "weight": 1
+        },
+        {
+          "id": "1.13",
+          "weight": 1
+        },
+        {
+          "id": "1.15",
+          "weight": 1
+        },
+        {
+          "id": "3.2",
+          "weight": 1
+        },
+        {
+          "id": "1.11",
+          "weight": 1
+        },
+        {
+          "id": "3.0",
+          "weight": 1
+        },
+        {
+          "id": "3.6",
+          "weight": 1
+        },
+        {
+          "id": "1.6",
+          "weight": 1
+        },
+        {
+          "id": "1.8",
+          "weight": 1
+        },
+        {
+          "id": "5.6",
+          "weight": 1
+        },
+        {
+          "id": "6.5",
+          "weight": 1
+        },
+        {
+          "id": "3.7",
+          "weight": 1
+        },
+        {
+          "id": "1.5",
+          "weight": 1
+        },
+        {
+          "id": "6.11",
+          "weight": 1
+        },
+        {
+          "id": "1.9",
+          "weight": 1
+        },
+        {
+          "id": "3.4",
+          "weight": 1
+        },
+        {
+          "id": "1.3",
+          "weight": 1
+        }
+      ],
+      "history5": {
+        "vector": [],
+        "scores": {
+          "5.6": 0.67765,
+          "5.0": 0.65811,
+          "5.1": 0.65569,
+          "5.7": 0.64245,
+          "5.13": 0.6379
+        },
+        "fusionSelected": [],
+        "fusion5": [],
+        "replay": [
+          "5.1",
+          "5.0",
+          "5.6",
+          "1.2",
+          "3.1"
+        ],
+        "selected": []
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "5.1",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.0",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.1",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.15",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.11",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.0",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.8",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.5",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.5",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.11",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.9",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.3",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [],
+        "top1": [],
+        "top5": [],
+        "final": null,
+        "selected": [],
+        "lost": [],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R09",
+      "labels": {
+        "groups": [],
+        "excluded": [],
+        "multi": false
+      },
+      "lexicalMs": 0.5581250000000182,
+      "lexicalTop": [
+        {
+          "id": "3.4",
+          "weight": 4
+        },
+        {
+          "id": "5.13",
+          "weight": 3
+        },
+        {
+          "id": "4.10",
+          "weight": 2
+        },
+        {
+          "id": "4.13",
+          "weight": 2
+        },
+        {
+          "id": "2.17",
+          "weight": 2
+        },
+        {
+          "id": "4.3",
+          "weight": 2
+        },
+        {
+          "id": "4.9",
+          "weight": 1
+        },
+        {
+          "id": "1.13",
+          "weight": 1
+        },
+        {
+          "id": "1.15",
+          "weight": 1
+        },
+        {
+          "id": "3.2",
+          "weight": 1
+        },
+        {
+          "id": "4.12",
+          "weight": 1
+        },
+        {
+          "id": "2.21",
+          "weight": 1
+        },
+        {
+          "id": "4.5",
+          "weight": 1
+        },
+        {
+          "id": "3.6",
+          "weight": 1
+        },
+        {
+          "id": "2.7",
+          "weight": 1
+        },
+        {
+          "id": "4.8",
+          "weight": 1
+        },
+        {
+          "id": "1.8",
+          "weight": 1
+        },
+        {
+          "id": "1.7",
+          "weight": 1
+        },
+        {
+          "id": "2.14",
+          "weight": 1
+        },
+        {
+          "id": "1.5",
+          "weight": 1
+        }
+      ],
+      "history5": {
+        "vector": [],
+        "scores": {
+          "5.7": 0.56868,
+          "5.0": 0.56309,
+          "5.6": 0.56251,
+          "5.13": 0.55954,
+          "5.11": 0.55844
+        },
+        "fusionSelected": [],
+        "fusion5": [],
+        "replay": [
+          "5.13",
+          "3.4",
+          "5.7",
+          "5.0",
+          "4.10"
+        ],
+        "selected": []
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.10",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.17",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.9",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.15",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.12",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.21",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.5",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.8",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.8",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.14",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.5",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [],
+        "top1": [],
+        "top5": [],
+        "final": null,
+        "selected": [],
+        "lost": [],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R10",
+      "labels": {
+        "groups": [],
+        "excluded": [],
+        "multi": false
+      },
+      "lexicalMs": 0.5319999999999254,
+      "lexicalTop": [
+        {
+          "id": "3.2",
+          "weight": 2
+        },
+        {
+          "id": "3.5",
+          "weight": 2
+        },
+        {
+          "id": "4.3",
+          "weight": 2
+        },
+        {
+          "id": "3.1",
+          "weight": 1
+        },
+        {
+          "id": "6.6",
+          "weight": 1
+        },
+        {
+          "id": "1.13",
+          "weight": 1
+        },
+        {
+          "id": "4.10",
+          "weight": 1
+        },
+        {
+          "id": "1.11",
+          "weight": 1
+        },
+        {
+          "id": "2.4",
+          "weight": 1
+        },
+        {
+          "id": "3.6",
+          "weight": 1
+        },
+        {
+          "id": "2.5",
+          "weight": 1
+        },
+        {
+          "id": "1.7",
+          "weight": 1
+        },
+        {
+          "id": "6.5",
+          "weight": 1
+        },
+        {
+          "id": "3.7",
+          "weight": 1
+        },
+        {
+          "id": "6.11",
+          "weight": 1
+        },
+        {
+          "id": "5.1",
+          "weight": 1
+        },
+        {
+          "id": "3.4",
+          "weight": 1
+        },
+        {
+          "id": "5.4",
+          "weight": 1
+        },
+        {
+          "id": "1.3",
+          "weight": 1
+        },
+        {
+          "id": "1.10",
+          "weight": 1
+        }
+      ],
+      "history5": {
+        "vector": [],
+        "scores": {
+          "3.3": 0.6306,
+          "3.5": 0.63019,
+          "1.2": 0.62595,
+          "3.7": 0.62497,
+          "3.1": 0.62489
+        },
+        "fusionSelected": [],
+        "fusion5": [],
+        "replay": [
+          "3.5",
+          "3.1",
+          "3.2",
+          "3.3",
+          "4.3"
+        ],
+        "selected": []
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "3.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.5",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.1",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.13",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.10",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.11",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "2.5",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.5",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "6.11",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.1",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "5.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "1.10",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [],
+        "top1": [],
+        "top5": [],
+        "final": null,
+        "selected": [],
+        "lost": [],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R11",
+      "labels": {
+        "groups": [],
+        "excluded": [],
+        "multi": false
+      },
+      "lexicalMs": 0.45279100000004746,
+      "lexicalTop": [
+        {
+          "id": "3.2",
+          "weight": 2
+        },
+        {
+          "id": "3.6",
+          "weight": 1.1
+        },
+        {
+          "id": "3.4",
+          "weight": 1.1
+        },
+        {
+          "id": "3.5",
+          "weight": 0.1
+        }
+      ],
+      "history5": {
+        "vector": [],
+        "scores": {
+          "1.2": 0.59055,
+          "4.0": 0.5889,
+          "1.15": 0.58532,
+          "1.7": 0.58274,
+          "5.6": 0.58215
+        },
+        "fusionSelected": [],
+        "fusion5": [],
+        "replay": [
+          "3.2",
+          "1.2",
+          "4.0",
+          "3.6",
+          "1.15"
+        ],
+        "selected": []
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "3.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.5",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [],
+        "top1": [],
+        "top5": [],
+        "final": null,
+        "selected": [],
+        "lost": [],
+        "wrong": [],
+        "excluded": []
+      }
+    },
+    {
+      "caseId": "R12",
+      "labels": {
+        "groups": [],
+        "excluded": [],
+        "multi": false
+      },
+      "lexicalMs": 0.503832999999986,
+      "lexicalTop": [
+        {
+          "id": "3.6",
+          "weight": 1.1
+        },
+        {
+          "id": "3.4",
+          "weight": 1.1
+        },
+        {
+          "id": "3.2",
+          "weight": 1
+        },
+        {
+          "id": "4.7",
+          "weight": 1
+        },
+        {
+          "id": "4.3",
+          "weight": 1
+        },
+        {
+          "id": "3.5",
+          "weight": 0.1
+        }
+      ],
+      "history5": {
+        "vector": [],
+        "scores": {
+          "1.10": 0.61257,
+          "6.9": 0.60548,
+          "1.15": 0.60049,
+          "6.2": 0.59729,
+          "4.5": 0.5918
+        },
+        "fusionSelected": [],
+        "fusion5": [],
+        "replay": [
+          "3.6",
+          "1.10",
+          "6.9",
+          "3.4",
+          "1.15"
+        ],
+        "selected": []
+      },
+      "status": "lexical",
+      "B": {
+        "trace": [
+          {
+            "id": "3.6",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.4",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.2",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.7",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "4.3",
+            "score": null,
+            "reason": "unscored"
+          },
+          {
+            "id": "3.5",
+            "score": null,
+            "reason": "unscored"
+          }
+        ],
+        "coverage": [],
+        "top1": [],
+        "top5": [],
+        "final": null,
+        "selected": [],
+        "lost": [],
+        "wrong": [],
+        "excluded": []
+      }
+    }
+  ]
+}

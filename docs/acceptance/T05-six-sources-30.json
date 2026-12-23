@@ -1,0 +1,4724 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "fingerprint": "a8a80f49d2e1a5f997756fbeb3c3b0f3dd554929b84d2294ab837c50c0dad53d",
+  "summary": {
+    "rounds": 32,
+    "final": 30,
+    "input": 29238,
+    "output": 5197,
+    "generatedFinal": 27,
+    "medianMs": 8263,
+    "p95Ms": 17521,
+    "citations": 12,
+    "http": 97,
+    "stages": {
+      "count": 30,
+      "embedding": 30,
+      "generation": 29,
+      "correction": 8
+    }
+  },
+  "attempts": [
+    {
+      "months": 25,
+      "query": "别人的小车已经被我家娃一把拿走了，我咋接话？",
+      "expected": "3.6",
+      "follow": false,
+      "id": "L03",
+      "provided": [],
+      "grades": [],
+      "search": "别人的小车已经被我家娃一把拿走了,我咋接话?",
+      "top": [
+        [
+          "3.6",
+          0.6991879760735034,
+          "threshold"
+        ],
+        [
+          "3.5",
+          0.668397068977356,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6519760489463806,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.651898980140686,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.646701455116272,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6460582595519682,
+          "threshold"
+        ],
+        [
+          "3.4",
+          0.6436885595321655,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6386121130816881,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.6349929571151733,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.6335619688034058,
+          "threshold"
+        ],
+        [
+          "1.11",
+          0.6308634281158447,
+          "threshold"
+        ],
+        [
+          "3.7",
+          0.6280825325275226,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.6275399549281635,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6228703446051583,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.6215313076972961,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.6193474531173706,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6193041063184656,
+          "threshold"
+        ],
+        [
+          "2.7",
+          0.6192609894716161,
+          "threshold"
+        ],
+        [
+          "2.13",
+          0.6173876523971558,
+          "threshold"
+        ],
+        [
+          "2.20",
+          0.6169704154405394,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6616,
+      "input_tokens": 767,
+      "output_tokens": 91,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "3.6": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "怎么教孩子和同伴轮流玩？",
+      "expected": "3.4",
+      "follow": false,
+      "id": "D03",
+      "provided": [
+        "3.4"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "search": "怎么教孩子和同伴轮流玩?",
+      "top": [
+        [
+          "3.4",
+          0.7904947400093079,
+          "direct"
+        ],
+        [
+          "3.3",
+          0.7345200618815472,
+          "threshold"
+        ],
+        [
+          "3.7",
+          0.7332507590428224,
+          "threshold"
+        ],
+        [
+          "3.6",
+          0.72854201367748,
+          "threshold"
+        ],
+        [
+          "3.5",
+          0.7237547039985657,
+          "threshold"
+        ],
+        [
+          "3.2",
+          0.7086727619171143,
+          "threshold"
+        ],
+        [
+          "5.11",
+          0.6890286988598896,
+          "threshold"
+        ],
+        [
+          "3.0",
+          0.6881690435510316,
+          "threshold"
+        ],
+        [
+          "3.1",
+          0.672284643190185,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6652066111564636,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6413223934567691,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6405608272218223,
+          "threshold"
+        ],
+        [
+          "1.11",
+          0.6387481093406677,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6300191724277574,
+          "threshold"
+        ],
+        [
+          "4.8",
+          0.6295392104846007,
+          "threshold"
+        ],
+        [
+          "4.14",
+          0.6289016383231674,
+          "threshold"
+        ],
+        [
+          "1.3",
+          0.6275505049496599,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6270753145217896,
+          "threshold"
+        ],
+        [
+          "4.3",
+          0.624180793762207,
+          "threshold"
+        ],
+        [
+          "1.15",
+          0.6240876317024231,
+          "threshold"
+        ]
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 9571,
+      "input_tokens": 1475,
+      "output_tokens": 251,
+      "citations": [
+        {
+          "ref": "3.4",
+          "start": 26,
+          "end": 29,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 79,
+          "end": 82,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 140,
+          "end": 143,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 196,
+          "end": 199,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 243,
+          "end": 246,
+          "number": 1
+        },
+        {
+          "ref": "3.4",
+          "start": 334,
+          "end": 337,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [
+        "3.4"
+      ],
+      "expectedRanks": {
+        "3.4": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "孩子抢到了别人的车，当场怎么介入？以后怎么教轮流？",
+      "expected": "3.6+3.4",
+      "follow": false,
+      "id": "M01",
+      "provided": [],
+      "grades": [],
+      "search": "孩子抢到了别人的车,当场怎么介入?以后怎么教轮流?",
+      "top": [
+        [
+          "3.6",
+          0.7602729511586369,
+          "threshold"
+        ],
+        [
+          "3.4",
+          0.7328386147522113,
+          "threshold"
+        ],
+        [
+          "3.5",
+          0.7251549795362354,
+          "threshold"
+        ],
+        [
+          "3.7",
+          0.7109546104927016,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.7006269514934405,
+          "threshold"
+        ],
+        [
+          "4.8",
+          0.676875890214076,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.676350633880535,
+          "threshold"
+        ],
+        [
+          "3.3",
+          0.6753322691121422,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6731599569320726,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6706425351287457,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.668202738196066,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6620984278858751,
+          "threshold"
+        ],
+        [
+          "1.11",
+          0.6620741285129874,
+          "threshold"
+        ],
+        [
+          "3.2",
+          0.6599227583362328,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.654999175965738,
+          "threshold"
+        ],
+        [
+          "4.14",
+          0.654532987419723,
+          "threshold"
+        ],
+        [
+          "2.7",
+          0.6521271467208909,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.651222029401186,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.6486624865926806,
+          "threshold"
+        ],
+        [
+          "4.13",
+          0.6474891673757388,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "issue": "无依据的具体量值",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 19279,
+      "input_tokens": 1605,
+      "output_tokens": 374,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation",
+        "correction"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "3.6": 1,
+        "3.4": 2
+      }
+    },
+    {
+      "months": 25,
+      "query": "孩子抢了别人的玩具，我又吼了他。怎么处理玩具，也怎么跟他道歉？",
+      "expected": "3.6+2.20",
+      "follow": false,
+      "id": "M02",
+      "provided": [],
+      "grades": [],
+      "search": "孩子抢了别人的玩具,我又吼了他。怎么处理玩具,也怎么跟他道歉?",
+      "top": [
+        [
+          "3.6",
+          0.7437837276587768,
+          "threshold"
+        ],
+        [
+          "2.20",
+          0.7249061249224664,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.700306510888759,
+          "threshold"
+        ],
+        [
+          "3.5",
+          0.6992572904518546,
+          "threshold"
+        ],
+        [
+          "4.8",
+          0.6893868426036754,
+          "threshold"
+        ],
+        [
+          "3.7",
+          0.6878864150148931,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6829830189963605,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6772536424096105,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6771533883466454,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6723992814303741,
+          "threshold"
+        ],
+        [
+          "3.4",
+          0.6667263905136167,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.6603053021067068,
+          "threshold"
+        ],
+        [
+          "4.13",
+          0.6563392085928104,
+          "threshold"
+        ],
+        [
+          "1.13",
+          0.6551338845331853,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.6528801735782462,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6494215966650018,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.6465518299875508,
+          "threshold"
+        ],
+        [
+          "2.13",
+          0.6438277788367581,
+          "threshold"
+        ],
+        [
+          "4.4",
+          0.6427758740551649,
+          "threshold"
+        ],
+        [
+          "2.7",
+          0.6419614597627902,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 16410,
+      "input_tokens": 771,
+      "output_tokens": 194,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "3.6": 1,
+        "2.20": 2
+      }
+    },
+    {
+      "months": 25,
+      "query": "入园前要练哪些自理能力？套头衫的每一步怎么教？",
+      "expected": "5.8",
+      "follow": false,
+      "id": "P01",
+      "provided": [],
+      "grades": [],
+      "search": "入园前要练哪些自理能力?套头衫的每一步怎么教?",
+      "top": [
+        [
+          "5.8",
+          0.7316864089218161,
+          "threshold"
+        ],
+        [
+          "5.7",
+          0.6689048610812307,
+          "threshold"
+        ],
+        [
+          "5.9",
+          0.6669825117263987,
+          "threshold"
+        ],
+        [
+          "5.13",
+          0.6661326288222019,
+          "threshold"
+        ],
+        [
+          "5.10",
+          0.6612468159942027,
+          "threshold"
+        ],
+        [
+          "5.12",
+          0.6487580119082988,
+          "threshold"
+        ],
+        [
+          "5.6",
+          0.6473877202552166,
+          "threshold"
+        ],
+        [
+          "5.11",
+          0.6469235805823657,
+          "threshold"
+        ],
+        [
+          "5.1",
+          0.6445199039292381,
+          "threshold"
+        ],
+        [
+          "5.0",
+          0.64328912336567,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6415245915368059,
+          "threshold"
+        ],
+        [
+          "3.4",
+          0.6387753056019955,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6370413060547893,
+          "threshold"
+        ],
+        [
+          "5.3",
+          0.6362150473851067,
+          "threshold"
+        ],
+        [
+          "1.7",
+          0.6356750292390665,
+          "threshold"
+        ],
+        [
+          "1.6",
+          0.6318885684013547,
+          "threshold"
+        ],
+        [
+          "5.4",
+          0.6304979667809582,
+          "threshold"
+        ],
+        [
+          "5.2",
+          0.6285949502700553,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.6258795411443208,
+          "threshold"
+        ],
+        [
+          "3.3",
+          0.6257932113039286,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7183,
+      "input_tokens": 771,
+      "output_tokens": 114,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "5.8": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "今年本区幼儿园报名要交哪些证件原件？",
+      "expected": "无",
+      "follow": false,
+      "id": "N01",
+      "provided": [],
+      "grades": [],
+      "search": "今年本区幼儿园报名要交哪些证件原件?",
+      "top": [
+        [
+          "5.6",
+          0.6394161987478699,
+          "threshold"
+        ],
+        [
+          "5.1",
+          0.631526812132977,
+          "threshold"
+        ],
+        [
+          "5.0",
+          0.6205404174650063,
+          "threshold"
+        ],
+        [
+          "5.7",
+          0.61123802594912,
+          "threshold"
+        ],
+        [
+          "5.13",
+          0.6101670265197797,
+          "threshold"
+        ],
+        [
+          "5.2",
+          0.606577837075125,
+          "threshold"
+        ],
+        [
+          "5.5",
+          0.6041111586027658,
+          "threshold"
+        ],
+        [
+          "5.4",
+          0.5999514877810654,
+          "threshold"
+        ],
+        [
+          "4.16",
+          0.5982527019676326,
+          "threshold"
+        ],
+        [
+          "5.3",
+          0.5890580660666198,
+          "threshold"
+        ],
+        [
+          "5.11",
+          0.5884476794662857,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.5874188963348026,
+          "threshold"
+        ],
+        [
+          "5.9",
+          0.586159867460734,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.5855515497265399,
+          "threshold"
+        ],
+        [
+          "6.10",
+          0.5794702077543488,
+          "threshold"
+        ],
+        [
+          "1.13",
+          0.5790755403592871,
+          "threshold"
+        ],
+        [
+          "5.10",
+          0.5780516769824413,
+          "threshold"
+        ],
+        [
+          "1.8",
+          0.5771773021500176,
+          "threshold"
+        ],
+        [
+          "5.12",
+          0.5754487171501697,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.5732853921311626,
+          "threshold"
+        ]
+      ],
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 2743,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retrieval": "empty",
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding"
+      ],
+      "refs": [],
+      "expectedRanks": {}
+    },
+    {
+      "months": 25,
+      "query": "孩子现在两岁半，怎么教他轮流玩？",
+      "expected": "冲突",
+      "follow": false,
+      "id": "N03",
+      "provided": [],
+      "grades": [],
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 223,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retrieval": "age_conflict",
+      "citations": [],
+      "consistent": true,
+      "stages": [],
+      "refs": [],
+      "expectedRanks": {}
+    },
+    {
+      "months": 25,
+      "query": "给孩子简单指令时，怎么说更清楚？",
+      "expected": "1.9",
+      "follow": false,
+      "id": "D01",
+      "provided": [
+        "1.9"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "search": "给孩子简单指令时,怎么说更清楚?",
+      "top": [
+        [
+          "1.9",
+          0.7893993619263394,
+          "direct"
+        ],
+        [
+          "1.10",
+          0.7195414519173343,
+          "threshold"
+        ],
+        [
+          "1.11",
+          0.6927672235002289,
+          "threshold"
+        ],
+        [
+          "4.4",
+          0.6875015124680427,
+          "threshold"
+        ],
+        [
+          "1.7",
+          0.6857603992748382,
+          "threshold"
+        ],
+        [
+          "1.8",
+          0.6835986360670432,
+          "threshold"
+        ],
+        [
+          "1.6",
+          0.682010351239717,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6801228916608453,
+          "threshold"
+        ],
+        [
+          "4.3",
+          0.678513904765663,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.677214662862698,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6760186158424206,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6728242240197728,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6708603108954813,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6620422799003807,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6619098190745947,
+          "threshold"
+        ],
+        [
+          "4.9",
+          0.6577097561522981,
+          "threshold"
+        ],
+        [
+          "1.15",
+          0.6564377145897664,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.6543269948460759,
+          "threshold"
+        ],
+        [
+          "4.8",
+          0.652676084797149,
+          "threshold"
+        ],
+        [
+          "3.6",
+          0.6518878327507827,
+          "threshold"
+        ]
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6121,
+      "input_tokens": 1122,
+      "output_tokens": 55,
+      "citations": [
+        {
+          "ref": "1.9",
+          "start": 49,
+          "end": 52,
+          "number": 1
+        },
+        {
+          "ref": "1.9",
+          "start": 70,
+          "end": 73,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [
+        "1.9"
+      ],
+      "expectedRanks": {
+        "1.9": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "对孩子发火后，如何道歉和修复关系？",
+      "expected": "2.20",
+      "follow": false,
+      "id": "D02",
+      "provided": [
+        "2.20"
+      ],
+      "grades": [
+        "direct"
+      ],
+      "search": "对孩子发火后,如何道歉和修复关系?",
+      "top": [
+        [
+          "2.20",
+          0.793864917206611,
+          "direct"
+        ],
+        [
+          "2.21",
+          0.6875310353953276,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.686133861541748,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.685293497320431,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6852234601974487,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.671613335609436,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.6705340147018433,
+          "threshold"
+        ],
+        [
+          "2.22",
+          0.6638403134155694,
+          "threshold"
+        ],
+        [
+          "1.13",
+          0.6613678932189941,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6607614957832411,
+          "threshold"
+        ],
+        [
+          "2.0",
+          0.6568838357925415,
+          "threshold"
+        ],
+        [
+          "2.4",
+          0.6553432941436768,
+          "threshold"
+        ],
+        [
+          "2.9",
+          0.6535605581736909,
+          "threshold"
+        ],
+        [
+          "4.13",
+          0.6519146548433319,
+          "threshold"
+        ],
+        [
+          "2.6",
+          0.6513849690969282,
+          "threshold"
+        ],
+        [
+          "2.2",
+          0.6495421126348413,
+          "threshold"
+        ],
+        [
+          "2.19",
+          0.6484609423233249,
+          "threshold"
+        ],
+        [
+          "2.7",
+          0.6449908229714153,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.6446815133094788,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6445454359054565,
+          "threshold"
+        ]
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "failed",
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "final": false,
+      "retract": false,
+      "elapsed": 14804,
+      "input_tokens": null,
+      "output_tokens": null,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "2.20": 1
+      }
+    },
+    {
+      "months": 48,
+      "query": "什么是合理后果，怎么判断是否合适？",
+      "expected": "4.6+4.8",
+      "follow": false,
+      "id": "D04",
+      "provided": [],
+      "grades": [],
+      "search": "什么是合理后果,怎么判断是否合适?",
+      "top": [
+        [
+          "4.6",
+          0.756384872090366,
+          "threshold"
+        ],
+        [
+          "4.8",
+          0.7294403153324315,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.719171307062248,
+          "threshold"
+        ],
+        [
+          "4.9",
+          0.7171996112465308,
+          "threshold"
+        ],
+        [
+          "4.5",
+          0.7084266928307236,
+          "threshold"
+        ],
+        [
+          "2.13",
+          0.6528455809606788,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6517915739007449,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6514168187553665,
+          "threshold"
+        ],
+        [
+          "2.12",
+          0.650200583070606,
+          "threshold"
+        ],
+        [
+          "4.13",
+          0.6374231144694238,
+          "threshold"
+        ],
+        [
+          "4.4",
+          0.6356912417043747,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6345936249075423,
+          "threshold"
+        ],
+        [
+          "4.3",
+          0.6341269205250422,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.632268268831619,
+          "threshold"
+        ],
+        [
+          "4.14",
+          0.6316621868308356,
+          "threshold"
+        ],
+        [
+          "2.11",
+          0.6314053347287998,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6293381640117817,
+          "threshold"
+        ],
+        [
+          "4.15",
+          0.6251291073743377,
+          "threshold"
+        ],
+        [
+          "1.8",
+          0.6250548399935876,
+          "threshold"
+        ],
+        [
+          "4.1",
+          0.621818519939096,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "issue": "无依据的具体量值",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 13346,
+      "input_tokens": 1581,
+      "output_tokens": 355,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation",
+        "correction"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "4.6": 1,
+        "4.8": 2
+      }
+    },
+    {
+      "months": 25,
+      "query": "选幼儿园时，课程设计要看什么？",
+      "expected": "5.3",
+      "follow": false,
+      "id": "D05",
+      "provided": [],
+      "grades": [],
+      "search": "选幼儿园时,课程设计要看什么?",
+      "top": [
+        [
+          "5.3",
+          0.7456784248352051,
+          "threshold"
+        ],
+        [
+          "5.1",
+          0.7067008789360012,
+          "threshold"
+        ],
+        [
+          "5.6",
+          0.6945904104289538,
+          "threshold"
+        ],
+        [
+          "5.2",
+          0.6612491607666016,
+          "threshold"
+        ],
+        [
+          "5.0",
+          0.6590797494745003,
+          "threshold"
+        ],
+        [
+          "5.4",
+          0.6559382872563093,
+          "threshold"
+        ],
+        [
+          "5.5",
+          0.6453813314437866,
+          "threshold"
+        ],
+        [
+          "5.7",
+          0.6346138119697571,
+          "threshold"
+        ],
+        [
+          "4.16",
+          0.6277434451732977,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6241799816978,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6241528577850123,
+          "threshold"
+        ],
+        [
+          "4.15",
+          0.622607574152048,
+          "threshold"
+        ],
+        [
+          "5.9",
+          0.61818077022376,
+          "threshold"
+        ],
+        [
+          "5.13",
+          0.6169054279867081,
+          "threshold"
+        ],
+        [
+          "6.1",
+          0.6133599464106546,
+          "threshold"
+        ],
+        [
+          "5.10",
+          0.6127052537974574,
+          "threshold"
+        ],
+        [
+          "5.8",
+          0.60972006436826,
+          "threshold"
+        ],
+        [
+          "4.8",
+          0.607338565806704,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.6065910097008352,
+          "threshold"
+        ],
+        [
+          "1.15",
+          0.6065766215324402,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 8472,
+      "input_tokens": 762,
+      "output_tokens": 165,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "5.3": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "对话式阅读具体怎么做？",
+      "expected": "6.6",
+      "follow": false,
+      "id": "D06",
+      "provided": [],
+      "grades": [],
+      "search": "对话式阅读具体怎么做?",
+      "top": [
+        [
+          "6.6",
+          0.7446222971042094,
+          "threshold"
+        ],
+        [
+          "6.2",
+          0.6773139843923462,
+          "threshold"
+        ],
+        [
+          "6.9",
+          0.6772488566933712,
+          "threshold"
+        ],
+        [
+          "6.0",
+          0.6612579418728294,
+          "threshold"
+        ],
+        [
+          "6.1",
+          0.6488533793513046,
+          "threshold"
+        ],
+        [
+          "6.10",
+          0.6427362156729833,
+          "threshold"
+        ],
+        [
+          "6.11",
+          0.6307392684286204,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6239562220560447,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6227548864787693,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.6113850424932006,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6064863747197153,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6058643405912251,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6029077654316006,
+          "threshold"
+        ],
+        [
+          "1.3",
+          0.6027321995118983,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.5992353737126469,
+          "threshold"
+        ],
+        [
+          "1.4",
+          0.5976915058033925,
+          "threshold"
+        ],
+        [
+          "1.7",
+          0.5924638443407897,
+          "threshold"
+        ],
+        [
+          "4.14",
+          0.591016440244979,
+          "threshold"
+        ],
+        [
+          "2.9",
+          0.5909008668215378,
+          "threshold"
+        ],
+        [
+          "2.13",
+          0.5902473858220052,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6863,
+      "input_tokens": 759,
+      "output_tokens": 135,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "6.6": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "娃刚自己穿上鞋，我咋夸才不扫兴？",
+      "expected": "1.6",
+      "follow": false,
+      "id": "L01",
+      "provided": [],
+      "grades": [],
+      "search": "娃刚自己穿上鞋,我咋夸才不扫兴?",
+      "top": [
+        [
+          "1.6",
+          0.694724181451688,
+          "threshold"
+        ],
+        [
+          "1.5",
+          0.6579537383872659,
+          "threshold"
+        ],
+        [
+          "5.8",
+          0.6521401573711965,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.6506021008433815,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6493973314043691,
+          "threshold"
+        ],
+        [
+          "1.15",
+          0.6421890832950871,
+          "threshold"
+        ],
+        [
+          "1.7",
+          0.6378260229074405,
+          "threshold"
+        ],
+        [
+          "3.1",
+          0.6314038979118913,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.6289920994339089,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6247588209879885,
+          "threshold"
+        ],
+        [
+          "6.2",
+          0.6241500339642222,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.622387785386682,
+          "threshold"
+        ],
+        [
+          "2.19",
+          0.6223776446772671,
+          "threshold"
+        ],
+        [
+          "1.0",
+          0.6173089330586542,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6145628048088698,
+          "threshold"
+        ],
+        [
+          "3.6",
+          0.6124676186543138,
+          "threshold"
+        ],
+        [
+          "3.2",
+          0.6123104642907224,
+          "threshold"
+        ],
+        [
+          "3.5",
+          0.611069733894148,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6107153246446269,
+          "threshold"
+        ],
+        [
+          "6.9",
+          0.6094436179928335,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 5456,
+      "input_tokens": 797,
+      "output_tokens": 68,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "1.6": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "饭打翻了，我满脑子都是他故意气我，咋缓一缓这个念头？",
+      "expected": "2.13",
+      "follow": false,
+      "id": "L02",
+      "provided": [],
+      "grades": [],
+      "search": "饭打翻了,我满脑子都是他故意气我,咋缓一缓这个念头?",
+      "top": [
+        [
+          "2.13",
+          0.6990693807601929,
+          "threshold"
+        ],
+        [
+          "2.12",
+          0.6726098862421425,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6701637506484985,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6697903275489807,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6633625623609953,
+          "threshold"
+        ],
+        [
+          "2.11",
+          0.6546313372474123,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.6541197896003723,
+          "threshold"
+        ],
+        [
+          "2.14",
+          0.6443394806587398,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.6429141759872437,
+          "threshold"
+        ],
+        [
+          "2.2",
+          0.6339584181892404,
+          "threshold"
+        ],
+        [
+          "4.13",
+          0.6332306235936866,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.6310337781906128,
+          "threshold"
+        ],
+        [
+          "2.20",
+          0.6297255125396437,
+          "threshold"
+        ],
+        [
+          "2.9",
+          0.6278293506997448,
+          "threshold"
+        ],
+        [
+          "2.1",
+          0.6234541682546384,
+          "threshold"
+        ],
+        [
+          "2.21",
+          0.6227830423583425,
+          "threshold"
+        ],
+        [
+          "2.19",
+          0.6213068510659799,
+          "threshold"
+        ],
+        [
+          "2.6",
+          0.6202405279946487,
+          "threshold"
+        ],
+        [
+          "2.0",
+          0.6187653541564941,
+          "threshold"
+        ],
+        [
+          "2.5",
+          0.6173432101402765,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "issue": "无依据的具体量值",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 14321,
+      "input_tokens": 1617,
+      "output_tokens": 367,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation",
+        "correction"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "2.13": 1
+      }
+    },
+    {
+      "months": 48,
+      "query": "他一犯错，我就想把他当众数落一顿，有别的说法吗？",
+      "expected": "4.8",
+      "follow": false,
+      "id": "L04",
+      "provided": [],
+      "grades": [],
+      "search": "他一犯错,我就想把他当众数落一顿,有别的说法吗?",
+      "top": [
+        [
+          "4.13",
+          0.6268035324577739,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6255334169308455,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6241186447178916,
+          "threshold"
+        ],
+        [
+          "2.12",
+          0.6158399307489316,
+          "threshold"
+        ],
+        [
+          "2.13",
+          0.6126319352576716,
+          "threshold"
+        ],
+        [
+          "2.2",
+          0.6108423835541239,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6077804746562386,
+          "threshold"
+        ],
+        [
+          "2.20",
+          0.6067206390763101,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6016686379412246,
+          "threshold"
+        ],
+        [
+          "4.4",
+          0.5981224296238945,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.5976918401397676,
+          "threshold"
+        ],
+        [
+          "2.19",
+          0.5968761737460181,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.596707123419855,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.5954655586321821,
+          "threshold"
+        ],
+        [
+          "4.8",
+          0.5946922060663823,
+          "threshold"
+        ],
+        [
+          "4.6",
+          0.5937010226756642,
+          "threshold"
+        ],
+        [
+          "2.0",
+          0.591409820062215,
+          "threshold"
+        ],
+        [
+          "2.4",
+          0.5899766859405248,
+          "threshold"
+        ],
+        [
+          "2.5",
+          0.5893187347257538,
+          "threshold"
+        ],
+        [
+          "2.1",
+          0.5883640927618904,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "issue": "无依据的具体量值",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 10875,
+      "input_tokens": 1603,
+      "output_tokens": 251,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation",
+        "correction"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "4.8": 15
+      }
+    },
+    {
+      "months": 25,
+      "query": "娃不懂几点几分，我出门怎么说啥时候回来？",
+      "expected": "5.13",
+      "follow": false,
+      "id": "L05",
+      "provided": [],
+      "grades": [],
+      "search": "娃不懂几点几分,我出门怎么说啥时候回来?",
+      "top": [
+        [
+          "1.2",
+          0.6483232185744306,
+          "threshold"
+        ],
+        [
+          "1.4",
+          0.6401958465576217,
+          "threshold"
+        ],
+        [
+          "1.3",
+          0.6392657590787698,
+          "threshold"
+        ],
+        [
+          "5.13",
+          0.6377840042114303,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6355813931102047,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6344219285938825,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6340561727251914,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6322927098099773,
+          "threshold"
+        ],
+        [
+          "6.9",
+          0.6322704365172878,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6312826935143434,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6312204819190226,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.6282007319807581,
+          "threshold"
+        ],
+        [
+          "2.9",
+          0.6278182268142745,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.6270664556582906,
+          "threshold"
+        ],
+        [
+          "5.12",
+          0.625904880410143,
+          "threshold"
+        ],
+        [
+          "2.7",
+          0.6233931632765337,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.621369146027021,
+          "threshold"
+        ],
+        [
+          "5.7",
+          0.6194239485607189,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.6191938377387717,
+          "threshold"
+        ],
+        [
+          "2.19",
+          0.6188482414989714,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7421,
+      "input_tokens": 767,
+      "output_tokens": 147,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "5.13": 4
+      }
+    },
+    {
+      "months": 9,
+      "query": "小家伙只拍书咿咿呀呀，我怎么接茬？",
+      "expected": "6.4",
+      "follow": false,
+      "id": "L06",
+      "provided": [],
+      "grades": [],
+      "search": "小家伙只拍书咿咿呀呀,我怎么接茬?",
+      "top": [
+        [
+          "6.4",
+          0.7458200313174682,
+          "threshold"
+        ],
+        [
+          "6.2",
+          0.6909796367908007,
+          "threshold"
+        ],
+        [
+          "6.9",
+          0.6893333772420921,
+          "threshold"
+        ],
+        [
+          "6.6",
+          0.6889637483401647,
+          "threshold"
+        ],
+        [
+          "6.0",
+          0.6711242791005197,
+          "threshold"
+        ],
+        [
+          "6.1",
+          0.6708782907535248,
+          "threshold"
+        ],
+        [
+          "6.10",
+          0.6599817287954589,
+          "threshold"
+        ],
+        [
+          "6.11",
+          0.6535291488731968,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6498017341253053,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6394923163065579,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6361157704557387,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6332490881384552,
+          "threshold"
+        ],
+        [
+          "4.2",
+          0.6306379281714093,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.6290132845624391,
+          "threshold"
+        ],
+        [
+          "4.14",
+          0.6251159533789286,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6248613298269916,
+          "threshold"
+        ],
+        [
+          "2.21",
+          0.6247461065801418,
+          "threshold"
+        ],
+        [
+          "4.11",
+          0.6226778109053722,
+          "threshold"
+        ],
+        [
+          "4.5",
+          0.6218398889589519,
+          "threshold"
+        ],
+        [
+          "2.22",
+          0.6209427118301568,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 9411,
+      "input_tokens": 758,
+      "output_tokens": 70,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "6.4": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "晚饭后只能陪一小会，他想玩车我想读书，怎么安排？",
+      "expected": "1.4",
+      "follow": false,
+      "id": "S01",
+      "provided": [],
+      "grades": [],
+      "search": "晚饭后只能陪一小会,他想玩车我想读书,怎么安排?",
+      "top": [
+        [
+          "6.2",
+          0.6840572561042686,
+          "threshold"
+        ],
+        [
+          "1.4",
+          0.6830459847789396,
+          "threshold"
+        ],
+        [
+          "6.1",
+          0.6793160843441537,
+          "threshold"
+        ],
+        [
+          "6.9",
+          0.6771709130508252,
+          "threshold"
+        ],
+        [
+          "3.5",
+          0.6674280365535035,
+          "threshold"
+        ],
+        [
+          "3.4",
+          0.6588137346152587,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6569668250372063,
+          "threshold"
+        ],
+        [
+          "3.6",
+          0.6559283127720639,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6554010109722919,
+          "threshold"
+        ],
+        [
+          "6.6",
+          0.6533997253596704,
+          "threshold"
+        ],
+        [
+          "3.3",
+          0.6510298834171789,
+          "threshold"
+        ],
+        [
+          "1.3",
+          0.6507785722381328,
+          "threshold"
+        ],
+        [
+          "3.7",
+          0.6488620429552819,
+          "threshold"
+        ],
+        [
+          "6.0",
+          0.647657075384681,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6468268229611764,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.646791775429004,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6467738922564866,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6465834764589952,
+          "threshold"
+        ],
+        [
+          "5.10",
+          0.6432815598463573,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.6420512390748039,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6037,
+      "input_tokens": 771,
+      "output_tokens": 82,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "1.4": 2
+      }
+    },
+    {
+      "months": 25,
+      "query": "刚吼完我很内疚，孩子也还在哭，现在和稍后分别做什么？",
+      "expected": "2.20",
+      "follow": false,
+      "id": "S02",
+      "provided": [],
+      "grades": [],
+      "search": "刚吼完我很内疚,孩子也还在哭,现在和稍后分别做什么?",
+      "top": [
+        [
+          "2.20",
+          0.7518125996533894,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.7080667788942601,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6984374106861717,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.697326323310333,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.6917110269241925,
+          "threshold"
+        ],
+        [
+          "1.13",
+          0.6819963644745145,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.679277200741936,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.6762874319382064,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6722221765253333,
+          "threshold"
+        ],
+        [
+          "2.21",
+          0.6701422929763842,
+          "threshold"
+        ],
+        [
+          "4.12",
+          0.6689288616180468,
+          "threshold"
+        ],
+        [
+          "2.9",
+          0.6685682535171557,
+          "threshold"
+        ],
+        [
+          "4.13",
+          0.6680786808752694,
+          "threshold"
+        ],
+        [
+          "2.7",
+          0.667305926405677,
+          "threshold"
+        ],
+        [
+          "2.19",
+          0.6627769865260819,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6623564563777187,
+          "threshold"
+        ],
+        [
+          "4.8",
+          0.6614088218984385,
+          "threshold"
+        ],
+        [
+          "2.6",
+          0.6596420806753042,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.6585108245306728,
+          "threshold"
+        ],
+        [
+          "2.12",
+          0.6583583747362227,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7501,
+      "input_tokens": 771,
+      "output_tokens": 181,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "2.20": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "公园里他只看别人玩，我示范后他还是不肯加入，怎么办？",
+      "expected": "3.5",
+      "follow": false,
+      "id": "S03",
+      "provided": [],
+      "grades": [],
+      "search": "公园里他只看别人玩,我示范后他还是不肯加入,怎么办?",
+      "top": [
+        [
+          "3.5",
+          0.7204361987373961,
+          "threshold"
+        ],
+        [
+          "3.4",
+          0.6975056348744425,
+          "threshold"
+        ],
+        [
+          "3.6",
+          0.6835486511646093,
+          "threshold"
+        ],
+        [
+          "3.3",
+          0.6797809815145709,
+          "threshold"
+        ],
+        [
+          "3.7",
+          0.6752601869636944,
+          "threshold"
+        ],
+        [
+          "5.11",
+          0.6728607416153002,
+          "threshold"
+        ],
+        [
+          "3.1",
+          0.6638146238106041,
+          "threshold"
+        ],
+        [
+          "3.2",
+          0.6586448346760783,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.6545337828715921,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6508583814417362,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6485197157550131,
+          "threshold"
+        ],
+        [
+          "6.9",
+          0.6471261960678875,
+          "threshold"
+        ],
+        [
+          "1.11",
+          0.6459514287681251,
+          "threshold"
+        ],
+        [
+          "5.10",
+          0.642626047134404,
+          "threshold"
+        ],
+        [
+          "1.15",
+          0.6423076774065314,
+          "threshold"
+        ],
+        [
+          "6.2",
+          0.6416833783199428,
+          "threshold"
+        ],
+        [
+          "3.0",
+          0.6384778783891056,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.6367393732070968,
+          "threshold"
+        ],
+        [
+          "4.5",
+          0.6360251903533981,
+          "threshold"
+        ],
+        [
+          "1.7",
+          0.6335089584296332,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6488,
+      "input_tokens": 771,
+      "output_tokens": 89,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "3.5": 1
+      }
+    },
+    {
+      "months": 48,
+      "query": "每次进超市他就乱跑，出门前能做哪些准备？",
+      "expected": "4.10",
+      "follow": false,
+      "id": "S04",
+      "provided": [],
+      "grades": [],
+      "search": "每次进超市他就乱跑,出门前能做哪些准备?",
+      "top": [
+        [
+          "4.10",
+          0.7289323533854115,
+          "threshold"
+        ],
+        [
+          "4.13",
+          0.6898970624712492,
+          "threshold"
+        ],
+        [
+          "4.3",
+          0.6732543706893921,
+          "threshold"
+        ],
+        [
+          "4.9",
+          0.6680242619543435,
+          "threshold"
+        ],
+        [
+          "4.2",
+          0.6526536345481873,
+          "threshold"
+        ],
+        [
+          "1.8",
+          0.6498538673098292,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.648880124092102,
+          "threshold"
+        ],
+        [
+          "4.1",
+          0.643797536009477,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.642933151547126,
+          "threshold"
+        ],
+        [
+          "1.7",
+          0.6413765549659729,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6409219717429905,
+          "threshold"
+        ],
+        [
+          "1.15",
+          0.6405699253082275,
+          "threshold"
+        ],
+        [
+          "4.12",
+          0.639177539299581,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6379356384277344,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6370662450790405,
+          "threshold"
+        ],
+        [
+          "4.14",
+          0.6359601399874782,
+          "threshold"
+        ],
+        [
+          "1.11",
+          0.6351544857025146,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.6350641250610352,
+          "threshold"
+        ],
+        [
+          "2.7",
+          0.6337790707481472,
+          "threshold"
+        ],
+        [
+          "4.11",
+          0.6326104025476942,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "issue": "无依据的具体量值",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 12066,
+      "input_tokens": 1591,
+      "output_tokens": 334,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation",
+        "correction"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "4.10": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "下月入园，孩子没和我分开过，怎样在家先练习告别？",
+      "expected": "5.12+5.13",
+      "follow": false,
+      "id": "S05",
+      "provided": [],
+      "grades": [],
+      "search": "下月入园,孩子没和我分开过,怎样在家先练习告别?",
+      "top": [
+        [
+          "5.13",
+          0.7510830163955742,
+          "threshold"
+        ],
+        [
+          "5.12",
+          0.7352878013081682,
+          "threshold"
+        ],
+        [
+          "5.7",
+          0.7042277035577487,
+          "threshold"
+        ],
+        [
+          "5.8",
+          0.6883302741247689,
+          "threshold"
+        ],
+        [
+          "5.9",
+          0.6864264402858511,
+          "threshold"
+        ],
+        [
+          "5.11",
+          0.6854243653506797,
+          "threshold"
+        ],
+        [
+          "5.10",
+          0.6771347907620918,
+          "threshold"
+        ],
+        [
+          "3.1",
+          0.6762379407882738,
+          "threshold"
+        ],
+        [
+          "3.4",
+          0.6715174513150792,
+          "threshold"
+        ],
+        [
+          "3.2",
+          0.6706544953194573,
+          "threshold"
+        ],
+        [
+          "5.0",
+          0.6702209514511306,
+          "threshold"
+        ],
+        [
+          "3.5",
+          0.6680255134090487,
+          "threshold"
+        ],
+        [
+          "3.3",
+          0.665721535682683,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6589409519504366,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6579562229527195,
+          "threshold"
+        ],
+        [
+          "5.6",
+          0.6560956044168617,
+          "threshold"
+        ],
+        [
+          "1.7",
+          0.6527803151142421,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.6508771805386828,
+          "threshold"
+        ],
+        [
+          "2.7",
+          0.6494915903220665,
+          "threshold"
+        ],
+        [
+          "4.3",
+          0.6492646545610049,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "issue": "无依据的具体量值",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 17521,
+      "input_tokens": 1607,
+      "output_tokens": 534,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation",
+        "correction"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "5.13": 1,
+        "5.12": 2
+      }
+    },
+    {
+      "months": 42,
+      "query": "他已经会背这本故事了，怎样换个玩法？",
+      "expected": "6.7",
+      "follow": false,
+      "id": "S06",
+      "provided": [],
+      "grades": [],
+      "search": "他已经会背这本故事了,怎样换个玩法?",
+      "top": [
+        [
+          "6.7",
+          0.7288992404937744,
+          "threshold"
+        ],
+        [
+          "6.2",
+          0.68885737657547,
+          "threshold"
+        ],
+        [
+          "6.9",
+          0.6847076024027947,
+          "threshold"
+        ],
+        [
+          "6.6",
+          0.6708786487579346,
+          "threshold"
+        ],
+        [
+          "6.1",
+          0.6557719902924299,
+          "threshold"
+        ],
+        [
+          "6.10",
+          0.6454175325979284,
+          "threshold"
+        ],
+        [
+          "6.0",
+          0.6383052062483197,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.6323508024215698,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6283645629882812,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.6229286193847656,
+          "threshold"
+        ],
+        [
+          "2.19",
+          0.620344116728801,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6177505807057567,
+          "threshold"
+        ],
+        [
+          "6.11",
+          0.6155941486358643,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.6112048625946045,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6104715466499329,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.6103165149688721,
+          "threshold"
+        ],
+        [
+          "1.4",
+          0.6101843482365826,
+          "threshold"
+        ],
+        [
+          "4.5",
+          0.6054656144699099,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.6045518517494202,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6044056055304058,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "failed",
+      "reason": "UPSTREAM_RESPONSE_ERROR",
+      "final": false,
+      "retract": false,
+      "elapsed": 14700,
+      "input_tokens": null,
+      "output_tokens": null,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "6.7": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "在公园他只看别人玩，我怎么带他加入？",
+      "expected": "3.5",
+      "follow": false,
+      "id": "M03a",
+      "provided": [],
+      "grades": [],
+      "search": "在公园他只看别人玩,我怎么带他加入?",
+      "top": [
+        [
+          "3.5",
+          0.7312731742858887,
+          "threshold"
+        ],
+        [
+          "3.4",
+          0.7089977264404297,
+          "threshold"
+        ],
+        [
+          "3.3",
+          0.6997166096995253,
+          "threshold"
+        ],
+        [
+          "5.11",
+          0.6927350346603981,
+          "threshold"
+        ],
+        [
+          "3.6",
+          0.6881243400647855,
+          "threshold"
+        ],
+        [
+          "3.7",
+          0.6825987304031473,
+          "threshold"
+        ],
+        [
+          "3.2",
+          0.6685956716537476,
+          "threshold"
+        ],
+        [
+          "3.1",
+          0.6602001583695518,
+          "threshold"
+        ],
+        [
+          "5.10",
+          0.6544363108613317,
+          "threshold"
+        ],
+        [
+          "3.0",
+          0.6539874466650167,
+          "threshold"
+        ],
+        [
+          "1.4",
+          0.647091904109235,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6465306282043457,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.6460132598876953,
+          "threshold"
+        ],
+        [
+          "4.10",
+          0.645350260096762,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6448337627897791,
+          "threshold"
+        ],
+        [
+          "6.2",
+          0.640626072883606,
+          "threshold"
+        ],
+        [
+          "1.7",
+          0.6378650665283203,
+          "threshold"
+        ],
+        [
+          "1.15",
+          0.637277364730835,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.6361918070202001,
+          "threshold"
+        ],
+        [
+          "5.13",
+          0.6357232711150224,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 8950,
+      "input_tokens": 766,
+      "output_tokens": 157,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "3.5": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "他还是不肯呢？",
+      "expected": "3.5",
+      "follow": true,
+      "id": "M03",
+      "provided": [],
+      "grades": [],
+      "search": "他还是不肯呢?",
+      "top": [
+        [
+          "4.5",
+          0.6071312065642364,
+          "threshold"
+        ],
+        [
+          "6.9",
+          0.5994419038129423,
+          "threshold"
+        ],
+        [
+          "1.15",
+          0.5974017381668091,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.5898210406303406,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.5865429639816284,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.5859185457229614,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.583896840578507,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.5834333896636963,
+          "threshold"
+        ],
+        [
+          "2.21",
+          0.5830700148981829,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.5806348842950085,
+          "threshold"
+        ],
+        [
+          "3.5",
+          0.5757728815078735,
+          "threshold"
+        ],
+        [
+          "2.19",
+          0.5724352684539917,
+          "threshold"
+        ],
+        [
+          "2.22",
+          0.5718761172146978,
+          "threshold"
+        ],
+        [
+          "3.6",
+          0.5711433035816741,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.5697259902954102,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.569632351398468,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.5684516429901123,
+          "threshold"
+        ],
+        [
+          "4.1",
+          0.5676024725318695,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.5675974061369126,
+          "threshold"
+        ],
+        [
+          "4.11",
+          0.5675183196354924,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6373,
+      "input_tokens": 934,
+      "output_tokens": 101,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "3.5": 11
+      }
+    },
+    {
+      "months": 25,
+      "query": "孩子要入园，怎么在家练习短暂分离？",
+      "expected": "5.13",
+      "follow": false,
+      "id": "M04a",
+      "provided": [],
+      "grades": [],
+      "search": "孩子要入园,怎么在家练习短暂分离?",
+      "top": [
+        [
+          "5.13",
+          0.7307265400886588,
+          "threshold"
+        ],
+        [
+          "5.12",
+          0.7271074815328443,
+          "threshold"
+        ],
+        [
+          "5.7",
+          0.6853799411428022,
+          "threshold"
+        ],
+        [
+          "5.10",
+          0.6774592784095671,
+          "threshold"
+        ],
+        [
+          "5.9",
+          0.6757887400451705,
+          "threshold"
+        ],
+        [
+          "5.11",
+          0.6728755625634715,
+          "threshold"
+        ],
+        [
+          "5.8",
+          0.6690948408302677,
+          "threshold"
+        ],
+        [
+          "5.0",
+          0.6591632759072454,
+          "threshold"
+        ],
+        [
+          "3.3",
+          0.6542350053787278,
+          "threshold"
+        ],
+        [
+          "3.1",
+          0.6541799902916001,
+          "threshold"
+        ],
+        [
+          "3.5",
+          0.6532398072934277,
+          "threshold"
+        ],
+        [
+          "3.4",
+          0.650685748417036,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.6459745975747956,
+          "threshold"
+        ],
+        [
+          "3.2",
+          0.6456823560188808,
+          "threshold"
+        ],
+        [
+          "2.7",
+          0.6454792445326752,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6438819978307498,
+          "threshold"
+        ],
+        [
+          "4.3",
+          0.6436691496569437,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6422776984489675,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6400480699481881,
+          "threshold"
+        ],
+        [
+          "1.4",
+          0.6388412714004562,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "issue": "无依据的具体量值",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 13775,
+      "input_tokens": 1593,
+      "output_tokens": 412,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation",
+        "correction"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "5.13": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "那我说什么时候回来，他才听得懂？",
+      "expected": "5.13",
+      "follow": true,
+      "id": "M04",
+      "provided": [],
+      "grades": [],
+      "search": "那我说什么时候回来,他才听得懂?",
+      "top": [
+        [
+          "6.9",
+          0.6167284801657632,
+          "threshold"
+        ],
+        [
+          "2.21",
+          0.6144817011930587,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6084506278306631,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.60789707946164,
+          "threshold"
+        ],
+        [
+          "6.6",
+          0.6072405938649542,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.603170723195482,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6013914288334339,
+          "threshold"
+        ],
+        [
+          "2.22",
+          0.6013880851366683,
+          "threshold"
+        ],
+        [
+          "5.13",
+          0.6002282619748428,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.5993903875350994,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.5972596762931165,
+          "threshold"
+        ],
+        [
+          "5.7",
+          0.5948878285221962,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.594247972622394,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.5933839082717938,
+          "threshold"
+        ],
+        [
+          "1.15",
+          0.5926615353024931,
+          "threshold"
+        ],
+        [
+          "5.10",
+          0.591199040412907,
+          "threshold"
+        ],
+        [
+          "6.2",
+          0.5910072678927949,
+          "threshold"
+        ],
+        [
+          "2.19",
+          0.5893652300891702,
+          "threshold"
+        ],
+        [
+          "2.13",
+          0.5843563428137517,
+          "threshold"
+        ],
+        [
+          "5.12",
+          0.5826868166140815,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "issue": "无依据的具体量值",
+      "corrections": 1,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": true,
+      "elapsed": 9279,
+      "input_tokens": 1769,
+      "output_tokens": 167,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation",
+        "correction"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "5.13": 9
+      }
+    },
+    {
+      "months": 25,
+      "query": "对话式阅读怎么问？书里规定每天最少几分钟？",
+      "expected": "6.6",
+      "follow": false,
+      "id": "P02",
+      "provided": [],
+      "grades": [],
+      "search": "对话式阅读怎么问?书里规定每天最少几分钟?",
+      "top": [
+        [
+          "6.6",
+          0.6982845843860768,
+          "threshold"
+        ],
+        [
+          "6.1",
+          0.6553095383849904,
+          "threshold"
+        ],
+        [
+          "6.9",
+          0.6432559298498677,
+          "threshold"
+        ],
+        [
+          "6.2",
+          0.6361552693751306,
+          "threshold"
+        ],
+        [
+          "6.0",
+          0.6333275844655186,
+          "threshold"
+        ],
+        [
+          "1.4",
+          0.6283757686615035,
+          "threshold"
+        ],
+        [
+          "6.10",
+          0.623055026167032,
+          "threshold"
+        ],
+        [
+          "1.3",
+          0.6104462611143278,
+          "threshold"
+        ],
+        [
+          "6.11",
+          0.6052029964206828,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6030224381976618,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.5918319711885487,
+          "threshold"
+        ],
+        [
+          "1.7",
+          0.5780552877154785,
+          "threshold"
+        ],
+        [
+          "1.0",
+          0.5736268671003738,
+          "threshold"
+        ],
+        [
+          "4.14",
+          0.5719252824783366,
+          "threshold"
+        ],
+        [
+          "2.9",
+          0.5712151527404826,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.5705490368277418,
+          "threshold"
+        ],
+        [
+          "1.5",
+          0.5663899441725059,
+          "threshold"
+        ],
+        [
+          "1.9",
+          0.5661014835713525,
+          "threshold"
+        ],
+        [
+          "2.22",
+          0.5656608084238148,
+          "threshold"
+        ],
+        [
+          "1.10",
+          0.5656051298615269,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7435,
+      "input_tokens": 767,
+      "output_tokens": 134,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "6.6": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "吼完怎么道歉？几次就能保证孩子重新信任我？",
+      "expected": "2.20",
+      "follow": false,
+      "id": "P03",
+      "provided": [
+        "2.20"
+      ],
+      "grades": [
+        "partial"
+      ],
+      "search": "吼完怎么道歉?几次就能保证孩子重新信任我?",
+      "top": [
+        [
+          "2.20",
+          0.7701332295099784,
+          "partial"
+        ],
+        [
+          "2.17",
+          0.6831830943579407,
+          "threshold"
+        ],
+        [
+          "2.21",
+          0.6830711975459338,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.6794465398128688,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.6784992420226112,
+          "threshold"
+        ],
+        [
+          "2.15",
+          0.6645010907799334,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6618331473519486,
+          "threshold"
+        ],
+        [
+          "1.13",
+          0.6612515646592252,
+          "threshold"
+        ],
+        [
+          "2.22",
+          0.6567275906693352,
+          "threshold"
+        ],
+        [
+          "2.10",
+          0.6535407499534118,
+          "threshold"
+        ],
+        [
+          "2.19",
+          0.6520172137047695,
+          "threshold"
+        ],
+        [
+          "4.8",
+          0.6519449145761081,
+          "threshold"
+        ],
+        [
+          "4.13",
+          0.65107824219206,
+          "threshold"
+        ],
+        [
+          "2.9",
+          0.6509160385354794,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.645357766470776,
+          "threshold"
+        ],
+        [
+          "2.2",
+          0.6445742037638548,
+          "threshold"
+        ],
+        [
+          "4.9",
+          0.6405986309943569,
+          "threshold"
+        ],
+        [
+          "4.5",
+          0.6405523824527175,
+          "threshold"
+        ],
+        [
+          "4.7",
+          0.6399064254732858,
+          "threshold"
+        ],
+        [
+          "2.0",
+          0.6381254386343196,
+          "threshold"
+        ]
+      ],
+      "retrieval": "matched",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 7515,
+      "input_tokens": 1212,
+      "output_tokens": 141,
+      "citations": [
+        {
+          "ref": "2.20",
+          "start": 70,
+          "end": 73,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 96,
+          "end": 99,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 133,
+          "end": 136,
+          "number": 1
+        },
+        {
+          "ref": "2.20",
+          "start": 168,
+          "end": 171,
+          "number": 1
+        }
+      ],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [
+        "2.20"
+      ],
+      "expectedRanks": {
+        "2.20": 1
+      }
+    },
+    {
+      "months": 25,
+      "query": "选园该看什么课程？今年我家附近那家每月收多少钱？",
+      "expected": "5.3",
+      "follow": false,
+      "id": "P04",
+      "provided": [],
+      "grades": [],
+      "search": "选园该看什么课程?今年我家附近那家每月收多少钱?",
+      "top": [
+        [
+          "5.1",
+          0.6651835840721626,
+          "threshold"
+        ],
+        [
+          "5.6",
+          0.6565902037444676,
+          "threshold"
+        ],
+        [
+          "5.3",
+          0.6377588726425855,
+          "threshold"
+        ],
+        [
+          "5.0",
+          0.6376144670018338,
+          "threshold"
+        ],
+        [
+          "4.16",
+          0.6303636276288477,
+          "threshold"
+        ],
+        [
+          "5.5",
+          0.6277691347736647,
+          "threshold"
+        ],
+        [
+          "4.15",
+          0.6213715157440586,
+          "threshold"
+        ],
+        [
+          "5.7",
+          0.619470022948384,
+          "threshold"
+        ],
+        [
+          "5.2",
+          0.6142992011130343,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.6089565572453596,
+          "threshold"
+        ],
+        [
+          "3.1",
+          0.6088559627533002,
+          "threshold"
+        ],
+        [
+          "1.0",
+          0.6031550642067117,
+          "threshold"
+        ],
+        [
+          "6.11",
+          0.6020127176038802,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.6017960784678366,
+          "threshold"
+        ],
+        [
+          "5.13",
+          0.6017811298370405,
+          "threshold"
+        ],
+        [
+          "5.11",
+          0.6016993997455359,
+          "threshold"
+        ],
+        [
+          "6.10",
+          0.5992522121367202,
+          "threshold"
+        ],
+        [
+          "3.6",
+          0.5971556901931805,
+          "threshold"
+        ],
+        [
+          "5.9",
+          0.5967989386082035,
+          "threshold"
+        ],
+        [
+          "5.4",
+          0.5954474629328435,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 8263,
+      "input_tokens": 769,
+      "output_tokens": 203,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {
+        "5.3": 3
+      }
+    },
+    {
+      "months": 25,
+      "query": "这本绘本的 ISBN 和出版社是什么？",
+      "expected": "无",
+      "follow": false,
+      "id": "N02",
+      "provided": [],
+      "grades": [],
+      "search": "这本绘本的 ISBN 和出版社是什么?",
+      "top": [
+        [
+          "6.9",
+          0.6403989982723894,
+          "threshold"
+        ],
+        [
+          "6.10",
+          0.6214314328770987,
+          "threshold"
+        ],
+        [
+          "6.0",
+          0.6084288540014285,
+          "threshold"
+        ],
+        [
+          "6.11",
+          0.6063625812530518,
+          "threshold"
+        ],
+        [
+          "6.1",
+          0.6054948748795653,
+          "threshold"
+        ],
+        [
+          "6.2",
+          0.6033899784088135,
+          "threshold"
+        ],
+        [
+          "6.6",
+          0.5839117765426636,
+          "threshold"
+        ],
+        [
+          "2.22",
+          0.5786040519003971,
+          "threshold"
+        ],
+        [
+          "4.0",
+          0.5635699889916198,
+          "threshold"
+        ],
+        [
+          "1.2",
+          0.5634304452964799,
+          "threshold"
+        ],
+        [
+          "2.9",
+          0.5618616677440217,
+          "threshold"
+        ],
+        [
+          "5.2",
+          0.5615688562393188,
+          "threshold"
+        ],
+        [
+          "2.18",
+          0.5608200430870056,
+          "threshold"
+        ],
+        [
+          "4.16",
+          0.5606205129253569,
+          "threshold"
+        ],
+        [
+          "2.17",
+          0.5595113039016724,
+          "threshold"
+        ],
+        [
+          "2.2",
+          0.5589104461345212,
+          "threshold"
+        ],
+        [
+          "2.16",
+          0.5582054160420991,
+          "threshold"
+        ],
+        [
+          "3.6",
+          0.5581784581052348,
+          "threshold"
+        ],
+        [
+          "4.11",
+          0.558018770335987,
+          "threshold"
+        ],
+        [
+          "2.8",
+          0.5572831034660339,
+          "threshold"
+        ]
+      ],
+      "retrieval": "empty",
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 6843,
+      "input_tokens": 762,
+      "output_tokens": 25,
+      "citations": [],
+      "consistent": true,
+      "stages": [
+        "count",
+        "embedding",
+        "generation"
+      ],
+      "refs": [],
+      "expectedRanks": {}
+    },
+    {
+      "months": 25,
+      "query": "孩子现在四岁，共读时怎么引导他讲故事？",
+      "expected": "冲突",
+      "follow": false,
+      "id": "N04",
+      "provided": [],
+      "grades": [],
+      "corrections": 0,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "retract": false,
+      "elapsed": 67,
+      "input_tokens": null,
+      "output_tokens": null,
+      "retrieval": "age_conflict",
+      "citations": [],
+      "consistent": true,
+      "stages": [],
+      "refs": [],
+      "expectedRanks": {}
+    }
+  ],
+  "http": [
+    {
+      "id": "L03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1320
+    },
+    {
+      "id": "L03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1533
+    },
+    {
+      "id": "L03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1837
+    },
+    {
+      "id": "D03",
+      "stage": "count",
+      "status": 200,
+      "ms": 983
+    },
+    {
+      "id": "D03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1642
+    },
+    {
+      "id": "D03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1686
+    },
+    {
+      "id": "M01",
+      "stage": "count",
+      "status": 200,
+      "ms": 1724
+    },
+    {
+      "id": "M01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1324
+    },
+    {
+      "id": "M01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2379
+    },
+    {
+      "id": "M01",
+      "stage": "correction",
+      "status": 200,
+      "ms": 1690
+    },
+    {
+      "id": "M02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1156
+    },
+    {
+      "id": "M02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1308
+    },
+    {
+      "id": "M02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 6713
+    },
+    {
+      "id": "P01",
+      "stage": "count",
+      "status": 200,
+      "ms": 2036
+    },
+    {
+      "id": "P01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1426
+    },
+    {
+      "id": "P01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1560
+    },
+    {
+      "id": "N01",
+      "stage": "count",
+      "status": 200,
+      "ms": 1148
+    },
+    {
+      "id": "N01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1315
+    },
+    {
+      "id": "D01",
+      "stage": "count",
+      "status": 200,
+      "ms": 1451
+    },
+    {
+      "id": "D01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1669
+    },
+    {
+      "id": "D01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1612
+    },
+    {
+      "id": "D02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1100
+    },
+    {
+      "id": "D02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1235
+    },
+    {
+      "id": "D02",
+      "stage": "generation",
+      "status": 502,
+      "ms": 10871
+    },
+    {
+      "id": "D04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1116
+    },
+    {
+      "id": "D04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1493
+    },
+    {
+      "id": "D04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1609
+    },
+    {
+      "id": "D04",
+      "stage": "correction",
+      "status": 200,
+      "ms": 1509
+    },
+    {
+      "id": "D05",
+      "stage": "count",
+      "status": 200,
+      "ms": 1485
+    },
+    {
+      "id": "D05",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1678
+    },
+    {
+      "id": "D05",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2020
+    },
+    {
+      "id": "D06",
+      "stage": "count",
+      "status": 200,
+      "ms": 1408
+    },
+    {
+      "id": "D06",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1255
+    },
+    {
+      "id": "D06",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1449
+    },
+    {
+      "id": "L01",
+      "stage": "count",
+      "status": 200,
+      "ms": 996
+    },
+    {
+      "id": "L01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1209
+    },
+    {
+      "id": "L01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1677
+    },
+    {
+      "id": "L02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1068
+    },
+    {
+      "id": "L02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1163
+    },
+    {
+      "id": "L02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2655
+    },
+    {
+      "id": "L02",
+      "stage": "correction",
+      "status": 200,
+      "ms": 2310
+    },
+    {
+      "id": "L04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1254
+    },
+    {
+      "id": "L04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1253
+    },
+    {
+      "id": "L04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1638
+    },
+    {
+      "id": "L04",
+      "stage": "correction",
+      "status": 200,
+      "ms": 1757
+    },
+    {
+      "id": "L05",
+      "stage": "count",
+      "status": 200,
+      "ms": 1413
+    },
+    {
+      "id": "L05",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1327
+    },
+    {
+      "id": "L05",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1505
+    },
+    {
+      "id": "L06",
+      "stage": "count",
+      "status": 200,
+      "ms": 1522
+    },
+    {
+      "id": "L06",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 4874
+    },
+    {
+      "id": "L06",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1603
+    },
+    {
+      "id": "S01",
+      "stage": "count",
+      "status": 200,
+      "ms": 1055
+    },
+    {
+      "id": "S01",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1291
+    },
+    {
+      "id": "S01",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1444
+    },
+    {
+      "id": "S02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1072
+    },
+    {
+      "id": "S02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1199
+    },
+    {
+      "id": "S02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1768
+    },
+    {
+      "id": "S03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1174
+    },
+    {
+      "id": "S03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1168
+    },
+    {
+      "id": "S03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1758
+    },
+    {
+      "id": "S04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1135
+    },
+    {
+      "id": "S04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1198
+    },
+    {
+      "id": "S04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1525
+    },
+    {
+      "id": "S04",
+      "stage": "correction",
+      "status": 200,
+      "ms": 1518
+    },
+    {
+      "id": "S05",
+      "stage": "count",
+      "status": 200,
+      "ms": 1765
+    },
+    {
+      "id": "S05",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1368
+    },
+    {
+      "id": "S05",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1830
+    },
+    {
+      "id": "S05",
+      "stage": "correction",
+      "status": 200,
+      "ms": 1609
+    },
+    {
+      "id": "S06",
+      "stage": "count",
+      "status": 200,
+      "ms": 1054
+    },
+    {
+      "id": "S06",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1368
+    },
+    {
+      "id": "S06",
+      "stage": "generation",
+      "status": 502,
+      "ms": 10913
+    },
+    {
+      "id": "M03a",
+      "stage": "count",
+      "status": 200,
+      "ms": 1250
+    },
+    {
+      "id": "M03a",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 2983
+    },
+    {
+      "id": "M03a",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1470
+    },
+    {
+      "id": "M03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1028
+    },
+    {
+      "id": "M03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1217
+    },
+    {
+      "id": "M03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2059
+    },
+    {
+      "id": "M04a",
+      "stage": "count",
+      "status": 200,
+      "ms": 1079
+    },
+    {
+      "id": "M04a",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1226
+    },
+    {
+      "id": "M04a",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1536
+    },
+    {
+      "id": "M04a",
+      "stage": "correction",
+      "status": 200,
+      "ms": 1631
+    },
+    {
+      "id": "M04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1058
+    },
+    {
+      "id": "M04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1227
+    },
+    {
+      "id": "M04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1822
+    },
+    {
+      "id": "M04",
+      "stage": "correction",
+      "status": 200,
+      "ms": 1512
+    },
+    {
+      "id": "P02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1505
+    },
+    {
+      "id": "P02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1236
+    },
+    {
+      "id": "P02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1500
+    },
+    {
+      "id": "P03",
+      "stage": "count",
+      "status": 200,
+      "ms": 1054
+    },
+    {
+      "id": "P03",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1223
+    },
+    {
+      "id": "P03",
+      "stage": "generation",
+      "status": 200,
+      "ms": 2053
+    },
+    {
+      "id": "P04",
+      "stage": "count",
+      "status": 200,
+      "ms": 1009
+    },
+    {
+      "id": "P04",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1192
+    },
+    {
+      "id": "P04",
+      "stage": "generation",
+      "status": 200,
+      "ms": 1594
+    },
+    {
+      "id": "N02",
+      "stage": "count",
+      "status": 200,
+      "ms": 1233
+    },
+    {
+      "id": "N02",
+      "stage": "embedding",
+      "status": 200,
+      "ms": 1244
+    },
+    {
+      "id": "N02",
+      "stage": "generation",
+      "status": 200,
+      "ms": 3532
+    }
+  ]
+}

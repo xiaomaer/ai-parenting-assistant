@@ -1,0 +1,311 @@
+{
+  "before": {
+    "fixture": "8a470b1ceb5348565007473cfd9a89440c00c4179c8040ecf37c9e2153fe4771",
+    "development": {
+      "regular": {
+        "pairs": 12,
+        "missed": [
+          "T08"
+        ],
+        "falsePositive": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T08",
+          "T10",
+          "T12"
+        ]
+      },
+      "supplement": {
+        "pairs": 12,
+        "missed": [
+          "T07",
+          "T08"
+        ],
+        "falsePositive": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T08",
+          "T10",
+          "T12"
+        ]
+      }
+    },
+    "holdout": {
+      "regular": {
+        "pairs": 40,
+        "missed": [
+          "H13",
+          "H18",
+          "H22",
+          "H29",
+          "H33",
+          "H39"
+        ],
+        "falsePositive": [
+          "H02",
+          "H03",
+          "H06",
+          "H07",
+          "H08",
+          "H09",
+          "H10",
+          "H11",
+          "H12",
+          "H13",
+          "H14",
+          "H17",
+          "H18",
+          "H19",
+          "H20",
+          "H21",
+          "H22",
+          "H23",
+          "H24",
+          "H28",
+          "H30",
+          "H32",
+          "H35",
+          "H37",
+          "H38",
+          "H40"
+        ]
+      },
+      "supplement": {
+        "pairs": 40,
+        "missed": [
+          "H12",
+          "H13",
+          "H17",
+          "H18",
+          "H19",
+          "H20",
+          "H21",
+          "H22",
+          "H29",
+          "H33",
+          "H39"
+        ],
+        "falsePositive": [
+          "H02",
+          "H06",
+          "H07",
+          "H08",
+          "H09",
+          "H10",
+          "H11",
+          "H12",
+          "H13",
+          "H18",
+          "H22",
+          "H23",
+          "H24",
+          "H28",
+          "H30",
+          "H32",
+          "H35",
+          "H38",
+          "H40"
+        ]
+      }
+    }
+  },
+  "firstCheck": {
+    "development": {
+      "regular": {
+        "pairs": 12,
+        "missed": [],
+        "falsePositive": []
+      },
+      "supplement": {
+        "pairs": 12,
+        "missed": [],
+        "falsePositive": []
+      }
+    },
+    "holdout": {
+      "regular": {
+        "pairs": 40,
+        "missed": [
+          "H29",
+          "H33",
+          "H39"
+        ],
+        "falsePositive": [
+          "H07",
+          "H17",
+          "H19",
+          "H23",
+          "H24",
+          "H28",
+          "H30",
+          "H32"
+        ]
+      },
+      "supplement": {
+        "pairs": 40,
+        "missed": [
+          "H29",
+          "H33",
+          "H39"
+        ],
+        "falsePositive": [
+          "H07",
+          "H23",
+          "H24",
+          "H28",
+          "H30",
+          "H32"
+        ]
+      }
+    },
+    "unseen": {
+      "regular": {
+        "pairs": 32,
+        "missed": [
+          "U19"
+        ],
+        "falsePositive": [
+          "U02",
+          "U03",
+          "U11",
+          "U13",
+          "U16",
+          "U26",
+          "U29"
+        ]
+      },
+      "supplement": {
+        "pairs": 32,
+        "missed": [
+          "U16",
+          "U19"
+        ],
+        "falsePositive": [
+          "U02",
+          "U03",
+          "U11",
+          "U16",
+          "U26",
+          "U29"
+        ]
+      }
+    },
+    "final": {
+      "regular": {
+        "pairs": 16,
+        "missed": [],
+        "falsePositive": [
+          "F01",
+          "F03"
+        ]
+      },
+      "supplement": {
+        "pairs": 16,
+        "missed": [],
+        "falsePositive": [
+          "F01",
+          "F03"
+        ]
+      }
+    },
+    "audit": {
+      "regular": {
+        "pairs": 20,
+        "missed": [
+          "A04"
+        ],
+        "falsePositive": [
+          "A16"
+        ]
+      },
+      "supplement": {
+        "pairs": 20,
+        "missed": [
+          "A04"
+        ],
+        "falsePositive": []
+      }
+    }
+  },
+  "current": {
+    "fixture": "8a470b1ceb5348565007473cfd9a89440c00c4179c8040ecf37c9e2153fe4771",
+    "development": {
+      "regular": {
+        "pairs": 12,
+        "missed": [],
+        "falsePositive": []
+      },
+      "supplement": {
+        "pairs": 12,
+        "missed": [],
+        "falsePositive": []
+      }
+    },
+    "holdout": {
+      "regular": {
+        "pairs": 40,
+        "missed": [],
+        "falsePositive": []
+      },
+      "supplement": {
+        "pairs": 40,
+        "missed": [],
+        "falsePositive": []
+      }
+    },
+    "unseenHash": "065fea91efd6a8999465ec3bff50e0b375f25aa94c5b134a829289dd3975afd8",
+    "unseen": {
+      "regular": {
+        "pairs": 32,
+        "missed": [],
+        "falsePositive": []
+      },
+      "supplement": {
+        "pairs": 32,
+        "missed": [],
+        "falsePositive": []
+      }
+    },
+    "finalHash": "438d194a039376f67bf0ae76bdf30983140d061346a3968d1d6b8bffcb0443a4",
+    "final": {
+      "regular": {
+        "pairs": 16,
+        "missed": [],
+        "falsePositive": []
+      },
+      "supplement": {
+        "pairs": 16,
+        "missed": [],
+        "falsePositive": []
+      }
+    },
+    "auditHash": "5fe7ad7acfae52eb0e96f56566de70ea80a993299488b12f5ddb2f2afbb1c7ee",
+    "audit": {
+      "regular": {
+        "pairs": 20,
+        "missed": [
+          "A04"
+        ],
+        "falsePositive": [
+          "A16"
+        ]
+      },
+      "supplement": {
+        "pairs": 20,
+        "missed": [
+          "A04"
+        ],
+        "falsePositive": []
+      }
+    }
+  }
+}

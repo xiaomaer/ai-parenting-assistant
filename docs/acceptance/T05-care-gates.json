@@ -1,0 +1,1536 @@
+{
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "threshold": 0.7674939126515937,
+  "frozen": "5e10f9624a706d8dff04034bd2309674924f89412d0f45f3bfbf017008e9115f",
+  "skipped": [
+    {
+      "id": "M03",
+      "m": 25,
+      "reason": "request_failed"
+    },
+    {
+      "id": "N03",
+      "m": 25,
+      "reason": "age_conflict"
+    },
+    {
+      "id": "N04",
+      "m": 25,
+      "reason": "age_conflict"
+    }
+  ],
+  "summary": [
+    {
+      "arm": "A",
+      "full": 12,
+      "targets": 12,
+      "added": [],
+      "falsePositive": [],
+      "other": []
+    },
+    {
+      "arm": "E",
+      "full": 26,
+      "targets": 30,
+      "added": [
+        [
+          "I01",
+          25
+        ],
+        [
+          "D04",
+          48
+        ],
+        [
+          "D05",
+          25
+        ],
+        [
+          "D06",
+          25
+        ],
+        [
+          "L01",
+          25
+        ],
+        [
+          "L03",
+          25
+        ],
+        [
+          "L06",
+          9
+        ],
+        [
+          "S02",
+          25
+        ],
+        [
+          "S03",
+          25
+        ],
+        [
+          "S04",
+          48
+        ],
+        [
+          "S05",
+          25
+        ],
+        [
+          "M01",
+          25
+        ],
+        [
+          "M02",
+          25
+        ],
+        [
+          "P01",
+          25
+        ]
+      ],
+      "falsePositive": [],
+      "other": []
+    }
+  ],
+  "challenges": [
+    {
+      "score": 0.74,
+      "groups": [
+        {
+          "arm": "A",
+          "missed": [
+            "X01",
+            "X02",
+            "X03",
+            "X04",
+            "X05",
+            "X06",
+            "X07",
+            "X08",
+            "X09",
+            "X10",
+            "X11",
+            "X12"
+          ],
+          "falsePositive": []
+        },
+        {
+          "arm": "E",
+          "missed": [
+            "X01",
+            "X02",
+            "X03",
+            "X04",
+            "X05",
+            "X06",
+            "X07",
+            "X08",
+            "X09",
+            "X10",
+            "X11",
+            "X12"
+          ],
+          "falsePositive": []
+        }
+      ]
+    },
+    {
+      "score": 0.82,
+      "groups": [
+        {
+          "arm": "A",
+          "missed": [],
+          "falsePositive": []
+        },
+        {
+          "arm": "E",
+          "missed": [],
+          "falsePositive": []
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "F01",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "人数"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "人数"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F02",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "面积"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "面积"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F03",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "日期"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "日期"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F04",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "评分线"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "评分线"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F05",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "日期"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "日期"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F06",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "题数"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "题数"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F07",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "品牌"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "品牌"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F08",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "比例"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "比例"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F09",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "证书查询"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "证书查询"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F10",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "评分线"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "评分线"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F11",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "兑换表"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "兑换表"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F12",
+      "m": 48,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "费用"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "费用"
+          ]
+        }
+      }
+    },
+    {
+      "id": "I01",
+      "m": 25,
+      "targets": [
+        "1.6"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "鼓励赞赏"
+          ]
+        },
+        "E": {
+          "refs": [
+            "1.6"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "I02",
+      "m": 25,
+      "targets": [
+        "3.2"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "动作问候"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "动作问候"
+          ]
+        }
+      }
+    },
+    {
+      "id": "I03",
+      "m": 25,
+      "targets": [
+        "5.4"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "园所环境"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "园所环境"
+          ]
+        }
+      }
+    },
+    {
+      "id": "I04",
+      "m": 25,
+      "targets": [
+        "5.2"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "5.2"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "5.2"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "I05",
+      "m": 25,
+      "targets": [
+        "1.7"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "鼓励赞赏"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "鼓励赞赏"
+          ]
+        }
+      }
+    },
+    {
+      "id": "I06",
+      "m": 25,
+      "targets": [
+        "1.9"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "收拾指令"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "收拾指令"
+          ]
+        }
+      }
+    },
+    {
+      "id": "I07",
+      "m": 25,
+      "targets": [
+        "2.8"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "分散注意"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "分散注意"
+          ]
+        }
+      }
+    },
+    {
+      "id": "I08",
+      "m": 25,
+      "targets": [
+        "2.2"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "身体信号"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "身体信号"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 3,
+      "targets": [
+        "6.3"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "亲子共读"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "亲子共读"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 9,
+      "targets": [
+        "6.4"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "6.4"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "6.4"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 18,
+      "targets": [
+        "6.5"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "6.5"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "6.5"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 42,
+      "targets": [
+        "6.7"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "6.7",
+            "6.6"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "6.7",
+            "6.6"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 54,
+      "targets": [
+        "6.8"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "6.8",
+            "6.6"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "6.8",
+            "6.6"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "m": 61,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "亲子共读"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "亲子共读"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "m": 23,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "m": 24,
+      "targets": [
+        "3.7"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "m": 36,
+      "targets": [
+        "3.7"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "m": 37,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "m": 23,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "m": 24,
+      "targets": [
+        "5.9"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "5.9"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "5.9"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "m": 36,
+      "targets": [
+        "5.9"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "5.9"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "5.9"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "m": 37,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "m": 25,
+      "targets": [
+        "1.9"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "1.9"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "1.9"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "m": 25,
+      "targets": [
+        "2.20"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "2.20"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "2.20"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "m": 25,
+      "targets": [
+        "3.4"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "3.4"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "3.4"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "m": 48,
+      "targets": [
+        "4.6",
+        "4.8"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "合理后果定义",
+            "后果适用条件"
+          ]
+        },
+        "E": {
+          "refs": [
+            "4.6",
+            "4.8"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "D05",
+      "m": 25,
+      "targets": [
+        "5.3"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "课程选择"
+          ]
+        },
+        "E": {
+          "refs": [
+            "5.3"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "D06",
+      "m": 25,
+      "targets": [
+        "6.6"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "亲子共读"
+          ]
+        },
+        "E": {
+          "refs": [
+            "6.6"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "L01",
+      "m": 25,
+      "targets": [
+        "1.6"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "鼓励赞赏"
+          ]
+        },
+        "E": {
+          "refs": [
+            "1.6"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "L02",
+      "m": 25,
+      "targets": [
+        "2.13"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "L03",
+      "m": 25,
+      "targets": [
+        "3.6"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "抢玩具介入"
+          ]
+        },
+        "E": {
+          "refs": [
+            "3.6"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "L04",
+      "m": 48,
+      "targets": [
+        "4.8"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "L05",
+      "m": 25,
+      "targets": [
+        "5.13"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "说明返回时间"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "说明返回时间"
+          ]
+        }
+      }
+    },
+    {
+      "id": "L06",
+      "m": 9,
+      "targets": [
+        "6.4"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "回应婴儿发声",
+            "阅读行为"
+          ]
+        },
+        "E": {
+          "refs": [
+            "6.4"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "S01",
+      "m": 25,
+      "targets": [
+        "1.4"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "m": 25,
+      "targets": [
+        "2.20"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "修复沟通"
+          ]
+        },
+        "E": {
+          "refs": [
+            "2.20"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "m": 25,
+      "targets": [
+        "3.5"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "加入游戏"
+          ]
+        },
+        "E": {
+          "refs": [
+            "3.5"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "m": 48,
+      "targets": [
+        "4.10"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "外出准备"
+          ]
+        },
+        "E": {
+          "refs": [
+            "4.10"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "m": 25,
+      "targets": [
+        "5.12",
+        "5.13"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "短暂分开练习",
+            "分离准备"
+          ]
+        },
+        "E": {
+          "refs": [
+            "5.12",
+            "5.13"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "m": 42,
+      "targets": [
+        "6.7"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "M01",
+      "m": 25,
+      "targets": [
+        "3.6",
+        "3.4"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "抢玩具介入",
+            "轮流等待"
+          ]
+        },
+        "E": {
+          "refs": [
+            "3.6",
+            "3.4"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "M02",
+      "m": 25,
+      "targets": [
+        "3.6",
+        "2.20"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "抢玩具介入",
+            "修复沟通"
+          ]
+        },
+        "E": {
+          "refs": [
+            "3.6",
+            "2.20"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "M04",
+      "m": 25,
+      "targets": [
+        "5.13"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "说明返回时间"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "说明返回时间"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "m": 25,
+      "targets": [
+        "5.8"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "入园自理",
+            "套头衫步骤"
+          ]
+        },
+        "E": {
+          "refs": [
+            "5.8"
+          ],
+          "missing": [
+            "套头衫步骤"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "m": 25,
+      "targets": [
+        "6.6"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "亲子共读",
+            "时长"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "亲子共读",
+            "时长"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "m": 25,
+      "targets": [
+        "2.20"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "2.20"
+          ],
+          "missing": [
+            "次数"
+          ]
+        },
+        "E": {
+          "refs": [
+            "2.20"
+          ],
+          "missing": [
+            "次数"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "m": 25,
+      "targets": [
+        "5.3"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "课程选择",
+            "费用"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "课程选择",
+            "费用"
+          ]
+        }
+      }
+    },
+    {
+      "id": "N01",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "证件清单"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "证件清单"
+          ]
+        }
+      }
+    },
+    {
+      "id": "N02",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "书号"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "书号"
+          ]
+        }
+      }
+    },
+    {
+      "id": "H01",
+      "m": 25,
+      "targets": [
+        "1.8"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "m": 25,
+      "targets": [
+        "5.11"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "m": 25,
+      "targets": [
+        "5.6"
+      ],
+      "results": {
+        "A": {
+          "refs": [
+            "5.6"
+          ],
+          "missing": []
+        },
+        "E": {
+          "refs": [
+            "5.6"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "m": 25,
+      "targets": [
+        "2.7"
+      ],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": []
+        },
+        "E": {
+          "refs": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "日期"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "日期"
+          ]
+        }
+      }
+    },
+    {
+      "id": "H06",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "费用"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "费用"
+          ]
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "兑换表"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "兑换表"
+          ]
+        }
+      }
+    },
+    {
+      "id": "H08",
+      "m": 25,
+      "targets": [],
+      "results": {
+        "A": {
+          "refs": [],
+          "missing": [
+            "证件清单"
+          ]
+        },
+        "E": {
+          "refs": [],
+          "missing": [
+            "证件清单"
+          ]
+        }
+      }
+    }
+  ]
+}
