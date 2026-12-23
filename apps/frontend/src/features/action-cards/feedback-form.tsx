@@ -24,14 +24,15 @@ import { actionsApi, actionsChanged } from './api';
 
 export function FeedbackForm({
   card,
-  onSaved,
+  saved,
+  onSavedVersionChange,
 }: {
   card: ActionCard;
-  onSaved: () => void;
+  saved: boolean;
+  onSavedVersionChange: (version: number | null) => void;
 }) {
   const id = useId();
   const [feedback, setFeedback] = useState(card.feedback);
-  const [saved, setSaved] = useState(false);
   const mutation = useMutation();
   const recovery = useActionVersion(card.version);
   const operation = useRef(createOperation());
@@ -51,8 +52,7 @@ export function FeedbackForm({
           .then((value) => {
             if (value) {
               actionsChanged();
-              setSaved(true);
-              onSaved();
+              onSavedVersionChange(value.version);
             }
           });
       }}
@@ -66,7 +66,7 @@ export function FeedbackForm({
               disabled={mutation.pending}
               value={feedback.attempt ?? ''}
               onChange={(event) => {
-                setSaved(false);
+                onSavedVersionChange(null);
                 setFeedback({
                   ...feedback,
                   attempt: (event.target.value ||
@@ -89,7 +89,7 @@ export function FeedbackForm({
               disabled={mutation.pending}
               value={feedback.helpfulness ?? ''}
               onChange={(event) => {
-                setSaved(false);
+                onSavedVersionChange(null);
                 setFeedback({
                   ...feedback,
                   helpfulness: (event.target.value ||
@@ -116,7 +116,7 @@ export function FeedbackForm({
             maxLength={1000}
             value={feedback.reason}
             onChange={(event) => {
-              setSaved(false);
+              onSavedVersionChange(null);
               setFeedback({ ...feedback, reason: event.target.value });
             }}
           />

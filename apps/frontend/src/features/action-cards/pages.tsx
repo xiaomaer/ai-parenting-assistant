@@ -217,13 +217,18 @@ function EditAction({
 export function ActionDetail({
   card,
   reload,
+  checkingSource,
   onDeleted,
 }: {
   card: ActionCard;
   reload: () => void;
+  checkingSource: boolean;
   onDeleted: (receipt: ActionDeletionReceipt) => void;
 }) {
   const [editing, setEditing] = useState(false);
+  const [savedFeedbackVersion, setSavedFeedbackVersion] = useState<
+    number | null
+  >(null);
   const available = card.sourceState === 'available';
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -264,7 +269,12 @@ export function ActionDetail({
             </Link>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <ContinueDialog key={`${card.id}:${card.version}`} card={card} />
+            <ContinueDialog
+              key={`${card.id}:${card.version}:${card.sourceState}`}
+              card={card}
+              checkingSource={checkingSource}
+              reload={reload}
+            />
             <DeleteAction id={card.id} onDeleted={onDeleted} />
           </div>
         </div>
@@ -395,7 +405,8 @@ export function ActionDetail({
             <FeedbackForm
               key={`${card.id}:${card.version}`}
               card={card}
-              onSaved={reload}
+              saved={savedFeedbackVersion === card.version}
+              onSavedVersionChange={setSavedFeedbackVersion}
             />
           </section>
         </TabsContent>
@@ -467,6 +478,7 @@ function ActionPageContent({ id }: { id: string }) {
         <ActionDetail
           card={page.data}
           reload={page.reload}
+          checkingSource={page.loading}
           onDeleted={(result) => {
             discardDeletedAction(
               id,

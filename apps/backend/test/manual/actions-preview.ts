@@ -24,9 +24,9 @@ const fixture = await createExcerptApp(
       const text = input.messages.some((message) =>
         message.content.includes('user-selected-historical-action'),
       )
-        ? '可以先按这次选择的反馈调整材料。\n\n通用建议：如果没有软球，可以先和孩子轮流传递手边安全、容易握住的物品；观察孩子是否愿意继续，不自动修改已保存的行动。'
+        ? '通用建议：可以先按这次选择的反馈调整材料。如果没有软球，可以先和孩子轮流传递手边安全、容易握住的物品；观察孩子是否愿意继续，不自动修改已保存的行动。'
         : input.knowledge?.length
-          ? '可以先尝试轮流滚球。成人与孩子面对面坐好，将软球沿地面滚给对方。每人滚一次，说“到你了”，再等对方滚回来。[cite:K1]\n\n通用建议：先观察孩子是否愿意参与，随时可以暂停。'
+          ? '成人与两岁孩子面对面坐好，将软球沿地面滚给对方。[cite:K1]每人滚一次，说到你了，再等待对方滚回来。[cite:K1]\n\n通用建议：先观察孩子是否愿意参与，随时可以暂停。'
           : '通用建议：本次未找到直接相关资料。可以先告诉我你想调整的活动，以及时间或材料上的限制。';
       for (const character of text) {
         await delay(12, undefined, { signal });

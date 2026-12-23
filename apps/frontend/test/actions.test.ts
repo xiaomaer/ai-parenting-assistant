@@ -32,9 +32,19 @@ test('T12 字段具备标签；尝试与帮助程度各自选择，未知不是�
   assert.match(fields, /具体步骤/);
   assert.match(fields, /适用条件/);
   assert.match(fields, /maxLength="10000"/i);
-  const form = renderToStaticMarkup(
-    createElement(FeedbackForm, { card, onSaved: () => {} }),
-  );
+
+  const feedbackForm = (saved: boolean) =>
+    renderToStaticMarkup(
+      createElement(FeedbackForm, {
+        card,
+        saved,
+        onSavedVersionChange: () => {},
+      }),
+    );
+
+  const form = feedbackForm(false);
+  assert.doesNotMatch(form, /反馈已保存/);
+  assert.match(feedbackForm(true), /反馈已保存/);
   assert.match(form, /已尝试不等于有帮助/);
   assert.match(form, /未填写（未知）/);
   assert.equal((form.match(/<select/g) ?? []).length, 2);
@@ -117,7 +127,11 @@ test('T12 列表区分尚未记录、未尝试和暂不确定，不推断帮助�
 });
 
 test('T12 详情可独立渲染提示与页签，来源回看在页签前且异常不折叠', () => {
-  for (const sourceState of ['available', 'needs_review'] as const) {
+  for (const [sourceState, checkingSource] of [
+    ['available', false],
+    ['available', true],
+    ['needs_review', false],
+  ] as const) {
     const detailCard = {
       ...card,
       title: '行动详情',
@@ -138,10 +152,17 @@ test('T12 详情可独立渲染提示与页签，来源回看在页签前且异�
           children: createElement(ActionDetail, {
             card: detailCard,
             reload: () => {},
+            checkingSource,
             onDeleted: () => {},
           }),
         }),
       ),
+    );
+    const trigger = markup.match(/<button([^>]*)>继续讨论<\/button>/)?.[1];
+    assert.ok(trigger);
+    assert.equal(
+      trigger.includes('disabled=""'),
+      checkingSource || sourceState !== 'available',
     );
     assert.ok(markup.indexOf('查看原会话') < markup.indexOf('role="tablist"'));
     assert.match(markup, /role="tabpanel"/);
