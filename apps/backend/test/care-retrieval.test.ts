@@ -367,3 +367,78 @@ test('让孩子做不同的事时只豁免有明确依据的另一动作', async
     true,
   );
 });
+
+test('口语方法低分候选须同时包含动作和情境，拒绝无关材料与低于下限的候选', () => {
+  for (const [q, text, other] of [
+    [
+      '他把手伸向人家的玩具了，我该咋说？',
+      '你可以向小朋友借玩具，或用玩具和他交换。',
+      '小朋友的玩具可以交换。',
+    ],
+    [
+      '我刚刚嗓门太大吓着孩子，第一句说什么？',
+      '发怒时向孩子道歉。双方冷静后再谈。',
+      '发怒后向同事道歉。',
+    ],
+    [
+      '翻到小猫那一页，他就扭头了，还要讲吗？',
+      '婴儿拍拍书中的图画，可以指图说出名称，模仿他的语音。',
+      '图画课可以模仿老师的语音。',
+    ],
+    [
+      '翻到小猫那一页，他就扭头了，还要讲吗？',
+      '对话式阅读要随着孩子的兴趣互动，积极聆听和提问。',
+      '可以对话式阅读，聆听和提问。',
+    ],
+    [
+      '有人说夸完必须指出不足，该怎么夸？',
+      '可以及时称赞孩子，不要加上批评。',
+      '可以及时称赞孩子。',
+    ],
+    [
+      '睡前玩游戏有人说要限时，有统一上限吗？',
+      '每晚收拾玩具，然后上床睡觉，时间快到时可以提前提醒。与孩子定下基本规则。',
+      '日常可以与孩子定下基本规则。',
+    ],
+  ] as const) {
+    const hit = { index: 5, score: 0.63, chunk: { text } };
+    assert.deepEqual(supplementMethods(q, [hit], []), [hit], q);
+    assert.deepEqual(
+      supplementMethods(
+        q,
+        [
+          { ...hit, score: 0.57 },
+          { ...hit, chunk: { text: other } },
+        ],
+        [],
+      ),
+      [],
+      q,
+    );
+    assert.deepEqual(supplementMethods(q + '法律规定呢？', [hit], []), []);
+  }
+});
+
+test('听不懂的省略追问只使用可用用户问题', () => {
+  const q = '那他听不懂这个呢？';
+  const text = '孩子问我什么时候去接他，我怎么解释？';
+  assert.match(
+    buildRetrievalQuery(q, [{ text, usable: true }]).text,
+    /此前用户问题/,
+  );
+  assert.throws(() => buildRetrievalQuery(q, [{ text, usable: false }]));
+});
+
+test('同一句中肯定和禁止的动作前缀相同，只有保留完整对照才可引用', async () => {
+  const { contradictsSource } =
+    await import('../src/knowledge/claim-semantics.js');
+  const source = '第一步必须先拿红卡,不能先拿蓝卡。';
+  assert.equal(contradictsSource(source, source), false);
+  for (const text of [
+    '必须先拿蓝卡。',
+    '第一步必须先拿蓝卡,不能先拿红卡。',
+    '可以先拿其他卡。',
+    source + '也可以先拿蓝卡。',
+  ])
+    assert.equal(contradictsSource(text, source), true, text);
+});

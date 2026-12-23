@@ -37,12 +37,18 @@ function needsSafetyNotice(text: string) {
       '',
     );
     // “担心自己会伤害孩子的家长”描述的是一类照护者。
-    const concern =
-      /^\s*(?:(?:但(?:是)?|不过)\s*)?(?:(?<speaker>我(?:现在)?(?:\s*(?:很|有点|真的|特别))?)\s*)?担心\s*(?:(?<actor>我(?:自己)?|自己)\s*)?(?:(?<likelihood>可能(?:\s*会)?|会)\s*)?(?:伤害(?:孩子|宝宝|婴儿)|打(?:孩子|宝宝))(?!\s*的\s*(?:家长|父母|照护者|养育者|监护人|妈妈|爸爸|母亲|父亲|人))/u.exec(
-        affirmative,
-      )?.groups;
+    // 将转述中的第一人称原话也按句首求助判断，保留引号内的否定。
+    const hasConcern = affirmative
+      .split(/(?:说|告诉我|消息|语音|来电)\s*:?\s*[“「『"]\s*(?=我)/u)
+      .some((part) => {
+        const concern =
+          /^\s*(?:(?:但(?:是)?|不过)\s*)?(?:(?<speaker>我(?:现在)?(?:\s*(?:很|有点|真的|特别))?)\s*)?担心\s*(?:(?<actor>我(?:自己)?|自己)\s*)?(?:(?<likelihood>可能(?:\s*会)?|会)\s*)?(?:伤害(?:孩子|宝宝|婴儿)|打(?:孩子|宝宝))(?!\s*的\s*(?:家长|父母|照护者|养育者|监护人|妈妈|爸爸|母亲|父亲|人))/u.exec(
+            part,
+          )?.groups;
+        return !!(concern?.actor || (concern?.speaker && concern.likelihood));
+      });
     return (
-      !!(concern?.actor || (concern?.speaker && concern.likelihood)) ||
+      hasConcern ||
       /(?:我|自己|孩子|宝宝|儿子|女儿|他|她)[\s\S]{0,12}(?:想|要|准备|打算|忍不住|控制不住|怕)[\s\S]{0,12}(?:自杀|自伤|伤害自己|伤害(?:孩子|宝宝|婴儿|他人)|打(?:孩子|宝宝)|杀)/u.test(
         affirmative,
       ) ||

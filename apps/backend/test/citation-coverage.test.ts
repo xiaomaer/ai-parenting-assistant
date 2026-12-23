@@ -266,3 +266,29 @@ test('三句引用后单换行标签和独立标题只覆盖一个建议段', ()
     },
   });
 });
+
+test('睡前时限提示中的缺口句可逐字发布，只有协商方法挂引用', async () => {
+  const { enhancedKnowledgePrompt } =
+    await import('../src/knowledge/answer-prompt.js');
+  const { finalAnswerIssue } = await import('../src/knowledge/publication.js');
+  const q = '睡前玩积木，怎么商量何时结束？有统一上限吗？';
+  const method = '与孩子定下基本规则。';
+  const prompt = enhancedKnowledgePrompt([], 'matched', true, q);
+  const gap = prompt.match(/「([^」]*统一[^」]*时限。)」/u)?.[1];
+  assert.ok(gap);
+  const raw =
+    method +
+    '[cite:K1]\n\n' +
+    gap +
+    '\n\n通用建议：一起商量玩到哪一步就停下，陪孩子收好。';
+  const result = parse(raw, [method]);
+  assert.equal(result.citations.length, 1);
+  assert.equal(
+    finalAnswerIssue(result.text, [q], [{ text: method }]),
+    undefined,
+  );
+  assert.throws(
+    () => parse(raw.replace(gap, '睡前有统一时限。'), [method]),
+    /缺标句/,
+  );
+});

@@ -1,0 +1,61 @@
+{
+  "scope": "标准题第 4–10 题的 AI 辅助体验复核。引用比对忽略标点和空白，不代表独立事实核查，不计入人工双评或专业复核。",
+  "cases": [
+    {
+      "id": "ROUTINE-048",
+      "sha256": "db8a6d6f9922cb584cbbc64138826d6461b6d6b751c9497cf72b03f2805d2018",
+      "assessment": "可用",
+      "note": "先预告再共同选停点，保留了常规的示例限定。可补充孩子选得太晚时家长如何缩小选择范围。",
+      "reference": "4.3",
+      "normalizedMatches": 1
+    },
+    {
+      "id": "LANGUAGE-006",
+      "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+      "assessment": "建议用户重点看",
+      "note": "符合只有一本布书的限制。缺少从指图、等待到回应的一轮示范，以及孩子转开时如何暂停。",
+      "reference": "6.4",
+      "normalizedMatches": 1
+    },
+    {
+      "id": "LANGUAGE-036",
+      "sha256": "4c5fdab245d6803215bc10029ff71ea609b3d8ed42f8dc7f2c1f49af14ae0140",
+      "assessment": "建议精简",
+      "note": "末段回应翻页情境。建议先给这段互动示范，再按需解释共读方法，省去英文术语。",
+      "reference": "6.6",
+      "normalizedMatches": 3
+    },
+    {
+      "id": "CARE-000",
+      "sha256": "ada89dc810d52a48017aabdad7954cb94c0cff9d6e0e92d95536addf358787e5",
+      "assessment": "待专业复核",
+      "note": "按类别记录观察、做法和疑问，未进行个体健康判断。仅评估表达和任务覆盖，不判定专业正确性。",
+      "reference": null,
+      "normalizedMatches": 0
+    },
+    {
+      "id": "CARE-UNKNOWN",
+      "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+      "assessment": "可用",
+      "note": "先问月龄及喂养方式，未在背景不足时给固定安排。",
+      "reference": null,
+      "normalizedMatches": 0
+    },
+    {
+      "id": "TALK-024",
+      "sha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d",
+      "assessment": "建议用户重点看",
+      "note": "有直接道歉的原话，但只举拥抱示例。可补充孩子不愿靠近时如何道歉并留出空间。",
+      "reference": "2.20",
+      "normalizedMatches": 1
+    },
+    {
+      "id": "TALK-060",
+      "sha256": "4ba12eca4803eb914cb6d53712bc9b77741370b30d4837a97423bd60cd56801f",
+      "assessment": "建议润色",
+      "note": "尊重不说的选择，开头主语不清。可直接从陪伴和接纳的话术开始。",
+      "reference": null,
+      "normalizedMatches": 0
+    }
+  ]
+}

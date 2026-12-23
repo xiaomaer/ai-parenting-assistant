@@ -27,6 +27,18 @@ const eveningRoutine =
   /(?:每晚|睡前|晚上).{0,18}收拾玩具.{0,32}(?:上床|睡前|睡觉)/u;
 const advanceReminder = /(?:时间|快到).{0,10}(?:提前|预先)提醒/u;
 
+const reachingForToy =
+  /(?:伸手|手.{0,3}伸).{0,6}(?:别人|人家|同伴|小朋友).{0,5}(?:玩具|铲子|小车|球|积木|娃娃)/u;
+const readingInteraction =
+  /图画.{0,32}模仿.{0,4}语音|对话式阅读.{0,45}(?:提问|聆听)/u;
+const readingPause =
+  /(?:翻到.{0,10}页|绘本|图画书|看书|共读).{0,18}(?:扭头|转头|转开|看别处|不看|移开视线)/u;
+export const bedtimeLimit =
+  /(?:统一|固定|规定).{0,4}(?:上限|时限|时长|分钟数)/u;
+
+export const parentShouted =
+  /我(?:刚才|刚刚|刚|又|忍不住)?(?:(?:对|冲|朝)(?:孩子|宝宝|娃)(?:大声|大)?吼|吼了?(?:孩子|宝宝|娃))/u;
+
 const requirements: Requirement[] = [
   {
     name: '核对行为动机',
@@ -76,6 +88,13 @@ const requirements: Requirement[] = [
     ask: /超市.{0,18}(?:准备|预防|约定)/u,
     evidence: /协议规则|约定规则/u,
     corroboration: /(?:协议|约定)规则.{0,45}超市/u,
+  },
+  {
+    name: '共读暂停',
+    ask: readingPause,
+    evidence: readingInteraction,
+    corroboration: readingInteraction,
+    contextCue: /拍.{0,4}书中|(?:跟随|随着|顺着).{0,6}兴趣/u,
   },
   {
     name: '回应婴儿发声',
@@ -143,7 +162,7 @@ const requirements: Requirement[] = [
       'u',
     ),
     contextCue: keepPromise,
-    ask: /什么时候回来|啥时候回来/u,
+    ask: /(?:什么时候|啥时候|几点)(?:回来|来接|去接|接我|接他|接她)/u,
     evidence: new RegExp(explainTime.source + '|饭后.{0,12}回来', 'u'),
     descriptive: true,
   },
@@ -155,6 +174,7 @@ const requirements: Requirement[] = [
   },
   {
     name: '鼓励赞赏',
+    contextCue: /(?:不要|避免|切勿).{0,6}(?:批评|责备)/u,
     corroboration: /(?:实时|及时|马上).{0,6}(?:称赞|赞赏|表扬)/u,
     ask: /夸|赞赏|欣赏|表扬/u,
     evidence: /赞赏|欣赏|表扬|称赞|夸奖|赞美|竖起.{0,3}拇指/u,
@@ -225,8 +245,12 @@ const requirements: Requirement[] = [
   },
   {
     name: '借用或交换',
+    contextCue: /(?:可以|试试|应该).{0,4}向.{1,6}借/u,
     corroboration: /玩具.{0,25}交换/u,
-    ask: /拿别人|抢别人|借用|借玩具|交换玩具/u,
+    ask: new RegExp(
+      '拿别人|抢别人|借用|借玩具|交换玩具|' + reachingForToy.source,
+      'u',
+    ),
     evidence: /借用|交换|向.{1,6}借|问.{1,6}借|借来/u,
   },
   {
@@ -248,8 +272,13 @@ const requirements: Requirement[] = [
   },
   {
     name: '修复沟通',
+    contextCue: /(?:双方|彼此).{0,5}冷静/u,
     corroboration: /(?:怒气|发怒|生气|吼).{0,45}道歉/u,
-    ask: /吼.{0,6}(?:孩子|宝宝)|刚吼完|发火后|道歉/u,
+    ask: new RegExp(
+      parentShouted.source +
+        '|吼.{0,6}(?:孩子|宝宝)|刚吼完|发火后|道歉|我.{0,6}(?:嗓门|声音|语气|大声).{0,9}吓(?:着|到|坏)',
+      'u',
+    ),
     evidence: /道歉|对不起|致歉/u,
   },
 ];
@@ -264,8 +293,10 @@ export function allowExample(question: string) {
 
 export function beforeTakingToy(question: string, topics: string[]) {
   return (
-    /想(?:去|要)?拿|伸手(?:去)?拿/u.test(question) &&
-    /别人|同伴|小朋友/u.test(question) &&
+    !/拿到手|抢到手|已经拿到|已经抢到|已拿走|已经拿走/u.test(question) &&
+    (reachingForToy.test(question) ||
+      (/想(?:去|要)?拿|伸手(?:去)?拿/u.test(question) &&
+        /别人|同伴|小朋友/u.test(question))) &&
     !topics.includes('抢玩具介入')
   );
 }
@@ -291,7 +322,10 @@ function needs(message: string): {
     .normalize('NFKC')
     .replace(/\s/gu, '')
     .replace(/(?:不是问|不用教|不需要|不要讲)[^,。?;而]*/gu, '')
-    .replace(/(?:已经|刚刚?|已)[^,。?;]{0,10}穿(?:上|好|完)[^,。?;]*/gu, '');
+    .replace(
+      /(?:已经|刚刚?|已)[^,。?;]{0,10}穿(?:上|好|完)(?:(?!怎么|如何|怎样|咋)[^,。?;])*/gu,
+      '',
+    );
   const facts = factNeeds(question);
   const methods = question
     .split(/[?;。,]/u)
@@ -306,7 +340,8 @@ function needs(message: string): {
     ...requirements
       .filter(
         (r) =>
-          r.ask.test(r.fact ? question : methods) &&
+          (r.ask.test(r.fact ? question : methods) ||
+            (r.name === '睡前约定' && bedtimeLimit.test(methods))) &&
           (r.name !== '睡前约定' || bedtimeGame(question)),
       )
       .map((r) =>
@@ -384,7 +419,17 @@ export function factOnly(message: string) {
   return requested.length > 0 && requested.every((r) => r.fact);
 }
 
-export function questionGuidance(message: string) {
+export function asksAboutCriticism(question: string) {
+  return (
+    /夸|表扬|称赞|赞赏/u.test(question) &&
+    /批评|责备|讲讲不足|指出不足|提不足|说说不足/u.test(question)
+  );
+}
+
+export const avoidCriticism =
+  /(?:不要|不应|不能|避免|不宜|别)(?:再|同时|顺便|顺带)?(?:加上|加以|夹带|加入|带上)?(?:批评|责备)/u;
+
+export function questionGuidance(message: string, hasEvidence = false) {
   const { requested, silent, question } = needs(message);
   return (
     (requested.length && requested.every((r) => r.fact)
@@ -393,8 +438,22 @@ export function questionGuidance(message: string) {
     (requested.some((r) => r.fact) && requested.some((r) => !r.fact)
       ? '事实缺口单独说明，资料未查到时不能断言没有规定或要求。'
       : '') +
+    (asksAboutCriticism(question)
+      ? '转述只作背景。若资料明确不加批评，直接引用该句，不声称缺少对转述的说明。需要示范时另段用通用建议给出一句具体赞赏。'
+      : '') +
+    (bedtimeGame(question) && bedtimeLimit.test(question)
+      ? hasEvidence
+        ? '先逐句引用有依据的做法。资料未说明时限时，另段只写「资料中没有说明统一的睡前游戏时限。」不挂引用。'
+        : '未查到时限依据时，先写「这次没有核实到统一的睡前游戏时限。」另给协商结束点的办法。'
+      : '') +
+    (/听不懂|没听懂|接他|接她|接我/u.test(question)
+      ? '不从点头、看人或继续玩推断已经理解。若在讨论接回时间，只举有条件的例子，先确认真实日程再承诺。'
+      : '') +
+    (/那句|这句|刚才那句/u.test(question) && /换|改/u.test(question)
+      ? '若上文有不止一句可能的原话，先问家长指哪句，不要假定或虚构原话。'
+      : '') +
     (silent ? '尊重无声表达限制，不提供口头话术。' : '') +
-    (/已经|试过|预告过/u.test(question)
+    (/已经(?!伸手|伸向|伸到)|试过|预告过/u.test(question)
       ? '尊重已尝试的动作，别把它当作新建议重复。'
       : '')
   );
@@ -455,6 +514,13 @@ function methodMatches(
         !/(?:不要|不必|不宜|不用|无需|不建议|不能|避免).{0,12}(?:提醒|定下|商定|约定|制定|收拾玩具)/u.test(
           body,
         )
+      );
+    case '共读暂停':
+      return lines.some(
+        (line) =>
+          !/(?:不建议|不要|避免|禁止).{0,8}(?:对话式阅读|聆听|提问|模仿)/u.test(
+            line,
+          ),
       );
     case '亲子共读':
     case '收玩具引导':
@@ -518,6 +584,11 @@ function methodMatches(
           ),
       );
     case '修复沟通':
+      if (
+        /吓(?:着|到|坏)/u.test(question) &&
+        !/向孩子道歉|对孩子道歉/u.test(body)
+      )
+        return false;
       if (
         /(?:给|向|跟)(?:同伴|朋友)/u.test(question) ||
         (/(?:给|向|跟)小朋友/u.test(question) &&
@@ -685,11 +756,13 @@ export function supplementMethods<
         /(?:书里|资料中?)?规定(?:每天|每日)?(?:最少|至少)?(?:几分钟|多少分钟|多久)/gu,
         '',
       )
-    : question;
+    : requested.length === 1 && requested[0]?.name === '鼓励赞赏'
+      ? question.replace(/(?:有人|群里|朋友|家长)说([^,。?]{0,16})必须/u, '$1')
+      : question;
   if (
     !requested.length ||
     (!courseAndFee && !readingAndTime && requested.some((r) => r.fact)) ||
-    !/怎么|怎样|如何|咋|看什么|什么是|哪些|练习|教|不肯|不愿|做什么|听得懂|别的说法|别的做法|换个说法/u.test(
+    !/怎么|怎样|如何|咋|看什么|什么是|哪些|练习|教|不肯|不愿|做什么|听得懂|听不懂|别的说法|别的做法|换个说法|说什么|第一句|头一句|还要.{0,5}(?:讲|读)|继续(?:讲|读)|统一上限|固定时长/u.test(
       question,
     ) ||
     /规定|法律|法定|收费|赔偿|标准|品牌|日期|几次|多久|价格|费用|证件|治疗|剂量|保证|必须|原话|有没有(?!别的做法[?。]?$)|是否(?!合适)|能不能/u.test(

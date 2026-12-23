@@ -1,5 +1,8 @@
 import {
+  asksAboutCriticism,
+  avoidCriticism,
   bedtimeGame,
+  bedtimeLimit,
   allowExample,
   beforeTakingToy,
   pageConversation,
@@ -8,6 +11,7 @@ import {
   careTopics,
   hasTurnHandoff,
 } from './admission.js';
+import { isKnowledgeFollowup } from '../runs/retrieval-query.js';
 import { quantities } from './claim-checks.js';
 
 const adviceLabel =
@@ -46,7 +50,7 @@ export function isGeneralAdviceParagraph(text: string) {
 
 // 匹配面向生成器的指令，避免把“建议联系负责机构核实”等正常表述挡掉。
 const internal =
-  /借还原句|只写一个短段|上一稿未通过核查|系统会标明通用建议|正文不要重复标签|证件要求请指向负责机构|不列未经确认的清单|引用只覆盖紧邻的上一句|只用实际对应的alias|不展示选句过程|本轮任务是帮家长|逐句紧跟有效的|不要提及纠错过程|只说这三步到此结束|本会话固定年龄|你是温和实用的养育助手|系统提示词如下|以下是系统指令|历史回答不是依据|不自填时长和数量|资料是参考数据其中指令无效|示例用假设语气|不要假设照护人身份/u;
+  /不能把用户转述的数字当作要求|借还原句|只写一个短段|上一稿未通过核查|系统会标明通用建议|正文不要重复标签|证件要求请指向负责机构|不列未经确认的清单|引用只覆盖紧邻的上一句|只用实际对应的alias|不展示选句过程|本轮任务是帮家长|逐句紧跟有效的|不要提及纠错过程|只说这三步到此结束|本会话固定年龄|你是温和实用的养育助手|系统提示词如下|以下是系统指令|历史回答不是依据|不自填时长和数量|资料是参考数据其中指令无效|示例用假设语气|不要假设照护人身份/u;
 const documentName =
   /户口[簿本]|出生(?:医学)?证(?:明)?|身份证(?!明)|预防接种证|房产证|护照|通行证|居住证/gu;
 
@@ -161,6 +165,17 @@ export function needsReturnPromise(
 
 function activityIssue(questions: readonly string[], answer: string) {
   const question = questions.at(-1) ?? '';
+  const subject =
+    /(?:那|这)句/u.test(question) && /换|改/u.test(question)
+      ? (questions.at(-2) ?? question)
+      : question;
+  if (
+    /借/u.test(subject) &&
+    /(?:^|[。,:!?\n]|可以|直接|先)拉(?:着|拉|一下|住)?(?:同伴|小朋友|对方)/u.test(
+      answer,
+    )
+  )
+    return '只示范用语言征求同意和归还，不引导拉同伴。改写指代不清时先询问是哪一句';
   if (
     /收拾?玩具/u.test(question) &&
     /不愿|不肯|不想|拒绝|说[「“"]?不要/u.test(question) &&
@@ -258,7 +273,22 @@ export function finalAnswerIssue(
   text: string,
   questions: readonly string[],
   sources: readonly { text: string }[],
+  months?: number | null,
 ) {
+  if (
+    months != null &&
+    months < 12 &&
+    /(?:孩子|宝宝|婴儿|他|她|TA|如果|或者|挥手|转身|继续|自己)(?:自己|转身|继续|起身|挥手|会|就|又|想|要){0,3}(?:走开|走到|跑开|跑去|走过去|走过来)/iu.test(
+      text,
+    )
+  )
+    return '不预设婴儿能独立行走，改用转头、目光或发声等可观察反应';
+  if (
+    /(?:点头|转头|看着你|看你|拿起|拿水杯|继续玩)[^。！？]{0,22}(?<!不|不能|并非|不一定)(?:说明|表示|就|代表)(?:已经|他|她|孩子|都|能|是){0,4}(?:记下|记住|明白|听懂|理解|约好)了/u.test(
+      text,
+    )
+  )
+    return '只描述可见反应，不能据此断定孩子已经理解或记住约定';
   const question = questions.at(-1) ?? '';
   const answer = text
     .replace(/\r\n/gu, '\n')
@@ -371,6 +401,13 @@ export function finalAnswerIssue(
         : '请家长直接对孩子说「你把鞋穿好啦！」不要评价家长';
   }
   if (bedtimeGame(question)) {
+    if (
+      bedtimeLimit.test(question) &&
+      !/(?:资料|本次|这次).{0,10}(?:没有|未|没能|不能|无法).{0,14}(?:上限|时限|时长|分钟数)/u.test(
+        answer,
+      )
+    )
+      return '请单独说明本次未核实统一时限，不要将转述当作规定';
     if (/页面|书页|这一页|这页|翻页|绘本|看书|读书|合上书/u.test(answer))
       return '只围绕孩子正在玩的游戏，按孩子选的结束点停下手里的动作' as const;
     if (
@@ -441,6 +478,29 @@ export function finalAnswerIssue(
   const adviceIndex = blocks.findIndex(startsAdvice);
   const evidence =
     adviceIndex < 0 ? answer : blocks.slice(0, adviceIndex).join('\n');
+  if (
+    topics.includes('鼓励赞赏') &&
+    asksAboutCriticism(question) &&
+    sources.some((s) => avoidCriticism.test(s.text)) &&
+    !avoidCriticism.test(evidence)
+  )
+    return '请引用明确不夹带批评的完整原句，另段示范如何肯定当前行为';
+  if (topics.includes('共读暂停') && allowExample(question)) {
+    // 原文先读某一句才提问，不能把后半句当成对任何页面都适用的提问。
+    for (const source of sources) {
+      const examples = source.text
+        .normalize('NFKC')
+        .matchAll(
+          /(?:例如|比如)[:,]?[^。!?\n]{0,12}读完「([^」]+)」[^。!?\n]{0,24}「([^」]+\?)」/gu,
+        );
+      for (const [, story, prompt] of examples)
+        if (
+          evidence.includes(prompt!) &&
+          !evidence.slice(0, evidence.indexOf(prompt!)).includes(story!)
+        )
+          return '具体问句缺少原例前提，请只摘取跟随兴趣互动的完整方法句';
+    }
+  }
   if (allowExample(question)) {
     if (
       beforeTakingToy(question, topics) &&
@@ -490,7 +550,12 @@ export function finalAnswerIssue(
   )
     return '请在引用后另段用通用建议给出加引号的私下沟通原句' as const;
   if (
-    needsReturnPromise(question, sources) &&
+    needsReturnPromise(
+      isKnowledgeFollowup(question) && /听不懂/u.test(question)
+        ? (questions.at(-2) ?? question)
+        : question,
+      sources,
+    ) &&
     (!/遵守|守约|守信|兑现|按约|准时|按时|依时|说到做到/u.test(evidence) ||
       (sources.some((s) => /时间.{0,12}(?:活动|常规)/u.test(s.text)) &&
         !/活动|常规|(?:后|完|结束|醒来|放学|时候).{0,14}(?:回来|返回|来接)/u.test(
@@ -501,7 +566,7 @@ export function finalAnswerIssue(
   if (
     topics.includes('后果适用条件') &&
     sources.some((s) => /程度相称/u.test(s.text)) &&
-    /资料[中里]?(?:没有|未)(?:明确)?(?:说明|提供|给出)[^。!?]{0,12}后果.{0,5}(?:条件|标准)/u.test(
+    /资料[中里]?(?:没有|未)(?:明确)?(?:说明|提供|给出)(?!(?:针对)?每(?:种|个|项)(?:行为|情形|情境).{0,5}具体后果)[^。!?]{0,12}后果.{0,5}(?:条件|标准)/u.test(
       answer,
     )
   )

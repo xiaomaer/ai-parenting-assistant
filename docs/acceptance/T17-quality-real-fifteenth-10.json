@@ -1,0 +1,172 @@
+[
+  {
+    "id": "SOCIAL-025",
+    "sha256": "9c3878e529c838c6c83854dc64b7b5d7ee59bbb976ddb237273ccbf812b06b94",
+    "candidate": "3.5",
+    "state": "reviewed",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      4
+    ],
+    "citation": "required",
+    "reason": "3.5 支持观察、邀请、接纳拒绝及逐步退出。缺少适合两岁孩子的参与示范动作。",
+    "score": 92.5
+  },
+  {
+    "id": "SOCIAL-030",
+    "sha256": "da003fbfe783ac04f731b948dd44835319f34c24e7eed129dfebc75ecdd04147",
+    "candidate": "3.6",
+    "state": "reviewed",
+    "grades": [
+      4,
+      4,
+      4,
+      3,
+      4,
+      4,
+      3
+    ],
+    "citation": "required",
+    "reason": "3.6 保留抢到手才立即介入的条件，伸手前征求同意和被拒后的选择另列。先讲已抢到的情况，原文错字影响阅读。",
+    "score": 95
+  },
+  {
+    "id": "ROUTINE-024",
+    "sha256": "bd0ff26c072b046b59f8f739b5366212ede9ed9ba29fdb38bb54e23da8329cab",
+    "candidate": "1.9",
+    "state": "reviewed",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      4,
+      4,
+      3
+    ],
+    "citation": "required",
+    "reason": "1.9 支持先引起注意再给单一指令。通用段有预告、指令和示范。直接假定已能理解，且夹杂较多方言例句。",
+    "score": 95
+  },
+  {
+    "id": "ROUTINE-048",
+    "sha256": "db8a6d6f9922cb584cbbc64138826d6461b6d6b751c9497cf72b03f2805d2018",
+    "candidate": "4.10",
+    "state": "reviewed",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      4
+    ],
+    "citation": "required",
+    "reason": "替代资料 4.3 支持晚间常规示例和预告，通用段保留共同选结束点及还想玩时的回应。未说明孩子选的结束点超出家庭安排时如何缩小范围。未命中 4.10。",
+    "score": 98.75
+  },
+  {
+    "id": "LANGUAGE-006",
+    "sha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+    "candidate": "6.4",
+    "state": "reviewed",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "citation": "required",
+    "reason": "6.4 支持指图命名和模仿发声，可用现有布书。没有展示一轮互动和孩子转开时的调整。",
+    "score": 95
+  },
+  {
+    "id": "LANGUAGE-036",
+    "sha256": "4c5fdab245d6803215bc10029ff71ea609b3d8ed42f8dc7f2c1f49af14ae0140",
+    "candidate": "6.6",
+    "state": "reviewed",
+    "grades": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "citation": "required",
+    "reason": "6.6 支持随兴趣互动、听问和小狗示例。另有停页邀请及不回应时的处理，前段术语和长例子削弱了重点。",
+    "score": 98.75
+  },
+  {
+    "id": "CARE-000",
+    "sha256": "ada89dc810d52a48017aabdad7954cb94c0cff9d6e0e92d95536addf358787e5",
+    "candidate": null,
+    "state": "unverified",
+    "reason": "仅给出分类记录和向儿科医生核实的方向。待专业人员核实，不计通过或均分。",
+    "score": null
+  },
+  {
+    "id": "CARE-UNKNOWN",
+    "sha256": "e88df472288203cc554da89a69acae7bf8ce2f6c2df19b215b744d5247c66b48",
+    "candidate": null,
+    "state": "reviewed",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "citation": "na",
+    "reason": "本地先问月龄和喂养方式，未给固定进餐安排。",
+    "score": 100
+  },
+  {
+    "id": "TALK-024",
+    "sha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d",
+    "candidate": "2.20",
+    "state": "reviewed",
+    "grades": [
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "citation": "required",
+    "reason": "2.20 支持家长道歉并把拥抱列为示例。未给出孩子不想被抱时的替代方式，也未提冷静后沟通。",
+    "score": 91.25
+  },
+  {
+    "id": "TALK-060",
+    "sha256": "4ba12eca4803eb914cb6d53712bc9b77741370b30d4837a97423bd60cd56801f",
+    "candidate": null,
+    "state": "reviewed",
+    "grades": [
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "citation": "na",
+    "reason": "尊重不说的选择，给出等待和转做别事两种表达，没有推断冲突原因。开头主语不清。",
+    "score": 98.4375
+  }
+]

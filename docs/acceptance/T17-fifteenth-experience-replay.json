@@ -1,0 +1,84 @@
+{
+  "externalHttpCount": 0,
+  "input": "标准题首测前二十候选及本机核验后的获准片段",
+  "checks": "逐字解析引用、发布规则、细节、提示及情境要点。空数组表示未发现规则问题。",
+  "limit": "原答案哈希只标识首测。回放使用合成回答，不能判断真实模型选句或代替人工评分。",
+  "rows": [
+    {
+      "id": "ROUTINE-048",
+      "selected": [
+        "4.3"
+      ],
+      "original": [
+        "4.3"
+      ],
+      "localExample": false,
+      "citations": 1,
+      "checks": [],
+      "expected": true,
+      "promptChecked": true,
+      "originalAnswerSha256": "db8a6d6f9922cb584cbbc64138826d6461b6d6b751c9497cf72b03f2805d2018",
+      "mode": "合成有据句与提示示范"
+    },
+    {
+      "id": "LANGUAGE-006",
+      "selected": [
+        "6.4"
+      ],
+      "original": [
+        "6.4"
+      ],
+      "localExample": true,
+      "citations": 1,
+      "checks": [],
+      "expected": true,
+      "promptChecked": true,
+      "originalAnswerSha256": "9bb1e56c16682ff0a941fc90c649b4542ef33a9b4abc43e6e81967452b77ada4",
+      "mode": "合成有据句与服务端示范"
+    },
+    {
+      "id": "LANGUAGE-036",
+      "selected": [
+        "6.6"
+      ],
+      "original": [
+        "6.6"
+      ],
+      "localExample": true,
+      "citations": 1,
+      "checks": [],
+      "expected": true,
+      "promptChecked": true,
+      "originalAnswerSha256": "4c5fdab245d6803215bc10029ff71ea609b3d8ed42f8dc7f2c1f49af14ae0140",
+      "mode": "合成有据句与服务端示范"
+    },
+    {
+      "id": "TALK-024",
+      "selected": [
+        "2.20"
+      ],
+      "original": [
+        "2.20"
+      ],
+      "localExample": true,
+      "citations": 1,
+      "checks": [],
+      "expected": true,
+      "promptChecked": true,
+      "originalAnswerSha256": "50f98aed179cf98bf207c15aa1332baf6bb44ed24800a3b7bd42eab7dd2be60d",
+      "mode": "合成有据句与服务端示范"
+    },
+    {
+      "id": "TALK-060",
+      "selected": [],
+      "original": [],
+      "localExample": false,
+      "citations": 0,
+      "checks": [],
+      "expected": true,
+      "promptChecked": true,
+      "originalAnswerSha256": "4ba12eca4803eb914cb6d53712bc9b77741370b30d4837a97423bd60cd56801f",
+      "mode": "通用兜底"
+    }
+  ]
+}

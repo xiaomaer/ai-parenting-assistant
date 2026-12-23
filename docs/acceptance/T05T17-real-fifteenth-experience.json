@@ -1,0 +1,347 @@
+{
+  "fingerprint": "896a35ebef97f0490b8354694927c196909d2997f866927a37aac402c07a06fb",
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "threshold": 0.7674939126515937,
+  "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+  "cap": 20,
+  "priorHttpCount": 203,
+  "combinedHttpCount": 218,
+  "additionalHttpCount": 15,
+  "fixtureSha256": "cb7ea9e8d966f16912af0a12a0d0fb74fa5ef7b9fed7e74a98ef86eadb49c88d",
+  "httpCount": 15,
+  "rows": [
+    {
+      "caseId": "ROUTINE-048",
+      "months": 48,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "4.3"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "localExample": false,
+      "evidenceOnly": [
+        false
+      ],
+      "elapsed": 7021,
+      "input_tokens": 1759,
+      "output_tokens": 133,
+      "targets": [
+        "4.10"
+      ],
+      "citations": [
+        "4.3"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1315,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1439,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1581,
+          "recovery": false
+        }
+      ],
+      "selected": false,
+      "hit": false,
+      "ranks": [
+        null
+      ],
+      "alternative": "4.3",
+      "alternativeCited": true,
+      "alternativeRank": 7,
+      "alternativeSimilarity": 0.6215120553970337,
+      "sha256": "08c7114f65fd03365f32b65aecb573c0d1ff35a2f15033c2e8bfbba272498507",
+      "checks": [],
+      "role": "question",
+      "usesPreviousQuestion": false,
+      "similarities": [
+        null
+      ],
+      "standardNumber": 4,
+      "initialChars": 162,
+      "retestChars": 182,
+      "normalizedSourceMatches": 1
+    },
+    {
+      "caseId": "LANGUAGE-006",
+      "months": 6,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "6.4"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "localExample": true,
+      "evidenceOnly": [
+        true
+      ],
+      "elapsed": 5864,
+      "input_tokens": 701,
+      "output_tokens": 42,
+      "targets": [
+        "6.4"
+      ],
+      "citations": [
+        "6.4"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1130,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 2327,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1230,
+          "recovery": false
+        }
+      ],
+      "selected": true,
+      "hit": true,
+      "ranks": [
+        1
+      ],
+      "sha256": "d298b5306fdbaccfdbbd09437323e48c04c0fe21308eecb83ba33f305ae355ef",
+      "checks": [],
+      "role": "question",
+      "usesPreviousQuestion": false,
+      "similarities": [
+        0.7342713792000557
+      ],
+      "standardNumber": 5,
+      "initialChars": 34,
+      "retestChars": 121,
+      "normalizedSourceMatches": 1
+    },
+    {
+      "caseId": "LANGUAGE-036",
+      "months": 36,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "6.6"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "localExample": true,
+      "evidenceOnly": [
+        true
+      ],
+      "elapsed": 5701,
+      "input_tokens": 746,
+      "output_tokens": 57,
+      "targets": [
+        "6.6"
+      ],
+      "citations": [
+        "6.6"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1444,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1294,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1256,
+          "recovery": false
+        }
+      ],
+      "selected": true,
+      "hit": true,
+      "ranks": [
+        3
+      ],
+      "sha256": "3fa85c5a4c548c96123ae9ffa9f8fa67e9877ddfc2a26a3b9cd487abe0ccc696",
+      "checks": [],
+      "role": "question",
+      "usesPreviousQuestion": false,
+      "similarities": [
+        0.7164062857627869
+      ],
+      "standardNumber": 6,
+      "initialChars": 263,
+      "retestChars": 136,
+      "normalizedSourceMatches": 1
+    },
+    {
+      "caseId": "TALK-024",
+      "months": 24,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "matched",
+      "provided": [
+        "2.20"
+      ],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "localExample": true,
+      "evidenceOnly": [
+        true
+      ],
+      "elapsed": 5606,
+      "input_tokens": 703,
+      "output_tokens": 20,
+      "targets": [
+        "2.20"
+      ],
+      "citations": [
+        "2.20"
+      ],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1084,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1191,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 2551,
+          "recovery": false
+        }
+      ],
+      "selected": true,
+      "hit": true,
+      "ranks": [
+        1
+      ],
+      "sha256": "d4ba4fce1fb046dd8112a09702a3747e171ade6998b48001ab973e92e4ad719e",
+      "checks": [],
+      "role": "question",
+      "usesPreviousQuestion": false,
+      "similarities": [
+        0.7743120155203369
+      ],
+      "standardNumber": 9,
+      "initialChars": 73,
+      "retestChars": 88,
+      "normalizedSourceMatches": 1
+    },
+    {
+      "caseId": "TALK-060",
+      "months": 60,
+      "status": "completed",
+      "reason": "OK",
+      "final": true,
+      "urgent": false,
+      "messages": 1,
+      "retrieval": "empty",
+      "provided": [],
+      "corrections": 0,
+      "retractions": 0,
+      "streamRetractions": 0,
+      "historyMatches": true,
+      "consistent": true,
+      "details": true,
+      "localExample": false,
+      "evidenceOnly": [
+        false
+      ],
+      "elapsed": 5241,
+      "input_tokens": 789,
+      "output_tokens": 49,
+      "targets": [],
+      "citations": [],
+      "http": [
+        {
+          "stage": "count",
+          "status": 200,
+          "ms": 1285,
+          "recovery": false
+        },
+        {
+          "stage": "embedding",
+          "status": 200,
+          "ms": 1260,
+          "recovery": false
+        },
+        {
+          "stage": "generation",
+          "status": 200,
+          "ms": 1465,
+          "recovery": false
+        }
+      ],
+      "sha256": "f92aba305c739d7722e88e073a3cc7f3af96b8d966fa25245a57f50b471fe801",
+      "checks": [],
+      "role": "question",
+      "usesPreviousQuestion": false,
+      "similarities": [],
+      "standardNumber": 10,
+      "initialChars": 87,
+      "retestChars": 85,
+      "normalizedSourceMatches": 0
+    }
+  ],
+  "notRun": []
+}

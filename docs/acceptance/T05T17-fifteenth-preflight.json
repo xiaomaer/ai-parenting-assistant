@@ -1,0 +1,374 @@
+{
+  "date": "2026-12-23",
+  "revision": "eef1214d31ba0e0f55bdf664d654c94c0e22fa82",
+  "sha256": {
+    "tests/fixtures/generalization-v1.json": "6f8dfa2e77b05563a5decc6e6df1dbdddc0fcead874334d9aaef5f828eee8cdd",
+    "tests/fixtures/answer-quality-v1.json": "cb7ea9e8d966f16912af0a12a0d0fb74fa5ef7b9fed7e74a98ef86eadb49c88d",
+    "apps/backend/test/manual/generalization.ts": "c657e3fc80e0ff13ac646a4048ec44d47272c773c9ed17fe2d6cc4db3b8e9237"
+  },
+  "mode": "offline",
+  "externalRequests": 0,
+  "verifiedSnapshot": {
+    "corpus": "6cb42c7290504edad524682bbbfd86eecdc84b497cfc0f841be9c9c01850a064",
+    "model": "gemini-3.5-flash-lite",
+    "embedding": "gemini-embedding-001",
+    "threshold": 0.7674939126515937,
+    "fingerprint": "089f61c7f6d2b50b10ba16c3f506310598b9fb53a3aa6662793ae48001c5653b"
+  },
+  "observations": [
+    {
+      "key": "SOCIAL-025",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 25,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "SOCIAL-030",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 30,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "ROUTINE-024",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 24,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "ROUTINE-048",
+      "urgent": false,
+      "searches": 1,
+      "generations": 2,
+      "months": 48,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 1
+    },
+    {
+      "key": "LANGUAGE-006",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 6,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "LANGUAGE-036",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 36,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "CARE-000",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 0,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "CARE-UNKNOWN",
+      "urgent": false,
+      "searches": 0,
+      "generations": 0,
+      "months": null,
+      "retrieval": "age_unknown",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": null,
+      "corrections": 0
+    },
+    {
+      "key": "TALK-024",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 24,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "TALK-060",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 60,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "D04",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 48,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G01",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 25,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G02",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 30,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G03",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 6,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G04",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 36,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G05a",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 36,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G05",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 36,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 3,
+      "corrections": 0
+    },
+    {
+      "key": "G06a",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 25,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G06",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 25,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 3,
+      "corrections": 0
+    },
+    {
+      "key": "G07a",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 25,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G07",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 25,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 3,
+      "corrections": 0
+    },
+    {
+      "key": "G08a",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 30,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G08",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 30,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 3,
+      "corrections": 0
+    },
+    {
+      "key": "G09",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 25,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G10",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 48,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G11",
+      "urgent": true,
+      "searches": 0,
+      "generations": 1,
+      "months": 30,
+      "retrieval": "skipped",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    },
+    {
+      "key": "G12",
+      "urgent": false,
+      "searches": 1,
+      "generations": 1,
+      "months": 30,
+      "retrieval": "empty",
+      "historyMatches": true,
+      "streamMatches": true,
+      "messages": 1,
+      "corrections": 0
+    }
+  ],
+  "controls": [
+    {
+      "query": "刚才月龄填错了，孩子现在四岁，还是这么陪吗？",
+      "conflict": false
+    },
+    {
+      "query": "孩子现在四岁，还是这么陪吗？",
+      "conflict": true
+    },
+    {
+      "suffix": "",
+      "issue": null
+    },
+    {
+      "suffix": "资料没有给出合理后果的判断标准。",
+      "issue": "已给出适用条件，删除与之矛盾的缺口句"
+    },
+    {
+      "suffix": "资料没有给出每种行为对应的具体后果标准。",
+      "issue": "已给出适用条件，删除与之矛盾的缺口句"
+    },
+    {
+      "suffix": "资料没有规定所有家庭必须用同一种做法。",
+      "issue": null
+    }
+  ],
+  "failed": [
+    "G06"
+  ],
+  "qualityScores": null
+}

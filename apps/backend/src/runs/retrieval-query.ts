@@ -26,6 +26,9 @@ const returnQuestion =
 
 export function isKnowledgeFollowup(value: string) {
   return (
+    /^那?[他她]?(?:还是)?听不懂(?:这个|这句|的话)?(?:呢|怎么办|咋办)[?!.。]*$/u.test(
+      normalizeChatInput(value),
+    ) ||
     returnQuestion.test(normalizeChatInput(value)) ||
     followups.has(normalizeChatInput(value).replace(/[?!.。？！]+$/u, ''))
   );

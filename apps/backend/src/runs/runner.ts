@@ -22,6 +22,7 @@ import {
   activeRunStatuses,
   answerText,
   getChatInputNotices,
+  urgentSafetyNotice,
   encodeStreamEvent,
   isBlockContent,
   type AnswerBlock,
@@ -296,6 +297,8 @@ export function createRunner(
             ? localCareExample(
                 context.messages.at(-1)?.content ?? '',
                 context.knowledge ?? [],
+                context.messages.filter((m) => m.role === 'user').at(-2)
+                  ?.content,
               )
             : undefined;
         const guidance = general
@@ -308,10 +311,18 @@ export function createRunner(
           : undefined;
         let fixedReply =
           typeof context !== 'string' && status === 'age_conflict'
-            ? `这次提到的年龄和会话记录的${context.ageMonths}个月不一致。你想问的是哪位孩子？请确认这次要按多大来讨论。`
+            ? `本次会话固定为 ${context.ageMonths}个月。请确认你想问的是哪位孩子、多大了。如果要更换孩子或月龄，请用正确的背景发起新问题。`
             : guidance
               ? '通用建议：' + guidance
               : undefined;
+        if (
+          status === 'skipped' &&
+          safety &&
+          /(?:打|伤害)(?:孩子|宝宝|婴儿)/u.test(initial.inputText ?? '')
+        )
+          fixedReply =
+            urgentSafetyNotice.text +
+            '请立即联系能到场的可信成年人接手照护，确认有人接手，别让孩子独处。';
         const localAnswer =
           !!fixedReply || subtopics?.every((topic) => topic === null);
 
@@ -693,6 +704,7 @@ export function createRunner(
                   .filter((m) => m.role === 'user')
                   .map((m) => m.content),
                 context.knowledge ?? [],
+                context.ageMonths,
               );
               if (issue) throw new PublicationIssue(issue);
             }
