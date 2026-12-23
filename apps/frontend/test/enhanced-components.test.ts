@@ -108,3 +108,37 @@ test('引用组件最终授权前禁用真实引用，不把普通编号和外�
   assert.ok(!pending.includes('href="https://example.com"'));
   assert.ok(!render(true).includes('disabled=""'));
 });
+
+test('流式正文不预留说明行，完成后资料说明只在正文下方出现一次', () => {
+  const label = '回答参考了 1 份资料，包含 AI 组织的内容';
+
+  const render = (ready: boolean) =>
+    renderToStaticMarkup(
+      createElement(CitedAnswer, {
+        text: '一起看书。',
+        active: !ready,
+        ready,
+        label,
+        references: [
+          {
+            id: 'reading',
+            sourceId: 'book',
+            title: '亲子共读',
+            organization: '项目自编测试资料',
+            excerpt: '一起看书。',
+            age: { minMonths: 0, maxMonths: 60 },
+            limitations: '仅供软件测试。',
+            testMaterial: true,
+          },
+        ],
+      }),
+    );
+
+  assert.doesNotMatch(render(false), /回答参考了|实际引用资料/);
+  const html = render(true);
+  assert.match(
+    html,
+    /一起看书。.*实际引用资料.*回答参考了 1 份资料，包含 AI 组织的内容.*亲子共读/s,
+  );
+  assert.equal(html.split(label).length, 2);
+});

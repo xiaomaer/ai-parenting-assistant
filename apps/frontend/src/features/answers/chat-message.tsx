@@ -160,11 +160,6 @@ export function ChatMessageRow({
         {!user ? (
           <RunActivityTrace items={activity} active={active} hasText={!!text} />
         ) : null}
-        {!user && enhanced && !active && !blocked && !failed ? (
-          <p className="mb-2 text-sm text-muted-foreground">
-            {knowledgeAnswerLabel(enhanced)}
-          </p>
-        ) : null}
         {!user && (run?.mode ?? mode) === 'fixture' ? (
           <div>
             <Badge variant="secondary">本地测试</Badge>
@@ -206,6 +201,7 @@ export function ChatMessageRow({
                     text={text}
                     citations={citations}
                     references={enhanced ? references : []}
+                    label={enhanced ? knowledgeAnswerLabel(enhanced) : null}
                     ready={!active && !blocked && !failed && !checking}
                     active={active}
                   />

@@ -113,7 +113,7 @@ export function RunActivityTrace({
         ? CircleCheck
         : CircleMinus;
   return (
-    <Trace className="mb-3" role="group" aria-label="真实处理过程">
+    <Trace role="group" aria-label="真实处理过程">
       <TraceCollapsible open={open} onOpenChange={setManual}>
         <TraceCollapsibleTrigger>
           <TraceLine

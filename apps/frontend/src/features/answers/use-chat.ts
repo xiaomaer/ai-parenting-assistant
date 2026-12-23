@@ -141,6 +141,19 @@ export function useChat(conversationId: string, version: number) {
         syncedHistory.current?.length === history.items.length)
     )
       return;
+    // 成功流与已核验历史相同，等版本检查结束再一次性切换，避免正文闪空。
+    const latest = history.items[0];
+    if (
+      reviewing &&
+      !reviewError &&
+      !history.error &&
+      latest?.status === 'completed' &&
+      latest.knowledge?.state === 'verified' &&
+      latest.result?.answerType === 'knowledge-chat' &&
+      currentRef.current?.runId === latest.id &&
+      currentRef.current.text === latest.result.text
+    )
+      return;
     syncedHistory.current = {
       data: history.data,
       length: history.items.length,
@@ -152,7 +165,15 @@ export function useChat(conversationId: string, version: number) {
     );
     currentRef.current = null;
     setCurrent(null);
-  }, [history.data, history.items.length, history.loading, pending, stopping]);
+  }, [
+    history.data,
+    history.items.length,
+    history.loading,
+    pending,
+    stopping,
+    reviewing,
+    reviewError,
+  ]);
   useEffect(() => {
     if (!savedActive || pending || stopping) return;
     const abort = new AbortController();
