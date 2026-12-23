@@ -37,7 +37,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { MutationError, RequestState } from '@/features/navigation/page';
 import { usePageData, useMutation } from '@/features/children/use-page-data';
-import { createOperation } from '@/lib/context-api';
+import { contextRequest, createOperation } from '@/lib/context-api';
 import { actionsApi } from './api';
 import { useActionWorkspace } from './workspace';
 
@@ -84,7 +84,15 @@ export function SelectionPreview({
   );
 }
 
-export function ContinueDialog({ card }: { card: ActionCard }) {
+export function ContinueDialog({
+  card,
+  checkingSource,
+  reload,
+}: {
+  card: ActionCard;
+  checkingSource: boolean;
+  reload: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const [excerpt, setExcerpt] = useState(
     [card.title, card.steps, card.conditions].filter(Boolean).join('\n\n'),
@@ -144,7 +152,14 @@ export function ContinueDialog({ card }: { card: ActionCard }) {
           : {}),
       }),
     );
-    if (!result) return;
+    if (!result) {
+      // 讨论期间来源也可能撤下。普通版本冲突和网络错误保留用户草稿。
+      const current = await contextRequest<ActionCard>(
+        `/actions/${card.id}`,
+      ).catch(() => null);
+      if (current && current.sourceState !== 'available') reload();
+      return;
+    }
     if (result.state === 'confirmation_required') {
       setPlan(result);
       setAge(result.proposed.age);
@@ -190,16 +205,19 @@ export function ContinueDialog({ card }: { card: ActionCard }) {
 
   return (
     <Dialog
-      open={open}
+      open={open && !checkingSource}
       onOpenChange={(value) => {
         if (!mutation.pending) {
           setOpen(value);
-          if (!value) setPlan(null);
+          if (value) reload();
+          else setPlan(null);
         }
       }}
     >
       <DialogTrigger asChild>
-        <Button disabled={card.sourceState !== 'available'}>继续讨论</Button>
+        <Button disabled={checkingSource || card.sourceState !== 'available'}>
+          继续讨论
+        </Button>
       </DialogTrigger>
       <DialogContent
         className="flex max-h-[min(42rem,calc(100dvh-2rem))] min-h-0 flex-col overflow-y-auto overscroll-contain p-4 sm:max-w-xl sm:p-6"

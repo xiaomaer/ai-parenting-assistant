@@ -1,0 +1,195 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-001",
+  "minimumScore": 0.7674939126515937,
+  "http": [
+    {
+      "phase": "seed",
+      "stage": "countTokens",
+      "at": "2026-12-23T05:27:04.215Z",
+      "status": 200
+    },
+    {
+      "phase": "seed",
+      "stage": "embedContent",
+      "at": "2026-12-23T05:27:08.517Z",
+      "status": 200
+    },
+    {
+      "phase": "first",
+      "stage": "countTokens",
+      "at": "2026-12-23T05:27:20.426Z",
+      "status": 200
+    },
+    {
+      "phase": "first",
+      "stage": "embedContent",
+      "at": "2026-12-23T05:27:27.427Z",
+      "status": 200
+    },
+    {
+      "phase": "first",
+      "stage": "streamGenerateContent",
+      "at": "2026-12-23T05:27:31.728Z",
+      "status": 200
+    },
+    {
+      "phase": "follow",
+      "stage": "countTokens",
+      "at": "2026-12-23T05:27:45.115Z",
+      "status": 200
+    },
+    {
+      "phase": "follow",
+      "stage": "embedContent",
+      "at": "2026-12-23T05:27:49.416Z",
+      "status": 200
+    },
+    {
+      "phase": "follow",
+      "stage": "streamGenerateContent",
+      "at": "2026-12-23T05:27:53.717Z",
+      "status": 200
+    },
+    {
+      "phase": "cancel",
+      "stage": "streamGenerateContent",
+      "at": "2026-12-23T05:28:23.787Z",
+      "status": 200,
+      "error": "aborted"
+    },
+    {
+      "phase": "retry",
+      "stage": "streamGenerateContent",
+      "at": "2026-12-23T05:28:44.017Z",
+      "status": 200
+    }
+  ],
+  "cleanup": true,
+  "scope": "隔离库、项目虚构滚球材料、当前网关。HTTP 仅含真实外发。第九次收到响应头后本地延迟交付并取消。第十次为本地注入一次 503 后的真实重试。",
+  "runsBeforeWithdrawal": [
+    {
+      "status": "completed",
+      "reason": "OK",
+      "input_tokens": 1348,
+      "output_tokens": 65,
+      "citations": 3,
+      "feedback": null,
+      "storedResult": true
+    },
+    {
+      "status": "completed",
+      "reason": "OK",
+      "input_tokens": 1114,
+      "output_tokens": 110,
+      "citations": 0,
+      "feedback": [
+        "reason"
+      ],
+      "storedResult": true
+    }
+  ],
+  "finalRuns": [
+    {
+      "status": "completed",
+      "reason": "OK",
+      "input_tokens": 1348,
+      "output_tokens": 65,
+      "citations": 3,
+      "feedback": null,
+      "storedResult": true
+    },
+    {
+      "status": "completed",
+      "reason": "OK",
+      "input_tokens": 1114,
+      "output_tokens": 110,
+      "citations": 0,
+      "feedback": null,
+      "storedResult": true
+    },
+    {
+      "status": "cancelled",
+      "reason": "USER_CANCELLED",
+      "input_tokens": null,
+      "output_tokens": null,
+      "citations": null,
+      "feedback": null,
+      "storedResult": false
+    },
+    {
+      "status": "completed",
+      "reason": "OK",
+      "input_tokens": null,
+      "output_tokens": null,
+      "citations": 0,
+      "feedback": null,
+      "storedResult": true
+    }
+  ],
+  "quotaNote": "按模型和维度跨时间窗口累计预留，不代表单分钟峰值或供应商账单。storedResult 只表示库中有结果，不能据此判断页面可见性。",
+  "quota": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "dimension": "rpd",
+      "reserved": 5
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "dimension": "rpm",
+      "reserved": 5
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "dimension": "tpm",
+      "reserved": 92160
+    },
+    {
+      "model": "gemini-embedding-001",
+      "dimension": "rpd",
+      "reserved": 6
+    },
+    {
+      "model": "gemini-embedding-001",
+      "dimension": "rpm",
+      "reserved": 6
+    },
+    {
+      "model": "gemini-embedding-001",
+      "dimension": "tpm",
+      "reserved": 1254
+    }
+  ],
+  "checkpoints": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      5,
+      1,
+      1
+    ],
+    [
+      8,
+      2,
+      2
+    ],
+    [
+      9,
+      3,
+      3
+    ],
+    [
+      10,
+      4,
+      5
+    ]
+  ],
+  "checkpointColumns": [
+    "累计真实 HTTP",
+    "运行数",
+    "生成预留次数"
+  ]
+}
