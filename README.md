@@ -1,5 +1,7 @@
 # AI 养育助手
 
+使用 GitHub Actions 的 API 和 Web 镜像时，见[Linux 双镜像部署清单](./docs/implementation/linux-images/README.md)，含已联测的 Compose 和 Nginx 示例。
+
 **2026-12-17 知识库升级**　已有环境请先备份。迁移 0022 只删除七张空旧表，旧数据或额外依赖会阻止升级。维护资料请使用 `/admin/knowledge`，`pnpm knowledge validate --file <路径>` 仅供离线校验旧清单。详见[升级与恢复说明](./docs/implementation/T04T05知识库管理与精选发布.md#旧知识库退役)。
 
 2026-12-14：三组模型环境配置已接入，聊天四场景共用 `CHAT_*`，文档 / 查询共用 `EMBEDDING_*`，可选重排使用 `RERANK_*`；协议值为 `google` / `openai` / `siliconflow`，真实模式使用 `MODEL_MODE=remote`。配置、迁移与本批验证见[三组模型配置](./docs/implementation/T05T06三组模型配置.md)。
@@ -91,7 +93,7 @@ pnpm start:backend
 pnpm preview:frontend
 ```
 
-Vite 预览仅用于本地检查，Linux 生产部署尚未实现。
+Vite 预览仅用于本地检查。Linux 部署脚本已完成本机隔离演练，目标主机与真机验收见[第十七轮部署与自用](./docs/implementation/T18第十七轮部署与自用.md)。
 
 ## 项目结构
 
