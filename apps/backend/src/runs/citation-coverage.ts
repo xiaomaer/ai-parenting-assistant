@@ -17,6 +17,7 @@ export class CitationIssue extends Error {
   constructor(
     reason:
       | '只保留有引用的资料原句，不另写建议'
+      | '请只提供一段切合问题的建议，不复述资料或添加引用'
       | '引用不属于本轮资料'
       | '引用标记未闭合'
       | '缺标句没有唯一完整依据'
