@@ -26,6 +26,7 @@ import type {
   ActionSource,
   ActionFeedback,
   MemoryContext,
+  DiscoveryRef,
   DataDeletionReceipt,
   RunResult,
   RunActivity,
@@ -220,6 +221,7 @@ export const runs = pgTable(
     inputText: text('input_text'),
     actionContext: jsonb('action_context').$type<ActionContext>(),
     actionPayload: text('action_payload'),
+    discoveryRef: jsonb('discovery_ref').$type<DiscoveryRef>(),
     memoryContext: jsonb('memory_context').$type<MemoryContext>(),
     memoryHistoryExcluded: boolean('memory_history_excluded')
       .notNull()

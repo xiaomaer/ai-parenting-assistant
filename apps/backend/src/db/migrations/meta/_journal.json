@@ -162,6 +162,13 @@
       "when": 1797501123703,
       "tag": "0022_retire_legacy_knowledge",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798006382484,
+      "tag": "0023_discovery_ref",
+      "breakpoints": true
     }
   ]
 }

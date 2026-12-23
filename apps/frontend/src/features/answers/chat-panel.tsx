@@ -125,6 +125,7 @@ export function ChatPanel({
             undefined,
             undefined,
             initial.memory,
+            initial.discoveryRef,
           )
           .then((accepted) => {
             if (!accepted && initial.memory)
@@ -420,6 +421,11 @@ export function ChatPanel({
             </div>
           ) : null}
           {missingEditTarget ? editor : null}
+          {chat.reconnecting ? (
+            <p role="status" className="mb-2 text-sm text-muted-foreground">
+              正在重新连接，恢复后会自动更新回答。
+            </p>
+          ) : null}
           {validation || chat.error || chat.history.error ? (
             <Alert variant="destructive" className="mb-3">
               <AlertDescription>

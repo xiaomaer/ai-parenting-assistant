@@ -272,7 +272,7 @@ function dressesAfterRefusal(advice: string) {
 export function finalAnswerIssue(
   text: string,
   questions: readonly string[],
-  sources: readonly { text: string }[],
+  sources: readonly { text: string; discovery?: string }[],
   months?: number | null,
 ) {
   if (
@@ -301,6 +301,15 @@ export function finalAnswerIssue(
     )
   )
     return '示例没有下文' as const;
+  if (
+    sources[0]?.discovery &&
+    allowExample(question) &&
+    /怎么做|如何做|怎样做/u.test(question) &&
+    /^(?:资料|文章|原文)中?(?:没有|未)[^。！？\n]+[。！？]?$/u.test(
+      answer.trim(),
+    )
+  )
+    return '不能只说明缺口。请先引用相关原句，低风险日常做法另段用通用建议给出具体示范，健康或安全问题仅说明核实途径';
   const blocks = paragraphs(answer);
   for (const paragraph of blocks) {
     if (

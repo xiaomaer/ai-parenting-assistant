@@ -1,4 +1,4 @@
-import { localCareExample } from '../knowledge/answer-prompt.js';
+import { localCareExample, discoveryPlan } from '../knowledge/answer-prompt.js';
 import {
   finalAnswerIssue,
   needsReturnPromise,
@@ -16,6 +16,7 @@ import { detailFailure } from '../knowledge/claim-checks.js';
 import { ActivityTracker } from './activity-tracker.js';
 import { waitWithAbort } from './abort.js';
 import { CitationParser, SubtopicCitationParser } from './citations.js';
+import { setTimeout as delay } from 'node:timers/promises';
 import { randomUUID } from 'node:crypto';
 import { APICallError } from 'ai';
 import {
@@ -85,6 +86,30 @@ export function checkBlock(value: unknown) {
 
 export const checkText = (text: string) =>
   text.length <= 10000 && !/<\/?[a-z][^>]*>/i.test(text);
+
+async function collectDiscoveryAdvice(
+  iterator: AsyncIterator<unknown>,
+  signal: AbortSignal,
+) {
+  let draft = '';
+  for (;;) {
+    signal.throwIfAborted();
+    const item = await iterator.next();
+    if (item.done) break;
+    const part = item.value;
+    if (part && typeof part === 'object' && 'reasoningDelta' in part) continue;
+    if (
+      !part ||
+      typeof part !== 'object' ||
+      !('delta' in part) ||
+      typeof part.delta !== 'string' ||
+      !checkText(draft + part.delta)
+    )
+      throw new RunStopped('CHECK_FAILED', 'rejected');
+    draft += part.delta;
+  }
+  return draft.trim().replace(/^通用建议[：:]\s*/u, '');
+}
 
 const runMissing = (error: unknown) =>
   error instanceof RunError && error.statusCode === 404;
@@ -418,6 +443,56 @@ export function createRunner(
         let awaitingWeatherAnswer = false;
         let modelStarted = false;
         let recoveringStream = false;
+        let discovery =
+          knowledgeMode &&
+          !localAnswer &&
+          !weather &&
+          !safety &&
+          !subtopics &&
+          typeof context !== 'string' &&
+          status === 'matched'
+            ? discoveryPlan(
+                initial.inputText ?? '',
+                context.knowledge?.[0],
+                context.ageMonths,
+                example,
+              )
+            : undefined;
+        let citations = createParser();
+        // 先核验本轮固定引文，后续仅重试未展示的建议。
+        let prefix = '';
+        if (
+          discovery &&
+          citations instanceof CitationParser &&
+          typeof context !== 'string'
+        ) {
+          try {
+            citations.push(discovery.sentence + '[cite:K1]', true);
+            prefix = citations.text;
+          } catch (error) {
+            if (!(error instanceof CitationIssue)) throw error;
+          }
+          if (
+            !prefix ||
+            !checkText(prefix) ||
+            publicationIssue(prefix, false) ||
+            citations.citations.length !== 1 ||
+            detailFailure(prefix, citations.citations, context.knowledge!) ||
+            finalAnswerIssue(
+              prefix,
+              [initial.inputText!],
+              context.knowledge!,
+              context.ageMonths,
+            )
+          ) {
+            // 原句无法独立作答时，在发布前交回常规的资料问答流程。
+            discovery = undefined;
+            citations = createParser();
+          }
+        }
+
+        // 只限制模型等待。原文核验、用户取消与整轮截止仍使用外层信号。
+        let modelSignal = signal;
         let startGeneration:
           ((correction?: string) => AsyncIterator<unknown>) | undefined;
         if (!localAnswer) {
@@ -455,22 +530,28 @@ export function createRunner(
               : undefined;
           if (initial.memoryContext) await guard();
           const modelInput =
-            typeof input !== 'string' && (memoryText || example)
+            typeof input !== 'string' && (memoryText || example || discovery)
               ? {
                   ...input,
                   ...(memoryText && { memoryText }),
-                  ...(example && { evidenceOnly: true }),
+                  ...(example && !discovery && { evidenceOnly: true }),
+                  ...(discovery && { discoverySentence: discovery.sentence }),
                 }
               : input;
           const allowRecovery =
             !weather && !safety && !subtopics && typeof modelInput !== 'string';
+          if (discovery)
+            modelSignal = AbortSignal.any([
+              signal,
+              AbortSignal.timeout(15_000),
+            ]);
           startGeneration = (correction?: string) =>
             model
               .generate(
                 correction && typeof modelInput !== 'string'
                   ? { ...modelInput, citationCorrection: correction }
                   : modelInput,
-                signal,
+                modelSignal,
                 recordUsage,
                 {
                   runId: id,
@@ -482,6 +563,7 @@ export function createRunner(
                     }),
                   guard,
                   beforeRetry: async () => {
+                    modelSignal.throwIfAborted();
                     if (correction || (subtopics && modelStarted))
                       throw new RunStopped('UPSTREAM_ERROR', 'failed');
                     await reserveAdditional();
@@ -494,8 +576,23 @@ export function createRunner(
               )
               [Symbol.asyncIterator]();
         }
-        let citations = createParser();
+
+        async function* reveal(value: string) {
+          for (const { segment } of new Intl.Segmenter('zh', {
+            granularity: 'grapheme',
+          }).segment(value)) {
+            await guard();
+            yield event({
+              type: 'answer.delta',
+              answerVersion: 1,
+              delta: segment,
+            });
+            await delay(12, undefined, { signal });
+          }
+        }
+
         let correction: string | undefined;
+        let recoveryText: string | undefined;
         for (;;) {
           if (fixedReply) {
             if (!checkText(fixedReply) || publicationIssue(fixedReply, true))
@@ -509,9 +606,55 @@ export function createRunner(
               delta: text,
             });
           }
-          iterator = startGeneration?.(correction);
+          iterator = recoveryText ? undefined : startGeneration?.(correction);
           try {
-            while (iterator) {
+            if (discovery && citations) {
+              const source = iterator;
+              const pending = source
+                ? waitWithAbort(
+                    () => collectDiscoveryAdvice(source, modelSignal),
+                    modelSignal,
+                  )
+                : Promise.resolve(recoveryText!);
+              // 引文展示期间也立即观察生成失败，避免未处理的拒绝。
+              const outcome = pending.then(
+                (advice) => ({ advice }),
+                (error: unknown) => ({ error }),
+              );
+              if (!hasDeltas) {
+                await guard({ status: 'streaming' });
+                hasDeltas = true;
+                yield* reveal(discovery.sentence);
+                await guard();
+                yield event({
+                  type: 'answer.delta',
+                  answerVersion: 1,
+                  delta: prefix.slice(discovery.sentence.length),
+                });
+                yield event({
+                  type: 'answer.citation',
+                  answerVersion: 1,
+                  citation: citations.citations[0]!,
+                });
+              }
+              const result = yield* observed(() => outcome);
+              if ('error' in result) throw result.error;
+              const advice = result.advice;
+              if (
+                !advice ||
+                /\[cite:|\[\d+\]|\n|资料中没有说明/u.test(advice) ||
+                advice.includes(discovery.sentence)
+              )
+                throw new PublicationIssue(
+                  '请只提供一段切合问题的建议，不复述资料或添加引用',
+                );
+              text = claimText = prefix + '\n\n通用建议：' + advice;
+              const problem = publicationIssue(text, false);
+              if (problem) throw new PublicationIssue(problem);
+              if (!checkText(text))
+                throw new RunStopped('CHECK_FAILED', 'rejected');
+            }
+            while (iterator && !discovery) {
               const item = yield* observed(() => iterator!.next());
               if (item.done) break;
               modelStarted = true;
@@ -620,7 +763,7 @@ export function createRunner(
               blocks.push(block);
               yield event({ type: 'answer.block', answerVersion: 1, block });
             }
-            if (citations) {
+            if (citations && !discovery) {
               let tail;
               try {
                 tail = citations.push('', true);
@@ -651,7 +794,12 @@ export function createRunner(
               if (!checkText(text))
                 throw new RunStopped('CHECK_FAILED', 'rejected');
             }
-            if (example && citations && typeof context !== 'string') {
+            if (
+              example &&
+              !discovery &&
+              citations &&
+              typeof context !== 'string'
+            ) {
               const first = citations.citations[0];
               if (
                 !first ||
@@ -721,12 +869,23 @@ export function createRunner(
               if (issue)
                 throw new CitationIssue(issue.reason, issue.diagnostic);
             }
+            if (discovery) yield* reveal(text.slice(prefix.length));
             break;
           } catch (error) {
+            signal.throwIfAborted();
+            const timedOut =
+              !recoveryText &&
+              modelSignal.aborted &&
+              error === modelSignal.reason;
             recoveringStream = error instanceof RetryableStreamError;
             let fallback = false;
-            if (!recoveringStream) {
+            if (timedOut) {
+              await guard();
+              recoveryText = discovery?.fallback;
+            } else if (!recoveringStream) {
               if (!(error instanceof CitationIssue)) throw error;
+              if (recoveryText)
+                throw new RunStopped('CHECK_FAILED', 'rejected');
               console.warn(
                 JSON.stringify({
                   event: 'knowledge.check_failed',
@@ -735,10 +894,12 @@ export function createRunner(
                   attempt: correction ? 2 : 1,
                 }),
               );
+              if (correction) recoveryText = discovery?.fallback;
               fallback =
                 !!correction && general && error instanceof PublicationIssue;
+              const localRetry = fallback || !!recoveryText;
               if (
-                (correction && !fallback) ||
+                (correction && !localRetry) ||
                 !startGeneration ||
                 weather ||
                 safety ||
@@ -746,7 +907,7 @@ export function createRunner(
                 typeof context === 'string' ||
                 (!general &&
                   (status !== 'matched' || !context.knowledge?.length)) ||
-                (!fallback && requests >= requestLimit)
+                (!localRetry && requests >= requestLimit)
               )
                 throw new RunStopped('CHECK_FAILED', 'rejected');
               correction = error.message;
@@ -760,21 +921,40 @@ export function createRunner(
               )
                 correction += '。' + returnReminder;
             }
-            yield event({
-              type: 'answer.retract',
-              answerVersion: 1,
-              blockIds: blocks.map((block) => block.blockId),
-              reason: recoveringStream
-                ? 'UPSTREAM_RESPONSE_ERROR'
-                : 'CHECK_FAILED',
-            });
+            if (
+              !discovery &&
+              (!timedOut || hasDeltas || reasoning || blocks.length)
+            )
+              yield event({
+                type: 'answer.retract',
+                answerVersion: 1,
+                blockIds: blocks.map((block) => block.blockId),
+                reason: timedOut
+                  ? 'TIMEOUT'
+                  : recoveringStream
+                    ? 'UPSTREAM_RESPONSE_ERROR'
+                    : 'CHECK_FAILED',
+              });
             text = claimText = reasoning = '';
             blocks.length = 0;
-            hasDeltas = false;
-            citations = createParser();
+            if (!discovery) {
+              hasDeltas = false;
+              citations = createParser();
+            }
             const previous = iterator;
-            if (previous?.return)
-              await waitWithAbort(() => previous.return!(), signal);
+            if (previous?.return) {
+              const closing = previous.return();
+              if (modelSignal.aborted) void closing.catch(() => {});
+              else
+                try {
+                  await waitWithAbort(() => closing, modelSignal);
+                } catch (closeError) {
+                  signal.throwIfAborted();
+                  if (!modelSignal.aborted) throw closeError;
+                  recoveryText = discovery?.fallback;
+                }
+            }
+            if (recoveryText) continue;
             if (fallback) {
               fixedReply =
                 '通用建议：' + correctionFallback(initial.inputText ?? '');
@@ -782,7 +962,8 @@ export function createRunner(
               continue;
             }
             await reserveAdditional();
-            yield event({ type: 'run.progress', phase: 'correcting' });
+            if (!discovery)
+              yield event({ type: 'run.progress', phase: 'correcting' });
             await guard();
           }
         }

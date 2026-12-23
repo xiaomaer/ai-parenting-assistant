@@ -6,7 +6,7 @@ import type { KnowledgeChunk } from '../chunks.js';
 import { chunkingVersion } from '../embedding-profile.js';
 import { KnowledgeError } from '../errors.js';
 import { hash, profile, provider } from './common.js';
-import type { Passage, RangeMonths } from '@parenting/contracts';
+import type { DiscoveryRef, Passage, RangeMonths } from '@parenting/contracts';
 
 export const liveSource = sql`(f.chunk_id is null or (
  s.status='ready' and c.parser=s.parser and c.passage->>'creative'='true'
@@ -129,6 +129,22 @@ function asChunk(
     limitations: passage?.reason || '仅适用于标注月龄，须结合原文条件。',
   };
   return { ...chunk, author, passage, feature };
+}
+
+export async function discoveryEvidence(
+  db: Store,
+  services: KnowledgeServices,
+  months: number,
+  ref: DiscoveryRef,
+  question: string,
+) {
+  if (months > 72) return;
+  const [row] = await db.select(columns).from(eligible(services))
+    .where(sql`feature and source_id=${ref.sourceId} and version=${ref.version} and ${matches(months)}
+ and exists (select 1 from kb_feature_versions v where v.id=evidence.id and v.fields->>'discover'='true')`);
+  if (!row || !question.includes(('《' + row.title + '》').normalize('NFKC')))
+    return;
+  return asChunk(row, months) ?? undefined;
 }
 
 export async function candidates(

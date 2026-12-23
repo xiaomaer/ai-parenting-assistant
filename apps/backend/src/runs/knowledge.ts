@@ -15,7 +15,10 @@ import type { KnowledgeServices } from '../knowledge/clients.js';
 import { KnowledgeError } from '../knowledge/errors.js';
 import type { KnowledgeChunk } from '../knowledge/chunks.js';
 import type { RunRepository } from './repository.js';
-import { verifySnapshot } from '../knowledge/admin/evidence.js';
+import {
+  discoveryEvidence,
+  verifySnapshot,
+} from '../knowledge/admin/evidence.js';
 import { runKnowledge } from '../db/schema.js';
 import { UpstreamError, upstreamReason } from '../models/upstream.js';
 import { isWeatherOnly } from '../weather/request-scope.js';
@@ -152,7 +155,19 @@ export function withKnowledge(
 
             const search = async () => {
               try {
-                return await waitWithAbort(
+                const ref = query === context.query ? row.discoveryRef : null;
+                if (ref && context.ageMonths !== null) {
+                  const article = await discoveryEvidence(
+                    db,
+                    services,
+                    context.ageMonths,
+                    ref,
+                    query.message,
+                  );
+                  if (article)
+                    return [{ ...article, discovery: 'selected' as const }];
+                }
+                const results: KnowledgeChunk[] = await waitWithAbort(
                   () =>
                     retrieveKnowledge(
                       db,
@@ -170,6 +185,9 @@ export function withKnowledge(
                     ),
                   querySignal,
                 );
+                if (ref && results[0])
+                  results[0] = { ...results[0], discovery: 'fallback' };
+                return results;
               } catch (error) {
                 if (
                   error instanceof KnowledgeError &&

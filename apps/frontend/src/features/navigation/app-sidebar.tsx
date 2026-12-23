@@ -27,7 +27,7 @@ import {
 import { AccountMenu } from '@/features/auth/account-menu';
 import { useActionWorkspace } from '@/features/action-cards/workspace';
 import { usePageData, usePageList } from '@/features/children/use-page-data';
-import { formatSidebarDate } from './sidebar-date';
+import { AnswerStatus } from './answer-status';
 
 function SidebarContents({
   history,
@@ -136,9 +136,10 @@ function SidebarContents({
                           <span className="flex min-w-0 items-center gap-1 text-[11px] leading-4 text-muted-foreground">
                             <span className="truncate">{row.subjectName}</span>
                             <span aria-hidden="true">·</span>
-                            <time className="shrink-0" dateTime={row.createdAt}>
-                              {formatSidebarDate(row.createdAt)}
-                            </time>
+                            <AnswerStatus
+                              id={row.id}
+                              createdAt={row.createdAt}
+                            />
                           </span>
                         </NavLink>
                       </TooltipTrigger>

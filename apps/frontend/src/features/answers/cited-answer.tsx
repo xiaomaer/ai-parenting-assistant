@@ -49,12 +49,14 @@ export function CitedAnswer({
   text,
   citations = [],
   references = [],
+  label,
   ready,
   active,
 }: {
   text: string;
   citations?: AnswerCitation[] | undefined;
   references?: readonly KnowledgeReference[];
+  label?: string | null;
   ready: boolean;
   active: boolean;
 }) {
@@ -98,7 +100,7 @@ export function CitedAnswer({
           aria-label="实际引用资料"
         >
           <span className="text-sm text-muted-foreground">
-            引用 {references.length} 份资料
+            {label ?? `引用 ${references.length} 份资料`}
           </span>
           {references.map((item, index) => (
             <Button
@@ -113,6 +115,8 @@ export function CitedAnswer({
             </Button>
           ))}
         </div>
+      ) : ready && label ? (
+        <p className="mt-3 text-sm text-muted-foreground">{label}</p>
       ) : null}
       {source ? (
         <section

@@ -32,6 +32,7 @@ export type ChatModelInput = {
   knowledgeStatus?: RetrievalStatus;
   citationCorrection?: string;
   evidenceOnly?: boolean;
+  discoverySentence?: string;
   knowledgeSubtopics?: SubtopicEvidence;
   weatherContext?: string;
   clothingFollowup?: boolean;

@@ -3,6 +3,7 @@ import {
   answerText,
   type ChatTurn,
   type MemoryContext,
+  type DiscoveryRef,
   type RunCreate,
   type RunView,
   type SafetyNoticeCode,
@@ -80,6 +81,11 @@ export function createChatTransport(
           ? {
               actionContext:
                 request.actionContext as import('@parenting/contracts').ActionContext,
+            }
+          : {}),
+        ...(request.discoveryRef
+          ? {
+              discoveryRef: request.discoveryRef as DiscoveryRef,
             }
           : {}),
         ...(request.memoryContext

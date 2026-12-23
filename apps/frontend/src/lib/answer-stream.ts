@@ -1,4 +1,5 @@
 import {
+  activeRunStatuses,
   answerText,
   type RunActivity,
   type AnswerCitation,
@@ -265,6 +266,8 @@ export function applyAnswerEvent(
   }
 }
 
+class StreamInterrupted extends Error {}
+
 export async function consumeAnswerStream(
   body: ReadableStream<Uint8Array>,
   receive: (event: StreamEvent) => void,
@@ -275,7 +278,11 @@ export async function consumeAnswerStream(
   let ended: StreamEvent | null = null;
   try {
     for (;;) {
-      const { value, done } = await reader.read();
+      const { value, done } = await reader.read().catch((cause: unknown) => {
+        throw new StreamInterrupted('连接中断，回答尚未完成，请查询运行状态', {
+          cause,
+        });
+      });
       buffer = (buffer + decoder.decode(value, { stream: !done })).replace(
         /\r\n/g,
         '\n',
@@ -317,7 +324,7 @@ export async function consumeAnswerStream(
       if (done) break;
     }
     if (buffer.trim() || !ended)
-      throw new Error('连接中断，回答尚未完成，请查询运行状态');
+      throw new StreamInterrupted('连接中断，回答尚未完成，请查询运行状态');
   } finally {
     await reader.cancel().catch(() => {});
     reader.releaseLock();
@@ -333,13 +340,15 @@ export async function startAnswer(
 ): Promise<RunView | null> {
   const response = await fetch(`/api/conversations/${id}/runs`, {
     method: 'POST',
+    keepalive: true,
     credentials: 'same-origin',
     cache: 'no-store',
     signal,
     headers: {
       'Content-Type': 'application/json',
       'X-CSRF-Protection': '1',
-      Accept: 'text/event-stream',
+      Prefer: 'respond-async',
+      Accept: 'application/json, text/event-stream',
     },
     body: JSON.stringify(input),
   });
@@ -367,4 +376,92 @@ export async function startAnswer(
     throw new Error('回答协议不兼容');
   await consumeAnswerStream(response.body, receive);
   return null;
+}
+
+// 重连只订阅已准入的运行。每次从首帧重建状态，避免将重放文字追加到旧稿。
+export async function followAnswer(
+  run: RunView,
+  signal: AbortSignal,
+  update: (value: AnswerState | null) => void,
+  reconnecting: (offline: boolean) => void,
+) {
+  let delay = 1000;
+  let displayedSeq = 0;
+  while (!signal.aborted) {
+    try {
+      const response = await fetch(`/api/runs/${run.id}/events`, {
+        signal: AbortSignal.any([signal, AbortSignal.timeout(95000)]),
+        cache: 'no-store',
+        headers: { Accept: 'text/event-stream, application/json' },
+      });
+      signal.throwIfAborted();
+      if (response.status === 401)
+        window.dispatchEvent(new Event('parenting:unauthorized'));
+      if ([401, 403, 404].includes(response.status)) {
+        update(null);
+        return;
+      }
+      if (!response.ok) throw new Error('暂时无法读取回答');
+      reconnecting(false);
+      if (response.headers.get('content-type')?.includes('application/json')) {
+        const result = (await response.json()) as RunView;
+        signal.throwIfAborted();
+        // 无可重放事件可能是草稿已撤回，不能继续展示旧内容。
+        if (displayedSeq) update(null);
+        if (!(activeRunStatuses as readonly string[]).includes(result.status))
+          return;
+        displayedSeq = 0;
+        delay = 1500;
+      } else if (response.body) {
+        let state: AnswerState | null = null;
+        await consumeAnswerStream(response.body, (event) => {
+          signal.throwIfAborted();
+          if (
+            event.runId !== run.id ||
+            event.contextVersion !== run.contextVersion
+          )
+            throw new Error('回答与当前会话不一致');
+          state = applyAnswerEvent(
+            state,
+            event,
+            run.operationId,
+            run.conversationVersion,
+          );
+          if (!state) throw new Error('回答起始事件无效');
+          if (event.type === 'run.ended') {
+            if (event.status !== 'completed') update(null);
+          } else if (
+            event.type !== 'answer.final' &&
+            state.seq > displayedSeq
+          ) {
+            // 重连仍从首帧核验，界面只接收上次断点之后的变化。
+            displayedSeq = state.seq;
+            update(state);
+          }
+        });
+        return;
+      }
+    } catch (error) {
+      if (signal.aborted) return;
+      if (
+        !(error instanceof StreamInterrupted) ||
+        Date.now() >= Date.parse(run.deadline)
+      ) {
+        displayedSeq = 0;
+        update(null);
+      }
+      reconnecting(true);
+      delay = Math.min(delay * 2, 5000);
+    }
+    await new Promise<void>((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        signal.removeEventListener('abort', done);
+        resolve();
+      };
+
+      const timer = setTimeout(done, delay);
+      signal.addEventListener('abort', done, { once: true });
+    });
+  }
 }

@@ -534,6 +534,14 @@ export function runRepository(
       ];
       if ('actionContext' in input && input.actionContext)
         requestParts.push(input.actionContext);
+      const discoveryRef =
+        'discoveryRef' in input ? input.discoveryRef : undefined;
+      if (discoveryRef)
+        requestParts.push([
+          'discovery',
+          discoveryRef.sourceId,
+          discoveryRef.version,
+        ]);
       const memoryContext =
         'memoryContext' in input ? input.memoryContext : undefined;
       if (memoryContext)
@@ -771,6 +779,7 @@ export function runRepository(
             inputText,
             actionContext: actionContext ?? null,
             actionPayload,
+            discoveryRef: discoveryRef ?? null,
             memoryContext: memoryContext ?? null,
             mode: config.mode,
             project: config.project,

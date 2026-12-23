@@ -1,6 +1,7 @@
 import { Readable } from 'node:stream';
 import type { FastifyInstance } from 'fastify';
 import {
+  activeRunStatuses,
   demoScenarios,
   objectIdSchema,
   paginationSchema,
@@ -13,6 +14,7 @@ import type { Database } from '../db/client.js';
 import { readModelConfig, type ModelConfig } from '../models/config.js';
 import { createModels, type ModelAdapter } from '../models/models.js';
 import { RunError, runRepository } from './repository.js';
+import { backgroundAnswers } from './background.js';
 import { createRunner } from './runner.js';
 import { withKnowledge } from './knowledge.js';
 import type { KnowledgeServices } from '../knowledge/clients.js';
@@ -41,6 +43,7 @@ export function registerRunRoutes(
     ? withKnowledge(db, base, knowledge, config.weatherEnabled, config)
     : base;
   app.addHook('onReady', () => base.recover());
+  const background = backgroundAnswers();
   const runner = createRunner(
     repository,
     services.adapter ?? createModels(config),
@@ -90,6 +93,46 @@ export function registerRunRoutes(
       { schema: { params: objectIdSchema } },
       (request) => repository.get(request.accountId, request.params.id),
     );
+    scope.get<{ Params: { id: string } }>(
+      '/api/runs/:id/status',
+      { schema: { params: objectIdSchema } },
+      async (request, reply) => {
+        const { conversationId, status, reason } = await base.check(
+          request.accountId,
+          request.params.id,
+        );
+        reply.header('Cache-Control', 'no-store');
+        return { conversationId, status, reason };
+      },
+    );
+    scope.get<{ Params: { id: string } }>(
+      '/api/runs/:id/events',
+      { schema: { params: objectIdSchema } },
+      async (request, reply) => {
+        const row = await repository.check(
+          request.accountId,
+          request.params.id,
+        );
+        reply.header('Cache-Control', 'no-store, no-transform');
+        const abort = new AbortController();
+        const source =
+          row.originSessionId === request.loginSessionId &&
+          (activeRunStatuses as readonly string[]).includes(row.status)
+            ? background.subscribe(row.id, abort.signal)
+            : undefined;
+        if (!source) return repository.view(row);
+        reply.raw.once('close', () => abort.abort());
+        return reply
+          .type('text/event-stream; charset=utf-8')
+          .header('X-Accel-Buffering', 'no')
+          .send(
+            Readable.from(withSseHeartbeat(source), {
+              highWaterMark: 1,
+              objectMode: false,
+            }),
+          );
+      },
+    );
     scope.post<{ Params: { id: string } }>(
       '/api/runs/:id/cancel',
       {
@@ -129,6 +172,15 @@ export function registerRunRoutes(
           request.params.id,
           request.body,
         );
+        if (request.headers.prefer === 'respond-async' && created) {
+          background.start(row.id, runner.stream(row), async () => {
+            await repository
+              .stop(row.ownerId, row.id, 'INTERRUPTED', 'failed')
+              .catch(() => {});
+          });
+          reply.code(202).header('Cache-Control', 'no-store');
+          return repository.view(row);
+        }
         if (!created)
           return repository.view(
             await repository.check(request.accountId, row.id),

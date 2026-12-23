@@ -130,9 +130,17 @@ export function ChatMessageRow({
       : null;
   const excerptPending = !user && !active && extractive && !excerpts;
   const blocked = reviewing || notice?.blocked || excerptPending;
-  const text = failed || blocked || extractive ? '' : messageText(message);
+  const live = current?.runId === message.id ? current : null;
+  const text =
+    failed || blocked || extractive
+      ? ''
+      : live
+        ? live.text || live.blocks.map((block) => block.text).join('\n\n')
+        : messageText(message);
   const reasoning =
-    failed || blocked || extractive ? '' : messageReasoning(message);
+    failed || blocked || extractive
+      ? ''
+      : (live?.reasoning ?? messageReasoning(message));
   const result =
     current?.runId === message.id
       ? current.final
@@ -159,11 +167,6 @@ export function ChatMessageRow({
         ) : null}
         {!user ? (
           <RunActivityTrace items={activity} active={active} hasText={!!text} />
-        ) : null}
-        {!user && enhanced && !active && !blocked && !failed ? (
-          <p className="mb-2 text-sm text-muted-foreground">
-            {knowledgeAnswerLabel(enhanced)}
-          </p>
         ) : null}
         {!user && (run?.mode ?? mode) === 'fixture' ? (
           <div>
@@ -206,6 +209,7 @@ export function ChatMessageRow({
                     text={text}
                     citations={citations}
                     references={enhanced ? references : []}
+                    label={enhanced ? knowledgeAnswerLabel(enhanced) : null}
                     ready={!active && !blocked && !failed && !checking}
                     active={active}
                   />
