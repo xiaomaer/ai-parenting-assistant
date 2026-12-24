@@ -63,6 +63,19 @@ jobs:
             printf '%s@%s\n' "$image" "$digest" > "$RUNNER_TEMP/parenting-${target}-image"
           done
 
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            main_sha="$(GH_TOKEN="$GHCR_TOKEN" gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+            if [[ "$main_sha" == "$GITHUB_SHA" ]]; then
+              for target in api web; do
+                image="${IMAGE_PREFIX}-${target}"
+                docker tag "${image}:${IMAGE_TAG}" "${image}:latest"
+                docker push "${image}:latest"
+                digest="$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' "${image}:latest")"
+                test "$image@$digest" = "$(cat "$RUNNER_TEMP/parenting-${target}-image")"
+              done
+            fi
+          fi
+
           {
             printf '### Linux amd64 镜像\n\n'
             printf "版本 \`%s\`，源码提交 \`%s\`。\n\n" "$IMAGE_TAG" "$GITHUB_SHA"

@@ -9,7 +9,7 @@
 - 增加独立的 Linux Compose 拓扑、单数据库账号、前置 Nginx 同源接入与限制公开注册的运维入口。
 - 沿用现有运行截止时间与取消机制，在等待期间发送不影响业务事件的 SSE 心跳。
 - 增加显式迁移、发布前备份、兼容镜像回退、定时备份和隔离恢复入口。
-- 增加 GitHub Actions 的 Linux amd64 镜像发布，前后端分别推送 GHCR。
+- 增加 GitHub Actions 的 Linux amd64 镜像发布，前后端分别推送 GHCR，main 最新提交额外发布 latest 标签。
 - 中文操作说明区分 Docker 隔离演练和目标服务器验收。复用现有 Nginx 和证书流程，访问方式、异机位置和保留期按目标设施配置。
 
 ## Capabilities

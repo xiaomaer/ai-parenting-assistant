@@ -9,9 +9,14 @@ GitHub Actions MUST 在推送 `main` 或手动触发时构建 Linux amd64 前端
 - **WHEN** 两个镜像构建、检查和推送成功
 - **THEN** 两个镜像具有共同的版本标签，工作流在运行摘要中记录各自的镜像 digest，部署可以固定该版本。已有库升级迁移通过显式维护入口执行。
 
+#### Scenario: 主分支更新 latest（T20）
+
+- **WHEN** 两个版本镜像均已推送并取得 digest，且构建提交仍是 main 分支头
+- **THEN** API 和 Web 的 latest 分别指向本次对应版本的 digest。其他分支和过期提交不得改写 latest。
+
 ### Requirement: Linux 同源入口和最小访问面
 
-Linux 部署 MUST 使用固定应用与数据库镜像，Fastify 和 PostgreSQL 不向公网发布端口。入口限定域名、保留 Host，应用按 HTTPS 同源校验写请求，并使用同一个 HTTPS origin 提供页面、身份认证和 API。
+Linux 首次部署模板 MUST 默认使用 API 和 Web 的 `latest` 标签及固定版本的数据库镜像，Fastify 和 PostgreSQL 不向公网发布端口。入口限定域名、保留 Host，应用按 HTTPS 同源校验写请求，并使用同一个 HTTPS origin 提供页面、身份认证和 API。
 
 #### Scenario: 外部访问与代理校验（T20 / P03 / A07）
 
