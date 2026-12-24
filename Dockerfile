@@ -29,7 +29,7 @@ ENV NODE_ENV=production \
     BACKEND_HOST=0.0.0.0 \
     BACKEND_PORT=3000
 WORKDIR /app/apps/backend
-RUN install -d -m 0700 -o node -g node /var/lib/parenting/recovery /var/lib/parenting/library
+RUN install -d -m 0700 -o node -g node /var/lib/parenting/auth /var/lib/parenting/recovery /var/lib/parenting/library
 ENV KNOWLEDGE_STORAGE_DIR=/var/lib/parenting/library
 COPY --from=production-dependencies /workspace/node_modules /app/node_modules
 COPY --from=production-dependencies /workspace/apps/backend/node_modules ./node_modules

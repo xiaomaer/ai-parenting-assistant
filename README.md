@@ -43,17 +43,19 @@ pnpm dev
 
 ## Linux 交付
 
-将 [.example.env](./.example.env) 和 [docker-compose.yml](./docker-compose.yml) 放入服务器独立空目录，用 `install -m 600 .example.env .env` 创建配置，填好镜像、外部域名、密钥和独立存储路径。首次部署和日常启动都执行同一条命令。
+将 [.example.env](./.example.env) 和 [docker-compose.yml](./docker-compose.yml) 放入服务器独立空目录，用 `install -m 600 .example.env .env` 创建配置，填写同一次构建的 API、Web 镜像和 `DB_PASSWORD`。首次部署和日常启动都执行同一条命令。
 
 ```bash
 docker compose up -d
 ```
 
-首次自动迁移并登记恢复记录。`docker compose ps -a` 中 `bootstrap` 显示 `Exited (0)`、db / app / web 显示 healthy 即启动完成。启动失败时先看 `docker compose logs bootstrap`，保留已有卷和恢复记录，核对配置后重试。
+首次自动迁移数据库并持久化登录密钥。应用与迁移共用普通数据库账号 `parenting`，可以修改本库表结构。`docker compose ps -a` 中 `bootstrap` 显示 `Exited (0)`、db / app / web 显示 healthy 即启动完成。启动失败时先看 `docker compose logs bootstrap`，保留已有卷，核对配置后重试。
+
+**Linux 版不会重放备份后的删除操作。** 恢复旧备份时，已注销账号和已删除资料可能重新出现。请先在隔离库核对和清理。
 
 仓库根目录的 `compose.yaml` 和 `.env` 用于开发。默认使用离线模型，公开注册关闭。首次建号可将含 email、name、password 的 JSON 从标准输入传给 `docker compose run --rm -T app node dist/auth/create-account.js`。
 
-现有 Nginx 容器接入 `parenting-simple_edge`（默认固定地址 `172.31.84.2`），沿用[转发规则](<./docs/implementation/T20T21 Linux交付.md#前置-nginx>)。外部域名由 Nginx 管理，内部走 HTTP。重建后若上游 IP 变化，重新加载 Nginx。
+现有 Nginx 容器接入 `parenting-simple_edge`，沿用[转发规则](<./docs/implementation/T20T21 Linux交付.md#前置-nginx>)。Nginx 限定外部域名并保留 Host（含非默认端口），内部走 HTTP。后端忽略转发头，同一代理后的请求共享登录限流额度。重建后若上游 IP 变化，重新加载 Nginx。
 
 首次部署无需额外脚本。[后续维护与备份](<./docs/implementation/T20T21 Linux交付.md#后续维护>)复用同一份配置。
 

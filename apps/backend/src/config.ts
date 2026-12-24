@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { isIP } from 'node:net';
 
 export function readSecret(env: NodeJS.ProcessEnv, name: string) {
   const file = env[`${name}_FILE`];
@@ -26,10 +25,7 @@ export function readServerConfig(env: NodeJS.ProcessEnv = process.env) {
   }
   const host = env.BACKEND_HOST ?? '127.0.0.1';
   if (!host.trim()) throw new Error('BACKEND_HOST 不能为空');
-  const proxy = env.BACKEND_TRUSTED_PROXY;
-  if (proxy && !isIP(proxy))
-    throw new Error('BACKEND_TRUSTED_PROXY 必须为入口代理的单个 IP');
-  return { host, port, ...(proxy && { trustProxy: proxy }) };
+  return { host, port };
 }
 
 export function readDatabaseUrl(env: NodeJS.ProcessEnv = process.env) {
@@ -69,13 +65,17 @@ function readOrigin(value: string) {
 }
 
 export function readAuthConfig(env: NodeJS.ProcessEnv = process.env) {
-  const baseURL = readOrigin(env.AUTH_BASE_URL ?? 'http://127.0.0.1:5173');
+  const production = env.NODE_ENV === 'production';
+  const baseURL =
+    production && !env.AUTH_BASE_URL
+      ? ''
+      : readOrigin(env.AUTH_BASE_URL ?? 'http://127.0.0.1:5173');
   const trustedOrigins = [
     ...new Set([
-      baseURL,
-      ...(env.AUTH_TRUSTED_ORIGINS ?? 'http://127.0.0.1:4173')
-        .split(',')
-        .map((value) => readOrigin(value.trim())),
+      ...(baseURL ? [baseURL] : []),
+      ...(env.AUTH_TRUSTED_ORIGINS?.split(',').map((value) =>
+        readOrigin(value.trim()),
+      ) ?? (production ? [] : ['http://127.0.0.1:4173'])),
     ]),
   ];
   if (

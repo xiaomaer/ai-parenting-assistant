@@ -1,10 +1,10 @@
 # Linux amd64，Docker Compose 2.23.1+。独立空目录内只放本文件和 .example.env。
 # install -m 600 .example.env .env  # 首次复制，填好 .env 后再执行下列命令
 # docker compose up -d
-# 首次自动迁移和登记，bootstrap 成功退出后启动 API 和 Web。已有库升级须先备份。
-# 前置 Nginx 接入 parenting-simple_edge，固定 IP 与 PARENTING_TRUSTED_PROXY 一致。
+# 首次自动生成登录密钥并迁移，bootstrap 成功退出后启动 API 和 Web。已有库升级须先备份。
+# 前置 Nginx 接入 parenting-simple_edge，限定站点域名并保留原始 Host。
 # /api 和 /api/* 保留路径转发至 http://app:3000，其余转发至 http://web:8080。
-# 覆盖 Host 和 X-Forwarded-*，关闭 API 响应缓冲，读取超时 120s，上传上限 21m。
+# 关闭 API 响应缓冲，读取超时 120s，上传上限 21m。
 name: parenting-simple
 
 x-logging: &logging
@@ -13,17 +13,18 @@ x-logging: &logging
     max-size: 10m
     max-file: '3'
 
+x-database: &database
+  DATABASE_URL: postgresql://parenting@db:5432/parenting
+  DATABASE_PASSWORD: ${DB_PASSWORD:?请填写数据库密码}
+
 services:
   db:
     image: ${PARENTING_DB_IMAGE:?请指定固定的 PostgreSQL / pgvector 镜像}
     restart: unless-stopped
     logging: *logging
     environment:
-      POSTGRES_USER: parenting_admin
       POSTGRES_DB: parenting
-      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?请填写数据库管理密码}
-      PARENTING_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD:?请填写迁移密码}
-      PARENTING_APP_PASSWORD: ${DB_APP_PASSWORD:?请填写应用数据库密码}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?请填写数据库密码}
     configs:
       - source: init-db
         target: /docker-entrypoint-initdb.d/10-parenting.sql
@@ -32,7 +33,7 @@ services:
     networks:
       - data
     healthcheck:
-      test: [CMD, pg_isready, -h, 127.0.0.1, -U, parenting_admin, -d, parenting]
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, parenting, -d, parenting]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -41,59 +42,34 @@ services:
   bootstrap:
     image: ${PARENTING_APP_IMAGE:?请指定固定的应用镜像}
     logging: *logging
-    # 仅为新建子目录设置权限，访问数据库前切换到镜像的 node 用户。
-    user: '0:0'
+    environment: *database
     volumes:
-      - &recovery
-        type: bind
-        source: ${PARENTING_RECOVERY_DIRECTORY:?请指定独立恢复记录目录}
-        target: /var/lib/parenting/recovery
+      - auth-data:/var/lib/parenting/auth
     command:
       - node
       - --input-type=module
       - -e
       - |
-        import { mkdirSync, chownSync } from 'node:fs';
-        import { dirname } from 'node:path';
+        import { randomBytes } from 'node:crypto';
+        import { existsSync, writeFileSync } from 'node:fs';
         import { execFileSync } from 'node:child_process';
+        import { createDatabase } from './dist/db/client.js';
+        import { readDatabaseUrl } from './dist/config.js';
 
-        const dir = dirname(process.env.ACCOUNT_RECOVERY_JOURNAL);
-        if (mkdirSync(dir, { recursive: true, mode: 0o700 })) {
-          chownSync(dir, 1000, 1000);
+        const key = '/var/lib/parenting/auth/secret';
+        if (!existsSync(key)) {
+          writeFileSync(key, randomBytes(32).toString('hex'), { flag: 'wx', mode: 0o400 });
         }
-        process.setgroups([]);
-        process.setgid(1000);
-        process.setuid(1000);
-
-        const { createDatabase } = await import('./dist/db/client.js');
-        const { readDatabaseUrl } = await import('./dist/config.js');
-        const { readAccountRecoveryJournal } = await import('./dist/data-deletions/recovery-journal.js');
-        const { initializeAccountRecovery, verifyAccountRecovery } = await import('./dist/data-deletions/account-recovery.js');
-        const { db, pool } = createDatabase(readDatabaseUrl());
+        const { pool } = createDatabase(readDatabaseUrl());
         try {
-          const journal = readAccountRecoveryJournal();
           const pending = await pool.query("SELECT 1 FROM pg_namespace WHERE nspname = 'parenting_bootstrap'");
           if (pending.rowCount) {
             execFileSync('node', ['dist/db/migrate.js'], { stdio: 'inherit' });
-            const registered = await pool.query('SELECT 1 FROM account_recovery_checkpoint');
-            if (!registered.rowCount) await initializeAccountRecovery(db, journal);
-            await verifyAccountRecovery(db, journal);
             await pool.query('DROP SCHEMA parenting_bootstrap');
-            console.info('首次安装完成');
-          } else {
-            await verifyAccountRecovery(db, journal);
           }
-        } catch {
-          console.error('启动检查失败，请核对数据库、恢复目录、密钥及独立记录。请勿清卷或覆盖记录。');
-          process.exitCode = 1;
         } finally {
           await pool.end();
         }
-    environment:
-      ACCOUNT_RECOVERY_JOURNAL: &journal /var/lib/parenting/recovery/records/journal
-      ACCOUNT_RECOVERY_KEY: &key ${ACCOUNT_RECOVERY_KEY:?请填写恢复密钥}
-      DATABASE_URL: postgresql://parenting_migrator@db:5432/parenting
-      DATABASE_PASSWORD: ${DB_MIGRATION_PASSWORD:?请填写迁移密码}
     depends_on:
       db:
         condition: service_healthy
@@ -109,16 +85,10 @@ services:
       NODE_ENV: production
       BACKEND_HOST: 0.0.0.0
       BACKEND_PORT: '3000'
-      BACKEND_TRUSTED_PROXY: ${PARENTING_TRUSTED_PROXY:?请填写代理 IP}
-      DATABASE_URL: postgresql://parenting_app@db:5432/parenting
-      DATABASE_PASSWORD: ${DB_APP_PASSWORD:?请填写应用数据库密码}
-      AUTH_BASE_URL: ${PARENTING_HTTPS_ORIGIN:?请指定 HTTPS origin}
-      AUTH_TRUSTED_ORIGINS: ${PARENTING_HTTPS_ORIGIN:?请指定 HTTPS origin}
+      <<: *database
       AUTH_ALLOW_REGISTRATION: 'false'
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?请填写认证密钥}
+      BETTER_AUTH_SECRET_FILE: /var/lib/parenting/auth/secret
       KNOWLEDGE_STORAGE_DIR: /var/lib/parenting/library
-      ACCOUNT_RECOVERY_JOURNAL: *journal
-      ACCOUNT_RECOVERY_KEY: *key
       MODEL_MODE: '${MODEL_MODE:-}'
       CONTEXT_SUMMARY_ENABLED: '${CONTEXT_SUMMARY_ENABLED:-}'
       WEATHER_ENABLED: '${WEATHER_ENABLED:-}'
@@ -159,7 +129,7 @@ services:
       KNOWLEDGE_MINIMUM_SCORE: '${KNOWLEDGE_MINIMUM_SCORE:-}'
     volumes:
       - knowledge-data:/var/lib/parenting/library
-      - *recovery
+      - auth-data:/var/lib/parenting/auth:ro
     networks:
       - edge
       - data
@@ -201,36 +171,23 @@ services:
 
 networks:
   edge:
-    ipam:
-      config:
-        - subnet: 172.31.84.0/28
-          ip_range: 172.31.84.8/29
   data:
     internal: true
 
 volumes:
   knowledge-data:
   postgres-data:
+  auth-data:
 
-# 仅在 PostgreSQL 首次创建空卷时运行。
+# 仅空卷执行。内置 postgres 只用于本地初始化，应用与迁移共用普通库所有者。
 configs:
   init-db:
     content: |
-      \getenv migrator_password PARENTING_MIGRATION_PASSWORD
-      \getenv app_password PARENTING_APP_PASSWORD
+      \getenv password POSTGRES_PASSWORD
       BEGIN;
       CREATE EXTENSION vector;
-      CREATE ROLE parenting_migrator LOGIN PASSWORD :'migrator_password';
-      CREATE ROLE parenting_app LOGIN PASSWORD :'app_password';
-      REVOKE CONNECT, TEMPORARY ON DATABASE parenting FROM PUBLIC;
-      GRANT CONNECT, CREATE ON DATABASE parenting TO parenting_migrator;
-      GRANT CONNECT ON DATABASE parenting TO parenting_app;
-      CREATE SCHEMA parenting_bootstrap AUTHORIZATION parenting_migrator;
-      ALTER SCHEMA public OWNER TO parenting_migrator;
-      REVOKE ALL ON SCHEMA public FROM PUBLIC;
-      GRANT USAGE ON SCHEMA public TO parenting_app;
-      ALTER DEFAULT PRIVILEGES FOR ROLE parenting_migrator IN SCHEMA public
-        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO parenting_app;
-      ALTER DEFAULT PRIVILEGES FOR ROLE parenting_migrator IN SCHEMA public
-        GRANT USAGE ON SEQUENCES TO parenting_app;
+      CREATE ROLE parenting LOGIN PASSWORD :'password';
+      ALTER ROLE postgres PASSWORD NULL;
+      ALTER DATABASE parenting OWNER TO parenting;
+      CREATE SCHEMA parenting_bootstrap AUTHORIZATION parenting;
       COMMIT;

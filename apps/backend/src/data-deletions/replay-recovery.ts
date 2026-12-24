@@ -60,23 +60,29 @@ export async function replayDeletionsAndWithdrawals(
         counts.checkedWithdrawals++;
       }
     }
-    await tx.delete(session);
-    await tx.delete(conversationSummaries);
-    await tx
-      .update(runs)
-      .set({
-        status: 'failed',
-        reason: 'INTERRUPTED',
-        result: null,
-        activity: terminalActivity('interrupted'),
-      })
-      .where(inArray(runs.status, [...activeRunStatuses]));
-    await tx.update(conversations).set({
-      historyStartAt: sql`clock_timestamp()`,
-      version: sql`${conversations.version} + 1`,
-      deletionResetVersion: sql`${conversations.version} + 1`,
-      summaryRevision: sql`${conversations.summaryRevision} + 1`,
-    });
+    await resetSnapshotState(tx);
     return counts;
+  });
+}
+
+export async function resetSnapshotState(
+  tx: Pick<Database, 'delete' | 'update'>,
+) {
+  await tx.delete(session);
+  await tx.delete(conversationSummaries);
+  await tx
+    .update(runs)
+    .set({
+      status: 'failed',
+      reason: 'INTERRUPTED',
+      result: null,
+      activity: terminalActivity('interrupted'),
+    })
+    .where(inArray(runs.status, [...activeRunStatuses]));
+  await tx.update(conversations).set({
+    historyStartAt: sql`clock_timestamp()`,
+    version: sql`${conversations.version} + 1`,
+    deletionResetVersion: sql`${conversations.version} + 1`,
+    summaryRevision: sql`${conversations.summaryRevision} + 1`,
   });
 }

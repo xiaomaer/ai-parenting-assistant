@@ -77,7 +77,7 @@ make_backup() {
   fi
   db_id="$(docker inspect --format '{{.Image}}' "$(compose ps --quiet db)")"
 
-  db pg_dump -w -U parenting_admin -d parenting --format=custom > "$staging/parenting.dump"
+  db pg_dump -w -U parenting -d parenting --format=custom > "$staging/parenting.dump"
   test -s "$staging/parenting.dump"
   db pg_restore --list < "$staging/parenting.dump" > /dev/null
   # 原件在数据行生效前已写入且不可变。先转储数据库，再从同一应用卷复制快照。
@@ -89,7 +89,7 @@ make_backup() {
     printf 'backup_started_utc=%s\nbackup_completed_utc=%s\n' "$started" "$completed"
     printf 'source_database=parenting\napp_image_id=%s\ndb_image_id=%s\n' "$app_id" "$db_id"
     printf 'web_image_id=%s\n' "$web_id"
-    db psql -XAtw -v ON_ERROR_STOP=1 -U parenting_admin -d parenting <<'SQL'
+    db psql -XAtw -v ON_ERROR_STOP=1 -U parenting -d parenting <<'SQL'
 SELECT 'postgres=' || current_setting('server_version');
 SELECT 'pgvector=' || extversion FROM pg_extension WHERE extname = 'vector';
 SELECT 'migration_count=' || count(*) || ' migration_timestamp=' || max(created_at)
@@ -138,7 +138,7 @@ case "$action" in
     check_db_image
     compose stop app web
     make_backup
-    compose run --rm --no-deps --user node bootstrap node dist/db/migrate.js
+    compose run --rm --no-deps bootstrap node dist/db/migrate.js
     start_app
     ;;
   rollback)

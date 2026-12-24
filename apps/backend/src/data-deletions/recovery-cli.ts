@@ -4,12 +4,16 @@ import {
   initializeAccountRecovery,
   settleCommittedAccountDeletion,
   upgradeAccountRecovery,
+  verifyAccountRecovery,
 } from './account-recovery.js';
 import {
   AccountRecoveryError,
   readAccountRecoveryJournal,
 } from './recovery-journal.js';
-import { replayDeletionsAndWithdrawals } from './replay-recovery.js';
+import {
+  replayDeletionsAndWithdrawals,
+  resetSnapshotState,
+} from './replay-recovery.js';
 
 function isolatedTarget(name: string | undefined) {
   const target = new URL(
@@ -26,31 +30,45 @@ function isolatedTarget(name: string | undefined) {
       new URL(readDatabaseUrl()).pathname === target.pathname)
   )
     throw new AccountRecoveryError(
-      '重放需要显式指定独立的本机恢复库，库名须以 _recovery 结尾',
+      '恢复需要显式指定独立的本机恢复库，库名须以 _recovery 结尾',
     );
   return target.href;
 }
 
 async function run() {
   const [, , command, target, ...extra] = process.argv;
+  const isolated = command === 'replay' || command === 'reset-snapshot';
   if (
     extra.length ||
-    (command !== 'replay' &&
+    (!isolated &&
       !(
         (command === 'init' || command === 'settle' || command === 'upgrade') &&
         !target
       ))
   )
     throw new AccountRecoveryError(
-      '用法 db:account-recovery init | upgrade | settle | replay <独立恢复库名>',
+      '用法 db:account-recovery init | upgrade | settle | replay <独立恢复库名> | reset-snapshot <独立恢复库名>',
     );
-  const journal = readAccountRecoveryJournal();
-  if (!journal)
-    throw new AccountRecoveryError('请先配置独立的账号恢复记录与密钥');
   const { db, pool } = createDatabase(
-    command === 'replay' ? isolatedTarget(target) : readDatabaseUrl(),
+    isolated ? isolatedTarget(target) : readDatabaseUrl(),
   );
   try {
+    if (isolated) {
+      const {
+        rows: [current],
+      } = await pool.query('select current_database() as name');
+      if (current?.name !== target)
+        throw new AccountRecoveryError('实际连接的数据库与恢复目标不一致');
+      if (command === 'reset-snapshot') {
+        // 已登记独立恢复记录的备份不能跳过删除重放。
+        await verifyAccountRecovery(db);
+        await db.transaction(resetSnapshotState);
+        return;
+      }
+    }
+    const journal = readAccountRecoveryJournal();
+    if (!journal)
+      throw new AccountRecoveryError('请先配置独立的账号恢复记录与密钥');
     if (command === 'init') {
       await initializeAccountRecovery(db, journal);
       console.info('独立恢复记录已启用');
@@ -61,11 +79,6 @@ async function run() {
       await settleCommittedAccountDeletion(db, journal);
       console.info('已核实并补全提交记录');
     } else {
-      const {
-        rows: [current],
-      } = await pool.query('select current_database() as name');
-      if (current?.name !== target)
-        throw new AccountRecoveryError('实际连接的数据库与恢复目标不一致');
       const result = await replayDeletionsAndWithdrawals(db, journal);
       console.info(JSON.stringify(result));
     }

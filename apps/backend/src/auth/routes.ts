@@ -98,13 +98,16 @@ export function registerIdentity(
         // 覆盖客户端同名头，仅由 Fastify 的连接地址提供限流依据。
         headers.set('x-parenting-client-ip', request.ip);
         const response = await auth.handler(
-          new Request(`${config.baseURL}${request.url}`, {
-            method: request.method,
-            headers,
-            ...(request.body === undefined
-              ? {}
-              : { body: JSON.stringify(request.body) }),
-          }),
+          new Request(
+            `${config.baseURL || `https://${request.headers.host}`}${request.url}`,
+            {
+              method: request.method,
+              headers,
+              ...(request.body === undefined
+                ? {}
+                : { body: JSON.stringify(request.body) }),
+            },
+          ),
         );
         const cookies = response.headers.getSetCookie();
         if (cookies.length) reply.header('Set-Cookie', cookies);

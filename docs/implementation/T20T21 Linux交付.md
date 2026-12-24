@@ -1,6 +1,6 @@
 # T20 / T21 Linux 交付
 
-首次部署只需 [环境模板](../../.example.env) 和 [Compose 文件](../../docker-compose.yml)。在独立目录填写 .env 后执行 `docker compose up -d`。bootstrap 自动在独立存储中创建 records 子目录，降权后仅对首次安装执行迁移和恢复登记。后续启动校验已有记录，失败时核对原密钥及 records/journal，禁止清卷重置。私有镜像需提前登录 GHCR。
+首次部署只需 [环境模板](../../.example.env) 和 [Compose 文件](../../docker-compose.yml)。在独立目录填入 API、Web 镜像引用及 `DB_PASSWORD` 后执行 `docker compose up -d`。bootstrap 首次生成登录密钥并迁移空库。应用和迁移共用普通库所有者 `parenting`，可修改本库表结构。数据库初始化后，内置 postgres 超级用户不接受密码登录。私有镜像需提前登录 GHCR。
 
 ## GitHub Actions 镜像发布
 
@@ -13,7 +13,7 @@
 
 ## 前置 Nginx
 
-现有 Nginx 容器持久接入 `parenting-simple_edge`，默认固定 IP 为 `172.31.84.2`。确保网段不冲突，代理地址与 .env 一致。以下规则合入现有站点，应用不管理证书。重建后若上游地址变化，重新加载 Nginx。
+现有 Nginx 容器持久接入 `parenting-simple_edge`，无需固定代理 IP。入口应拒绝未配置的域名，保留原始 Host 和非默认端口。生产写请求校验 HTTPS 来源与 Host 一致。登录限流按代理的直连地址计算。以下规则合入现有站点，应用不管理证书。重建后若上游地址变化，重新加载 Nginx。
 
 ```nginx
 # 在接入 edge 网络的入口 Nginx 的 HTTPS server 块内 include。
@@ -26,9 +26,6 @@ location ~ ^/api(/|$) {
     proxy_pass http://app:3000;
     proxy_http_version 1.1;
     proxy_set_header Host $http_host;
-    proxy_set_header X-Forwarded-Host $http_host;
-    proxy_set_header X-Forwarded-For $remote_addr;
-    proxy_set_header X-Forwarded-Proto $scheme;
     proxy_set_header Forwarded "";
     proxy_set_header X-Parenting-Client-IP "";
     proxy_set_header Connection "";
@@ -44,13 +41,13 @@ location ~ ^/api(/|$) {
 
 ## 后续维护
 
-首次安装无需维护脚本。后续使用仓库中的维护工具时，第一项参数指向包含 .env 和 docker-compose.yml 的部署目录。三个镜像都需固定为 digest 或本地镜像 ID，数据库请将模板版本标签替换为实际运行版本的完整 digest。单独安全保管恢复密钥及最新独立记录。
+首次安装无需维护脚本。后续使用仓库中的维护工具时，第一项参数指向包含 .env 和 docker-compose.yml 的部署目录。三个镜像都需固定为 digest 或本地镜像 ID，数据库请将模板版本标签替换为实际运行版本的完整 digest。保留 postgres-data、knowledge-data 和 auth-data 卷。登录密钥只在首次启动时生成，丢失后原登录会话失效。不要执行 `docker compose down -v`。
 
-升级前记录当前镜像引用，再修改 .env 中的 API 和 Web 引用。执行 `scripts/linux/maintain.sh /opt/parenting /srv/parenting-operations release`，两端停止后先备份再迁移，API 就绪后启动 Web。失败时查明原因，确认旧镜像组兼容当前数据库和恢复记录后才可改回引用并用 `rollback` 代替 `release`，回退不执行迁移。
+升级前记录当前镜像引用，再修改 .env 中的 API 和 Web 引用。执行 `scripts/linux/maintain.sh /opt/parenting /srv/parenting-operations release`，两端停止后先备份再迁移，API 就绪后启动 Web。失败时查明原因，确认旧镜像组兼容当前数据库后才可改回引用并用 `rollback` 代替 `release`，回退不执行迁移。
 
 ## 备份与定时任务
 
-手动备份可执行下列命令。运维目录中的快照含 `parenting.dump`、版本及时间 `manifest`、`SHA256SUMS`。时间取自转储前后的 UTC 时间窗，选取可恢复点时以开始时间作为保守下界。在保留期确认前人工检查磁盘占用，保留仍覆盖任何可用快照的独立删除记录。 [PostgreSQL 转储工具](https://www.postgresql.org/docs/17/app-pgrestore.html)
+手动备份可执行下列命令。运维目录中的快照含 `parenting.dump`、版本及时间 `manifest`、`SHA256SUMS`。时间取自转储前后的 UTC 时间窗，选取可恢复点时以开始时间作为保守下界。在保留期确认前人工检查磁盘占用。 [PostgreSQL 转储工具](https://www.postgresql.org/docs/17/app-pgrestore.html)
 
 ```bash
 scripts/linux/maintain.sh /opt/parenting /srv/parenting-operations backup
@@ -79,7 +76,7 @@ journalctl -u parenting-backup.service
 
 ## 隔离恢复
 
-从可信异机位置取回密文，核对来源，再在私有空目录解密、展开和验证。独立记录须从可信存储取当前完整副本，密钥从单独位置取得。仅持有较早的记录、存在未确认删除或记录无法鉴别时，保持隔离并按原恢复说明检查。 [独立记录与重放](./T21账号注销记录与独立恢复.md#用旧备份恢复)
+从可信异机位置取回密文，核对来源，再在私有空目录解密、展开和验证。**恢复旧备份会带回快照中仍存在的账号和资料，包括之后已删除或撤下的内容。** Linux 部署不再保存独立删除记录。先在隔离库人工核对及清理，无法核实时保持隔离。
 
 ```bash
 umask 077
@@ -87,11 +84,10 @@ mkdir -m 0700 /srv/parenting-operations/restore-input
 age -d -i /private/backup-identity /private/recovered-copy.tar.age |
   tar -xf - -C /srv/parenting-operations/restore-input parenting.dump manifest library.tar SHA256SUMS
 scripts/linux/restore.sh /srv/parenting-operations/restore-input \
-  /private/current-journal /private/recovery-key \
   "$PINNED_DB_IMAGE" "$COMPATIBLE_APP_IMAGE"
 ```
 
-工具比对转储和版本清单校验值，建立无网络出口和发布端口的独立 PostgreSQL，使用事务恢复到 `parenting_recovery`。重放程序仅共享该容器的回环网络。维护者取得容器 ID 后核对被注销账号、单对象、知识撤下、旧会话失效、保留账号隔离及向量检索，并记录恢复点、耗时与结果。容器保留供核对。故障时也保持隔离；之后由维护者决定保留证据、移除演练容器及其匿名卷，或另行审批迁移业务数据与角色。
+工具比对转储和版本清单校验值，建立无网络出口和发布端口的独立 PostgreSQL，使用事务恢复到 `parenting_recovery`。清理程序仅共享该容器的回环网络，撤销旧登录会话、清除对话摘要、终止未结束的运行并重置历史起点。已登记独立记录的其他环境备份须走原有重放流程。维护者取得容器 ID 后核对被注销账号、单对象、知识撤下、旧会话失效、保留账号隔离及向量检索，并记录恢复点、耗时与结果。容器保留供核对。故障时也保持隔离；之后由维护者决定保留证据、移除演练容器及其匿名卷，或另行审批迁移业务数据与角色。
 
 ## 历史验收记录
 

@@ -13,7 +13,7 @@ import { readKnowledgeConfig } from './knowledge/config.js';
 import { createKnowledgeServices } from './knowledge/services.js';
 
 async function start() {
-  const { trustProxy, ...listen } = readServerConfig();
+  const listen = readServerConfig();
   const authConfig = readAuthConfig();
   const accountRecovery = readAccountRecoveryJournal();
   const frontendDir = process.env.FRONTEND_DIST_DIR;
@@ -38,7 +38,7 @@ async function start() {
   const accounts = knowledgeAdminAccounts();
   const knowledgeConfig = accounts.size ? readKnowledgeConfig() : null;
   const app = buildApp(
-    { logger: serverLogger, trustProxy: trustProxy ?? false },
+    { logger: serverLogger },
     {
       db,
       auth: createAuth(db, authConfig),

@@ -10,10 +10,12 @@ import type { AuthConfig } from '../config.js';
 export function createAuth(db: Database, config: AuthConfig) {
   return betterAuth({
     appName: 'AI 养育助手',
-    baseURL: config.baseURL,
+    ...(config.baseURL && { baseURL: config.baseURL }),
     basePath: '/api/auth',
     secret: config.secret,
-    trustedOrigins: config.trustedOrigins,
+    ...(config.trustedOrigins.length > 0 && {
+      trustedOrigins: config.trustedOrigins,
+    }),
     database: drizzleAdapter(db, { provider: 'pg', schema, transaction: true }),
     emailAndPassword: {
       enabled: true,
@@ -28,7 +30,8 @@ export function createAuth(db: Database, config: AuthConfig) {
       cookieCache: { enabled: false },
     },
     advanced: {
-      useSecureCookies: config.baseURL.startsWith('https://'),
+      useSecureCookies:
+        !config.baseURL || config.baseURL.startsWith('https://'),
       defaultCookieAttributes: { httpOnly: true, sameSite: 'lax' },
       ipAddress: { ipAddressHeaders: ['x-parenting-client-ip'] },
     },

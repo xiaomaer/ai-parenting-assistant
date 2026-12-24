@@ -9,7 +9,10 @@ export function checkWriteOrigin(
   if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return;
   if (
     !request.headers.origin ||
-    !trustedOrigins.includes(request.headers.origin) ||
+    !(trustedOrigins.length
+      ? trustedOrigins.includes(request.headers.origin)
+      : request.headers.host &&
+        request.headers.origin === `https://${request.headers.host}`) ||
     request.headers['sec-fetch-site'] === 'cross-site'
   ) {
     return reply.code(403).send({
