@@ -18,6 +18,11 @@ GitHub Actions MUST 在推送 `main` 或手动触发时构建 Linux amd64 前端
 
 Linux 首次部署模板 MUST 默认使用 API 和 Web 的 `latest` 标签及固定版本的数据库镜像，Fastify 和 PostgreSQL 不向公网发布端口。入口限定域名、保留 Host，应用按 HTTPS 同源校验写请求，并使用同一个 HTTPS origin 提供页面、身份认证和 API。
 
+#### Scenario: 按路径区分页面和接口（T20 / P03）
+
+- **WHEN** 浏览器经同一域名请求页面或接口
+- **THEN** 仅 `/api` 和 `/api/` 下的请求原样转发到后端，包括查询参数和事件流。其余路径由前端处理。开发和预览入口遵守相同边界。
+
 #### Scenario: 外部访问与代理校验（T20 / P03 / A07）
 
 - **WHEN** 浏览器经已配置的 HTTPS 入口访问应用，或提交来自其他 origin 的写请求

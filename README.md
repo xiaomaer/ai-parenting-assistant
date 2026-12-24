@@ -55,6 +55,13 @@ docker compose up -d
 
 仓库根目录的 `compose.yaml` 和 `.env` 用于开发。默认使用离线模型，公开注册关闭。首次建号可将含 email、name、password 的 JSON 从标准输入传给 `docker compose run --rm -T app node dist/auth/create-account.js`。
 
+同一域名按路径分流，开发和预览环境也使用这条规则。
+
+| 请求路径 | 前置 Nginx 转发目标 |
+| --- | --- |
+| `/api` 和 `/api/*`，包括认证、健康检查和 SSE | `http://app:3000`，保留 `/api` 前缀和查询参数 |
+| 其他路径，包括 `/`、`/ask` 和 `/assets/*` | `http://web:8080` |
+
 现有 Nginx 容器接入 `parenting-simple_edge`，沿用[转发规则](<./docs/implementation/T20T21 Linux交付.md#前置-nginx>)。Nginx 限定外部域名并保留 Host（含非默认端口），内部走 HTTP。后端忽略转发头，同一代理后的请求共享登录限流额度。重建后若上游 IP 变化，重新加载 Nginx。
 
 首次部署无需额外脚本。[后续维护与备份](<./docs/implementation/T20T21 Linux交付.md#后续维护>)复用同一份配置。

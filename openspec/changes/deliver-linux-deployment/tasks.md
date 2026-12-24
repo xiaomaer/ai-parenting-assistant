@@ -47,3 +47,5 @@
 - [x] 5.6 T20 使用本地模拟命令检查 main 双镜像 latest 更新、其他分支和过期提交跳过、发布失败及 digest 不一致。
 
 工作流 YAML 解析、Bash 语法及五种模拟场景通过。独立目录仅补充 DB_PASSWORD 后，Compose 解析确认 API、bootstrap 和 Web 默认使用对应的 latest，数据库版本不变。
+
+- [x] 5.7 T20 / P03 核对同域路径分流。Vite 原代理误转发 /apiary，修复后开发和预览各通过 6 项本机 HTTP 检查（模拟 SSE 上游）。Fastify 使用数据库和会话替身检查 47 个业务路径及两个健康接口，均以 /api/ 开头。pnpm check 通过（前端 73、后端 307）。未改动或重测目标 Nginx。

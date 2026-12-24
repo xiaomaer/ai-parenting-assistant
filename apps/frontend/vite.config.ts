@@ -15,7 +15,9 @@ export default defineConfig(({ mode }) => {
       throw new Error('前后端端口必须为 1–65535 的整数');
     }
   }
-  const proxy = { '/api': { target: `http://${backendHost}:${backendPort}` } };
+  const proxy = {
+    '^/api(?:[/?]|$)': { target: `http://${backendHost}:${backendPort}` },
+  };
   return {
     plugins: [react(), tailwindcss()],
     resolve: {
