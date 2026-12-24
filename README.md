@@ -1,6 +1,6 @@
 # AI 养育助手
 
-使用 GitHub Actions 的 API 和 Web 镜像时，见[Linux 双镜像部署清单](./docs/implementation/linux-images/README.md)，含已联测的 Compose 和 Nginx 示例。
+新服务器部署只需 [.example.env](./.example.env) 和 [docker-compose.yml](./docker-compose.yml)，见 [Linux 交付](#linux-交付)。
 
 **2026-12-17 知识库升级**　已有环境请先备份。迁移 0022 只删除七张空旧表，旧数据或额外依赖会阻止升级。维护资料请使用 `/admin/knowledge`，`pnpm knowledge validate --file <路径>` 仅供离线校验旧清单。详见[升级与恢复说明](./docs/implementation/T04T05知识库管理与精选发布.md#旧知识库退役)。
 
@@ -43,7 +43,19 @@ pnpm dev
 
 ## Linux 交付
 
-Linux 使用独立 Compose 配置，支持同源 HTTPS、一次性迁移、固定镜像回退、定时备份和隔离恢复。目标主机验收按 P03–P06 执行。 [Linux 操作与验收](<./docs/implementation/T20T21 Linux交付.md>)
+将 [.example.env](./.example.env) 和 [docker-compose.yml](./docker-compose.yml) 放入服务器独立空目录，用 `install -m 600 .example.env .env` 创建配置，填好镜像、外部域名、密钥和独立存储路径。首次部署和日常启动都执行同一条命令。
+
+```bash
+docker compose up -d
+```
+
+首次自动迁移并登记恢复记录。`docker compose ps -a` 中 `bootstrap` 显示 `Exited (0)`、db / app / web 显示 healthy 即启动完成。启动失败时先看 `docker compose logs bootstrap`，保留已有卷和恢复记录，核对配置后重试。
+
+仓库根目录的 `compose.yaml` 和 `.env` 用于开发。默认使用离线模型，公开注册关闭。首次建号可将含 email、name、password 的 JSON 从标准输入传给 `docker compose run --rm -T app node dist/auth/create-account.js`。
+
+现有 Nginx 容器接入 `parenting-simple_edge`（默认固定地址 `172.31.84.2`），沿用[转发规则](<./docs/implementation/T20T21 Linux交付.md#前置-nginx>)。外部域名由 Nginx 管理，内部走 HTTP。重建后若上游 IP 变化，重新加载 Nginx。
+
+首次部署无需额外脚本。[后续维护与备份](<./docs/implementation/T20T21 Linux交付.md#后续维护>)复用同一份配置。
 
 ## 可选配置
 

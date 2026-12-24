@@ -8,6 +8,6 @@ Wants=network-online.target
 Type=oneshot
 WorkingDirectory=/opt/parenting
 EnvironmentFile=/etc/parenting/backup.env
-ExecStart=/opt/parenting/scripts/linux/maintain.sh /etc/parenting/compose.env /srv/parenting-operations scheduled-backup
+ExecStart=/opt/parenting/scripts/linux/maintain.sh /opt/parenting /srv/parenting-operations scheduled-backup
 TimeoutStartSec=30min
 UMask=0077
