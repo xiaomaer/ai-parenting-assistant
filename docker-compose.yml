@@ -2,7 +2,7 @@
 # install -m 600 .example.env .env  # 首次复制，填好 .env 后再执行下列命令
 # docker compose up -d
 # 首次自动生成登录密钥并迁移，bootstrap 成功退出后启动 API 和 Web。已有库升级须先备份。
-# 前置 Nginx 接入 parenting-simple_edge，限定站点域名并保留原始 Host。
+# 前置 Nginx 接入 parenting-simple_default，限定站点域名并保留原始 Host。
 # /api 和 /api/* 保留路径转发至 http://app:3000，其余转发至 http://web:8080。
 # 关闭 API 响应缓冲，读取超时 120s，上传上限 21m。
 name: parenting-simple
@@ -29,9 +29,7 @@ services:
       - source: init-db
         target: /docker-entrypoint-initdb.d/10-parenting.sql
     volumes:
-      - postgres-data:/var/lib/postgresql/data
-    networks:
-      - data
+      - ./data/postgres:/var/lib/postgresql
     healthcheck:
       test: [CMD, pg_isready, -h, 127.0.0.1, -U, parenting, -d, parenting]
       interval: 5s
@@ -43,18 +41,30 @@ services:
     image: ${PARENTING_APP_IMAGE:?请指定固定的应用镜像}
     logging: *logging
     environment: *database
+    user: '0:0'
     volumes:
-      - auth-data:/var/lib/parenting/auth
+      - ./data/library:/var/lib/parenting/library
+      - ./data/auth:/var/lib/parenting/auth
     command:
       - node
       - --input-type=module
       - -e
       - |
         import { randomBytes } from 'node:crypto';
-        import { existsSync, writeFileSync } from 'node:fs';
+        import { chmodSync, chownSync, existsSync, writeFileSync } from 'node:fs';
         import { execFileSync } from 'node:child_process';
-        import { createDatabase } from './dist/db/client.js';
-        import { readDatabaseUrl } from './dist/config.js';
+
+        // Docker 新建的绑定目录可能归 root 所有。只调整目录本身，不递归修改已有文件。
+        for (const dir of ['/var/lib/parenting/auth', '/var/lib/parenting/library']) {
+          chownSync(dir, 1000, 1000);
+          chmodSync(dir, 0o700);
+        }
+        process.setgroups([]);
+        process.setgid(1000);
+        process.setuid(1000);
+
+        const { createDatabase } = await import('./dist/db/client.js');
+        const { readDatabaseUrl } = await import('./dist/config.js');
 
         const key = '/var/lib/parenting/auth/secret';
         if (!existsSync(key)) {
@@ -73,8 +83,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    networks:
-      - data
     read_only: true
 
   app:
@@ -128,11 +136,8 @@ services:
       RERANK_RPD: '${RERANK_RPD:-}'
       KNOWLEDGE_MINIMUM_SCORE: '${KNOWLEDGE_MINIMUM_SCORE:-}'
     volumes:
-      - knowledge-data:/var/lib/parenting/library
-      - auth-data:/var/lib/parenting/auth:ro
-    networks:
-      - edge
-      - data
+      - ./data/library:/var/lib/parenting/library
+      - ./data/auth:/var/lib/parenting/auth:ro
     read_only: true
     depends_on:
       bootstrap:
@@ -154,7 +159,6 @@ services:
   web:
     image: ${PARENTING_WEB_IMAGE:?请指定固定的 Web 镜像}
     restart: unless-stopped
-    networks: [edge]
     depends_on:
       app:
         condition: service_healthy
@@ -169,17 +173,7 @@ services:
       timeout: 3s
       retries: 10
 
-networks:
-  edge:
-  data:
-    internal: true
-
-volumes:
-  knowledge-data:
-  postgres-data:
-  auth-data:
-
-# 仅空卷执行。内置 postgres 只用于本地初始化，应用与迁移共用普通库所有者。
+# 仅空数据目录执行。内置 postgres 只用于本地初始化，应用与迁移共用普通库所有者。
 configs:
   init-db:
     content: |

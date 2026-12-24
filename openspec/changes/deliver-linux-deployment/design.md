@@ -1,10 +1,10 @@
 ## Context
 
-本地开发和本地镜像仍使用既有 Compose 文件。Linux 的应用镜像沿用同一 Dockerfile，数据库需要 PostgreSQL 17、pgvector 及独立持久卷。相关运行契约见技术设计第 14 节。
+本地开发和本地镜像仍使用既有 Compose 文件。Linux 的应用镜像沿用同一 Dockerfile，数据库需要 PostgreSQL 18、pgvector 1.0.0 及 ./data 相对目录挂载。相关运行契约见技术设计第 14 节。
 
 ## Decisions
 
-1. Linux 基础 Compose 单独运行。应用和代理共享入口网络，数据库只在独立数据网络。用户确认复用 Nginx 的 HTTPS 站点和证书流程。容器代理接入入口网络。Fastify 忽略转发头，生产写请求按 HTTPS Host 校验 Origin，Nginx 限制域名并保留 Host 且不缓冲或重试 SSE。
+1. Linux 基础 Compose 单独运行。服务与前置代理共享 Compose 默认网络，不配置子网或发布宿主端口。用户确认复用 Nginx 的 HTTPS 站点和证书流程。Fastify 忽略转发头，生产写请求按 HTTPS Host 校验 Origin，Nginx 限制域名并保留 Host 且不缓冲或重试 SSE。
 2. PostgreSQL 初始化扩展后禁用内置超级用户的密码登录。迁移和应用使用同一非超级用户，具备本库 DDL 权限。容器负责探针和有界关闭，后端负责停止运行、SSE 心跳及关闭时回收刚变为空闲的流连接。
 3. 发布清单和可锁定的运维命令用于停止应用、备份、显式迁移和启动；迁移或就绪失败则保持应用停止。旧镜像必须经过 schema兼容性核对。
 4. 转储和校验清单以同一私有目录发布。定时作业在加密异机复制及校验成功后更新标记，存储端和保留策略由目标环境确认。Linux 不登记独立删除记录，旧备份可能恢复已删除数据。
@@ -22,4 +22,4 @@
 
 ## 两文件安装
 
-Compose 只需 DB_PASSWORD。空卷初始化 SQL 创建一次性标记，bootstrap 生成并持久化登录密钥，首次迁移成功后清除标记。日常重建不迁移。恢复在隔离库中清理登录会话、运行和摘要，不自动重放备份后的删除。
+Compose 只需 DB_PASSWORD。数据库、登录密钥、知识原件分别绑定 ./data/postgres、./data/auth 和 ./data/library。bootstrap 只调整应用目录自身的权限，降权后写入密钥和迁移。空库初始化 SQL 创建一次性标记，bootstrap 生成并持久化登录密钥，首次迁移成功后清除标记。日常重建不迁移。恢复在隔离库中清理登录会话、运行和摘要，不自动重放备份后的删除。

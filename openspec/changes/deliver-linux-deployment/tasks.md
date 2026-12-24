@@ -49,3 +49,7 @@
 工作流 YAML 解析、Bash 语法及五种模拟场景通过。独立目录仅补充 DB_PASSWORD 后，Compose 解析确认 API、bootstrap 和 Web 默认使用对应的 latest，数据库版本不变。
 
 - [x] 5.7 T20 / P03 核对同域路径分流。Vite 原代理误转发 /apiary，修复后开发和预览各通过 6 项本机 HTTP 检查（模拟 SSE 上游）。Fastify 使用数据库和会话替身检查 47 个业务路径及两个健康接口，均以 /api/ 开头。pnpm check 通过（前端 73、后端 307）。未改动或重测目标 Nginx。
+
+- [x] 5.8 T20 / P03 验证 PG18 初始化、默认网络、目录权限和重建后数据持久化。
+
+本机 Docker Desktop 隔离演练使用指定数据库镜像及本地 API、Web 测试镜像。PostgreSQL 18.7、pgvector 1.0.0，向量距离测试返回 5。四个服务只加入默认网络，持久化挂载均为 bind。复现 root 目录导致的 EACCES，修正后 bootstrap 降权至 UID 1000 写入成功，app 只读挂载密钥。普通数据库账号无权 SHOW data_directory，改用容器 PGDATA 和 PG_VERSION 核实路径。down 后重新启动，测试行、登录密钥和知识文件均保留。未迁移 PG17 实例或操作目标服务器。

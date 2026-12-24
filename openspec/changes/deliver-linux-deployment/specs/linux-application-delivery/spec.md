@@ -16,7 +16,12 @@ GitHub Actions MUST 在推送 `main` 或手动触发时构建 Linux amd64 前端
 
 ### Requirement: Linux 同源入口和最小访问面
 
-Linux 首次部署模板 MUST 默认使用 API 和 Web 的 `latest` 标签及固定版本的数据库镜像，Fastify 和 PostgreSQL 不向公网发布端口。入口限定域名、保留 Host，应用按 HTTPS 同源校验写请求，并使用同一个 HTTPS origin 提供页面、身份认证和 API。
+Linux 首次部署模板 MUST 默认使用 API 和 Web 的 `latest` 标签及 `pgvector/pgvector:1.0.0-pg18`，Fastify 和 PostgreSQL 不向公网发布端口。入口限定域名、保留 Host，应用按 HTTPS 同源校验写请求，并使用同一个 HTTPS origin 提供页面、身份认证和 API。
+
+#### Scenario: 默认网络与目录持久化（T20 / P03）
+
+- **WHEN** 使用独立部署目录首次启动并重建服务
+- **THEN** 仅使用 Compose 默认网络，不声明子网和命名卷。数据库、登录密钥及知识原件通过 `./data` 下的目录持久化。应用只读挂载密钥，使用非 root 身份读写知识原件。
 
 #### Scenario: 按路径区分页面和接口（T20 / P03）
 
@@ -39,7 +44,7 @@ Linux 首次部署模板 MUST 默认使用 API 和 Web 的 `latest` 标签及固
 
 ### Requirement: 独立迁移和兼容版本回退
 
-Linux 已有库升级 MUST 显式执行迁移并在迁移前保留经检验的备份。现行应用和迁移任务共用一个非超级用户账号，迁移失败时继续停发。回退已核对的兼容应用镜像时 MUST 使用现有卷和既有迁移。
+Linux 已有库升级 MUST 显式执行迁移并在迁移前保留经检验的备份。现行应用和迁移任务共用一个非超级用户账号，迁移失败时继续停发。回退已核对的兼容应用镜像时 MUST 使用现有数据目录和既有迁移。
 
 #### Scenario: 迁移失败（T21 / P05）
 

@@ -2,6 +2,20 @@
 
 首次部署只需 [环境模板](../../.example.env) 和 [Compose 文件](../../docker-compose.yml)。在独立目录将模板复制为 `.env`，填写 `DB_PASSWORD` 后执行 `docker compose up -d`。bootstrap 首次生成登录密钥并迁移空库。应用和迁移共用普通库所有者 `parenting`，可修改本库表结构。数据库初始化后，内置 postgres 超级用户不接受密码登录。私有镜像需提前登录 GHCR。
 
+## 存储与升级
+
+所有相对路径都以 `docker-compose.yml` 所在目录为基准。首次启动会创建子目录。请使用专用目录，不要把其他应用的文件放在这些路径下。
+
+| 宿主机 | 容器路径 | 用途 |
+| --- | --- | --- |
+| `./data/postgres` | `/var/lib/postgresql` | PostgreSQL 18 在其下的 `18/docker` 保存数据库 |
+| `./data/auth` | `/var/lib/parenting/auth` | 登录密钥，应用只读 |
+| `./data/library` | `/var/lib/parenting/library` | 知识库原件，应用可写 |
+
+bootstrap 只将 auth 和 library 目录本身设为 UID/GID 1000:1000、权限 0700，随即降权。已有文件需允许该用户按用途读写。数据库目录由数据库镜像管理。
+
+**从 PG17 命名卷切换时**，保留旧配置与卷，先停止写入并校验数据库逻辑备份，另行保存登录密钥和知识原件。在独立目录和项目名下验证 PG18 恢复，核对账号、登录和知识检索后再切换入口。不要把 PG17 的原始数据目录直接交给 PG18。已有 `.env` 须同步更新 `PARENTING_DB_IMAGE=pgvector/pgvector:1.0.0-pg18`。仅替换 Compose 会沿用旧镜像，可能造成数据写入匿名卷。参考 [PostgreSQL 容器目录约定](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata)。
+
 ## GitHub Actions 镜像发布
 
 推送 `main` 会构建并检查两个 `linux/amd64` 镜像，然后发布到 GHCR。工作流进入默认分支后，也可以从 GitHub Actions 手动选择分支触发。两端共用 `sha-<短提交>-<运行编号>-<尝试次数>` 标签。两个版本镜像发布后，仅当本次构建来自 `main` 且提交仍是分支最新版本时，才同时为 API 和 Web 增加 `latest` 标签。运行摘要提供两个完整的 `镜像名@sha256:…`，首次部署默认使用 `latest`。需要锁定版本时使用同一次运行的两个 digest。 [发布工作流](../../.github/workflows/linux-delivery.yml) · [GHCR 权限和可见性](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
@@ -13,7 +27,7 @@
 
 ## 前置 Nginx
 
-现有 Nginx 容器持久接入 `parenting-simple_edge`，无需固定代理 IP。入口应拒绝未配置的域名，保留原始 Host 和非默认端口。生产写请求校验 HTTPS 来源与 Host 一致。登录限流按代理的直连地址计算。以下规则合入现有站点，应用不管理证书。重建后若上游地址变化，重新加载 Nginx。
+现有 Nginx 容器持久接入 Compose 默认网络 `parenting-simple_default`（自定义项目名时为 `<项目名>_default`）。无需配置子网或固定 IP。数据库没有发布宿主机端口，但同网容器能访问数据库端口，仅接入可信容器。入口应拒绝未配置的域名，保留原始 Host 和非默认端口。生产写请求校验 HTTPS 来源与 Host 一致。登录限流按代理的直连地址计算。以下规则合入现有站点，应用不管理证书。重建后若上游地址变化，重新加载 Nginx。
 
 ```nginx
 # 在接入 edge 网络的入口 Nginx 的 HTTPS server 块内 include。
@@ -41,7 +55,7 @@ location ~ ^/api(/|$) {
 
 ## 后续维护
 
-首次安装无需维护脚本。后续使用仓库中的维护工具时，第一项参数指向包含 .env 和 docker-compose.yml 的部署目录。使用维护脚本前，将 API、Web 的 `latest` 和数据库的版本标签都替换为实际运行版本的 digest 或本地镜像 ID。保留 postgres-data、knowledge-data 和 auth-data 卷。登录密钥只在首次启动时生成，丢失后原登录会话失效。不要执行 `docker compose down -v`。
+首次安装无需维护脚本。后续使用仓库中的维护工具时，第一项参数指向包含 .env 和 docker-compose.yml 的部署目录。使用维护脚本前，将 API、Web 的 `latest` 和数据库的版本标签都替换为实际运行版本的 digest 或本地镜像 ID。保留完整的 `./data` 目录。登录密钥只在首次启动时生成，丢失后原登录会话失效。
 
 升级前记录当前镜像引用，再修改 .env 中的 API 和 Web 引用。执行 `scripts/linux/maintain.sh /opt/parenting /srv/parenting-operations release`，两端停止后先备份再迁移，API 就绪后启动 Web。失败时查明原因，确认旧镜像组兼容当前数据库后才可改回引用并用 `rollback` 代替 `release`，回退不执行迁移。
 
